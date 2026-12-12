@@ -34,8 +34,13 @@ Ten frozen builds exist in `bench/bin/` (git-ignored; each rebuilds from the com
   queen endgame table.
 * UCI: MultiPV, `searchmoves`, `Move Overhead`, `go` during a search, `go infinite`, `bestmove 0000`.
 
-Evidence: 64 of 64 required conformance tests pass on 0.1-rc2 (VX++ fails 23); perft differential, pseudo-legal
-exhaustive test and TSan at 4 threads are clean (`tests/rook/`, `docs/audit/`).
+Evidence, by the build each check was run on (`tests/rook/`, `docs/audit/`):
+
+* UCI conformance: 64 of 64 required tests pass on 0.1-rc2 (VX++ fails 23).
+* Perft differential and exhaustive pseudo-legal test: pass on A3 and on R2 sources. Move generation and
+  position code have not changed since `63bcf4a`, so this covers B1 to R2.
+* TSan at 4 threads: clean on A-series builds. ASan/UBSan: clean on B2.
+* Not yet run on R1/R2: TSan, the 4-thread test, conformance.
 
 **Gate result.** The rule set before the match was a 95 % lower bound above −10 Elo over at least 400 games.
 The lower bound was −10.6, so the gate failed. One further 400-game block under the same conditions is
