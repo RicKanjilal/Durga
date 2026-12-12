@@ -1,0 +1,10 @@
+PASS level t3: go command + latency [{"go":"go movetime 3000","ms":2990,"best":"bestmove d2d4 ponder d7d5"}] uiPly1=2939ms
+PASS level d1: go command + latency [{"go":"go depth 1","ms":0,"best":"bestmove e2e4"}] uiPly1=163ms
+PASS level d4: go command + latency [{"go":"go depth 4","ms":0,"best":"bestmove e2e4 ponder d7d5"}] uiPly1=166ms
+PASS level d8: go command + latency [{"go":"go depth 8","ms":4,"best":"bestmove d2d4 ponder e7e6"}] uiPly1=160ms
+PASS random colour: both sides occur, orientation + first move right w,b,w,w,b,b,w,w
+INFO headers {"Event":"Durga Studio game","Site":"?","Date":"2026.12.12","Round":"?","White":"You","Black":"Durga rc2","Result":"*"}
+console errors []
+PASS no console errors 
+left 0 0 0
+SUMMARY pass=6 fail=0

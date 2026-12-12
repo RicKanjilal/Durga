@@ -1,0 +1,10 @@
+PASS user 100th halfmove status="Fifty-move rule · draw" Result=1/2-1/2 engineGo=0/0 boardLocked=true moves=a1a2
+PASS engine 100th halfmove status="Fifty-move rule · draw" Result=1/2-1/2 engineGo=1/1 boardLocked=true moves=a1a2 e5f6
+PASS engine completes threefold status="Threefold repetition · draw" Result=1/2-1/2 engineGo=4/4 boardLocked=true moves=g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8
+PASS engine sees the repetition history (full move list) position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1
+PASS user completes threefold status="Threefold repetition · draw" Result=1/2-1/2 engineGo=4/4 boardLocked=true moves=g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8
+console errors []
+PASS no console errors 
+left 0 0
+PASS fake engines saw no protocol violations / bad moves 
+SUMMARY pass=7 fail=0

@@ -52,7 +52,7 @@ try {
         const overlap = await q(`(()=>{const s=document.querySelector('#status').getBoundingClientRect();const p=document.querySelector('#view-${view}').getBoundingClientRect();return {statusTop:Math.round(s.top),panelBottom:Math.round(p.bottom),statusVisible:s.bottom<=innerHeight+1}})()`);
         const bad = l.scrollX > 0 || (w >= 1280 && l.scrollY > 0) || l.offscreen.length || l.unlabelled;
         rec(`layout ${theme} ${view} ${w}x${h}`, bad ? false : true, JSON.stringify({ ...l, ...overlap }));
-        await page.shot(`${QA}/shots/run2/layout-${theme}-${view}-${w}.png`);
+        await page.shot(`${QA}/shots/${process.env.QA_RUN ?? 'run2'}/layout-${theme}-${view}-${w}.png`);
       }
       await page.viewport(1440, 900);
     }

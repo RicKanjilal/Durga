@@ -1,0 +1,12 @@
+PASS user mates (Ra8#) status="Checkmate · you win" Result=1-0 engineGo=0/0 boardLocked=true moves=a1a8
+PASS take back after checkmate reopens the game status="Your move · you are White" moves= Result=*
+PASS engine mates (as Black) status="Checkmate · the engine wins" Result=1-0 engineGo=1/1 boardLocked=true moves=a1a8
+PASS user stalemates status="Stalemate · draw" Result=1/2-1/2 engineGo=0/0 boardLocked=true moves=a1a2
+PASS engine stalemates status="Stalemate · draw" Result=1/2-1/2 engineGo=1/1 boardLocked=true moves=a1a2
+PASS user captures to K v K status="Insufficient material · draw" Result=1/2-1/2 engineGo=0/0 boardLocked=true moves=b1c2
+PASS engine captures to K v K status="Insufficient material · draw" Result=1/2-1/2 engineGo=1/1 boardLocked=true moves=b1c2
+console errors []
+PASS no console errors 
+left 0 0
+PASS fake engines saw no protocol violations / bad moves 
+SUMMARY pass=9 fail=0

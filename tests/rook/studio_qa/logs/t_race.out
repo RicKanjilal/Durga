@@ -1,0 +1,17 @@
+one window, 20 selects: engine msgs=20 last=ok procs ok=1 weirdopts=0
+trial 0: procs ok=1 A=[engineExit:moved] B=[engine]
+   bestmove A=false B=true
+   after closing both: procs ok=0
+trial 1: procs ok=1 A=[engineExit:moved] B=[engine]
+   bestmove A=false B=true
+   after closing both: procs ok=0
+trial 2: procs ok=1 A=[engineExit:moved] B=[engine]
+   bestmove A=false B=true
+   after closing both: procs ok=0
+trial 3: procs ok=1 A=[engineExit:moved] B=[engine]
+   bestmove A=false B=true
+   after closing both: procs ok=0
+trial 4: procs ok=1 A=[engineExit:moved] B=[engine]
+   bestmove A=false B=true
+   after closing both: procs ok=0
+left 0

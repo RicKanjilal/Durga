@@ -1,0 +1,22 @@
+PASS White: board faces White (a8 top-left) topLeft=56 status="Your move · you are White"
+PASS hidden help at start {"e":false,"a":0,"l":0,"sc":null}
+PASS hidden help mid-game {"e":false,"a":0,"l":0}
+PASS UI reply latency (user move -> reply shown), ms [887,886,904,913]
+PASS engine go commands are movetime 1000 [{"go":"go movetime 1000","ms":991,"best":"bestmove d7d5 ponder d2d4"},{"go":"go movetime 1000","ms":991,"best":"bestmove d5d4 ponder c3e4"},{"go":"go movetime 1000","ms":991,"best":"bestmove g8f6 ponder e2e4"},{"go":"go movetime 1000","ms":991,"best":"bestmove d4c3 ponder d2c3"}]
+PASS go->bestmove within 1000+150 ms 991,991,991,991
+PASS ucinewgame before first game search setoption name MultiPV value 1 | setoption name Threads value 1 | isready | ucinewgame | isready | isready | position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves b1c3
+PASS MultiPV is 1 for game searches (last MultiPV before each go) ["setoption name MultiPV value 1"]
+PASS no go infinite while playing 
+PASS position sends start FEN + full move list position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves b1c3 d7d5 g1h3 d5d4 a2a3 g8f6 b2b3  game=b1c3 d7d5 g1h3 d5d4 a2a3 g8f6 b2b3 d4c3
+PASS never position/go/setoption during a search 
+PASS resign: result shown status="You resigned · the engine wins"
+PASS save PGN after resign file=You-Durga_rc2.pgn
+PASS Black: engine moves first promptly reply after 912 ms (+click) status="Your move · you are Black"
+PASS Black: board faces Black (h1 top-left) topLeft=7
+PASS Black: engine searches movetime 1000 within 1150 ms [{"go":"go movetime 1000","ms":991,"best":"bestmove e2e4 ponder d7d5"},{"go":"go movetime 1000","ms":990,"best":"bestmove d2d4 ponder d7d5"},{"go":"go movetime 1000","ms":991,"best":"bestmove g1f3 ponder e7e6"}]
+PASS Black: ucinewgame before first go 
+PASS Black resign -> 1-0 
+console errors []
+PASS no console errors 
+left 0 0 0
+SUMMARY pass=19 fail=0

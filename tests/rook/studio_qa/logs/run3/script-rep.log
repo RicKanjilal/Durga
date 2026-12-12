@@ -1,0 +1,49 @@
+124983      0 # start mode=script-rep
+124983      6 > uci
+124983      7 < id name Hostile script-rep
+124983      7 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+124983      7 < option name Hash type spin default 16 min 1 max 64
+124983      7 < option name Threads type spin default 1 min 1 max 4
+124983      7 < option name MultiPV type spin default 1 min 1 max 5
+124983      7 < uciok
+124983      7 > isready
+124983      8 < readyok
+124983      9 > setoption name MultiPV value 1
+124983      9 > isready
+124983      9 < readyok
+124983     23 > ucinewgame
+124983     23 > isready
+124983     24 < readyok
+124983    239 > isready
+124983    239 < readyok
+124983    240 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves g1f3
+124983    241 # pos ply=1 fen=rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1
+124983    242 > go depth 1
+124983    283 < info depth 1 seldepth 3 multipv 1 score cp 17 nodes 50000 nps 1000000 time 50 pv g8f6 b1a3 f6g4 b2b4
+124983    284 < bestmove g8f6
+124983    786 > isready
+124983    786 < readyok
+124983    787 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves g1f3 g8f6 f3g1
+124983    787 # pos ply=3 fen=rnbqkb1r/pppppppp/5n2/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 3 2
+124983    787 > go depth 1
+124983    828 < info depth 1 seldepth 3 multipv 1 score cp 37 nodes 50000 nps 1000000 time 50 pv f6g8 g1f3 c7c6 b2b3
+124983    828 < bestmove f6g8
+124983   1328 > isready
+124983   1328 < readyok
+124983   1328 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves g1f3 g8f6 f3g1 f6g8 g1f3
+124983   1329 # pos ply=5 fen=rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 5 3
+124983   1329 > go depth 1
+124983   1369 < info depth 1 seldepth 3 multipv 1 score cp 57 nodes 50000 nps 1000000 time 50 pv g8f6 b2b3 a7a5 c2c3
+124983   1370 < bestmove g8f6
+124983   1870 > isready
+124983   1870 < readyok
+124983   1870 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1
+124983   1871 # pos ply=7 fen=rnbqkb1r/pppppppp/5n2/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 7 4
+124983   1871 > go depth 1
+124983   1911 < info depth 1 seldepth 3 multipv 1 score cp 77 nodes 50000 nps 1000000 time 50 pv f6g8 b2b4 e7e6 c2c4
+124983   1912 < bestmove f6g8
+124983   3785 > ucinewgame
+124983   3785 > isready
+124983   3785 < readyok
+124983   4256 > quit
+124983   4256 # quit

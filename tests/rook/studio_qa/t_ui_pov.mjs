@@ -7,7 +7,7 @@ const server = await startServer({ port: 8473, engines: MODES.map((m) => [m, E(m
 const ui = await openUi(server.url);
 const { page } = ui;
 const rec = (n, ok, d = '') => console.log(`${ok === true ? 'PASS' : ok === false ? 'FAIL' : 'INFO'} ${n} ${d}`);
-const shot = (n) => page.shot(`${QA}/shots/run2/${n}.png`);
+const shot = (n) => page.shot(`${QA}/shots/${process.env.QA_RUN ?? 'run2'}/${n}.png`);
 async function useEngine(id) {
   await page.click('#settings'); await ui.wait(200);
   await page.eval(`(()=>{const s=document.querySelector('#set-engine');s.value=${JSON.stringify(id)};return 1})()`);

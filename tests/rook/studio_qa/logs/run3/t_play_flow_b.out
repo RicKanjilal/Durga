@@ -1,0 +1,14 @@
+PASS take back removes user move + reply, no new search moves=e2e4,a7a5 status="Your move · you are White" go=0
+PASS take back while thinking: search stopped, bestmove discarded moves=[] sent=isready | position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 | go movetime 3000 | stop status="Your move · you are White"
+PASS next search is for the new position only position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves d2d4 moves=d2d4,a7a5
+INFO take back as Black before your first move button enabled=true; after: moves=[b1c3] status="Your move · you are Black"
+PASS resign while thinking: no stray reply, 0-1 moves=[e2e4] Result=0-1 status="You resigned · the engine wins"
+PASS End game while thinking: analyse view, moves kept, no stray reply view=view-analyse moves=[e2e4] Result=* status="Analysing position after 1.e4 · Black to move" sent=stop | setoption name MultiPV value 3 | setoption name Threads value 1 | isready | isready | position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 | go infinite
+PASS after End game: analysis allowed, both colours movable status="Analysing position after 1…e5 · White to move"
+INFO Play tab after End game status="Pick a side and a strength, then start." start="Start game" controlsHidden=true moves=e2e4,e7e5
+PASS End game after resign keeps result + moves view=view-analyse Result=0-1
+console errors []
+PASS no console errors 
+PASS fake engines: no position/go/setoption/ucinewgame during a search, no bad moves 
+left 0 0
+SUMMARY pass=9 fail=0

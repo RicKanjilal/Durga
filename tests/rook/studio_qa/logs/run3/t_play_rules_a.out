@@ -1,0 +1,13 @@
+PASS illegal drag e2e5 rejected 
+PASS moving the engine's piece (e7e5) rejected 
+PASS clicking engine's knight then target rejected 
+PASS legal e2e4 accepted 
+PASS status while engine thinks ok is thinking…
+PASS user move on engine turn (d2d4) rejected 
+PASS user moving engine's piece on its turn (e7e5) rejected 
+PASS promotion picker for the user, underpromotion to knight picker=queen,rook,bishop,knight moves=a7a8n
+console errors []
+PASS no console errors 
+left 1 1
+PASS fake engines saw no protocol violations / bad moves 
+SUMMARY pass=10 fail=0

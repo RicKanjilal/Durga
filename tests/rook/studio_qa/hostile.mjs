@@ -5,19 +5,23 @@
 // screen value can be traced back to the position it was computed for.
 // Records contract violations ("VIOLATION ...") in the log: position/go/setoption while searching.
 import { createInterface } from 'node:readline';
-import { appendFileSync, mkdirSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Position } from '../../../studio/web/js/chess/position.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const mode = process.argv[2] ?? 'ok';
-mkdirSync(join(here, 'logs', 'run2'), { recursive: true });
-const LOG = join(here, 'logs', 'run2', `${mode}.log`);
+mkdirSync(join(here, 'logs', process.env.QA_RUN ?? 'run2'), { recursive: true });
+const LOG = join(here, 'logs', process.env.QA_RUN ?? 'run2', `${mode}.log`);
 const t0 = Date.now();
 const log = (s) => appendFileSync(LOG, `${process.pid} ${String(Date.now() - t0).padStart(6)} ${s}\n`);
 const out = (line) => { log(`< ${line}`); process.stdout.write(`${line}\n`); };
 log(`# start mode=${mode}`);
+// run3: script-<name> modes play the move at index `ply` of engines/<mode>.txt (whitespace-separated UCI) when legal.
+const scriptFile = join(here, 'engines', `${mode}.txt`);
+const script = mode.startsWith('script') && existsSync(scriptFile) ? readFileSync(scriptFile, 'utf8').trim().split(/\s+/) : null;
+let goCount = 0;
 
 let pos = Position.start();
 let ply = 0;
@@ -92,6 +96,12 @@ function emitDepth(depth) {
       out('info string 💥 ' + 'y'.repeat(5000));
       process.stdout.write('info depth 3 sco'); // partial line, completed by the next write
     }
+    if (i === 0 && script && script[ply]) {
+      const sm = pos.parseUci(script[ply]);
+      if (sm) pv = [script[ply], ...pvFrom(pos.play(sm), 3)];
+      else log(`SCRIPT move ${script[ply]} not legal at ply ${ply}`);
+    }
+    if (i === 0 && mode === 'illegalbest') pv = ['h5h6'];
     if (i === 0) {
       best = pv[0];
       lastInfoPv = pv;
@@ -104,6 +114,14 @@ function go(line) {
   if (searching) log('VIOLATION go while searching');
   searching = true;
   searchNo++;
+  goCount++;
+  // run3 hangplay: never answers a limited (game) search and ignores stop.
+  if (mode === 'hangplay' && !line.includes('infinite')) { log('# hangplay: swallowing go'); return; }
+  // run3 crashplay: segfaults on the Nth limited search (CRASH_AT env, default 2nd).
+  if (mode === 'crashplay' && !line.includes('infinite') && goCount >= Number(process.env.CRASH_AT ?? 2)) {
+    setTimeout(() => { process.stderr.write('hostile: crash while choosing a move\n'); process.exit(139); }, 150);
+    return;
+  }
   if (mode === 'crashmid') {
     setTimeout(() => {
       process.stderr.write('hostile: simulated segfault in search\n');
@@ -205,7 +223,7 @@ createInterface({ input: process.stdin }).on('line', (raw) => {
     }
   } else if (cmd === 'go') go(line);
   else if (cmd === 'stop') {
-    if (mode === 'nobestmove') return;
+    if (mode === 'nobestmove' || mode === 'hangplay') return;
     finish();
   } else if (cmd === 'quit') {
     if (mode === 'slowquit') { log('# ignoring quit'); return; }

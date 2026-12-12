@@ -24,7 +24,7 @@ try {
   await ui.wait(800);
   const s1 = await ui.state();
   rec('open PGN during review: no exception', page.errors.length === n0, `errors=${JSON.stringify(page.errors.slice(n0))} title="${await title()}" status="${s1.status}" dialog=${s1.dialog}`);
-  await page.shot(`${QA}/shots/run2/midreview-pgn.png`);
+  await page.shot(`${QA}/shots/${process.env.QA_RUN ?? 'run2'}/midreview-pgn.png`);
   await page.goto(server.url); await ui.wait(1500);
   rec('after reload, the game loaded during review is restored', (await title()).startsWith('Morphy'), `restored title="${await title()}"`);
   // 2. FEN load mid-review
@@ -34,7 +34,7 @@ try {
   await ui.wait(500);
   const s2 = await ui.state();
   rec('load valid FEN during review', !s2.dialog && page.errors.length === n1, `dialog=${JSON.stringify(s2.dialog)} errors=${JSON.stringify(page.errors.slice(n1))}`);
-  await page.shot(`${QA}/shots/run2/midreview-fen.png`);
+  await page.shot(`${QA}/shots/${process.env.QA_RUN ?? 'run2'}/midreview-fen.png`);
   await page.press('Escape');
   // 3. New game mid-review
   await ui.loadPgn(pgn('random-long'));

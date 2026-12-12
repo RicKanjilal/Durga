@@ -1,0 +1,7 @@
+PASS open PGN during review: no exception errors=[] title="Morphy vs Duke Karl, Paris Opera" status="Ready to review 34 positions." dialog=null
+PASS after reload, the game loaded during review is restored restored title="Morphy vs Duke Karl, Paris Opera"
+PASS load valid FEN during review dialog=null errors=[]
+PASS New game during review errors=[] status="Open a game, then start the review." moves="Play a move on the board, or open a PGN."
+INFO ...state 1 s later status="Open a game, then start the review." run=Review game
+console errors []
+left 0 0

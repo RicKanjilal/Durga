@@ -1,0 +1,17 @@
+trial 0: procs=2 A=[engine,engineExit:moved,engine] B=[engine,engineExit:moved,engine]
+   both analysing? A=true B=true
+   after closing A: procs=1
+   after closing B: procs=0
+trial 1: procs=2 A=[engine,engineExit:moved,engine] B=[engine,engineExit:moved,engine]
+   both analysing? A=true B=true
+   after closing A: procs=1
+   after closing B: procs=0
+trial 2: procs=2 A=[engine,engineExit:moved,engine] B=[engine,engineExit:moved,engine]
+   both analysing? A=true B=true
+   after closing A: procs=1
+   after closing B: procs=0
+trial 3: procs=2 A=[engine,engineExit:moved,engine] B=[engine,engineExit:moved,engine]
+   both analysing? A=true B=true
+   after closing A: procs=1
+   after closing B: procs=0
+left 0

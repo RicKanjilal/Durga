@@ -23,3 +23,4 @@ studio_chess/cases.json
 ccrl/*.html
 studio_qa/logs/*.log
 studio_qa/shots/*.png
+studio_qa/snap3/

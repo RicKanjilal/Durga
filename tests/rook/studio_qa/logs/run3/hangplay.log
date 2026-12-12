@@ -1,0 +1,86 @@
+130267      0 # start mode=hangplay
+130267      7 > uci
+130267      7 < id name Hostile hangplay
+130267      7 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+130267      7 < option name Hash type spin default 16 min 1 max 64
+130267      7 < option name Threads type spin default 1 min 1 max 4
+130267      7 < option name MultiPV type spin default 1 min 1 max 5
+130267      7 < uciok
+130267      7 > isready
+130267      8 < readyok
+130267      9 > setoption name MultiPV value 1
+130267      9 > isready
+130267      9 < readyok
+130267      9 > isready
+130267      9 < readyok
+130267     10 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4
+130267     11 # pos ply=1 fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+130267     11 > go depth 1
+130267     12 # hangplay: swallowing go
+130267    160 > stop
+130729      0 # start mode=hangplay
+130729      7 > uci
+130729      7 < id name Hostile hangplay
+130729      8 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+130729      8 < option name Hash type spin default 16 min 1 max 64
+130729      8 < option name Threads type spin default 1 min 1 max 4
+130729      8 < option name MultiPV type spin default 1 min 1 max 5
+130729      8 < uciok
+130729      8 > isready
+130729      9 < readyok
+130729     10 > setoption name MultiPV value 1
+130729     10 > isready
+130729     10 < readyok
+130729     27 > ucinewgame
+130729     27 > isready
+130729     27 < readyok
+130729    409 > isready
+130729    409 < readyok
+130729    409 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4
+130729    411 # pos ply=1 fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+130729    411 > go movetime 1000
+130729    411 # hangplay: swallowing go
+130729   6412 > stop
+130830      0 # start mode=hangplay
+130830      6 > uci
+130830      6 < id name Hostile hangplay
+130830      7 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+130830      7 < option name Hash type spin default 16 min 1 max 64
+130830      7 < option name Threads type spin default 1 min 1 max 4
+130830      7 < option name MultiPV type spin default 1 min 1 max 5
+130830      7 < uciok
+130830      7 > isready
+130830      7 < readyok
+130830      9 > setoption name MultiPV value 1
+130830      9 > isready
+130830      9 < readyok
+130830     10 > isready
+130830     10 < readyok
+130830     11 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4
+130830     12 # pos ply=1 fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+130830     12 > go movetime 1000
+130830     12 # hangplay: swallowing go
+130830   2604 > stop
+131567      0 # start mode=hangplay
+131567      8 > uci
+131567      8 < id name Hostile hangplay
+131567      9 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+131567      9 < option name Hash type spin default 16 min 1 max 64
+131567      9 < option name Threads type spin default 1 min 1 max 4
+131567      9 < option name MultiPV type spin default 1 min 1 max 5
+131567      9 < uciok
+131567      9 > isready
+131567      9 < readyok
+131567     12 > setoption name MultiPV value 1
+131567     13 > isready
+131567     13 < readyok
+131567     27 > ucinewgame
+131567     27 > isready
+131567     27 < readyok
+131567    427 > isready
+131567    427 < readyok
+131567    427 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4
+131567    429 # pos ply=1 fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+131567    429 > go depth 1
+131567    429 # hangplay: swallowing go
+131567   9578 > stop

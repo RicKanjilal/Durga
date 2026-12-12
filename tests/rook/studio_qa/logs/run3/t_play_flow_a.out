@@ -1,0 +1,14 @@
+PASS browse back during thinking: status status="Earlier position · press → to return to the game" ply=[]
+PASS reply added to game while browsing, view not yanked moves=e2e4,a7a5 viewPly=[] e2="e2, white pawn" status="Earlier position · press → to return to the game"
+PASS input refused at the earlier position (d2d4) 
+PASS back at the latest move: your move, board shows reply status="Your move · you are White" ply=e2e4,a7a5
+PASS user can move again at the latest position 
+PASS back+forward before reply: reply shown at the tip ply=4 status="Your move · you are White"
+PASS rapid browsing during thinking: exactly one reply, legal game moves=6 (exp 6) viewPly=6 status="Your move · you are White"
+PASS mating reply while browsing: game ends, view kept status="Checkmate · the engine wins" Result=1-0 ply=[] moves=b7b6,a1a8
+PASS ...then at the tip the board stays locked 
+console errors []
+PASS no console errors 
+PASS fake engines: no position/go/setoption/ucinewgame during a search, no bad moves 
+left 1 1
+SUMMARY pass=11 fail=0

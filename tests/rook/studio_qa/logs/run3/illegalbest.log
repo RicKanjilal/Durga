@@ -1,0 +1,25 @@
+130239      0 # start mode=illegalbest
+130239      7 > uci
+130239      7 < id name Hostile illegalbest
+130239      8 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+130239      8 < option name Hash type spin default 16 min 1 max 64
+130239      8 < option name Threads type spin default 1 min 1 max 4
+130239      8 < option name MultiPV type spin default 1 min 1 max 5
+130239      8 < uciok
+130239      8 > isready
+130239      8 < readyok
+130239      9 > setoption name MultiPV value 1
+130239      9 > isready
+130239      9 < readyok
+130239     31 > ucinewgame
+130239     31 > isready
+130239     31 < readyok
+130239    251 > isready
+130239    251 < readyok
+130239    251 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4
+130239    252 # pos ply=1 fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+130239    252 > go depth 1
+130239    294 < info depth 1 seldepth 3 multipv 1 score cp 17 nodes 50000 nps 1000000 time 50 pv h5h6
+130239    295 < bestmove h5h6
+130239   2076 > quit
+130239   2076 # quit

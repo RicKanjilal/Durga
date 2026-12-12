@@ -1,0 +1,12 @@
+PASS no bestmove (1 s/move), clean start: watchdog closes engine with a message after 11381 ms status="The engine stopped responding and was closed." moves=e2e4 procs=1 goes=go depth 1,go movetime 1000
+INFO Restart after hang status="hangplay is thinking…" procs=2
+INFO no bestmove (depth 1): status after 8 s status="The engine stopped responding and was closed." moves=e2e4
+PASS take back on a hung engine: game usable, engine closed with message msg after 1 ms status="The engine stopped responding and was closed." moves= procs=1 restart=true
+FAIL switch to working engine after hang: game continues moves=e2e4,a7a5 procs=2 status="Your move · you are White"
+PASS saved FEN-start game [Event "Durga Studio game"] [Site "?"] [Date "2026.12.12"] [Round "?"] [White "You"] [Black "ok"] [Result "1-0"] [SetUp "1"] [FEN "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1"]  1. Ra8# 1-0 
+INFO reload mid-game view=view-analyse status="Analysing position after 1.e4 · Black to move" moves=e2e4 Result=*
+PASS after Lines=3 applied, next Play game search MultiPV MultiPV state at go (null = unchanged since Apply set 3) [null]
+console errors []
+PASS no console errors 
+left 1 0
+SUMMARY pass=5 fail=1

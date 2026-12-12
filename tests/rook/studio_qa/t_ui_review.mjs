@@ -20,7 +20,7 @@ try {
     r.log = readLog('ok');
     out[name] = r;
     rec(`review ${name}`, r.moves.length > 0, `${r.ms}ms status="${r.status}" glyphs=${r.moves.filter((m) => m.glyph).length} file=${r.saved.name}`);
-    await page.shot(`${QA}/shots/run2/review-${name}.png`);
+    await page.shot(`${QA}/shots/${process.env.QA_RUN ?? 'run2'}/review-${name}.png`);
     if (name === 'morphy') {
       // N / P walk
       await page.press('Home'); await ui.wait(200);
@@ -41,7 +41,7 @@ try {
       }
       out.walkP = back;
       rec('N walks critical moments, P walks back', null, `N: ${walk.map((w) => `${w.cur}[${w.badge}|arrows ${w.arrows}]`).join(' ')} || P: ${back.join(' ')}`);
-      await page.shot(`${QA}/shots/run2/review-critical.png`);
+      await page.shot(`${QA}/shots/${process.env.QA_RUN ?? 'run2'}/review-critical.png`);
       // eval bar in review view at final mate position
       await page.press('End'); await ui.wait(200);
       out.endState = await ui.state();
@@ -65,7 +65,7 @@ try {
   const lg = readLog('ok');
   const searching = lg.lastIndexOf('> go') > lg.lastIndexOf('< bestmove');
   rec('cancel keeps partial results, engine idle, no live analysis in review tab', s.runText === 'Review game' && s.moves.some(() => true) && !searching, `status="${s.status}" blank=${JSON.stringify(s.blank)} engineSearching=${searching}`);
-  await page.shot(`${QA}/shots/run2/review-cancelled.png`);
+  await page.shot(`${QA}/shots/${process.env.QA_RUN ?? 'run2'}/review-cancelled.png`);
   out.partialSave = await savePgn(ui);
   // review again then load another game mid-review
   await page.click('#review-again'); await ui.wait(100);
@@ -89,7 +89,7 @@ try {
   }
 } catch (e) { console.log('SCRIPT STOPPED', e.stack); }
 out.errors = page.errors;
-writeFileSync(`${QA}/logs/run2/review_ok_${process.argv[2] ?? 'A'}.json`, JSON.stringify(out, null, 1));
+writeFileSync(`${QA}/logs/${process.env.QA_RUN ?? 'run2'}/review_ok_${process.argv[2] ?? 'A'}.json`, JSON.stringify(out, null, 1));
 console.log('console errors', JSON.stringify(page.errors));
 await page.close(); await server.stop(); await sleep(800);
 console.log('left', procCount('hostile.mjs'), procCount('remote-debugging-port 9471'));

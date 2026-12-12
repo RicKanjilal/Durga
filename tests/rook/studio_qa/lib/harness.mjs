@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 export const QA = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const ROOT = join(QA, '..', '..', '..');
-export const STUDIO = join(ROOT, 'studio');
+export const STUDIO = process.env.QA_STUDIO ?? join(ROOT, 'studio');
+export const RUN = process.env.QA_RUN ?? 'run2';
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const E = (m) => join(QA, 'engines', `${m}.sh`);
 
@@ -72,5 +73,5 @@ export function procCount(needle) {
 export function procs(needle) {
   return execSync(`ps -ww -eo pid,etimes,args`, { encoding: 'utf8' }).split('\n').filter((l) => l.includes(needle));
 }
-export const readLog = (name) => (existsSync(join(QA, 'logs', 'run2', `${name}.log`)) ? readFileSync(join(QA, 'logs', 'run2', `${name}.log`), 'utf8') : '');
-export const clearLog = (name) => writeFileSync(join(QA, 'logs', 'run2', `${name}.log`), '');
+export const readLog = (name) => (existsSync(join(QA, 'logs', process.env.QA_RUN ?? 'run2', `${name}.log`)) ? readFileSync(join(QA, 'logs', process.env.QA_RUN ?? 'run2', `${name}.log`), 'utf8') : '');
+export const clearLog = (name) => writeFileSync(join(QA, 'logs', process.env.QA_RUN ?? 'run2', `${name}.log`), '');

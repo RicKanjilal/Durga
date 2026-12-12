@@ -36,7 +36,7 @@ try {
   await ui.wait(300);
   rec('variations shown in move list', null, await moves());
   const saved = await savePgn(ui);
-  writeFileSync(`${QA}/logs/run2/roundtrip-variations.pgn`, saved.text ?? '');
+  writeFileSync(`${QA}/logs/${process.env.QA_RUN ?? 'run2'}/roundtrip-variations.pgn`, saved.text ?? '');
   rec('Save PGN produced text', !!saved.text, `file=${saved.name}`);
   // 1000 games
   const t0 = Date.now();

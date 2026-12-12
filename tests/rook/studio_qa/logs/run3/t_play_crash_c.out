@@ -1,0 +1,8 @@
+INFO no bestmove (depth 1), clean start: status after 8 s status="hangplay is thinking…" moves=e2e4 procs=["131567 node /home/ric/wemmbu/data/projects/durga-38e2/workspace/tests/rook/studio_qa/hostile.mjs hangplay"]
+PASS take back on hung engine: immediate status="Your move · you are White"
+PASS ...engine closed with a message ~5 s later after 5213 ms status="The engine stopped responding and was closed." moves=[] procs=0
+PASS switch to a working engine after the hang: game continues, one process moves=e2e4,a7a5 procs=["131694 node /home/ric/wemmbu/data/projects/durga-38e2/workspace/tests/rook/studio_qa/hostile.mjs ok"] status="Your move · you are White"
+console errors []
+PASS no console errors 
+left 0 0
+SUMMARY pass=4 fail=0

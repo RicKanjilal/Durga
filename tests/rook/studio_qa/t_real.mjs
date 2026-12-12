@@ -44,7 +44,7 @@ try {
     rec('real engine: rapid nav + Space x50: contract §6.1, stop latency, one process', chk.violations.length === 0 && spyChildren() === '1 spy / 1 engine',
       `${JSON.stringify(chk)} ui toggle=${s.toggle} status="${s.status}" engine procs under spy=${spyChildren()}`);
     rec('UI state matches engine state', (s.toggle === 'Stop') === chk.endsSearching, `ui=${s.toggle} engineSearching=${chk.endsSearching}`);
-    await page.shot(`${QA}/shots/run2/real-analysis.png`);
+    await page.shot(`${QA}/shots/${process.env.QA_RUN ?? 'run2'}/real-analysis.png`);
   } else {
     for (const run of [1, 2]) {
       clearLog(`spy-${LABEL}`);
@@ -60,8 +60,8 @@ try {
     }
     const g = (r) => r.moves.map((m) => m.text).join(' ');
     rec('review repeatable with node budget (same verdicts twice)', g(out.blunder1) === g(out.blunder2), `${g(out.blunder1)} || ${g(out.blunder2)}`);
-    await page.shot(`${QA}/shots/run2/real-review.png`);
-    writeFileSync(`${QA}/logs/run2/review_real_${LABEL}.json`, JSON.stringify(out, null, 1));
+    await page.shot(`${QA}/shots/${process.env.QA_RUN ?? 'run2'}/real-review.png`);
+    writeFileSync(`${QA}/logs/${process.env.QA_RUN ?? 'run2'}/review_real_${LABEL}.json`, JSON.stringify(out, null, 1));
   }
 } catch (e) { console.log('SCRIPT STOPPED', e.stack); }
 console.log('console errors', JSON.stringify(page.errors));

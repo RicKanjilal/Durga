@@ -1,0 +1,61 @@
+SERVER OUTPUT: warning: notexec: not an executable file: /home/ric/wemmbu/data/projects/durga-38e2/workspace/tests/rook/studio_qa/engines/notexec.sh | warning: missing: not an executable file: /nonexistent/engine | Durga Studio: http://127.0.0.1:8471 | Engines: ok, weirdopts, crashmid, crashsilent, nouciok, noready, slowstart, veryslowstart, nobestmove, garbage, illegalpv, infoafter, hugecp, multipv-ooo, flood, slowquit, stderr, earlybest, noinfo, nonebest, timedhang, readysearch, Durga, Monstrosity VX++ (baseline)
+PASS engines list excludes non-executable / missing ok,weirdopts,crashmid,crashsilent,nouciok,noready,slowstart,veryslowstart,nobestmove,garbage,illegalpv,infoafter,hugecp,multipv-ooo,flood,slowquit,stderr,earlybest,noinfo,nonebest,timedhang,readysearch,durga,monstrosity-vx-baseline
+PASS option with spaces in name parsed {"name":"Move Overhead","type":"spin","default":10,"min":0,"max":5000}
+PASS combo default with spaces {"name":"Style Of Play","type":"combo","default":"Solid Line","vars":["Solid Line","Wild",""],"min":0}
+FAIL string default containing " min " keyword {"name":"Debug Log File","type":"string","default":"/tmp/x","min":null}
+PASS option named "type" {"name":"type","type":"check","default":true}
+PASS author passes through as text Rook <b>bold</b><img src=x onerror=alert(1)>
+PASS setoption lines sent > setoption name Style Of Play value Wild ; > setoption name Contempt value 100 ; > setoption name Clear Hash ; > setoption name Book File value a b c ; > setoption name Hash value 1
+PASS option value with CR rejected error=option values cannot contain newlines; engine got: setoption name Contempt value 5
+INFO partial apply on rejected option set (Contempt sent before error, Hash after not) true / false
+PASS engine usable after rejected option 
+PASS no uciok -> startup error ~5s, process killed startup 5013ms detail="engine did not answer \"uciok\" within 5000 ms" procs=0
+PASS no readyok -> startup error ~10s, killed startup 10218ms procs=0
+PASS 4s startup accepted engine 4199ms
+PASS 7s startup -> startup error and killed error startup procs=0 slowstart procs=0
+PASS crash during search reported with stderr {"type":"engineExit","code":"crashed","detail":"engine exited (code 139)\nhostile: simulated segfault in search"}
+INFO analyse after crash (no restart) gets a reply no reply at all (silently dropped; UI relies on engineExit)
+PASS restart after crash works 
+PASS SIGSEGV reported "engine exited (SIGSEGV)"
+PASS no bestmove after stop -> killed ~5s, reported unresponsive engineExit unresponsive 5016ms procs=0 detail="no \"bestmove\" within 5000 ms of \"stop\"; engine exited (SIGKILL)"
+PASS superseding analyse on deaf engine -> killed and reported engineExit unresponsive 5013ms
+INFO info printed after bestmove (engine violation) not attributed to next search 2 stale lines tagged id 2, e.g. {"multipv":1,"depth":30,"score":{"cp":99999},"nodes":1,"pv":["a2a3"]}
+PASS garbage output survives, bestmove arrives bestmove=e2e4; infos=6
+INFO garbage info lines with NaN/null numbers forwarded to UI {"multipv":1,"score":{"cp":null}} {"multipv":1,"score":{"cp":null},"pv":[]} {"multipv":1,"depth":null,"score":{"cp":12},"pv":["\u0000ÿ"]}
+PASS flood: stop -> bestmove latency 20116 info msgs forwarded in 3s (6705/s, no server-side throttling); bestmove after 4ms
+PASS engine ignoring quit is killed ~1s after quit when switching before=1 after=0 switch took 1634ms
+PASS heavy stderr does not block engine 
+INFO early bestmove during infinite forwarded (UI then shows Done) bestmove forwarded at b1c3
+PASS engine usable after early bestmove + idle stop 
+PASS engine sending no info: stop still honoured bestmove after 152ms (START_GRACE hold)
+INFO movetime search that never ends: no client watchdog no bestmove/error 8 s after a 500 ms movetime search (no watchdog on bounded searches; a review would stall until Cancel)
+PASS options during search: stop/bestmove before setoption 
+PASS 200 spammed requests: no position/go/setoption during search violations=0 
+FAIL spam: final search answered, process count 1 last=true procs=0; info msgs for superseded ids=193; go count=80
+FAIL 20 rapid selects: ok=1, weirdopts=0 processes ok=0 weirdopts=0
+PASS socket close -> engine quit ok=0
+FAIL second window takes engine; first told "moved"; one process moved=moved procs=0
+PASS concurrent select from two windows: process count procs=0; a got 2 engine msgs, b 2
+PASS castling rights without rooks sanitised before engine > position fen 4k3/8/8/8/8/8/8/4K3 w - - 0 1
+PASS bogus ep square dropped > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+INFO FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\nquit" error: FEN has too many fields | engine got: (nothing sent)
+INFO FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 extra" error: FEN has too many fields | engine got: (nothing sent)
+INFO FEN "8/8/8/8/8/8/8/8 w - - 0 1" error: White must have exactly one king | engine got: (nothing sent)
+INFO FEN "kK6/8/8/8/8/8/8/8 w - - 0 1" error: Illegal position: the side not to move is in check | engine got: (nothing sent)
+INFO FEN "4k3/8/8/8/8/8/8/4K2R b K - 0 1 " bestmove | engine got: > position fen 4k3/8/8/8/8/8/8/4K2R b K - 0 1
+INFO FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - -1 1" error: Move counters must be small numbers | engine got: (nothing sent)
+INFO FEN "4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1 moves" error: FEN has too many fields | engine got: (nothing sent)
+INFO FEN "K7/8/8/8/8/8/1q6/k7 w - - 0 1" bestmove | engine got: > position fen K7/8/8/8/8/8/1q6/k7 w - - 0 1
+INFO FEN "4k3/4R3/8/8/8/8/8/2B1K2R b K - 999999 999999" bestmove | engine got: > position fen 4k3/4R3/8/8/8/8/8/2B1K2R b K - 999999 999999
+INFO FEN "RNBQKBNR/8/8/8/8/8/8/rnbqkbnr w - - 0 1" bestmove | engine got: > position fen RNBQKBNR/8/8/8/8/8/8/rnbqkbnr w - - 0 1
+INFO FEN "3k4/8/8/8/8/8/8/R2QK2R w KQ - 0 1" error: Illegal position: the side not to move is in check | engine got: (nothing sent)
+INFO bad limits undefined engine got: > go infinite
+INFO huge depth passes through > go depth 9007199254740991
+PASS junk messages answered with errors, server alive message is not valid JSON | unknown message type | unknown engine | unknown engine | FEN placement must have 8 ranks | no engine is running
+PASS >1 MB message closes the socket (1009) 
+PASS 1999-move request validated info in 397ms
+PASS 5th session refused (MAX_SESSIONS=4) ws failed
+PASS sessions freed after close ok
+PASS server shutdown leaves no hostile engines left=0
+
+DONE 58 checks, 4 FAIL

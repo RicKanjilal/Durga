@@ -1,0 +1,46 @@
+125022      0 # start mode=script-rep2
+125022      8 > uci
+125022      8 < id name Hostile script-rep2
+125022      8 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+125022      8 < option name Hash type spin default 16 min 1 max 64
+125022      8 < option name Threads type spin default 1 min 1 max 4
+125022      8 < option name MultiPV type spin default 1 min 1 max 5
+125022      8 < uciok
+125022      9 > isready
+125022      9 < readyok
+125022     10 > setoption name MultiPV value 1
+125022     10 > isready
+125022     10 < readyok
+125022     31 > ucinewgame
+125022     31 > isready
+125022     31 < readyok
+125022     39 > isready
+125022     39 < readyok
+125022     40 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+125022     40 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+125022     41 > go depth 1
+125022     84 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 50000 nps 1000000 time 50 pv g1f3 a7a6 b1a3 b7b5
+125022     84 < bestmove g1f3
+125022    409 > isready
+125022    409 < readyok
+125022    410 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves g1f3 g8f6
+125022    410 # pos ply=2 fen=rnbqkb1r/pppppppp/5n2/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 2 2
+125022    410 > go depth 1
+125022    451 < info depth 1 seldepth 3 multipv 1 score cp 27 nodes 50000 nps 1000000 time 50 pv f3g1 f6g4 g1f3 g4e5
+125022    451 < bestmove f3g1
+125022    954 > isready
+125022    954 < readyok
+125022    954 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves g1f3 g8f6 f3g1 f6g8
+125022    955 # pos ply=4 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 4 3
+125022    955 > go depth 1
+125022    996 < info depth 1 seldepth 3 multipv 1 score cp 47 nodes 50000 nps 1000000 time 50 pv g1f3 c7c6 b2b3 d7d5
+125022    996 < bestmove g1f3
+125022   1499 > isready
+125022   1499 < readyok
+125022   1499 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves g1f3 g8f6 f3g1 f6g8 g1f3 g8f6
+125022   1500 # pos ply=6 fen=rnbqkb1r/pppppppp/5n2/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 6 4
+125022   1500 > go depth 1
+125022   1540 < info depth 1 seldepth 3 multipv 1 score cp 67 nodes 50000 nps 1000000 time 50 pv f3g1 a7a5 b2b4 b7b5
+125022   1541 < bestmove f3g1
+125022   4215 > quit
+125022   4215 # quit

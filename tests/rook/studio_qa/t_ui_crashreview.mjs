@@ -16,7 +16,7 @@ try {
   await page.click('#review-run'); await ui.wait(1500);
   const h = await page.eval(HARVEST); const s = await ui.state();
   rec('engine crash during review', s.status === 'Engine stopped unexpectedly.' && s.restart && h.runText === 'Review game', `status="${s.status}" restart=${s.restart} run="${h.runText}" partial moves=${h.moves.length}`);
-  await page.shot(`${QA}/shots/run2/crash-during-review.png`);
+  await page.shot(`${QA}/shots/${process.env.QA_RUN ?? 'run2'}/crash-during-review.png`);
   await page.click('#restart'); await ui.wait(300);
   const s2 = await ui.state();
   rec('restart after crash in review tab', null, `status="${s2.status}" procs=${procCount('hostile.mjs crashmid')}`);

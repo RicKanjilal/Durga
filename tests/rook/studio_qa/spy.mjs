@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Transparent UCI proxy: spy.mjs <label> <binary> — logs both directions with timestamps to logs/spy-<label>.log
 import { spawn } from 'node:child_process';
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const [label, binary] = process.argv.slice(2);
-const LOG = join(here, 'logs', 'run2', `spy-${label}.log`);
+mkdirSync(join(here, 'logs', process.env.QA_RUN ?? 'run2'), { recursive: true });
+const LOG = join(here, 'logs', process.env.QA_RUN ?? 'run2', `spy-${label}.log`);
 const t0 = Date.now();
 const log = (dir, chunk) => {
   const ts = String(Date.now() - t0).padStart(7);

@@ -1,0 +1,50 @@
+130160      0 # start mode=crashplay
+130160      6 > uci
+130160      6 < id name Hostile crashplay
+130160      7 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+130160      7 < option name Hash type spin default 16 min 1 max 64
+130160      7 < option name Threads type spin default 1 min 1 max 4
+130160      7 < option name MultiPV type spin default 1 min 1 max 5
+130160      7 < uciok
+130160      7 > isready
+130160      7 < readyok
+130160     81 > setoption name MultiPV value 1
+130160     82 > isready
+130160     82 < readyok
+130160    191 > ucinewgame
+130160    191 > isready
+130160    191 < readyok
+130160    419 > isready
+130160    419 < readyok
+130160    419 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4
+130160    421 # pos ply=1 fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+130160    421 > go depth 1
+130160    462 < info depth 1 seldepth 3 multipv 1 score cp 17 nodes 50000 nps 1000000 time 50 pv a7a5 d1e2 c7c6 g1f3
+130160    463 < bestmove a7a5
+130160    830 > isready
+130160    831 < readyok
+130160    831 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 a7a5 d2d4
+130160    832 # pos ply=3 fen=rnbqkbnr/1ppppppp/8/p7/3PP3/8/PPP2PPP/RNBQKBNR b KQkq d3 0 2
+130160    832 > go depth 1
+130197      0 # start mode=crashplay
+130197      5 > uci
+130197      6 < id name Hostile crashplay
+130197      6 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+130197      6 < option name Hash type spin default 16 min 1 max 64
+130197      6 < option name Threads type spin default 1 min 1 max 4
+130197      6 < option name MultiPV type spin default 1 min 1 max 5
+130197      6 < uciok
+130197      6 > isready
+130197      7 < readyok
+130197      8 > setoption name MultiPV value 1
+130197      8 > isready
+130197      8 < readyok
+130197      9 > isready
+130197      9 < readyok
+130197      9 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 a7a5 d2d4
+130197     10 # pos ply=3 fen=rnbqkbnr/1ppppppp/8/p7/3PP3/8/PPP2PPP/RNBQKBNR b KQkq d3 0 2
+130197     10 > go depth 1
+130197     52 < info depth 1 seldepth 3 multipv 1 score cp 37 nodes 50000 nps 1000000 time 50 pv c7c6 c1e3 d7d5 d1e2
+130197     53 < bestmove c7c6
+130197   2609 > quit
+130197   2610 # quit

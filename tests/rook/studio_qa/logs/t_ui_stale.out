@@ -1,0 +1,6 @@
+PASS stale output during rapid navigation (283 DOM snapshots) 
+PASS no position/go during search while navigating go count 115
+PASS engine processes 1
+final {"score":"+0.07","status":"Analysing position · White to move","bar":"0.1","barH":"50.6443%","barBlack":false,"lines":["+0.07 1. Nc3 a5 2. Nf3 c6","+0.06 1. Na3 a6 2. Nh3 b5","+0.05 1. Nh3 a6 2. Na3 b5"],"toggle":"Stop","toggleDisabled":false,"cur":null,"restart":false,"details":"","dialog":null}
+console errors []
+left 0 0

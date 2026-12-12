@@ -1,0 +1,25 @@
+124490      0 # start mode=script-insuf
+124490      6 > uci
+124490      6 < id name Hostile script-insuf
+124490      7 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+124490      7 < option name Hash type spin default 16 min 1 max 64
+124490      7 < option name Threads type spin default 1 min 1 max 4
+124490      7 < option name MultiPV type spin default 1 min 1 max 5
+124490      7 < uciok
+124490      7 > isready
+124490      7 < readyok
+124490      8 > setoption name MultiPV value 1
+124490      9 > isready
+124490      9 < readyok
+124490     30 > ucinewgame
+124490     30 > isready
+124490     30 < readyok
+124490     34 > isready
+124490     35 < readyok
+124490     35 > position fen 8/8/8/3k4/8/8/2r5/1K6 w - - 0 1
+124490     35 # pos ply=0 fen=8/8/8/3k4/8/8/2r5/1K6 w - - 0 1
+124490     35 > go depth 1
+124490     78 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 50000 nps 1000000 time 50 pv b1c2 d5d6 c2d3 d6e6
+124490     78 < bestmove b1c2
+124490   1773 > quit
+124490   1773 # quit

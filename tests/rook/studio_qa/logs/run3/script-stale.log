@@ -1,0 +1,28 @@
+124430      0 # start mode=script-stale
+124430      7 > uci
+124430      7 < id name Hostile script-stale
+124430      7 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+124430      7 < option name Hash type spin default 16 min 1 max 64
+124430      7 < option name Threads type spin default 1 min 1 max 4
+124430      7 < option name MultiPV type spin default 1 min 1 max 5
+124430      7 < uciok
+124430      8 > isready
+124430      8 < readyok
+124430     10 > setoption name MultiPV value 1
+124430     10 > isready
+124430     10 < readyok
+124430     30 > ucinewgame
+124430     30 > isready
+124430     30 < readyok
+124430     35 > isready
+124430     35 < readyok
+124430     35 > position fen 7k/8/6Q1/8/8/8/8/K7 w - - 0 1
+124430     35 # pos ply=0 fen=7k/8/6Q1/8/8/8/8/K7 w - - 0 1
+124430     35 > go depth 1
+124430     78 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 50000 nps 1000000 time 50 pv a1a2
+124430     78 < bestmove a1a2
+124430   1573 > ucinewgame
+124430   1573 > isready
+124430   1573 < readyok
+124430   2049 > quit
+124430   2050 # quit

@@ -1,0 +1,98 @@
+126811      0 # start mode=script-mate
+126811     10 > uci
+126811     10 < id name Hostile script-mate
+126811     10 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+126811     10 < option name Hash type spin default 16 min 1 max 64
+126811     10 < option name Threads type spin default 1 min 1 max 4
+126811     11 < option name MultiPV type spin default 1 min 1 max 5
+126811     11 < uciok
+126811     11 > isready
+126811     11 < readyok
+126811     12 > setoption name MultiPV value 1
+126811     13 > isready
+126811     13 < readyok
+126811     64 > ucinewgame
+126811     64 > isready
+126811     65 < readyok
+126811    281 > isready
+126811    281 < readyok
+126811    281 > position fen 6k1/1p3ppp/8/8/8/8/5PPP/R5K1 b - - 0 1 moves b7b6
+126811    282 # pos ply=1 fen=6k1/5ppp/1p6/8/8/8/5PPP/R5K1 w - - 0 2
+126811    283 > go movetime 3000
+126811    324 < info depth 1 seldepth 3 multipv 1 score cp 17 nodes 50000 nps 1000000 time 50 pv a1a8
+126811    364 < info depth 2 seldepth 4 multipv 1 score cp 17 nodes 100000 nps 1000000 time 100 pv a1a8
+126811    404 < info depth 3 seldepth 5 multipv 1 score cp 17 nodes 150000 nps 1000000 time 150 pv a1a8
+126811    444 < info depth 4 seldepth 6 multipv 1 score cp 17 nodes 200000 nps 1000000 time 200 pv a1a8
+126811    483 < info depth 5 seldepth 7 multipv 1 score cp 17 nodes 250000 nps 1000000 time 250 pv a1a8
+126811    524 < info depth 6 seldepth 8 multipv 1 score cp 17 nodes 300000 nps 1000000 time 300 pv a1a8
+126811    564 < info depth 7 seldepth 9 multipv 1 score cp 17 nodes 350000 nps 1000000 time 350 pv a1a8
+126811    605 < info depth 8 seldepth 10 multipv 1 score cp 17 nodes 400000 nps 1000000 time 400 pv a1a8
+126811    646 < info depth 9 seldepth 11 multipv 1 score cp 17 nodes 450000 nps 1000000 time 450 pv a1a8
+126811    686 < info depth 10 seldepth 12 multipv 1 score cp 17 nodes 500000 nps 1000000 time 500 pv a1a8
+126811    727 < info depth 11 seldepth 13 multipv 1 score cp 17 nodes 550000 nps 1000000 time 550 pv a1a8
+126811    768 < info depth 12 seldepth 14 multipv 1 score cp 17 nodes 600000 nps 1000000 time 600 pv a1a8
+126811    807 < info depth 13 seldepth 15 multipv 1 score cp 17 nodes 650000 nps 1000000 time 650 pv a1a8
+126811    847 < info depth 14 seldepth 16 multipv 1 score cp 17 nodes 700000 nps 1000000 time 700 pv a1a8
+126811    888 < info depth 15 seldepth 17 multipv 1 score cp 17 nodes 750000 nps 1000000 time 750 pv a1a8
+126811    927 < info depth 16 seldepth 18 multipv 1 score cp 17 nodes 800000 nps 1000000 time 800 pv a1a8
+126811    967 < info depth 17 seldepth 19 multipv 1 score cp 17 nodes 850000 nps 1000000 time 850 pv a1a8
+126811   1008 < info depth 18 seldepth 20 multipv 1 score cp 17 nodes 900000 nps 1000000 time 900 pv a1a8
+126811   1047 < info depth 19 seldepth 21 multipv 1 score cp 17 nodes 950000 nps 1000000 time 950 pv a1a8
+126811   1087 < info depth 20 seldepth 22 multipv 1 score cp 17 nodes 1000000 nps 1000000 time 1000 pv a1a8
+126811   1128 < info depth 21 seldepth 23 multipv 1 score cp 17 nodes 1050000 nps 1000000 time 1050 pv a1a8
+126811   1167 < info depth 22 seldepth 24 multipv 1 score cp 17 nodes 1100000 nps 1000000 time 1100 pv a1a8
+126811   1208 < info depth 23 seldepth 25 multipv 1 score cp 17 nodes 1150000 nps 1000000 time 1150 pv a1a8
+126811   1247 < info depth 24 seldepth 26 multipv 1 score cp 17 nodes 1200000 nps 1000000 time 1200 pv a1a8
+126811   1288 < info depth 25 seldepth 27 multipv 1 score cp 17 nodes 1250000 nps 1000000 time 1250 pv a1a8
+126811   1328 < info depth 26 seldepth 28 multipv 1 score cp 17 nodes 1300000 nps 1000000 time 1300 pv a1a8
+126811   1368 < info depth 27 seldepth 29 multipv 1 score cp 17 nodes 1350000 nps 1000000 time 1350 pv a1a8
+126811   1409 < info depth 28 seldepth 30 multipv 1 score cp 17 nodes 1400000 nps 1000000 time 1400 pv a1a8
+126811   1449 < info depth 29 seldepth 31 multipv 1 score cp 17 nodes 1450000 nps 1000000 time 1450 pv a1a8
+126811   1490 < info depth 30 seldepth 32 multipv 1 score cp 17 nodes 1500000 nps 1000000 time 1500 pv a1a8
+126811   1530 < info depth 31 seldepth 33 multipv 1 score cp 17 nodes 1550000 nps 1000000 time 1550 pv a1a8
+126811   1571 < info depth 32 seldepth 34 multipv 1 score cp 17 nodes 1600000 nps 1000000 time 1600 pv a1a8
+126811   1611 < info depth 33 seldepth 35 multipv 1 score cp 17 nodes 1650000 nps 1000000 time 1650 pv a1a8
+126811   1652 < info depth 34 seldepth 36 multipv 1 score cp 17 nodes 1700000 nps 1000000 time 1700 pv a1a8
+126811   1693 < info depth 35 seldepth 37 multipv 1 score cp 17 nodes 1750000 nps 1000000 time 1750 pv a1a8
+126811   1732 < info depth 36 seldepth 38 multipv 1 score cp 17 nodes 1800000 nps 1000000 time 1800 pv a1a8
+126811   1773 < info depth 37 seldepth 39 multipv 1 score cp 17 nodes 1850000 nps 1000000 time 1850 pv a1a8
+126811   1813 < info depth 38 seldepth 40 multipv 1 score cp 17 nodes 1900000 nps 1000000 time 1900 pv a1a8
+126811   1854 < info depth 39 seldepth 41 multipv 1 score cp 17 nodes 1950000 nps 1000000 time 1950 pv a1a8
+126811   1894 < info depth 40 seldepth 42 multipv 1 score cp 17 nodes 2000000 nps 1000000 time 2000 pv a1a8
+126811   1935 < info depth 41 seldepth 43 multipv 1 score cp 17 nodes 2050000 nps 1000000 time 2050 pv a1a8
+126811   1975 < info depth 42 seldepth 44 multipv 1 score cp 17 nodes 2100000 nps 1000000 time 2100 pv a1a8
+126811   2016 < info depth 43 seldepth 45 multipv 1 score cp 17 nodes 2150000 nps 1000000 time 2150 pv a1a8
+126811   2055 < info depth 44 seldepth 46 multipv 1 score cp 17 nodes 2200000 nps 1000000 time 2200 pv a1a8
+126811   2096 < info depth 45 seldepth 47 multipv 1 score cp 17 nodes 2250000 nps 1000000 time 2250 pv a1a8
+126811   2135 < info depth 46 seldepth 48 multipv 1 score cp 17 nodes 2300000 nps 1000000 time 2300 pv a1a8
+126811   2176 < info depth 47 seldepth 49 multipv 1 score cp 17 nodes 2350000 nps 1000000 time 2350 pv a1a8
+126811   2215 < info depth 48 seldepth 50 multipv 1 score cp 17 nodes 2400000 nps 1000000 time 2400 pv a1a8
+126811   2256 < info depth 49 seldepth 51 multipv 1 score cp 17 nodes 2450000 nps 1000000 time 2450 pv a1a8
+126811   2296 < info depth 50 seldepth 52 multipv 1 score cp 17 nodes 2500000 nps 1000000 time 2500 pv a1a8
+126811   2337 < info depth 51 seldepth 53 multipv 1 score cp 17 nodes 2550000 nps 1000000 time 2550 pv a1a8
+126811   2377 < info depth 52 seldepth 54 multipv 1 score cp 17 nodes 2600000 nps 1000000 time 2600 pv a1a8
+126811   2418 < info depth 53 seldepth 55 multipv 1 score cp 17 nodes 2650000 nps 1000000 time 2650 pv a1a8
+126811   2458 < info depth 54 seldepth 56 multipv 1 score cp 17 nodes 2700000 nps 1000000 time 2700 pv a1a8
+126811   2499 < info depth 55 seldepth 57 multipv 1 score cp 17 nodes 2750000 nps 1000000 time 2750 pv a1a8
+126811   2539 < info depth 56 seldepth 58 multipv 1 score cp 17 nodes 2800000 nps 1000000 time 2800 pv a1a8
+126811   2580 < info depth 57 seldepth 59 multipv 1 score cp 17 nodes 2850000 nps 1000000 time 2850 pv a1a8
+126811   2620 < info depth 58 seldepth 60 multipv 1 score cp 17 nodes 2900000 nps 1000000 time 2900 pv a1a8
+126811   2661 < info depth 59 seldepth 61 multipv 1 score cp 17 nodes 2950000 nps 1000000 time 2950 pv a1a8
+126811   2701 < info depth 60 seldepth 62 multipv 1 score cp 17 nodes 3000000 nps 1000000 time 3000 pv a1a8
+126811   2742 < info depth 61 seldepth 63 multipv 1 score cp 17 nodes 3050000 nps 1000000 time 3050 pv a1a8
+126811   2782 < info depth 62 seldepth 64 multipv 1 score cp 17 nodes 3100000 nps 1000000 time 3100 pv a1a8
+126811   2823 < info depth 63 seldepth 65 multipv 1 score cp 17 nodes 3150000 nps 1000000 time 3150 pv a1a8
+126811   2864 < info depth 64 seldepth 66 multipv 1 score cp 17 nodes 3200000 nps 1000000 time 3200 pv a1a8
+126811   2903 < info depth 65 seldepth 67 multipv 1 score cp 17 nodes 3250000 nps 1000000 time 3250 pv a1a8
+126811   2944 < info depth 66 seldepth 68 multipv 1 score cp 17 nodes 3300000 nps 1000000 time 3300 pv a1a8
+126811   2983 < info depth 67 seldepth 69 multipv 1 score cp 17 nodes 3350000 nps 1000000 time 3350 pv a1a8
+126811   3024 < info depth 68 seldepth 70 multipv 1 score cp 17 nodes 3400000 nps 1000000 time 3400 pv a1a8
+126811   3063 < info depth 69 seldepth 71 multipv 1 score cp 17 nodes 3450000 nps 1000000 time 3450 pv a1a8
+126811   3104 < info depth 70 seldepth 72 multipv 1 score cp 17 nodes 3500000 nps 1000000 time 3500 pv a1a8
+126811   3143 < info depth 71 seldepth 73 multipv 1 score cp 17 nodes 3550000 nps 1000000 time 3550 pv a1a8
+126811   3184 < info depth 72 seldepth 74 multipv 1 score cp 17 nodes 3600000 nps 1000000 time 3600 pv a1a8
+126811   3223 < info depth 73 seldepth 75 multipv 1 score cp 17 nodes 3650000 nps 1000000 time 3650 pv a1a8
+126811   3264 < info depth 74 seldepth 76 multipv 1 score cp 17 nodes 3700000 nps 1000000 time 3700 pv a1a8
+126811   3283 < bestmove a1a8
+126811   4934 > quit
+126811   4934 # quit
