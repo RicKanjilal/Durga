@@ -52,6 +52,7 @@ constexpr int LMR_MIN_MOVES    = 3;
 constexpr int NULL_MIN_DEPTH   = 2;
 constexpr int IIR_MIN_DEPTH    = 4;
 constexpr int CHECK_EXT        = 1;
+constexpr int SE_MIN_DEPTH     = 7;     // singular extension search from this depth
 
 // Move-ordering bonuses
 constexpr int MO_TT          = 1 << 28;
@@ -114,6 +115,7 @@ struct Thread {
     std::atomic<int64_t> nodes{0};
     int     seldepth = 0;
     int     completed_depth = 0;
+    int     root_depth = 0;           // depth of the iteration in progress
 
     void count_node() { nodes.store(nodes.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed); }
     int64_t node_count() const { return nodes.load(std::memory_order_relaxed); }
@@ -413,6 +415,38 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         bool gives_check = pos.gives_check(m);
         if (gives_check) extension = CHECK_EXT;
 
+        // Singular extension. The TT says this move fails high at a depth
+        // close to ours. Search every *other* move to reduced depth against a
+        // bound a little below the TT score: if none of them reaches it, the TT
+        // move is the only good move here and is searched one ply deeper.
+        if (!root && depth >= SE_MIN_DEPTH && m == tt_move && !excluded
+            && hit && tt_depth >= depth - 3 && tt_bound != TT_UPPER
+            && !is_mate_score(tt_score) && ply < 2 * th.root_depth) {
+            int s_beta = tt_score - 2 * depth;
+            int s_depth = (depth - 1) / 2;
+            ss->excluded = m;
+            int sv = search<false>(pos, s_beta - 1, s_beta, s_depth, ply, ss, cut_node, th);
+            ss->excluded = MOVE_NONE;
+            if (time_up(th)) return 0;
+            // The verification search used this stack entry; restore it.
+            ss->move_count = legal_moves;
+            ss->move = m;
+            ss->moved_piece = pos.piece_at(from_sq(m));
+            ss->cont = &th.hist.continuation[ss->moved_piece][to_sq(m)];
+
+            if (sv < s_beta) {
+                extension = 1;
+            } else if (s_beta >= beta) {
+                // Multi-cut: even without the TT move something reaches a bound
+                // that is already above beta, so this node fails high.
+                return s_beta;
+            } else if (tt_score >= beta || cut_node) {
+                // The TT move is not singular and we expect a cutoff anyway:
+                // spend less on it.
+                extension = gives_check ? 0 : -1;
+            }
+        }
+
         // Move-loop pruning. Only once some move has already been searched and
         // did not lose by force: otherwise a node whose every move is pruned
         // would return -VALUE_INF (and store it in the TT as a bound).
@@ -615,6 +649,7 @@ void thread_loop(Thread& th) {
     int  last_reported_score = VALUE_NONE;
 
     for (int depth = 1; depth <= max_depth_limit && !stopped(); ++depth) {
+        th.root_depth = depth;
         for (RootMove& rm : th.root_moves) rm.prev_score = rm.score;
 
         for (th.pv_idx = 0; th.pv_idx < pv_count && !stopped(); ++th.pv_idx) {
