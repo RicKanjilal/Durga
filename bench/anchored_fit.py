@@ -75,6 +75,12 @@ def main():
     if len(pool) < 1:
         sys.exit("no opponent in these runs has a verified list_rating in bench/engines.json (skipped: %s)" % sorted(set(skipped)))
 
+    tot_points = sum(p["points"] for p in pool.values())
+    tot_games = sum(p["games"] for p in pool.values())
+    if tot_points <= 0 or tot_points >= tot_games:
+        sys.exit(f"hero scored {tot_points}/{tot_games} against the rated pool: a 0% or 100% score has no finite "
+                 "maximum-likelihood rating. Re-centre the pool (methodology §5) - nothing recorded.")
+
     def resid(R):
         return sum(p["points"] - p["games"] * expected(R - p["rating"]["value"]) for p in pool.values())
     lo, hi = 0.0, 5000.0
@@ -105,12 +111,19 @@ def main():
                      "perf_vs_this_opponent": None if p["points"] in (0, p["games"]) else round(p["rating"]["value"] - 400 * math.log10(p["games"] / p["points"] - 1))}
                  for k, p in sorted(pool.items(), key=lambda kv: kv[1]["rating"]["value"])},
         "meets_methodology_s5": {"opponents>=4": len(pool) >= 4, "games>=1000": total_games >= 1000,
-                                 "each>=200": all(p["games"] >= 200 for p in pool.values())},
+                                 "each>=200": all(p["games"] >= 200 for p in pool.values()),
+                                 "one_opponent>=100_above": any(p["rating"]["value"] >= R + 100 for p in pool.values()),
+                                 "one_opponent>=100_below": any(p["rating"]["value"] <= R - 100 for p in pool.values()),
+                                 "none_more_than_300_away": all(abs(p["rating"]["value"] - R) <= 300 for p in pool.values())},
     }
+    out["warnings"] = [f"score vs {k} is {100 * p['points'] / p['games']:.1f}% (outside 15-85%: carries little information)"
+                       for k, p in pool.items() if not 0.15 <= p["points"] / p["games"] <= 0.85]
     print(json.dumps(out, indent=1))
     lists = {p["rating"].get("list") for p in pool.values()}
     print(f"\n{a.hero}: anchored estimate {out['estimate']}  95% CI {out['ci95_with_anchor_error']} "
           f"(score-only {out['ci95_score_only']}), {total_games} games vs {len(pool)} opponents, scale: {', '.join(map(str, lists))}, at {out['limit']}")
+    for w in out["warnings"]:
+        print("WARNING:", w)
     if not all(out["meets_methodology_s5"].values()):
         print("NOTE: does not meet methodology §5 minimums -> may not be quoted as an estimate:", out["meets_methodology_s5"])
     if a.record:
