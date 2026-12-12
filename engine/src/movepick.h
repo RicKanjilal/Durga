@@ -13,18 +13,32 @@
 #include "position.h"
 #include "movegen.h"
 
-// Move-ordering statistics owned by one search thread.
+// [piece][destination] -> statistic. One such table per (previous piece,
+// previous destination) pair forms the continuation history.
+using PieceTo = int16_t[16][64];
+
+// Move-ordering statistics owned by one search thread. All counters use the
+// same "gravity" update, which keeps them inside +-HISTORY_MAX.
 struct History {
-    int  butterfly[2][64][64];        // [side to move][from][to]
-    Move countermoves[16][64];        // [piece that just moved][its destination]
+    static constexpr int HISTORY_MAX = 16384;
+
+    int16_t butterfly[2][64][64];     // quiet moves: [side to move][from][to]
+    int16_t capture[16][64][8];       // captures: [moving piece][to][captured piece type]
+    PieceTo continuation[16][64];     // quiet moves in the context of an earlier move
+    Move    countermoves[16][64];     // [piece that just moved][its destination]
+
     void clear();
+    static void update(int16_t& h, int bonus) {
+        h = int16_t(h + bonus - h * (bonus < 0 ? -bonus : bonus) / HISTORY_MAX);
+    }
 };
 
 class MovePicker {
 public:
-    // Main search.
-    MovePicker(const Position& pos, const History& hist, Move tt_move,
-               Move killer1, Move killer2, Move counter);
+    // Main search. `cont` = continuation-history tables of the moves made
+    // 1, 2 and 4 plies ago (never null; a zero sentinel table when absent).
+    MovePicker(const Position& pos, const History& hist, const PieceTo* const cont[3],
+               Move tt_move, Move killer1, Move killer2, Move counter);
     // Quiescence search.
     MovePicker(const Position& pos, const History& hist, Move tt_move);
 
@@ -42,6 +56,7 @@ private:
     };
 
     int  capture_score(Move m) const;
+    int  quiet_score(Move m) const;
     void score_captures(int from, int to);
     void score_quiets(int from, int to);
     Move pick_best(int& cur, int end);        // selection: best of [cur, end) moved to cur
@@ -49,6 +64,7 @@ private:
 
     const Position& pos_;
     const History&  hist_;
+    const PieceTo*  cont_[3];
     Move tt_move_, killer1_, killer2_, counter_;
     Stage stage_;
 

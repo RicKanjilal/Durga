@@ -76,6 +76,7 @@ struct Stack {
     int  ply;
     int  move_count;
     Piece moved_piece;
+    PieceTo* cont;       // continuation-history table of the move made at this ply (never null)
 };
 
 // One legal move at the root, with the result of its latest search. Root moves
@@ -169,8 +170,23 @@ bool time_up(Thread& th) {
     return false;
 }
 
-void update_history(int& h, int bonus) {
-    h += bonus - h * std::abs(bonus) / 16384;
+int stat_bonus(int depth) {
+    return std::min(16 * depth * depth + 32 * depth + 16, 1600);
+}
+
+// Continuation history: the move (pc, to) in the context of the moves made
+// 1, 2 and 4 plies earlier.
+void update_continuation(Stack* ss, Piece pc, Square to, int bonus) {
+    History::update((*(ss - 1)->cont)[pc][to], bonus);
+    History::update((*(ss - 2)->cont)[pc][to], bonus);
+    History::update((*(ss - 4)->cont)[pc][to], bonus);
+}
+
+int quiet_history(const Thread& th, const Position& pos, const Stack* ss, Move m) {
+    Piece pc = pos.piece_at(from_sq(m));
+    Square to = to_sq(m);
+    return 2 * th.hist.butterfly[pos.side_to_move()][from_sq(m)][to]
+         + (*(ss - 1)->cont)[pc][to] + (*(ss - 2)->cont)[pc][to] + (*(ss - 4)->cont)[pc][to];
 }
 
 // ---------- Quiescence -------------------------------------
@@ -320,8 +336,12 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
             int R = 3 + depth / 4 + std::min(3, (static_eval - beta) / 200);
             int nd = std::max(1, depth - R);
             StateInfo st;
+            // The null move is this node's move: the child must see it at
+            // (ss-1) so it does not null-move again and uses no stale context.
+            ss->move = MOVE_NULL;
+            ss->moved_piece = NO_PIECE;
+            ss->cont = &th.hist.continuation[NO_PIECE][0];
             pos.make_null(st);
-            (ss + 1)->move = MOVE_NULL;
             (ss + 1)->excluded = MOVE_NONE;
             int v = -search<false>(pos, -beta, -beta + 1, nd, ply + 1, ss + 1, !cut_node, th);
             pos.unmake_null();
@@ -341,13 +361,15 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
     Move counter = (ply > 0 && (ss-1)->move != MOVE_NONE && (ss-1)->move != MOVE_NULL)
                  ? th.hist.countermoves[(ss-1)->moved_piece][to_sq((ss-1)->move)]
                  : MOVE_NONE;
-    MovePicker picker(pos, th.hist, tt_move, ss->killers[0], ss->killers[1], counter);
+    const PieceTo* const cont[3] = { (ss - 1)->cont, (ss - 2)->cont, (ss - 4)->cont };
+    MovePicker picker(pos, th.hist, cont, tt_move, ss->killers[0], ss->killers[1], counter);
 
     int best_value = -VALUE_INF;
     Move best_move = MOVE_NONE;
     int  legal_moves = 0;
-    int  quiet_count = 0;
+    int  quiet_count = 0, capture_count = 0;
     Move quiets_tried[64];
+    Move captures_tried[32];
 
     bool skip_quiets = false;
 
@@ -367,6 +389,8 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         ss->move_count = legal_moves;
         ss->move = m;
         ss->moved_piece = pos.piece_at(from_sq(m));
+        ss->cont = &th.hist.continuation[ss->moved_piece][to_sq(m)];
+        const int hist_score = is_quiet ? quiet_history(th, pos, ss, m) : 0;
 
         int extension = 0;
         bool gives_check = pos.gives_check(m);
@@ -411,8 +435,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
                 if (is_cap) r -= 1;
                 if (!improving) ++r;
                 if (gives_check) r -= 1;
-                int h = th.hist.butterfly[pos.side_to_move() ^ 1][from_sq(m)][to_sq(m)];
-                r -= h / 8192;
+                r -= hist_score / 12000;
                 if (r < 0) r = 0;
                 if (r > new_depth - 1) r = new_depth - 1;
             }
@@ -464,22 +487,32 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
             if (v > alpha) {
                 alpha = v;
                 if (v >= beta) {
+                    // Beta cutoff: reward the move that caused it, penalise
+                    // the moves that were tried before it and did not.
+                    int bonus = stat_bonus(depth);
+                    Color us = pos.side_to_move();
                     if (is_quiet) {
                         if (ss->killers[0] != m) {
                             ss->killers[1] = ss->killers[0];
                             ss->killers[0] = m;
                         }
-                        int bonus = std::min(depth * depth, 400);
-                        update_history(th.hist.butterfly[pos.side_to_move()][from_sq(m)][to_sq(m)], bonus);
+                        History::update(th.hist.butterfly[us][from_sq(m)][to_sq(m)], bonus);
+                        update_continuation(ss, pos.piece_at(from_sq(m)), to_sq(m), bonus);
                         for (int j = 0; j < quiet_count; ++j) {
-                            update_history(th.hist.butterfly[pos.side_to_move()][from_sq(quiets_tried[j])][to_sq(quiets_tried[j])], -bonus);
+                            Move q = quiets_tried[j];
+                            History::update(th.hist.butterfly[us][from_sq(q)][to_sq(q)], -bonus);
+                            update_continuation(ss, pos.piece_at(from_sq(q)), to_sq(q), -bonus);
                         }
-                        if (ply > 0) {
-                            Piece prev_pc = (ss - 1)->moved_piece;
-                            Square prev_to = to_sq((ss - 1)->move);
-                            if ((ss - 1)->move != MOVE_NULL && (ss - 1)->move != MOVE_NONE)
-                                th.hist.countermoves[prev_pc][prev_to] = m;
-                        }
+                        if ((ss - 1)->move != MOVE_NULL && (ss - 1)->move != MOVE_NONE)
+                            th.hist.countermoves[(ss - 1)->moved_piece][to_sq((ss - 1)->move)] = m;
+                    } else if (pos.is_capture(m)) {
+                        PieceType victim = is_ep(m) ? PAWN : type_of(pos.piece_at(to_sq(m)));
+                        History::update(th.hist.capture[pos.piece_at(from_sq(m))][to_sq(m)][victim], bonus);
+                    }
+                    for (int j = 0; j < capture_count; ++j) {
+                        Move c = captures_tried[j];
+                        PieceType victim = is_ep(c) ? PAWN : type_of(pos.piece_at(to_sq(c)));
+                        History::update(th.hist.capture[pos.piece_at(from_sq(c))][to_sq(c)][victim], -bonus);
                     }
                     break;
                 }
@@ -487,6 +520,8 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         }
         if (is_quiet) {
             if (quiet_count < 64) quiets_tried[quiet_count++] = m;
+        } else if (pos.is_capture(m)) {
+            if (capture_count < 32) captures_tried[capture_count++] = m;
         }
     }
 
@@ -547,6 +582,7 @@ void thread_loop(Thread& th) {
         s.pv[0] = MOVE_NONE; s.pv_len = 0; s.excluded = MOVE_NONE;
         s.killers[0] = s.killers[1] = MOVE_NONE;
         s.move = MOVE_NONE; s.moved_piece = NO_PIECE;
+        s.cont = &th.hist.continuation[NO_PIECE][0];
         s.static_eval = VALUE_NONE; s.ply = i; s.move_count = 0;
     }
     th.seldepth = 0;

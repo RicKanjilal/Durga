@@ -5,24 +5,26 @@
 
 void History::clear() {
     std::memset(butterfly, 0, sizeof(butterfly));
+    std::memset(capture, 0, sizeof(capture));
+    std::memset(continuation, 0, sizeof(continuation));
     std::memset(countermoves, 0, sizeof(countermoves));
 }
 
 namespace {
-constexpr int SCORE_CAPTURE_BASE = 1 << 24;     // evasions: any capture before any quiet
+constexpr int SCORE_CAPTURE_BASE = 1 << 26;     // evasions: any capture before any quiet
 constexpr int SCORE_UNDERPROMO   = -(1 << 28);  // push under-promotions go last
 }
 
-MovePicker::MovePicker(const Position& pos, const History& hist, Move tt_move,
-                       Move killer1, Move killer2, Move counter)
-    : pos_(pos), hist_(hist), tt_move_(tt_move),
+MovePicker::MovePicker(const Position& pos, const History& hist, const PieceTo* const cont[3],
+                       Move tt_move, Move killer1, Move killer2, Move counter)
+    : pos_(pos), hist_(hist), cont_{cont[0], cont[1], cont[2]}, tt_move_(tt_move),
       killer1_(killer1), killer2_(killer2), counter_(counter) {
     if (tt_move_ != MOVE_NONE && !pos_.is_pseudo_legal(tt_move_)) tt_move_ = MOVE_NONE;
     stage_ = pos_.in_check() ? ST_EVASION_TT : ST_TT;
 }
 
 MovePicker::MovePicker(const Position& pos, const History& hist, Move tt_move)
-    : pos_(pos), hist_(hist), tt_move_(tt_move),
+    : pos_(pos), hist_(hist), cont_{nullptr, nullptr, nullptr}, tt_move_(tt_move),
       killer1_(MOVE_NONE), killer2_(MOVE_NONE), counter_(MOVE_NONE) {
     if (pos_.in_check()) {
         if (tt_move_ != MOVE_NONE && !pos_.is_pseudo_legal(tt_move_)) tt_move_ = MOVE_NONE;
@@ -36,12 +38,24 @@ MovePicker::MovePicker(const Position& pos, const History& hist, Move tt_move)
     }
 }
 
-// MVV-LVA: most valuable victim first, least valuable attacker as tie-break.
+// Captures: most valuable victim first, refined by how well this kind of
+// capture (piece, square, victim) has done in the search so far.
 int MovePicker::capture_score(Move m) const {
+    static const int VICTIM[7] = {0, 1600, 5120, 5280, 8000, 14400, 0};
     PieceType victim = is_ep(m) ? PAWN : type_of(pos_.piece_at(to_sq(m)));
-    PieceType attacker = type_of(pos_.piece_at(from_sq(m)));
-    int sc = int(victim) * 16 - int(attacker);
-    if (is_promo(m)) sc += promo_type(m) == QUEEN ? 800 : -400;
+    int sc = VICTIM[victim] + hist_.capture[pos_.piece_at(from_sq(m))][to_sq(m)][victim];
+    if (is_promo(m)) sc += promo_type(m) == QUEEN ? 14400 : -40000;
+    return sc;
+}
+
+// Quiets: butterfly history plus continuation histories (when available).
+int MovePicker::quiet_score(Move m) const {
+    Square from = from_sq(m), to = to_sq(m);
+    int sc = 2 * hist_.butterfly[pos_.side_to_move()][from][to];
+    if (cont_[0]) {
+        Piece pc = pos_.piece_at(from);
+        sc += (*cont_[0])[pc][to] + (*cont_[1])[pc][to] + (*cont_[2])[pc][to];
+    }
     return sc;
 }
 
@@ -50,11 +64,9 @@ void MovePicker::score_captures(int from, int to) {
 }
 
 void MovePicker::score_quiets(int from, int to) {
-    Color stm = pos_.side_to_move();
     for (int i = from; i < to; ++i) {
         Move m = list_[i];
-        scores_[i] = is_promo(m) ? SCORE_UNDERPROMO
-                                 : hist_.butterfly[stm][from_sq(m)][to_sq(m)];
+        scores_[i] = is_promo(m) ? SCORE_UNDERPROMO : quiet_score(m);
     }
 }
 
@@ -152,7 +164,6 @@ Move MovePicker::next() {
             list_.count = 0;
             generate<GEN_ALL>(pos_, list_);
             cur_ = 0; end_ = list_.size();
-            Color stm = pos_.side_to_move();
             for (int i = 0; i < end_; ++i) {
                 Move m = list_[i];
                 if (pos_.is_capture_or_promo(m))
@@ -163,7 +174,7 @@ Move MovePicker::next() {
                 else if (m == killer2_)
                     scores_[i] = SCORE_CAPTURE_BASE - 2;
                 else
-                    scores_[i] = hist_.butterfly[stm][from_sq(m)][to_sq(m)];
+                    scores_[i] = quiet_score(m);
             }
             stage_ = ST_EVASIONS;
             break;
