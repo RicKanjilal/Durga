@@ -85,7 +85,15 @@ function buildGame({ tags, body }) {
         if (!node) {
           const n = before.position.fullmove;
           const dots = before.position.turn === 'w' ? '.' : '...';
-          throw new PgnError(`Illegal or unreadable move ${n}${dots}${token.text}`);
+          const error = new PgnError(`Illegal or unreadable move ${n}${dots}${token.text}`);
+          error.moveNumber = n;
+          error.token = token.text;
+          if (!stack.length) {
+            // The moves up to here are still usable.
+            game.toStart();
+            error.partial = game;
+          }
+          throw error;
         }
         if (suffix && SUFFIX_NAG[suffix]) node.nags.push(SUFFIX_NAG[suffix]);
         if (pendingComment) {
@@ -137,7 +145,8 @@ export function parsePgnDatabase(text) {
     try {
       games.push(buildGame(raw));
     } catch (error) {
-      errors.push({ index, message: error.message });
+      const { message, moveNumber, token, partial } = error;
+      errors.push({ index, message, moveNumber, token, partial });
     }
   });
   return { games, errors };
@@ -156,30 +165,31 @@ export function parsePgn(text) {
 const escapeTag = (v) => String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
 const comment = (text) => `{${text.replace(/[{}]/g, '')}}`;
 
-function moveTokens(node, forceNumber) {
+function moveTokens(node, forceNumber, annotate) {
   const before = node.parent.position;
   const out = [];
   if (node.startComment) out.push(comment(node.startComment));
   if (before.turn === 'w') out.push(`${before.fullmove}.`);
   else if (forceNumber || node.startComment) out.push(`${before.fullmove}...`);
   out.push(node.san);
-  for (const nag of node.nags) out.push(`$${nag}`);
-  if (node.comment) out.push(comment(node.comment));
+  const { nags, comment: text } = annotate(node);
+  for (const nag of nags) out.push(`$${nag}`);
+  if (text) out.push(comment(text));
   return out;
 }
 
-function lineTokens(start, out) {
+function lineTokens(start, out, annotate) {
   // Emit the line beginning at start.children[0], with sibling variations.
   let node = start;
   let forceNumber = true;
   while (node.children.length) {
     const [main, ...variations] = node.children;
-    out.push(...moveTokens(main, forceNumber));
-    forceNumber = Boolean(main.comment);
+    out.push(...moveTokens(main, forceNumber, annotate));
+    forceNumber = Boolean(annotate(main).comment);
     for (const variation of variations) {
       out.push('(');
-      out.push(...moveTokens(variation, true));
-      lineTokens(variation, out);
+      out.push(...moveTokens(variation, true, annotate));
+      lineTokens(variation, out, annotate);
       out.push(')');
       forceNumber = true;
     }
@@ -187,7 +197,8 @@ function lineTokens(start, out) {
   }
 }
 
-export function toPgn(game) {
+/** annotate(node) may replace a move's NAGs and comment in the output. */
+export function toPgn(game, annotate = (node) => node) {
   const headers = { ...game.headers };
   if (game.startFen !== START_FEN) {
     headers.SetUp = '1';
@@ -201,7 +212,7 @@ export function toPgn(game) {
 
   const tokens = [];
   if (game.root.comment) tokens.push(comment(game.root.comment));
-  lineTokens(game.root, tokens);
+  lineTokens(game.root, tokens, annotate);
   tokens.push(headers.Result || '*');
 
   const lines = [];

@@ -85,6 +85,22 @@ test('rapid re-analysis never overlaps searches and drops superseded ones', asyn
   await engine.quit();
 });
 
+test('a stop right after go is not lost on engines that race', { timeout: 15000 }, async () => {
+  const engine = fake('racy');
+  await engine.start();
+  for (let i = 0; i < 10; i++) {
+    const search = engine.analyse({ fen: START_FEN });
+    await new Promise(setImmediate); // "go" is on its way; stop right behind it
+    await engine.stop();
+    assert.ok((await search).bestmove);
+  }
+  const last = engine.analyse({ fen: START_FEN });
+  await new Promise(setImmediate);
+  await engine.quit();
+  await last;
+  assert.equal(engine.alive, false);
+});
+
 test('crash during search is reported', async () => {
   const engine = fake('crash');
   await engine.start();
@@ -199,6 +215,7 @@ test('foreign Origin and Host are refused', async () => {
   await studio.close();
 });
 
+const DURGA = fileURLToPath(new URL('../../engine/build/durga', import.meta.url));
 const BASELINE = fileURLToPath(new URL('../../baseline/cpp/monstrosity', import.meta.url));
 
 test('real engine: baseline VX++ through the bridge', { skip: !existsSync(BASELINE), timeout: 30000 }, async () => {
@@ -216,5 +233,31 @@ test('real engine: baseline VX++ through the bridge', { skip: !existsSync(BASELI
   const next = engine.analyse({ fen: START_FEN, limits: { depth: 4 } });
   assert.ok((await infinite).bestmove);
   assert.ok((await next).bestmove);
+  await engine.quit();
+});
+
+for (const [name, binary] of [['baseline', BASELINE], ['Durga', DURGA]]) {
+  test(`real engine: immediate stop, repeatedly (${name})`, { skip: !existsSync(binary), timeout: 60000 }, async () => {
+    const engine = new UciEngine({ path: binary });
+    await engine.start();
+    for (let i = 0; i < 15; i++) {
+      const search = engine.analyse({ fen: START_FEN });
+      await new Promise(setImmediate);
+      await engine.stop();
+      assert.ok((await search).bestmove);
+    }
+    await engine.quit();
+  });
+}
+
+test('real engine: Durga reports MultiPV lines', { skip: !existsSync(DURGA), timeout: 30000 }, async () => {
+  const engine = new UciEngine({ path: DURGA });
+  await engine.start();
+  assert.match(engine.name, /^Durga/);
+  await engine.setOptions({ MultiPV: 3 });
+  const lines = new Map();
+  await engine.analyse({ fen: START_FEN, limits: { depth: 6 } }, (l) => lines.set(l.multipv, l));
+  assert.deepEqual([...lines.keys()].sort(), [1, 2, 3]);
+  assert.equal(new Set([...lines.values()].map((l) => l.pv[0])).size, 3);
   await engine.quit();
 });

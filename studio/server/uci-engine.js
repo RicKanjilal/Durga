@@ -9,6 +9,9 @@ import path from 'node:path';
 const HANDSHAKE_TIMEOUT = 5000;
 const READY_TIMEOUT = 30000; // large Hash allocations are slow
 const STOP_TIMEOUT = 5000;
+// Some engines (VX++ among them) lose a "stop" that arrives before their search
+// thread is up, then hang. Hold it until the first scored line, or this long.
+const START_GRACE = 150;
 
 export class EngineError extends Error {}
 
@@ -170,6 +173,8 @@ export class UciEngine extends EventEmitter {
   async _halt() {
     const search = this._search;
     if (!search) return;
+    await search.started;
+    if (this._search !== search) return; // finished by itself meanwhile
     this._send('stop');
     const timer = setTimeout(() => this._kill(), STOP_TIMEOUT);
     try {
@@ -245,6 +250,13 @@ export class UciEngine extends EventEmitter {
       let finished;
       const done = new Promise((resolve, reject) => (finished = { resolve, reject }));
       done.then(settle.resolve, settle.reject);
+      let begun;
+      const started = new Promise((resolve) => (begun = resolve));
+      const grace = setTimeout(begun, START_GRACE);
+      done.finally(() => {
+        clearTimeout(grace);
+        begun();
+      }).catch(() => {});
       const onLine = (line) => {
         if (line.startsWith('bestmove')) {
           const [, bestmove, , ponder] = line.trim().split(/\s+/);
@@ -253,11 +265,14 @@ export class UciEngine extends EventEmitter {
           finished.resolve({ bestmove, ponder: ponder ?? null });
         } else {
           const info = parseInfo(line);
-          if (info) onInfo(info);
+          if (!info) return;
+          begun(); // only a scored line proves the search is running
+          onInfo(info);
         }
       };
       this._search = {
         done,
+        started,
         fail: (error) => {
           this._listeners.delete(onLine);
           finished.reject(error);
@@ -275,10 +290,10 @@ export class UciEngine extends EventEmitter {
   async quit() {
     if (!this.alive) return;
     this._quitting = true;
-    this._generation++;
+    await this.stop().catch(() => {});
+    if (!this.alive) return;
     const exited = new Promise((resolve) => this._proc.once('exit', resolve));
     try {
-      this._send('stop');
       this._send('quit');
     } catch {
       return;

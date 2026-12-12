@@ -1,0 +1,155 @@
+// Drives the real UI in headless Firefox against a real engine.
+//   npm run e2e     (ENGINE=/path/to/uci-engine to pick another engine)
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { createRegistry } from '../../server/registry.js';
+import { createStudioServer } from '../../server/server.js';
+import { launch, FIREFOX } from './firefox.js';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '../../..');
+const ENGINE = process.env.ENGINE ?? path.join(root, 'baseline/cpp/monstrosity');
+const SHOTS = path.join(here, 'shots');
+const skip = !FIREFOX || !existsSync(ENGINE) ? 'needs Firefox and an engine binary' : false;
+
+let studio;
+let page;
+let url;
+
+before(async () => {
+  if (skip) return;
+  studio = createStudioServer(
+    createRegistry({ extra: [{ name: 'Test engine', path: ENGINE }], config: null, defaults: false }),
+  );
+  url = `http://127.0.0.1:${await studio.listen(0)}/`;
+  page = await launch();
+  await page.goto(url);
+});
+
+after(async () => {
+  await page?.close();
+  await studio?.close();
+});
+
+const sq = (name) => `#board [data-sq="${(Number(name[1]) - 1) * 8 + name.charCodeAt(0) - 97}"]`;
+const text = (selector) => page.evaluate(`document.querySelector('${selector}').textContent`);
+const moves = () => page.evaluate(`[...document.querySelectorAll('#moves .mv')].map((b) => b.textContent)`);
+const searching = () => page.waitFor(`document.querySelector('#status').textContent.startsWith('Analysing') && document.querySelector('#depth').textContent !== '–'`);
+const clickButton = (label) =>
+  page.evaluate(`[...document.querySelectorAll('.dialog button')].find((b) => b.textContent === ${JSON.stringify(label)}).click()`);
+const setFen = async (fen) => {
+  await page.click('#fen');
+  await page.evaluate(`document.querySelector('.dialog input').value = ${JSON.stringify(fen)}`);
+  await clickButton('Load');
+};
+
+test('loads, connects and analyses the start position', { skip }, async () => {
+  await searching();
+  assert.equal(await page.evaluate(`document.querySelectorAll('#board img').length`), 32);
+  await page.waitFor(`document.querySelectorAll('#board .arrows path').length >= 1`);
+  assert.match(await text('#score'), /^[+−]?\d+\.\d\d$/);
+});
+
+test('click and drag moves; keyboard navigation', { skip }, async () => {
+  await page.click(sq('e2'));
+  assert.equal(await page.evaluate(`document.querySelectorAll('#board .sq.target').length`), 2);
+  await page.click(sq('e4'));
+  await page.drag(sq('e7'), sq('e5'));
+  await page.drag(sq('g1'), sq('g5')); // illegal: snaps back
+  assert.deepEqual(await moves(), ['e4', 'e5']);
+  await page.key('ArrowLeft');
+  assert.equal(await page.evaluate(`document.querySelectorAll('#board .sq.last').length`), 2);
+  await page.drag(sq('c7'), sq('c5')); // a different reply creates a variation
+  assert.equal(await page.evaluate(`document.querySelectorAll('#moves .var').length`), 1);
+  assert.deepEqual(await moves(), ['e4', 'e5', '1… c5']);
+  await searching();
+});
+
+test('black to move: score is shown from White\'s side', { skip }, async () => {
+  await setFen('4k3/8/8/8/8/8/8/QQQ1K3 b - - 0 1');
+  await page.waitFor(`/^(\\+|#\\d)/.test(document.querySelector('#score').textContent)`);
+  await page.key('f');
+  assert.match(await text('#player-top'), /White/);
+  await page.key('f');
+});
+
+test('promotion picker never auto-queens', { skip }, async () => {
+  await setFen('8/P6k/8/8/8/8/8/4K3 w - - 0 1');
+  await page.click(sq('a7'));
+  await page.click(sq('a8'));
+  assert.equal(await page.evaluate(`document.querySelectorAll('.promo button').length`), 4);
+  await page.click('.promo button[aria-label="knight"]');
+  assert.deepEqual(await moves(), ['a8=N']);
+});
+
+test('checkmate is reported and the engine is not started', { skip }, async () => {
+  await setFen('6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1');
+  await page.drag(sq('a1'), sq('a8'));
+  await page.waitFor(`document.querySelector('#status').textContent === 'Checkmate · White wins'`);
+  assert.equal(await text('#score'), '1–0');
+});
+
+test('invalid FEN keeps the dialog open', { skip }, async () => {
+  await setFen('not a fen');
+  assert.match(await text('.dialog .error'), /^That FEN isn't valid: /);
+  await page.key('Escape');
+});
+
+test('settings apply to the engine', { skip }, async () => {
+  await setFen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
+  await page.click('#settings');
+  await page.evaluate(`(() => { const i = document.querySelector('#set-hash'); i.value = '32'; i.dispatchEvent(new Event('change')); })()`);
+  await page.evaluate(`(() => { const s = document.querySelector('#set-stop'); s.value = 'depth'; s.dispatchEvent(new Event('change'));
+    document.querySelector('#set-amount').value = '6'; })()`);
+  await clickButton('Apply');
+  await page.waitFor(`document.querySelector('#status').textContent === 'Done · depth 6'`);
+  assert.match(await text('#engine-config'), /32 MB/);
+});
+
+test('review finds a blunder and saves annotations', { skip, timeout: 60000 }, async () => {
+  await page.click('#open');
+  await page.evaluate(`document.querySelector('.dialog textarea').value = '[White "A"]\\n[Black "B"]\\n\\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0'`);
+  await clickButton('Load');
+  await page.click('#tab-review');
+  await page.evaluate(`document.querySelector('#strength').value = '500'`);
+  await page.click('#review-run');
+  await page.waitFor(`document.querySelector('#status').textContent.startsWith('Reviewed 8 of 8')`, 40000);
+  await page.key('End');
+  await page.key('p');
+  assert.match(await text('#compare-title'), /Nf6 is a blunder/);
+  assert.match(await text('#compare'), /Allows mate in 1/);
+  assert.equal(await page.evaluate(`document.querySelectorAll('#board .badge').length`), 1);
+  await page.screenshot(path.join(SHOTS, 'review.png'));
+  await page.click('#tab-analyse');
+});
+
+test('game and position survive a reload', { skip }, async () => {
+  await page.key('Home');
+  await page.key('ArrowRight');
+  await page.goto(url);
+  await page.waitFor(`document.querySelector('#moves [aria-current="true"]')?.textContent === 'e4'`);
+  assert.equal((await moves()).length, 7);
+});
+
+test('layout: no scroll on desktop, no horizontal overflow on a phone', { skip }, async () => {
+  await page.click('#settings');
+  await page.evaluate(`(() => { const s = document.querySelector('#set-stop'); s.value = 'never'; s.dispatchEvent(new Event('change')); })()`);
+  await clickButton('Apply');
+  await searching();
+  for (const [width, height, name] of [[1440, 900, 'analyse'], [1280, 800, 'analyse-1280'], [390, 800, 'analyse-390']]) {
+    await page.setSize(width, height);
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    const size = await page.evaluate(`({ w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight })`);
+    assert.ok(size.w <= width, `${width}px: horizontal overflow ${size.w}`);
+    if (width > 820) assert.ok(size.h <= height, `${width}x${height}: page scrolls to ${size.h}`);
+    await page.screenshot(path.join(SHOTS, `${name}.png`));
+  }
+});
+
+test('no errors in the browser console', { skip }, () => {
+  assert.deepEqual(page.errors, []);
+});

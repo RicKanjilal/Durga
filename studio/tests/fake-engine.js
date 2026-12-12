@@ -6,6 +6,7 @@ const mode = process.argv[2] ?? 'ok';
 const out = (line) => process.stdout.write(`${line}\n`);
 let timer = null;
 let lastPosition = '';
+let startedAt = 0;
 
 const finish = () => {
   if (!timer) return;
@@ -32,6 +33,7 @@ createInterface({ input: process.stdin }).on('line', (line) => {
   } else if (command === 'go') {
     if (timer) process.exit(3);
     if (mode === 'crash') process.exit(1);
+    startedAt = Date.now();
     let depth = 0;
     out(`info string ${lastPosition}`);
     timer = setInterval(() => {
@@ -40,6 +42,8 @@ createInterface({ input: process.stdin }).on('line', (line) => {
       if (line.includes('depth 3') && depth === 3) finish();
     }, 5);
   } else if (command === 'stop') {
+    // "racy" mimics engines that lose a stop sent while the search starts.
+    if (mode === 'racy' && Date.now() - startedAt < 4) return;
     if (mode !== 'deaf') finish();
   } else if (command === 'quit') process.exit(0);
 });
