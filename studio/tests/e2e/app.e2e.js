@@ -248,6 +248,44 @@ test('damaged saved data is discarded, not fatal', { skip }, async () => {
   await searching();
 });
 
+const moveCount = () => page.evaluate(`document.querySelectorAll('#play-moves button.mv').length`);
+const yourMove = (count) => page.waitFor(
+  `document.querySelector('#status').textContent.startsWith('Your move') && document.querySelectorAll('#play-moves button.mv').length === ${count}`);
+
+test('play a game against the engine', { skip, timeout: 30000 }, async () => {
+  await page.setSize(1440, 900);
+  await page.click('#tab-play');
+  await page.evaluate(`document.querySelector('#play-level').value = 'd4'`);
+  await page.click('#play-start');
+  await yourMove(0);
+  await page.click(sq('e2'));
+  await page.click(sq('e4'));
+  await yourMove(2);
+  assert.equal(await page.evaluate(`getComputedStyle(document.querySelector('#evalbar')).visibility`), 'hidden');
+  assert.equal(await page.evaluate(`document.querySelectorAll('#board .arrows path').length`), 0);
+  // Own knight: e2, f3, h3. The engine's pieces cannot be moved.
+  await page.click(sq('g1'));
+  assert.equal(await page.evaluate(`document.querySelectorAll('#board .sq.target').length`), 3);
+  await page.click(sq('e7'));
+  assert.equal(await page.evaluate(`document.querySelectorAll('#board .sq.sel').length`), 0);
+  await page.screenshot(path.join(SHOTS, 'play.png'));
+  await page.click('#play-takeback');
+  await yourMove(0);
+  await page.click('#play-resign');
+  await page.waitFor(`document.querySelector('#status').textContent === 'You resigned · the engine wins'`);
+});
+
+test('playing Black, the engine moves first', { skip, timeout: 30000 }, async () => {
+  await page.evaluate(`document.querySelector('#play-side').value = 'b'`);
+  await page.click('#play-start');
+  await yourMove(1);
+  await page.click(sq('e7'));
+  await page.click(sq('e5'));
+  await yourMove(3);
+  await page.click('#tab-analyse');
+  await searching();
+});
+
 test('no errors in the browser console', { skip }, () => {
   assert.deepEqual(page.errors, []);
 });

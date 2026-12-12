@@ -11,6 +11,7 @@ import {
 } from './format.js';
 import { reviewGame, summarise, annotator, lineForBest, LABELS } from './review.js';
 import * as dialogs from './dialogs.js';
+import { LEVELS, DEFAULT_LEVEL, outcomeText, takeBack } from './play.js';
 
 const STORE = 'durga-studio';
 const load = () => {
@@ -44,7 +45,8 @@ const prefs = {
 
 const state = {
   game: new Game(),
-  view: 'analyse',
+  view: 'analyse', // analyse | review | play
+  play: null, // {human, limits, tip, result, thinking}
   engines: [],
   engine: null, // {id, name, options}
   selecting: null, // id of an engine that is starting
@@ -70,6 +72,7 @@ const ENGINE_FAILURES = {
 const client = new EngineClient({
   onEngines({ engines, default: fallback }) {
     state.engines = engines;
+    $('#play-opponent').replaceChildren(...engines.map((e) => h('option', { value: e.id }, e.name)));
     const id = engines.some((e) => e.id === prefs.engineId) ? prefs.engineId : fallback;
     if (id) selectEngine(id);
     else setEngineError('No engine found. Build engine/ or start Studio with --engine, then reload.');
@@ -79,6 +82,10 @@ const client = new EngineClient({
     state.selecting = null;
     state.engineError = null;
     prefs.engineId = message.id;
+    $('#play-opponent').value = message.id;
+    if (state.play && !state.play.result) {
+      state.game.headers[state.play.human === 'w' ? 'Black' : 'White'] = engineLabel(message);
+    }
     persist();
     applyOptions();
     renderEngineHeader();
@@ -90,6 +97,7 @@ const client = new EngineClient({
   },
   onExit({ code, detail }) {
     state.engine = null;
+    stopThinking();
     state.reviewRun && (state.reviewRun.cancelled = true);
     setEngineError(ENGINE_FAILURES[code] ?? ENGINE_FAILURES.crashed, true, detail);
   },
@@ -100,7 +108,11 @@ const client = new EngineClient({
 });
 
 const board = new Board($('#board'), (move) => {
-  state.game.play(move);
+  const node = state.game.play(move);
+  if (state.view === 'play' && state.play) {
+    state.game.promote(node);
+    state.play.tip = node;
+  }
   positionChanged(true);
 });
 
@@ -137,6 +149,7 @@ function selectEngine(id) {
 function setEngineError(text, restart = false, detail = '') {
   state.engineError = { text, restart, detail };
   state.search = 'idle';
+  stopThinking();
   clearAnalysis();
   renderAll();
 }
@@ -153,7 +166,9 @@ function applyOptions(overrides = {}) {
   const multipv = state.engine.options.find((o) => o.name === 'MultiPV');
   if (multipv && values.MultiPV === undefined) values.MultiPV = Math.min(3, multipv.max ?? 3);
   if (multipv) (prefs.engineOptions[state.engine.id] ??= {}).MultiPV = values.MultiPV;
-  client.setOptions({ ...values, ...overrides });
+  // Against a person the engine searches one line: extra lines cost strength.
+  const single = state.view === 'play' && multipv ? { MultiPV: 1 } : {};
+  client.setOptions({ ...values, ...single, ...overrides });
 }
 
 function analysisLimits() {
@@ -180,6 +195,7 @@ function refresh() {
     if (state.search === 'searching') client.cancel();
     state.search = state.analysisOn ? 'idle' : 'paused';
     renderEngine();
+    playTurn();
     return;
   }
   state.search = 'searching';
@@ -233,6 +249,7 @@ function schedulePaint() {
 }
 
 function toggleAnalysis() {
+  if (state.view === 'play') return; // no hints in the middle of a game
   if (state.view !== 'analyse') return setView('analyse');
   const running = state.search === 'searching';
   state.analysisOn = !running;
@@ -250,6 +267,7 @@ function positionChanged(animate = false) {
   const node = state.game.current;
   clearAnalysis();
   board.show(node.position, { lastMove: node.move, animate });
+  limitBoard();
   refresh();
   renderAll();
   persist();
@@ -261,13 +279,18 @@ function step(action) {
   if (state.game.current !== before) positionChanged(state.game.current.parent === before);
 }
 
+function endReview() {
+  if (!state.reviewRun) return;
+  state.reviewRun.cancelled = true;
+  state.reviewRun = null;
+  client.cancel();
+  restoreEngineOptions();
+}
+
 function setGame(game) {
-  if (state.reviewRun) {
-    state.reviewRun.cancelled = true;
-    state.reviewRun = null;
-    client.cancel();
-    restoreEngineOptions();
-  }
+  endReview();
+  stopThinking();
+  state.play = null;
   state.game = game;
   state.review = null;
   state.reviewProgress = null;
@@ -322,6 +345,122 @@ function savePgn() {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/x-chess-pgn' }));
   h('a', { href: url, download: `${name}.pgn` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ---------------------------------------------------------------- play
+
+/** Pieces can be moved only by the side whose turn it is to be moved by a person. */
+function limitBoard() {
+  if (state.view !== 'play') board.allow = null;
+  else {
+    const { play } = state;
+    board.allow = play && !play.result && state.game.current === play.tip ? play.human : 'none';
+  }
+}
+
+/** False once a node (or one of its ancestors) has been deleted. */
+function inTree(node) {
+  for (let n = node; n.parent; n = n.parent) if (!n.parent.children.includes(n)) return false;
+  return true;
+}
+
+/** The name in the engine list: it tells apart builds that report the same UCI name. */
+const engineLabel = (engine = state.engine) =>
+  state.engines.find((e) => e.id === engine?.id)?.name ?? engine?.name ?? 'Engine';
+
+function stopThinking() {
+  if (!state.play?.thinking) return;
+  state.play.thinking = null;
+  client.cancel();
+}
+
+function finishGame(result, reason) {
+  stopThinking();
+  state.play.result = { result, reason };
+  state.game.headers.Result = result;
+  limitBoard();
+  persist();
+}
+
+/** After every change: end the game, or let the engine move if it is its turn. */
+async function playTurn() {
+  const { play, game } = state;
+  if (state.view !== 'play' || !play || play.result) return renderPlay();
+  const { tip } = play;
+  const status = game.status(tip);
+  if (status) {
+    finishGame(status.result, status.reason);
+    return renderPlay();
+  }
+  if (!state.engine || tip.position.turn === play.human || game.current !== tip || play.thinking === tip) {
+    return renderPlay();
+  }
+  play.thinking = tip;
+  renderPlay();
+  try {
+    const [result] = await Promise.all([
+      client.analyse(game.uciPosition(tip), play.limits, () => {}),
+      new Promise((resolve) => setTimeout(resolve, 250)), // an instant reply is hard to follow
+    ]);
+    if (result.cancelled || state.play !== play || state.game !== game || play.thinking !== tip || play.tip !== tip) return;
+    play.thinking = null;
+    game.goTo(tip);
+    const node = game.playUci(result.bestmove);
+    if (!node) return setEngineError('The engine returned an illegal move.', true);
+    game.promote(node);
+    play.tip = node;
+    positionChanged(true);
+  } catch (error) {
+    setEngineError(error.message, true);
+  }
+}
+
+function startPlay() {
+  const side = $('#play-side').value;
+  const human = side === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : side;
+  const fromHere = $('#play-from-here').checked;
+  const game = fromHere ? new Game(state.game.position.toFEN()) : new Game();
+  const engineName = engineLabel();
+  Object.assign(game.headers, {
+    Event: 'Durga Studio game',
+    Date: new Date().toISOString().slice(0, 10).replaceAll('-', '.'),
+    White: human === 'w' ? 'You' : engineName,
+    Black: human === 'b' ? 'You' : engineName,
+  });
+  setGame(game);
+  if (prefs.flipped !== (human === 'b')) flip();
+  state.play = { human, limits: LEVELS[$('#play-level').value].limits, tip: game.root, result: null, thinking: null };
+  positionChanged();
+}
+
+function takeBackMove() {
+  const { play } = state;
+  if (!play) return;
+  stopThinking();
+  play.tip = takeBack(state.game, play.tip, play.human);
+  play.result = null;
+  state.game.headers.Result = '*';
+  state.review = null;
+  positionChanged();
+}
+
+function resign() {
+  if (!state.play || state.play.result) return;
+  finishGame(state.play.human === 'w' ? '0-1' : '1-0', 'You resigned');
+  renderPlay();
+  renderStatus();
+}
+
+function renderPlay() {
+  const { play } = state;
+  const running = Boolean(play && !play.result);
+  $('#play-start').textContent = play ? 'New game' : 'Start game';
+  $('#play-start').disabled = !state.engine;
+  $('#play-controls').hidden = !play;
+  $('#play-takeback').disabled = !play || play.tip === state.game.root;
+  $('#play-resign').disabled = !running;
+  $('#play-analyse').hidden = !play?.result;
+  renderStatus();
 }
 
 // ---------------------------------------------------------------- review
@@ -397,7 +536,7 @@ function renderAll() {
   renderEngine();
   renderMoves();
   renderReview();
-  renderStatus();
+  renderPlay();
 }
 
 function renderPlayers() {
@@ -434,6 +573,7 @@ function currentScore() {
 function renderEvalBar() {
   const score = currentScore();
   const bar = $('#evalbar');
+  bar.style.visibility = state.view === 'play' ? 'hidden' : '';
   bar.classList.toggle('flipped', prefs.flipped);
   bar.classList.toggle('black-better', leader(score) === 'b');
   bar.firstElementChild.style.height = `${score ? winPercent(score) : 50}%`;
@@ -533,7 +673,7 @@ function renderArrows() {
     const styles = [['--arrow-best', 0.2, 0.9], ['--arrow-alt', 0.12, 0.55], ['--arrow-alt', 0.09, 0.4]];
     arrows = state.lines.slice(0, 3)
       .map((line, i) => line?.node === node && arrowFor(node.position, line.pv[0], ...styles[i]));
-  } else if (prefs.arrows) {
+  } else if (prefs.arrows && state.view === 'review') {
     // At a judged move: the position after it, with the better move shown.
     const move = state.review?.moves.find((m) => m.node === node && m.label);
     const best = move && state.review.evaluations[move.index - 1].bestmove;
@@ -622,7 +762,7 @@ function keepVisible(list) {
 }
 
 function renderMoves() {
-  for (const [selector, verdicts] of [['#moves', null], ['#review-moves', state.review?.moves]]) {
+  for (const [selector, verdicts] of [['#moves', null], ['#play-moves', null], ['#review-moves', state.review?.moves]]) {
     const list = $(selector);
     const scroll = list.scrollTop;
     list.replaceChildren(...moveList(verdicts));
@@ -757,6 +897,16 @@ function renderStatus() {
     const { done, total } = state.reviewProgress;
     dot = 'dot';
     text = `Reviewing position ${Math.min(done + 1, total)} of ${total}`;
+  } else if (state.view === 'play') {
+    const { play } = state;
+    if (play?.result) text = outcomeText(play.result, play.human);
+    else if (!state.engine) text = 'Starting the engine…';
+    else if (!play) text = 'Pick a side and a strength, then start.';
+    else if (node !== play.tip) text = 'Earlier position · press → to return to the game';
+    else if (play.thinking) {
+      dot = 'dot';
+      text = `${engineLabel()} is thinking…`;
+    } else text = `Your move · you are ${play.human === 'w' ? 'White' : 'Black'}`;
   } else if (state.view === 'review') {
     const moves = state.game.mainLine().length;
     if (state.review) text = `Reviewed ${state.review.evaluations.length} of ${state.review.total} positions · ${state.review.engine ?? ''}`;
@@ -790,12 +940,22 @@ function renderStatus() {
 
 function setView(view) {
   if (state.view === view) return;
+  const from = state.view;
+  if (from === 'play') stopThinking();
+  if (view === 'play') endReview();
   state.view = view;
-  for (const name of ['analyse', 'review']) {
+  for (const name of ['analyse', 'review', 'play']) {
     $(`#view-${name}`).hidden = name !== view;
     $(`#tab-${name}`).setAttribute('aria-selected', String(name === view));
   }
   clearAnalysis();
+  if (from === 'play' || view === 'play') restoreEngineOptions();
+  if (view === 'play' && state.play) {
+    if (inTree(state.play.tip)) state.game.goTo(state.play.tip);
+    else state.play = null;
+  }
+  board.show(state.game.position, { lastMove: state.game.current.move });
+  limitBoard();
   refresh();
   renderAll();
 }
@@ -819,6 +979,17 @@ function flip() {
   persist();
 }
 
+function switchEngine(id) {
+  endReview();
+  stopThinking();
+  prefs.engineId = id;
+  state.engine = null;
+  state.engineError = null;
+  state.search = 'idle';
+  clearAnalysis();
+  selectEngine(id);
+}
+
 function openSettings() {
   dialogs.settingsDialog({
     engines: state.engines,
@@ -832,13 +1003,9 @@ function openSettings() {
     Object.assign(prefs, { stopMode, stopValue, board: theme });
     applyTheme();
     if (state.reviewRun) state.reviewRun.cancelled = true;
+    stopThinking();
     if (engineId && engineId !== (state.engine?.id ?? state.selecting)) {
-      prefs.engineId = engineId;
-      state.engine = null;
-      state.engineError = null;
-      state.search = 'idle';
-      clearAnalysis();
-      selectEngine(engineId);
+      switchEngine(engineId);
     } else if (state.engine) {
       const buttons = new Set(state.engine.options.filter((o) => o.type === 'button').map((o) => o.name));
       const remembered = Object.fromEntries(Object.entries(options).filter(([name]) => !buttons.has(name)));
@@ -866,6 +1033,11 @@ const actions = {
   flip,
   'tab-analyse': () => setView('analyse'),
   'tab-review': () => setView('review'),
+  'tab-play': () => setView('play'),
+  'play-start': startPlay,
+  'play-takeback': takeBackMove,
+  'play-resign': resign,
+  'play-analyse': () => setView('review'),
   'engine-switch': toggleAnalysis,
   'engine-toggle': toggleAnalysis,
   'review-run': runReview,
@@ -896,6 +1068,14 @@ const actions = {
   },
 };
 for (const [id, action] of Object.entries(actions)) document.getElementById(id).addEventListener('click', action);
+
+$('#play-level').append(...Object.entries(LEVELS).map(([value, { label }]) =>
+  h('option', { value, selected: value === DEFAULT_LEVEL }, label)));
+$('#play-opponent').addEventListener('change', (e) => {
+  // A game in progress carries on against the newly chosen engine.
+  switchEngine(e.target.value);
+  renderAll();
+});
 
 $('#file').addEventListener('change', (e) => {
   openFile(e.target.files[0]);

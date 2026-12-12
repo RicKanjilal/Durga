@@ -32,6 +32,11 @@ img.ic{filter:none}
 .review-start{display:flex;gap:var(--s2);align-items:center;padding:var(--s3);flex-wrap:wrap}
 .review-start label{color:var(--text-2);font-size:var(--fs-sm);font-weight:600}
 .review-start .input{width:auto;flex:1;min-width:140px}
+.play-setup{display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s3);align-items:center;padding:var(--s3)}
+.play-setup label{color:var(--text-2);font-size:var(--fs-sm);font-weight:600}
+.play-setup .input{min-width:0}
+.play-setup .check,.play-setup .btn{grid-column:1/-1}
+.play-controls{display:flex;gap:var(--s2);flex-wrap:wrap;padding:0 var(--s3) var(--s3)}
 .judged{padding:0 var(--s3) var(--s2);color:var(--text-3);font-size:var(--fs-sm)}
 .judged summary{cursor:pointer}
 .judged pre{white-space:pre-wrap;word-break:break-word;max-height:140px;overflow:auto;font:var(--fs-xs) var(--font-mono);user-select:text}

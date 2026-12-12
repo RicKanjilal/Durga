@@ -19,6 +19,7 @@
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab-analyse" aria-selected="true">Analyse</button>
     <button class="tab" role="tab" id="tab-review" aria-selected="false">Game review</button>
+    <button class="tab" role="tab" id="tab-play" aria-selected="false">Play</button>
   </nav>
   <div class="actions">
     <button class="btn opt" id="new">New</button>
@@ -112,6 +113,30 @@
         <div class="compare" id="compare"></div>
       </div>
       <div class="card grow"><div class="moves" id="review-moves"></div></div>
+    </div>
+
+    <div class="view" id="view-play" hidden>
+      <div class="card">
+        <div class="card-h"><h2>Play the engine</h2></div>
+        <div class="play-setup">
+          <label for="play-opponent">Engine</label><select class="input" id="play-opponent"></select>
+          <label for="play-level">Strength</label><select class="input" id="play-level"></select>
+          <label for="play-side">You play</label>
+          <select class="input" id="play-side">
+            <option value="w">White</option>
+            <option value="b">Black</option>
+            <option value="random">Random</option>
+          </select>
+          <label class="check"><input type="checkbox" id="play-from-here"> Start from the position on the board</label>
+          <button class="btn primary" id="play-start">Start game</button>
+        </div>
+        <div class="play-controls" id="play-controls" hidden>
+          <button class="btn" id="play-takeback">Take back</button>
+          <button class="btn" id="play-resign">Resign</button>
+          <button class="btn" id="play-analyse" hidden>Review this game</button>
+        </div>
+      </div>
+      <div class="card grow"><div class="moves" id="play-moves"></div></div>
     </div>
 
     <div class="statusline" role="status"><i class="dot off" id="status-dot"></i><span id="status">Connecting…</span><button class="btn" id="restart" hidden>Restart</button></div>

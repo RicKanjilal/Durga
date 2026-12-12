@@ -13,6 +13,7 @@ export class Board {
     this.el = element;
     this.onMove = onMove;
     this.flipped = false;
+    this.allow = null;
     this.position = null;
     this.selected = -1;
     this.focused = 12;
@@ -169,7 +170,8 @@ export class Board {
 
   _isOwn(sq) {
     const piece = this.position?.pieceAt(sq);
-    return Boolean(piece) && colorOf(piece) === this.position.turn;
+    // allow: null = either side, 'w' or 'b' = only that side, 'none' = view only.
+    return Boolean(piece) && colorOf(piece) === this.position.turn && (!this.allow || this.allow === this.position.turn);
   }
 
   _down(event) {
