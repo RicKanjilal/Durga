@@ -347,6 +347,38 @@ void verify_walk(Position& p, int depth, VerifyStats& vs) {
     generate<GEN_ALL>(p, list);
     const U64 key_before = p.zobrist();
     const std::string fen_before = p.fen();
+
+    // Generator partition: CAPTURES and QUIETS are disjoint and together equal ALL.
+    {
+        MoveList caps, quiets;
+        generate<GEN_CAPTURES>(p, caps);
+        generate<GEN_QUIETS>(p, quiets);
+        bool ok = caps.size() + quiets.size() == list.size();
+        for (int i = 0; ok && i < list.size(); ++i) {
+            int found = 0;
+            for (int j = 0; j < caps.size(); ++j) found += caps[j] == list[i];
+            for (int j = 0; j < quiets.size(); ++j) found += quiets[j] == list[i];
+            ok = found == 1;
+        }
+        for (int j = 0; ok && j < quiets.size(); ++j)
+            ok = !p.is_capture(quiets[j]);
+        if (!ok && ++vs.errors <= 10)
+            say("info string verify FAILED: captures/quiets partition at " + fen_before);
+    }
+    // is_pseudo_legal must agree with the generator on every 16-bit pattern
+    // (sampled: this is 65536 probes per position).
+    if ((vs.nodes & 255) == 0) {
+        std::vector<char> generated(65536, 0);
+        for (int i = 0; i < list.size(); ++i) generated[list[i]] = 1;
+        for (int m = 0; m < 65536; ++m)
+            if (p.is_pseudo_legal(Move(m)) != bool(generated[m])) {
+                if (++vs.errors <= 10)
+                    say("info string verify FAILED: is_pseudo_legal(" + move_to_uci(Move(m)) + " raw "
+                        + std::to_string(m) + ") disagrees with the generator at " + fen_before);
+                break;
+            }
+    }
+
     for (int i = 0; i < list.size(); ++i) {
         Move m = list[i];
         if (!p.is_legal(m)) continue;

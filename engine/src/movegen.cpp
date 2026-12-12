@@ -43,45 +43,54 @@ void gen_pawn_moves(const Position& pos, MoveList& l, GenType gt) {
         }
     }
 
-    // Captures (non-promo)
-    U64 capL = BB::shift<UPL>(pawns_not7) & enemies;
-    U64 capR = BB::shift<UPR>(pawns_not7) & enemies;
-    while (capL) { Square to = BB::pop_lsb(capL); l.add(make_move(Square(to - UPL), to)); }
-    while (capR) { Square to = BB::pop_lsb(capR); l.add(make_move(Square(to - UPR), to)); }
+    if (gt != GEN_QUIETS) {
+        // Captures (non-promo)
+        U64 capL = BB::shift<UPL>(pawns_not7) & enemies;
+        U64 capR = BB::shift<UPR>(pawns_not7) & enemies;
+        while (capL) { Square to = BB::pop_lsb(capL); l.add(make_move(Square(to - UPL), to)); }
+        while (capR) { Square to = BB::pop_lsb(capR); l.add(make_move(Square(to - UPR), to)); }
 
-    // Promotions
+        // En passant
+        Square epsq = pos.ep_sq();
+        if (epsq != NO_SQ) {
+            U64 attackers = BB::pawn_attacks(THEM, epsq) & pawns_not7;
+            while (attackers) {
+                Square from = BB::pop_lsb(attackers);
+                l.add(make_ep(from, epsq));
+            }
+        }
+    }
+
+    // Promotions. The "captures" set holds every capturing promotion and the
+    // queen push-promotion; the "quiets" set holds the push under-promotions.
+    // Together they are exactly the GEN_ALL set, with no move in both.
     if (pawns_on7) {
         U64 pp = BB::shift<UP>(pawns_on7) & empty;
         U64 cl = BB::shift<UPL>(pawns_on7) & enemies;
         U64 cr = BB::shift<UPR>(pawns_on7) & enemies;
-        auto push_promos = [&](U64 b, int delta) {
-            while (b) {
-                Square to = BB::pop_lsb(b);
-                Square from = Square(to - delta);
-                if (gt != GEN_CAPTURES) {
+        while (pp) {
+            Square to = BB::pop_lsb(pp);
+            Square from = Square(to - UP);
+            if (gt != GEN_QUIETS) l.add(make_promo(from, to, QUEEN));
+            if (gt != GEN_CAPTURES) {
+                l.add(make_promo(from, to, ROOK));
+                l.add(make_promo(from, to, BISHOP));
+                l.add(make_promo(from, to, KNIGHT));
+            }
+        }
+        if (gt != GEN_QUIETS) {
+            auto capture_promos = [&](U64 b, int delta) {
+                while (b) {
+                    Square to = BB::pop_lsb(b);
+                    Square from = Square(to - delta);
                     l.add(make_promo(from, to, QUEEN));
+                    l.add(make_promo(from, to, KNIGHT));
                     l.add(make_promo(from, to, ROOK));
                     l.add(make_promo(from, to, BISHOP));
-                    l.add(make_promo(from, to, KNIGHT));
-                } else {
-                    // In captures-mode keep only queen promo to limit width
-                    l.add(make_promo(from, to, QUEEN));
-                    l.add(make_promo(from, to, KNIGHT));
                 }
-            }
-        };
-        push_promos(pp, UP);
-        push_promos(cl, UPL);
-        push_promos(cr, UPR);
-    }
-
-    // En passant
-    Square epsq = pos.ep_sq();
-    if (epsq != NO_SQ) {
-        U64 attackers = BB::pawn_attacks(THEM, epsq) & pawns_not7;
-        while (attackers) {
-            Square from = BB::pop_lsb(attackers);
-            l.add(make_ep(from, epsq));
+            };
+            capture_promos(cl, UPL);
+            capture_promos(cr, UPR);
         }
     }
 }
@@ -137,6 +146,7 @@ void gen_all_impl(const Position& pos, MoveList& l, GenType gt) {
     gen_pawn_moves<US>(pos, l, gt);
     gen_piece_moves<US>(pos, l, target);
     gen_king_moves<US>(pos, l, target, gt != GEN_CAPTURES);
+    (void)empty;
 }
 
 } // namespace
@@ -150,7 +160,6 @@ void generate(const Position& pos, MoveList& list) {
 template void generate<GEN_ALL>(const Position&, MoveList&);
 template void generate<GEN_CAPTURES>(const Position&, MoveList&);
 template void generate<GEN_QUIETS>(const Position&, MoveList&);
-template void generate<GEN_EVASIONS>(const Position&, MoveList&);
 
 void generate_legal(const Position& pos, MoveList& list) {
     MoveList pseudo;

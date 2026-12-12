@@ -20,6 +20,7 @@
 #include "eval.h"
 #include "tt.h"
 #include "bitboard.h"
+#include "movepick.h"
 #include <cmath>
 #include <cstring>
 #include <algorithm>
@@ -104,8 +105,7 @@ struct Thread {
     int       id = 0;
     bool      is_main = false;
 
-    int   history[2][64][64];         // [stm][from][to]
-    Move  countermoves[16][64];       // [moving_piece][to_sq]
+    History   hist;                   // move-ordering statistics
     Stack stack[MAX_PLY + 10];
 
     // Written by the owning thread only; read by the main thread for the
@@ -124,8 +124,7 @@ struct Thread {
     }
 
     void clear_tables() {
-        std::memset(history, 0, sizeof(history));
-        std::memset(countermoves, 0, sizeof(countermoves));
+        hist.clear();
     }
 };
 
@@ -170,48 +169,6 @@ bool time_up(Thread& th) {
     return false;
 }
 
-int score_capture(const Position& pos, Move m) {
-    PieceType victim = type_of(pos.piece_at(to_sq(m)));
-    PieceType attacker = type_of(pos.piece_at(from_sq(m)));
-    if (is_ep(m)) victim = PAWN;
-    return int(victim) * 16 - int(attacker);
-}
-
-void score_moves(Thread& th, const Position& pos, MoveList& list, int* scores,
-                 Move tt_move, Move killer1, Move killer2, Move counter) {
-    Color stm = pos.side_to_move();
-    for (int i = 0; i < list.size(); ++i) {
-        Move m = list[i];
-        int sc;
-        if (m == tt_move) {
-            sc = MO_TT;
-        } else if (pos.is_capture_or_promo(m)) {
-            int mvv = score_capture(pos, m);
-            if (is_promo(m) && promo_type(m) == QUEEN) mvv += 800;
-            if (pos.see_ge(m, 0)) sc = MO_GOOD_CAP + mvv;
-            else                  sc = MO_BAD_CAP + mvv;
-        } else if (m == killer1) {
-            sc = MO_KILLER1;
-        } else if (m == killer2) {
-            sc = MO_KILLER2;
-        } else if (m == counter) {
-            sc = MO_COUNTER;
-        } else {
-            sc = th.history[stm][from_sq(m)][to_sq(m)];
-        }
-        scores[i] = sc;
-    }
-}
-
-Move pick_next(MoveList& list, int* scores, int from_idx) {
-    int best = from_idx;
-    for (int i = from_idx + 1; i < list.size(); ++i)
-        if (scores[i] > scores[best]) best = i;
-    std::swap(list[from_idx], list[best]);
-    std::swap(scores[from_idx], scores[best]);
-    return list[from_idx];
-}
-
 void update_history(int& h, int bonus) {
     h += bonus - h * std::abs(bonus) / 16384;
 }
@@ -249,19 +206,13 @@ int qsearch(Position& pos, int alpha, int beta, int ply, Stack* ss, Thread& th) 
         best_value = stand_pat;
     }
 
-    MoveList list;
-    if (in_check) generate<GEN_ALL>(pos, list);
-    else          generate<GEN_CAPTURES>(pos, list);
-
-    int scores[MAX_MOVES];
-    score_moves(th, pos, list, scores, tt_move, MOVE_NONE, MOVE_NONE, MOVE_NONE);
+    MovePicker picker(pos, th.hist, tt_move);
 
     Move best_move = MOVE_NONE;
     int  alpha_orig = alpha;
     int  move_count = 0;
 
-    for (int i = 0; i < list.size(); ++i) {
-        Move m = pick_next(list, scores, i);
+    for (Move m; (m = picker.next()) != MOVE_NONE; ) {
         if (!pos.is_legal(m)) continue;
 
         if (!in_check && !is_promo(m)) {
@@ -387,13 +338,10 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         if (TT::probe(key, iid)) tt_move = iid.move;
     }
 
-    MoveList list;
-    generate<GEN_ALL>(pos, list);
-    int scores[MAX_MOVES];
     Move counter = (ply > 0 && (ss-1)->move != MOVE_NONE && (ss-1)->move != MOVE_NULL)
-                 ? th.countermoves[(ss-1)->moved_piece][to_sq((ss-1)->move)]
+                 ? th.hist.countermoves[(ss-1)->moved_piece][to_sq((ss-1)->move)]
                  : MOVE_NONE;
-    score_moves(th, pos, list, scores, tt_move, ss->killers[0], ss->killers[1], counter);
+    MovePicker picker(pos, th.hist, tt_move, ss->killers[0], ss->killers[1], counter);
 
     int best_value = -VALUE_INF;
     Move best_move = MOVE_NONE;
@@ -403,8 +351,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
 
     bool skip_quiets = false;
 
-    for (int i = 0; i < list.size(); ++i) {
-        Move m = pick_next(list, scores, i);
+    for (Move m; (m = picker.next()) != MOVE_NONE; ) {
         if (m == excluded) continue;
         if (!pos.is_legal(m)) continue;
         // Root: only moves in the current MultiPV slice (this also applies
@@ -464,7 +411,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
                 if (is_cap) r -= 1;
                 if (!improving) ++r;
                 if (gives_check) r -= 1;
-                int h = th.history[pos.side_to_move() ^ 1][from_sq(m)][to_sq(m)];
+                int h = th.hist.butterfly[pos.side_to_move() ^ 1][from_sq(m)][to_sq(m)];
                 r -= h / 8192;
                 if (r < 0) r = 0;
                 if (r > new_depth - 1) r = new_depth - 1;
@@ -523,15 +470,15 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
                             ss->killers[0] = m;
                         }
                         int bonus = std::min(depth * depth, 400);
-                        update_history(th.history[pos.side_to_move()][from_sq(m)][to_sq(m)], bonus);
+                        update_history(th.hist.butterfly[pos.side_to_move()][from_sq(m)][to_sq(m)], bonus);
                         for (int j = 0; j < quiet_count; ++j) {
-                            update_history(th.history[pos.side_to_move()][from_sq(quiets_tried[j])][to_sq(quiets_tried[j])], -bonus);
+                            update_history(th.hist.butterfly[pos.side_to_move()][from_sq(quiets_tried[j])][to_sq(quiets_tried[j])], -bonus);
                         }
                         if (ply > 0) {
                             Piece prev_pc = (ss - 1)->moved_piece;
                             Square prev_to = to_sq((ss - 1)->move);
                             if ((ss - 1)->move != MOVE_NULL && (ss - 1)->move != MOVE_NONE)
-                                th.countermoves[prev_pc][prev_to] = m;
+                                th.hist.countermoves[prev_pc][prev_to] = m;
                         }
                     }
                     break;
@@ -782,7 +729,7 @@ Result go(const RootPosition& root, const Limits& limits) {
         for (int c = 0; c < 2; ++c)
             for (int f = 0; f < 64; ++f)
                 for (int s = 0; s < 64; ++s)
-                    t->history[c][f][s] /= 2;
+                    t->hist.butterfly[c][f][s] /= 2;
     }
 
     set_time_limits(limits, main.pos.side_to_move());

@@ -488,6 +488,56 @@ bool Position::is_legal(Move m) const {
     return BB::LINE_BB[from][ksq] & BB::sq_bb(to);
 }
 
+// True iff m is one of the moves generate<GEN_ALL> would produce here. Used to
+// validate moves that come from outside the generator (transposition table,
+// killers, countermoves) before they are tried without generating anything.
+// Any 16-bit pattern is a valid argument.
+bool Position::is_pseudo_legal(Move m) const {
+    Color us = stm_, them = ~us;
+    Square from = from_sq(m), to = to_sq(m);
+    int flag = move_flag(m);
+    Piece pc = board_[from];
+    if (pc == NO_PIECE || color_of(pc) != us) return false;
+    U64 to_bb = BB::sq_bb(to);
+    if (occ_[us] & to_bb) return false;
+    PieceType pt = type_of(pc);
+    // Promotion-piece bits are only meaningful (and only ever set) for promotions.
+    if (flag != 1 && ((m >> 12) & 3) != 0) return false;
+
+    if (flag == 3) {
+        if (pt != KING || in_check()) return false;
+        int right;
+        if (us == WHITE) {
+            if (from != E1) return false;
+            if (to == G1) right = WHITE_OO; else if (to == C1) right = WHITE_OOO; else return false;
+        } else {
+            if (from != E8) return false;
+            if (to == G8) right = BLACK_OO; else if (to == C8) right = BLACK_OOO; else return false;
+        }
+        return (st_->castling_rights & right) && !(pieces() & CASTLE_PATH[right]);
+    }
+
+    if (pt == PAWN) {
+        int up = (us == WHITE) ? 8 : -8;
+        int rel_rank_from = (us == WHITE) ? rank_of(from) : 7 - rank_of(from);
+        bool to_last = (us == WHITE) ? rank_of(to) == 7 : rank_of(to) == 0;
+        if (flag == 2)
+            return to == st_->ep_sq && (BB::pawn_attacks(us, from) & to_bb);
+        if ((flag == 1) != to_last) return false;
+        if (BB::pawn_attacks(us, from) & to_bb)
+            return (occ_[them] & to_bb) != 0;                    // capture
+        if (int(to) == int(from) + up)
+            return !(pieces() & to_bb);                           // single push
+        if (int(to) == int(from) + 2 * up && rel_rank_from == 1)
+            return !(pieces() & (to_bb | BB::sq_bb(Square(int(from) + up))));   // double push
+        return false;
+    }
+
+    if (flag != 0) return false;
+    if (pt == KING) return (BB::king_attacks(from) & to_bb) != 0;
+    return (BB::attacks_of(pt, from, pieces()) & to_bb) != 0;
+}
+
 bool Position::is_capture(Move m) const {
     return is_ep(m) || (board_[to_sq(m)] != NO_PIECE);
 }

@@ -2,7 +2,10 @@
 #pragma once
 #include "position.h"
 
-enum GenType { GEN_ALL, GEN_CAPTURES, GEN_QUIETS, GEN_EVASIONS };
+// GEN_CAPTURES: captures, en passant, capturing promotions, queen push-promotions.
+// GEN_QUIETS:   everything else (non-captures, castling, push under-promotions).
+// GEN_ALL:      both. CAPTURES and QUIETS are disjoint and their union is ALL.
+enum GenType { GEN_ALL, GEN_CAPTURES, GEN_QUIETS };
 
 struct MoveList {
     Move moves[MAX_MOVES];
