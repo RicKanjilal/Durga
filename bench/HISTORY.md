@@ -25,3 +25,13 @@ Permanent record of every recorded engine match on the project machine
 
 Elo diff is from the point of view of the engine under test. CI = 95%, pentanomial (paired openings) unless noted in result.json.
 Notes for each run (purpose, conclusions) live in the run's `result.json` → `note`.
+
+## Voided runs — NOT evidence, not in the ledger, never to be quoted
+
+Runs that finished or started but whose evidence is incomplete or whose conditions were invalid. Kept for the record only.
+
+| Date | Label | What happened | What survives | Unverifiable summary | Superseded by |
+|---|---|---|---|---|---|
+| 2026-12-12 12:12–12:38 | durga-0.1rc2-vs-vxpp-a | Match finished at 12:38:18; power was lost ~11 s later, before anything was flushed: result.json and games.pgn.gz came back as 0 bytes and the ledger line as NUL bytes. Independently of the crash, the timing conditions were invalid (engine builds, sanitizer runs and app tests ran on the machine during the match). | bench/recovery/2026-12-12-power-loss/: fastchess.log (197 of 200 game results, tail lost), a 37-game partial PGN that happened to be in git, HISTORY.md as found | 200 games, 8+0.08, 1T/16MB, durga-v0.1-rc2 (296518300f8a) vs vxpp: 59-99-42 per the pre-crash HISTORY row; 58-98-41 over the 197 results in the surviving log. No PGN for 163 games, so not auditable. | fresh rerun of the G1 gate (>= 400 games) |
+| 2026-12-12 12:38 | g0-vxpp-blunder | Took the CPU lock at ~12:38:29 and was killed by the power loss within seconds. No game completed. | empty run dir in bench/recovery/2026-12-12-power-loss/run-dirs-as-found/ | none | G0 chain restart |
+| 2026-12-12 12:21–12:37 | a2-staged-movepicker, a3-cont-capture-history, b1-search-hygiene, b2-singular-extensions | Queued on the CPU lock behind the rc2 match; never started. (a1-lockfree-tt and durga-0.1rc1-vs-vxpp were cancelled by Juno before the crash and also never played a game.) | empty run dirs in bench/recovery/2026-12-12-power-loss/run-dirs-as-found/; the five frozen binaries in bench/bin/ are intact and reproduce byte-for-byte from their commits | none — no game was played | re-queue after recovery |

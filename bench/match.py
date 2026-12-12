@@ -38,6 +38,42 @@ def sha256(path, n=16):
     return h.hexdigest()[:n]
 
 
+def fsync_dir(path):
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def write_durable(path, text):
+    """Crash-safe file write: temp file + fsync + atomic rename + directory fsync.
+    (2026-12-12 power loss: a finished match lost result.json, PGN and its ledger line
+    because nothing had been fsynced. See bench/recovery/.)"""
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+    fsync_dir(os.path.dirname(path))
+
+
+def read_jsonl(path):
+    """Read a .jsonl file, skipping (and reporting) damaged lines instead of crashing."""
+    rows = []
+    if os.path.exists(path):
+        with open(path, errors="replace") as f:
+            for n, line in enumerate(f, 1):
+                if not line.strip():
+                    continue
+                try:
+                    rows.append(json.loads(line))
+                except ValueError:
+                    print(f"WARNING: {os.path.relpath(path, ROOT)} line {n} is not valid JSON - skipped. Tell Wemmbu.", file=sys.stderr)
+    return rows
+
+
 def load_engines():
     with open(os.path.join(BENCH, "engines.json")) as f:
         return json.load(f)["engines"]
@@ -263,7 +299,7 @@ def speed(r, name):
 
 def regenerate_history():
     ledger = os.path.join(BENCH, "ledger.jsonl")
-    rows = [json.loads(l) for l in open(ledger)] if os.path.exists(ledger) else []
+    rows = read_jsonl(ledger)
     head_path = os.path.join(BENCH, "HISTORY.head.md")
     head = open(head_path).read() if os.path.exists(head_path) else "# Durga benchmark history\n"
     lines = [head.rstrip(), "", "## Match ledger (auto-generated from `bench/ledger.jsonl` — do not edit by hand)", "",
@@ -294,8 +330,14 @@ def regenerate_history():
                          f"{e['games']} | {pool} | {e['limit']}, {e['threads']}T/{e['hash']}MB, {e['book']} | {ok} | {', '.join(e['labels'])} |")
     lines += ["", "Elo diff is from the point of view of the engine under test. CI = 95%, pentanomial (paired openings) unless noted in result.json.",
               "Notes for each run (purpose, conclusions) live in the run's `result.json` → `note`.", ""]
-    with open(os.path.join(BENCH, "HISTORY.md"), "w") as f:
-        f.write("\n".join(lines))
+    voided = read_jsonl(os.path.join(BENCH, "voided.jsonl"))
+    if voided:
+        lines += ["## Voided runs — NOT evidence, not in the ledger, never to be quoted", "",
+                  "Runs that finished or started but whose evidence is incomplete or whose conditions were invalid. Kept for the record only.", "",
+                  "| Date | Label | What happened | What survives | Unverifiable summary | Superseded by |", "|---|---|---|---|---|---|"]
+        lines += [f"| {v['date']} | {v['label']} | {v['reason']} | {v['survives']} | {v.get('summary', '–')} | {v.get('superseded_by', '–')} |" for v in voided]
+        lines += [""]
+    write_durable(os.path.join(BENCH, "HISTORY.md"), "\n".join(lines))
 
 
 # ---------------------------------------------------------------- main
@@ -348,6 +390,10 @@ def main():
     os.makedirs(out)
     pgn = os.path.join(out, "games.pgn")
 
+    def status(text):   # QUEUED -> RUNNING -> COMPLETE; a dir without COMPLETE is not a result
+        write_durable(os.path.join(out, "STATUS"), f"{text} {datetime.datetime.now().strftime('%F %T')} label={a.label}\n")
+    status("QUEUED")
+
     limit = f"nodes={a.nodes}" if a.nodes else f"depth={a.depth}" if a.depth else f"tc={a.tc}"
     cmd = [FASTCHESS]
     for e in engs:
@@ -396,6 +442,7 @@ def main():
     sprt_result, llr = None, None
     with CpuLock(f"match:{a.label}"):
         meta["host"]["loadavg_start"] = open("/proc/loadavg").read().split()[:3]
+        status("RUNNING")
         t0 = time.time()
         with open(os.path.join(out, "fastchess.log"), "w") as log:
             p = subprocess.Popen(cmd, cwd=out, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
@@ -404,6 +451,8 @@ def main():
                 if line.startswith(noisy[1:]):
                     continue                       # fastchess echoes context for each warning: skip the bulk
                 log.write(line)
+                if line.startswith("Finished game"):
+                    log.flush()
                 if line.startswith(noisy[0]):
                     continue
                 m = re.search(r"LLR: (-?[\d.]+) (?:\([^)]*%\) )?\((-?[\d.]+), (-?[\d.]+)\)", line)
@@ -412,6 +461,8 @@ def main():
                 if line.startswith(("Elo:", "LLR", "Games:", "Results of", "Warning", "Error", "Fatal")) or "disconnect" in line or "timeout" in line.lower():
                     print("  " + line.rstrip(), flush=True)
             rc = p.wait()
+            log.flush()
+            os.fsync(log.fileno())
         meta["wall_seconds"] = round(time.time() - t0)
         meta["host"]["loadavg_end"] = open("/proc/loadavg").read().split()[:3]
     meta["fastchess_exit"] = rc
@@ -426,20 +477,33 @@ def main():
     meta["sprt_result"] = sprt_result
     meta["results"] = res
     meta["valid"] = True
-    with open(pgn, "rb") as fi, gzip.open(pgn + ".gz", "wb") as fo:
-        shutil.copyfileobj(fi, fo)
+    # Durability order: compressed PGN on disk and verified BEFORE the raw PGN is removed,
+    # result.json before the ledger line, ledger line fsynced before HISTORY is regenerated.
+    with open(pgn, "rb") as fi, open(pgn + ".gz.tmp", "wb") as raw:
+        with gzip.GzipFile(fileobj=raw, mode="wb") as fo:
+            shutil.copyfileobj(fi, fo)
+        raw.flush()
+        os.fsync(raw.fileno())
+    os.replace(pgn + ".gz.tmp", pgn + ".gz")
+    fsync_dir(out)
+    with gzip.open(pgn + ".gz", "rb") as chk:
+        if chk.read() != open(pgn, "rb").read():
+            sys.exit("compressed PGN does not match the raw PGN - raw file kept, nothing recorded")
     os.remove(pgn)
     for junk in ("config.json",):
         try:
             os.remove(os.path.join(out, junk))
         except OSError:
             pass
-    with open(os.path.join(out, "result.json"), "w") as f:
-        json.dump(meta, f, indent=1)
+    write_durable(os.path.join(out, "result.json"), json.dumps(meta, indent=1))
     if not a.no_ledger:
         with open(os.path.join(BENCH, "ledger.jsonl"), "a") as f:
             f.write(json.dumps(meta) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        fsync_dir(BENCH)
         regenerate_history()
+    status("COMPLETE" + ("" if not a.no_ledger else " (scratch, not in ledger)"))
 
     print(f"\n=== {a.label} ({meta['wall_seconds']} s, load {meta['host']['loadavg_start'][0]}→{meta['host']['loadavg_end'][0]}) ===")
     for opp, o in res["per_opponent"].items():

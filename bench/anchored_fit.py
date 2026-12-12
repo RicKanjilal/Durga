@@ -51,7 +51,9 @@ def main():
     a = ap.parse_args()
 
     ratings = {k: v.get("list_rating") for k, v in json.load(open(os.path.join(BENCH, "engines.json")))["engines"].items()}
-    rows = [json.loads(l) for l in open(os.path.join(BENCH, "ledger.jsonl"))]
+    sys.path.insert(0, BENCH)
+    from match import read_jsonl
+    rows = read_jsonl(os.path.join(BENCH, "ledger.jsonl"))
     rows = [r for r in rows if r.get("valid", True) and r["hero"]["name"] == a.hero and fnmatch.fnmatch(r["label"], a.labels)]
     if not rows:
         sys.exit("no matching valid ledger runs")
