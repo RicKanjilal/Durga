@@ -81,6 +81,10 @@ Any deviation (other load, different hash, threads, book) has to appear in the r
   * simplification / refactor / speed-neutral cleanup: non-regression `[-5, 0]`.
   * pure speed-up with an identical `bench` node signature: no SPRT needed for correctness, but an NPS measurement under the lock (§6) is required to claim the speed-up.
 * A change is **accepted** only on H1. H0 = rejected. Hitting the game cap without a decision = inconclusive = **not accepted**. All three outcomes are logged, failures included.
+* **Correctness fixes are not gainers.** A change that fixes UB, a data race or a rules bug is kept on correctness grounds. Its match only screens for a *demonstrated* regression:
+  * A1-type fixes (needed regardless): 400 games, investigate (speed first) if the 95 % CI upper bound is < 0 or bench NPS drops > 3 %.
+  * Fixes that also change search behaviour (e.g. R2): SPRT `[-5, 0]`, cap 300 pairs. H0 means revert. Inconclusive means keep, unless the point estimate is < −5.
+  * The rule is written into the run note (`RULE=…`) **before** the run starts.
 * `--nodes`/`--depth` matches may be used to debug search logic. They are never used for acceptance, because they hide speed costs.
 * **Milestone check per tag:** every tagged Durga version plays (a) ≥ 1000 games (8moves, STC) against the previous tag and (b) ≥ 400 games against the frozen VX++ baseline. Together they give the "historical comparison" column in `bench/HISTORY.md`.
   Once Durga scores above ~90 % against VX++, the head-to-head carries almost no information: the Elo CI blows up and draws/adjudication dominate. From then on the VX++ comparison runs through the **common reference pool**, with both engines measured on scale B. The direct match is still played and kept for the record.
