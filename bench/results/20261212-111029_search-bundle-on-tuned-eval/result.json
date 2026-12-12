@@ -1,0 +1,97 @@
+{
+ "label": "search-bundle-on-tuned-eval",
+ "date": "2026-12-12 11:10",
+ "dir": "bench/results/20261212-111029_search-bundle-on-tuned-eval",
+ "note": "Cloud container (4 vCPU), not the project laptop; 2 datagen processes ran alongside. New search bundle (correction history, ProbCut, history pruning, double singular extension, aspiration fail-high reduction, TT-refined stand pat) vs the previous search, both on tuned eval v2. A first attempt was cut at 130 games by a command timeout (39-62-19 for new) and is kept in bench/recovery/2026-12-12-cloud-session/. CORRECTION (same session): the fragment's log holds 130 game results, 43-66-21 wins-draws-losses for new; 39-62-19 was the count at 120 games. For the first 15 minutes of this run 2 datagen processes shared the machine, afterwards a second 2-game match (e3 vs e2).",
+ "limit": "3+0.03",
+ "threads": 1,
+ "hash": 16,
+ "concurrency": 2,
+ "rounds_requested": 400,
+ "book": "UHO_Lichess_4852_v1.epd",
+ "book_sha": "7a7f6470615a69c6",
+ "seed": 20261212,
+ "adjudication": true,
+ "sprt": [
+  0.0,
+  10.0
+ ],
+ "hero": {
+  "name": "new",
+  "id": "Durga 0.1",
+  "sha": "60817ae090ff",
+  "cmd": "bench/bin/durga-e2"
+ },
+ "opponents": {
+  "old": {
+   "id": "Durga 0.1",
+   "sha": "27fc04e84558",
+   "cmd": "bench/bin/durga-e2-oldsearch",
+   "list_rating": null
+  }
+ },
+ "git": {
+  "head": "6c4bd4b",
+  "engine_dirty": true
+ },
+ "host": {
+  "cores": 4,
+  "mem_gb": 15.7,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "fastchess": "fastchess alpha 1.8.3 20261206-319f46b",
+  "loadavg_start": [
+   "3.70",
+   "4.15",
+   "4.17"
+  ],
+  "loadavg_end": [
+   "4.31",
+   "4.40",
+   "4.37"
+  ]
+ },
+ "command": "third_party/fastchess/fastchess -engine cmd=/home/user/w/durga/bench/bin/durga-e2 name=new dir=/home/user/w/durga/bench/bin option.Hash=16 option.Threads=1 -engine cmd=/home/user/w/durga/bench/bin/durga-e2-oldsearch name=old dir=/home/user/w/durga/bench/bin option.Hash=16 option.Threads=1 -each proto=uci tc=3+0.03 -rounds 400 -games 2 -concurrency 2 -openings file=/home/user/w/durga/third_party/books/UHO_Lichess_4852_v1.epd format=epd order=random -srand 20261212 -recover -ratinginterval 20 -report penta=true -pgnout file=/home/user/w/durga/bench/results/20261212-111029_search-bundle-on-tuned-eval/games.pgn nodes=true nps=true -draw movenumber=40 movecount=8 score=10 -resign movecount=3 score=600 twosided=true -sprt elo0=0.0 elo1=10.0 alpha=0.05 beta=0.05",
+ "wall_seconds": 2382,
+ "fastchess_exit": 0,
+ "sprt_result": "H1 accepted (LLR 2.99 ≥ 2.94) [0, 10]",
+ "results": {
+  "per_opponent": {
+   "old": {
+    "games": 566,
+    "wins": 194,
+    "draws": 254,
+    "losses": 118,
+    "ci_model": "pentanomial",
+    "score": 0.56714,
+    "elo": 46.9,
+    "elo_lo": 28.3,
+    "elo_hi": 65.8,
+    "los": 1.0,
+    "penta": [
+     9,
+     36,
+     134,
+     78,
+     26
+    ]
+   }
+  },
+  "abnormal_terminations": {},
+  "engine_stats": {
+   "new": {
+    "moves": 35579,
+    "avg_depth": 18.57,
+    "avg_move_s": 0.0643,
+    "median_nps": 2381323
+   },
+   "old": {
+    "moves": 35621,
+    "avg_depth": 18.03,
+    "avg_move_s": 0.0658,
+    "median_nps": 2419512
+   }
+  },
+  "games_parsed": 566
+ },
+ "valid": true
+}

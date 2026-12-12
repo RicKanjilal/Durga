@@ -99,6 +99,12 @@ then confirmation by the list. Until then every statement reads "CCRL-anchored e
 
 ## 3. Known constraints (reported, not hidden)
 
+* **Owner's decision, 2026-12-12.** No rented GPU and no cloud cores. Hardware is the laptop plus one
+  Raspberry Pi 5 (8 GB, 1 TB disk) that runs all the time; the network trainer runs only on the Pi. With that
+  budget the realistic range for the next year is a small NNUE somewhere around 3200–3400 on scale B; 3500
+  stays the objective and is a stretch. Order of work: hand-crafted evaluation and search first
+  (`docs/SESSION2_CLOUD.md`), then the NNUE loop of `docs/PI_TRAINING.md`.
+
 * **Compute.** One 4-core laptop shared with a desktop session and five agents. Measured throughput at 8+0.08,
   3 concurrent games: ~6–8 games/min. A [0, 10] SPRT therefore costs roughly 0.5–3 h; a 1000-game 20+0.2 gauntlet
   ~5.5 h. Engines in the 3500 class were built with thousands of core-hours per accepted patch and billions of
@@ -115,8 +121,8 @@ then confirmation by the list. Until then every statement reads "CCRL-anchored e
 |---|---|---|---|
 | G0 baseline on scale B | open — scout done; gauntlet queued twice, never ran (power loss, then session stop) | `vxpp-scout` | – |
 | G1 Durga 0.1 | **open — first gate block FAILED by 0.6 Elo**: rc2 vs VX++ 400 games, 117-181-102, +13.0 [−10.6, +36.7], rule was lower bound > −10. Pre-registered follow-up: one more 400-game block, combined 800 evaluated once | `g1-rc2-vs-vxpp` | not signed off |
-| G2 search | not started | – | – |
-| G3 eval decision | not started | – | – |
+| G2 search | **open — work exists, gate not met.** Session 1 builds A1–R2 ranked in commit order in a 672-game round robin (R2 +132 ±44 vs the field, scouting, not in the ledger). Session 2 bundle (correction history, ProbCut, history pruning, double extension, aspiration, qsearch stand pat) passed SPRT [0, 10] on the tuned evaluation: +46.9 [28.3, 65.8], 566 games, 3+0.03, cloud container. Not one change per test; no 1000-game match vs a tag; no laptop run | `search-bundle-on-tuned-eval`; `docs/SESSION2_CLOUD.md` | not reviewed |
+| G3 eval decision | **open — G3a changed by the owner (2026-12-12):** the hand-crafted evaluation was rebuilt and Texel-tuned on Durga's own games, because no GPU or cloud will be rented and the network trainer runs on a Raspberry Pi. Final build C1 vs R2: 148-36-16 over 200 games, +275.5 [228.6, 332.6] (4+0.04, cloud container). Tracking gauntlet of C1: level with the 3150–3320 engines of the pool within about ±90 Elo each, 400 games; no estimate may be quoted (§5 minimums not met). G3b (NNUE pilot) not started; trainer prepared for the Pi (`docs/PI_TRAINING.md`) | `c1-vs-r2`; `c1-gauntlet-stc` (tracking); `docs/SESSION2_CLOUD.md` | not reviewed |
 | G4 NNUE loop | conditional | – | – |
 | G5 tuning/scaling | not started | – | – |
 | G6 3500 | not started | – | – |

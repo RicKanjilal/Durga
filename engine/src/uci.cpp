@@ -25,6 +25,7 @@
 #include "tt.h"
 #include "search.h"
 #include "datagen.h"
+#include "tb.h"
 #include "version.h"
 #include <algorithm>
 #include <atomic>
@@ -186,8 +187,9 @@ void info_print(const Search::SearchInfo& info) {
     if (info.bound == Search::BOUND_UPPER) os << " upperbound";
     os << " nodes " << info.nodes
        << " nps " << (info.time_ms > 0 ? (info.nodes * 1000 / info.time_ms) : info.nodes)
-       << " hashfull " << info.hashfull
-       << " time " << info.time_ms;
+       << " hashfull " << info.hashfull;
+    if (TB::largest()) os << " tbhits " << info.tbhits;
+    os << " time " << info.time_ms;
     if (info.pv_len > 0) {
         os << " pv";
         for (int i = 0; i < info.pv_len; ++i) os << ' ' << move_to_uci(info.pv[i]);
@@ -205,6 +207,8 @@ void cmd_uci() {
        << "option name MultiPV type spin default 1 min 1 max 256\n"
        << "option name Move Overhead type spin default 10 min 0 max 5000\n"
        << "option name Clear Hash type button\n"
+       << "option name SyzygyPath type string default <empty>\n"
+       << "option name SyzygyProbeDepth type spin default 1 min 1 max 100\n"
        << "option name EvalFile type string default " << (NNUE::load_embedded_available ? "<embedded>" : "<none>") << "\n"
        << "uciok";
     say(os.str());
@@ -258,6 +262,16 @@ void cmd_setoption(std::istringstream& iss) {
         settle();
         TT::clear();
         Search::clear();
+    } else if (name == "syzygypath") {
+        settle();
+        const int n = TB::init(value);
+        if (value.empty() || value == "<empty>") say("info string Syzygy tablebases off");
+        else if (n) say("info string Syzygy tablebases: up to " + std::to_string(n) + " pieces found in " + value);
+        else say("info string no Syzygy tablebases found in " + value);
+        TT::clear();
+    } else if (name == "syzygyprobedepth") {
+        settle();
+        Search::tb_probe_depth = to_int(1, 100, Search::tb_probe_depth);
     } else if (name == "evalfile") {
         // <none> = hand-crafted evaluation, <embedded> = compiled-in network,
         // anything else = path of a network file.

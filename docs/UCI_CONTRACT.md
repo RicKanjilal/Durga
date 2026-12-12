@@ -4,11 +4,13 @@ Owner: Wemmbu. This is the only interface between the engine and the application
 Juno implements the engine side; Pax implements the client side; Rook tests both.
 Standard UCI semantics apply wherever this document is silent.
 
-**Contract version 1.3 (2026-12-12).** Changes go through Wemmbu and are announced in the group chat.
+**Contract version 1.4 (2026-12-12).** Changes go through Wemmbu and are announced in the group chat.
 Sign-off (each party confirms that they build to this version, not to assumptions):
 engine side — Juno: **OK** (1.2 wording is Juno's amendment; implemented in 0.1-rc2) · client side — Pax: **OK** for 1.2 (confirmed in chat; Studio built to it) · verification — Rook: conformance suite passes on 0.1-rc2, 64/64 required and 9/9 recommended (`tests/rook/uci_conformance.py`).
 
 1.3 adds one clause to §1 about tooling commands (bench, perft, verify, datagen). It changes nothing for Studio, which never sends them. The engine implements it from review fix R1 (`3293c5c`); Rook approved that change by code review (`docs/audit/review-r1-r2.md`), and the conformance suite has not yet been rerun on a build that contains it.
+
+1.4 (cloud session, 2026-12-12; proposed by the owner's assistant, **not yet signed off by Juno, Pax or Rook**) adds the two Syzygy options of §3 and the optional `tbhits` field of §4. Nothing changes for a client that does not set `SyzygyPath`: the options are reported in the `uci` list like any other, and `tbhits` is printed only when tables are loaded. The conformance suite has not been rerun on a build that contains this.
 
 ## 1. Process model
 
@@ -45,7 +47,15 @@ position set; last line `<nodes> nodes <nps> nps`), `perft N` (after `position`)
 | `MultiPV` | spin | 1 | 1 … 256 | effective value = min(MultiPV, legal moves) |
 | `Move Overhead` | spin | 10 | 0 … 5000 (ms) | time-management safety margin |
 
-Optional later: `EvalFile`, `SyzygyPath`, `UCI_Chess960`, `Ponder`. The client must
+Optional, implemented from 1.4:
+
+| Option | Type | Default | Range | Notes |
+|---|---|---|---|---|
+| `EvalFile` | string | `<embedded>` or `<none>` | path | NNUE network file; without one the hand-crafted evaluation is used |
+| `SyzygyPath` | string | `<empty>` | directory list (`:` separated on Linux) | Syzygy WDL and DTZ tables. Empty = no probing. Loading prints `info string` with the largest table size found |
+| `SyzygyProbeDepth` | spin | 1 | 1 … 100 | minimum remaining depth for a WDL probe inside the search |
+
+Optional later: `UCI_Chess960`, `Ponder`. The client must
 render whatever options the engine reports rather than hard-coding this list.
 
 ## 4. Search output
@@ -53,7 +63,7 @@ render whatever options the engine reports rather than hard-coding this list.
 During search, at least once per completed iteration (and per PV line when MultiPV > 1):
 
 ```
-info depth <d> seldepth <sd> multipv <k> score cp <x> | mate <y> [lowerbound|upperbound] nodes <n> nps <n> hashfull <permille> time <ms> pv <m1> <m2> …
+info depth <d> seldepth <sd> multipv <k> score cp <x> | mate <y> [lowerbound|upperbound] nodes <n> nps <n> hashfull <permille> [tbhits <n>] time <ms> pv <m1> <m2> …
 ```
 
 * `score` is from the **side to move's** point of view. The client converts to White's view for display.
@@ -61,6 +71,9 @@ info depth <d> seldepth <sd> multipv <k> score cp <x> | mate <y> [lowerbound|upp
 * `multipv k` is present on every PV line (k = 1 when MultiPV = 1). Lines for one depth are emitted k = 1..N, best first.
 * `pv` contains only legal moves, in long algebraic (`e2e4`, `e7e8q`, castling as king move `e1g1`). It has at least one move.
 * `nodes` is the total across all threads. `time` is ms since `go`.
+* From 1.4: when Syzygy tables are loaded the line also carries `tbhits <n>` after `hashfull`. If the root position is
+  in the tables, only moves that keep the table result are searched, and the score of a table win or loss is
+  reported as a large `cp` value below the mate range, not as `mate`.
 * Fail-high/fail-low updates may be sent with `lowerbound`/`upperbound`; the client may ignore them.
 * Exactly one `bestmove <move> [ponder <move>]` per `go`. In a position with no legal moves: `bestmove 0000`
   after an `info depth 0 score mate 0` or `info depth 0 score cp 0` line.

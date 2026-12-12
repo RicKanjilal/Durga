@@ -1,0 +1,94 @@
+{
+ "label": "c1-vs-r2",
+ "date": "2026-12-12 12:42",
+ "dir": "bench/results/20261212-124228_c1-vs-r2",
+ "note": "Cloud container (4 vCPU), not the project laptop; a short NNUE smoke match used the fourth core. Total gain of session 2: durga-c1 (tuned eval v3 + search bundle + Syzygy code, no tables) vs frozen durga-r2-reviewfix (strongest session-1 build), 8moves book.",
+ "limit": "4+0.04",
+ "threads": 1,
+ "hash": 16,
+ "concurrency": 3,
+ "rounds_requested": 100,
+ "book": "8moves_v3.pgn",
+ "book_sha": "5835239f88cc2c75",
+ "seed": 20261212,
+ "adjudication": true,
+ "sprt": null,
+ "hero": {
+  "name": "c1",
+  "id": "Durga 0.1",
+  "sha": "edf7f60ac7f0",
+  "cmd": "bench/bin/durga-c1"
+ },
+ "opponents": {
+  "r2": {
+   "id": "Durga 0.1",
+   "sha": "b25508aff981",
+   "cmd": "bench/bin/durga-r2-reviewfix",
+   "list_rating": null
+  }
+ },
+ "git": {
+  "head": "74c54b4",
+  "engine_dirty": true
+ },
+ "host": {
+  "cores": 4,
+  "mem_gb": 15.7,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "fastchess": "fastchess alpha 1.8.3 20261206-319f46b",
+  "loadavg_start": [
+   "0.76",
+   "1.36",
+   "2.77"
+  ],
+  "loadavg_end": [
+   "2.85",
+   "3.07",
+   "3.14"
+  ]
+ },
+ "command": "third_party/fastchess/fastchess -engine cmd=/home/user/w/durga/bench/bin/durga-c1 name=c1 dir=/home/user/w/durga/bench/bin option.Hash=16 option.Threads=1 -engine cmd=/home/user/w/durga/bench/bin/durga-r2-reviewfix name=r2 dir=/home/user/w/durga/bench/bin option.Hash=16 option.Threads=1 -each proto=uci tc=4+0.04 -rounds 100 -games 2 -concurrency 3 -openings file=/home/user/w/durga/third_party/books/8moves_v3.pgn format=pgn order=random -srand 20261212 -recover -ratinginterval 20 -report penta=true -pgnout file=/home/user/w/durga/bench/results/20261212-124228_c1-vs-r2/games.pgn nodes=true nps=true -draw movenumber=40 movecount=8 score=10 -resign movecount=3 score=600 twosided=true",
+ "wall_seconds": 695,
+ "fastchess_exit": 0,
+ "sprt_result": null,
+ "results": {
+  "per_opponent": {
+   "r2": {
+    "games": 200,
+    "wins": 148,
+    "draws": 36,
+    "losses": 16,
+    "ci_model": "pentanomial",
+    "score": 0.83,
+    "elo": 275.5,
+    "elo_lo": 228.6,
+    "elo_hi": 332.6,
+    "los": 1.0,
+    "penta": [
+     0,
+     2,
+     19,
+     24,
+     55
+    ]
+   }
+  },
+  "abnormal_terminations": {},
+  "engine_stats": {
+   "r2": {
+    "moves": 10965,
+    "avg_depth": 16.55,
+    "avg_move_s": 0.0991,
+    "median_nps": 2179316
+   },
+   "c1": {
+    "moves": 10894,
+    "avg_depth": 17.55,
+    "avg_move_s": 0.0873,
+    "median_nps": 2101734
+   }
+  },
+  "games_parsed": 200
+ },
+ "valid": true
+}

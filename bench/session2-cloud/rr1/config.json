@@ -1,0 +1,634 @@
+{
+    "resign": {
+        "move_count": 3,
+        "score": 600,
+        "twosided": true,
+        "enabled": true
+    },
+    "draw": {
+        "move_number": 40,
+        "move_count": 8,
+        "score": 10,
+        "enabled": true
+    },
+    "maxmoves": {
+        "move_count": 1,
+        "enabled": false
+    },
+    "tb_adjudication": {
+        "syzygy_dirs": "",
+        "max_pieces": 0,
+        "ignore_50_move_rule": false,
+        "enabled": false
+    },
+    "opening": {
+        "file": "third_party/books/8moves_v3.pgn",
+        "format": 1,
+        "order": 0,
+        "plies": -1,
+        "start": 1
+    },
+    "pgn": {
+        "additional_lines_rgx": [],
+        "event_name": "Fastchess Tournament",
+        "site": "?",
+        "file": "games.pgn",
+        "notation": 0,
+        "append_file": true,
+        "track_nodes": false,
+        "track_seldepth": false,
+        "track_nps": false,
+        "track_hashfull": false,
+        "track_tbhits": false,
+        "track_timeleft": false,
+        "track_latency": false,
+        "track_pv": false,
+        "min": false,
+        "crc": false
+    },
+    "epd": {
+        "file": "",
+        "append_file": true
+    },
+    "sprt": {
+        "alpha": 0.0,
+        "beta": 0.0,
+        "elo0": 0.0,
+        "elo1": 0.0,
+        "model": "normalized",
+        "enabled": false
+    },
+    "config_name": "config.json",
+    "output": 0,
+    "seed": 20261212,
+    "variant": 0,
+    "type": 0,
+    "gauntlet_seeds": 1,
+    "ratinginterval": 56,
+    "scoreinterval": 1,
+    "wait": 0,
+    "autosaveinterval": 20,
+    "games": 2,
+    "rounds": 12,
+    "concurrency": 3,
+    "force_concurrency": false,
+    "recover": true,
+    "noswap": false,
+    "reverse": false,
+    "report_penta": true,
+    "affinity": false,
+    "check_mate_pvs": false,
+    "show_latency": false,
+    "log": {
+        "file": "",
+        "level": 3,
+        "append_file": true,
+        "compress": false,
+        "realtime": true,
+        "engine_coms": false
+    },
+    "engines": [
+        {
+            "name": "v0.1-rc2",
+            "dir": "",
+            "cmd": "bench/bin/durga-v0.1-rc2",
+            "args": "",
+            "restart": false,
+            "options": [
+                [
+                    "Hash",
+                    "16"
+                ],
+                [
+                    "Threads",
+                    "1"
+                ]
+            ],
+            "limit": {
+                "tc": {
+                    "increment": 30,
+                    "fixed_time": 0,
+                    "time": 3000,
+                    "moves": 0,
+                    "timemargin": 0
+                },
+                "nodes": 0,
+                "plies": 0
+            },
+            "variant": 0
+        },
+        {
+            "name": "a1-tt",
+            "dir": "",
+            "cmd": "bench/bin/durga-a1-tt",
+            "args": "",
+            "restart": false,
+            "options": [
+                [
+                    "Hash",
+                    "16"
+                ],
+                [
+                    "Threads",
+                    "1"
+                ]
+            ],
+            "limit": {
+                "tc": {
+                    "increment": 30,
+                    "fixed_time": 0,
+                    "time": 3000,
+                    "moves": 0,
+                    "timemargin": 0
+                },
+                "nodes": 0,
+                "plies": 0
+            },
+            "variant": 0
+        },
+        {
+            "name": "a2-movepick",
+            "dir": "",
+            "cmd": "bench/bin/durga-a2-movepick",
+            "args": "",
+            "restart": false,
+            "options": [
+                [
+                    "Hash",
+                    "16"
+                ],
+                [
+                    "Threads",
+                    "1"
+                ]
+            ],
+            "limit": {
+                "tc": {
+                    "increment": 30,
+                    "fixed_time": 0,
+                    "time": 3000,
+                    "moves": 0,
+                    "timemargin": 0
+                },
+                "nodes": 0,
+                "plies": 0
+            },
+            "variant": 0
+        },
+        {
+            "name": "a3-history",
+            "dir": "",
+            "cmd": "bench/bin/durga-a3-history",
+            "args": "",
+            "restart": false,
+            "options": [
+                [
+                    "Hash",
+                    "16"
+                ],
+                [
+                    "Threads",
+                    "1"
+                ]
+            ],
+            "limit": {
+                "tc": {
+                    "increment": 30,
+                    "fixed_time": 0,
+                    "time": 3000,
+                    "moves": 0,
+                    "timemargin": 0
+                },
+                "nodes": 0,
+                "plies": 0
+            },
+            "variant": 0
+        },
+        {
+            "name": "b1-hygiene",
+            "dir": "",
+            "cmd": "bench/bin/durga-b1-hygiene",
+            "args": "",
+            "restart": false,
+            "options": [
+                [
+                    "Hash",
+                    "16"
+                ],
+                [
+                    "Threads",
+                    "1"
+                ]
+            ],
+            "limit": {
+                "tc": {
+                    "increment": 30,
+                    "fixed_time": 0,
+                    "time": 3000,
+                    "moves": 0,
+                    "timemargin": 0
+                },
+                "nodes": 0,
+                "plies": 0
+            },
+            "variant": 0
+        },
+        {
+            "name": "b2-singular",
+            "dir": "",
+            "cmd": "bench/bin/durga-b2-singular",
+            "args": "",
+            "restart": false,
+            "options": [
+                [
+                    "Hash",
+                    "16"
+                ],
+                [
+                    "Threads",
+                    "1"
+                ]
+            ],
+            "limit": {
+                "tc": {
+                    "increment": 30,
+                    "fixed_time": 0,
+                    "time": 3000,
+                    "moves": 0,
+                    "timemargin": 0
+                },
+                "nodes": 0,
+                "plies": 0
+            },
+            "variant": 0
+        },
+        {
+            "name": "b4-timeman",
+            "dir": "",
+            "cmd": "bench/bin/durga-b4-timeman",
+            "args": "",
+            "restart": false,
+            "options": [
+                [
+                    "Hash",
+                    "16"
+                ],
+                [
+                    "Threads",
+                    "1"
+                ]
+            ],
+            "limit": {
+                "tc": {
+                    "increment": 30,
+                    "fixed_time": 0,
+                    "time": 3000,
+                    "moves": 0,
+                    "timemargin": 0
+                },
+                "nodes": 0,
+                "plies": 0
+            },
+            "variant": 0
+        },
+        {
+            "name": "r2-reviewfix",
+            "dir": "",
+            "cmd": "bench/bin/durga-r2-reviewfix",
+            "args": "",
+            "restart": false,
+            "options": [
+                [
+                    "Hash",
+                    "16"
+                ],
+                [
+                    "Threads",
+                    "1"
+                ]
+            ],
+            "limit": {
+                "tc": {
+                    "increment": 30,
+                    "fixed_time": 0,
+                    "time": 3000,
+                    "moves": 0,
+                    "timemargin": 0
+                },
+                "nodes": 0,
+                "plies": 0
+            },
+            "variant": 0
+        }
+    ],
+    "stats": {
+        "b4-timeman vs r2-reviewfix": {
+            "wins": 5,
+            "losses": 9,
+            "draws": 10,
+            "penta_WW": 0,
+            "penta_WD": 3,
+            "penta_WL": 2,
+            "penta_DD": 2,
+            "penta_LD": 3,
+            "penta_LL": 2
+        },
+        "b1-hygiene vs r2-reviewfix": {
+            "wins": 2,
+            "losses": 12,
+            "draws": 10,
+            "penta_WW": 0,
+            "penta_WD": 1,
+            "penta_WL": 1,
+            "penta_DD": 3,
+            "penta_LD": 3,
+            "penta_LL": 4
+        },
+        "b2-singular vs r2-reviewfix": {
+            "wins": 5,
+            "losses": 10,
+            "draws": 9,
+            "penta_WW": 1,
+            "penta_WD": 1,
+            "penta_WL": 2,
+            "penta_DD": 2,
+            "penta_LD": 4,
+            "penta_LL": 2
+        },
+        "b1-hygiene vs b2-singular": {
+            "wins": 6,
+            "losses": 10,
+            "draws": 8,
+            "penta_WW": 0,
+            "penta_WD": 3,
+            "penta_WL": 3,
+            "penta_DD": 0,
+            "penta_LD": 5,
+            "penta_LL": 1
+        },
+        "a3-history vs r2-reviewfix": {
+            "wins": 4,
+            "losses": 8,
+            "draws": 12,
+            "penta_WW": 0,
+            "penta_WD": 3,
+            "penta_WL": 1,
+            "penta_DD": 3,
+            "penta_LD": 3,
+            "penta_LL": 2
+        },
+        "a3-history vs b4-timeman": {
+            "wins": 5,
+            "losses": 6,
+            "draws": 13,
+            "penta_WW": 0,
+            "penta_WD": 3,
+            "penta_WL": 2,
+            "penta_DD": 3,
+            "penta_LD": 4,
+            "penta_LL": 0
+        },
+        "a2-movepick vs b4-timeman": {
+            "wins": 3,
+            "losses": 16,
+            "draws": 5,
+            "penta_WW": 0,
+            "penta_WD": 1,
+            "penta_WL": 2,
+            "penta_DD": 0,
+            "penta_LD": 4,
+            "penta_LL": 5
+        },
+        "a2-movepick vs b1-hygiene": {
+            "wins": 6,
+            "losses": 8,
+            "draws": 10,
+            "penta_WW": 1,
+            "penta_WD": 0,
+            "penta_WL": 4,
+            "penta_DD": 3,
+            "penta_LD": 4,
+            "penta_LL": 0
+        },
+        "v0.1-rc2 vs a1-tt": {
+            "wins": 6,
+            "losses": 7,
+            "draws": 11,
+            "penta_WW": 1,
+            "penta_WD": 3,
+            "penta_WL": 1,
+            "penta_DD": 2,
+            "penta_LD": 4,
+            "penta_LL": 1
+        },
+        "a3-history vs b1-hygiene": {
+            "wins": 7,
+            "losses": 7,
+            "draws": 10,
+            "penta_WW": 2,
+            "penta_WD": 1,
+            "penta_WL": 2,
+            "penta_DD": 2,
+            "penta_LD": 5,
+            "penta_LL": 0
+        },
+        "v0.1-rc2 vs a2-movepick": {
+            "wins": 9,
+            "losses": 8,
+            "draws": 7,
+            "penta_WW": 1,
+            "penta_WD": 2,
+            "penta_WL": 5,
+            "penta_DD": 1,
+            "penta_LD": 3,
+            "penta_LL": 0
+        },
+        "v0.1-rc2 vs a3-history": {
+            "wins": 5,
+            "losses": 10,
+            "draws": 9,
+            "penta_WW": 0,
+            "penta_WD": 3,
+            "penta_WL": 2,
+            "penta_DD": 0,
+            "penta_LD": 6,
+            "penta_LL": 1
+        },
+        "a2-movepick vs r2-reviewfix": {
+            "wins": 1,
+            "losses": 12,
+            "draws": 11,
+            "penta_WW": 0,
+            "penta_WD": 1,
+            "penta_WL": 0,
+            "penta_DD": 4,
+            "penta_LD": 2,
+            "penta_LL": 5
+        },
+        "a2-movepick vs b2-singular": {
+            "wins": 6,
+            "losses": 9,
+            "draws": 9,
+            "penta_WW": 1,
+            "penta_WD": 2,
+            "penta_WL": 2,
+            "penta_DD": 1,
+            "penta_LD": 5,
+            "penta_LL": 1
+        },
+        "a1-tt vs a3-history": {
+            "wins": 4,
+            "losses": 12,
+            "draws": 8,
+            "penta_WW": 0,
+            "penta_WD": 1,
+            "penta_WL": 3,
+            "penta_DD": 1,
+            "penta_LD": 5,
+            "penta_LL": 2
+        },
+        "v0.1-rc2 vs r2-reviewfix": {
+            "wins": 1,
+            "losses": 16,
+            "draws": 7,
+            "penta_WW": 0,
+            "penta_WD": 0,
+            "penta_WL": 1,
+            "penta_DD": 0,
+            "penta_LD": 7,
+            "penta_LL": 4
+        },
+        "a1-tt vs a2-movepick": {
+            "wins": 6,
+            "losses": 8,
+            "draws": 10,
+            "penta_WW": 0,
+            "penta_WD": 3,
+            "penta_WL": 3,
+            "penta_DD": 2,
+            "penta_LD": 3,
+            "penta_LL": 1
+        },
+        "v0.1-rc2 vs b2-singular": {
+            "wins": 3,
+            "losses": 14,
+            "draws": 7,
+            "penta_WW": 0,
+            "penta_WD": 1,
+            "penta_WL": 2,
+            "penta_DD": 1,
+            "penta_LD": 4,
+            "penta_LL": 4
+        },
+        "b1-hygiene vs b4-timeman": {
+            "wins": 7,
+            "losses": 7,
+            "draws": 10,
+            "penta_WW": 0,
+            "penta_WD": 4,
+            "penta_WL": 3,
+            "penta_DD": 1,
+            "penta_LD": 4,
+            "penta_LL": 0
+        },
+        "v0.1-rc2 vs b4-timeman": {
+            "wins": 1,
+            "losses": 14,
+            "draws": 9,
+            "penta_WW": 0,
+            "penta_WD": 1,
+            "penta_WL": 0,
+            "penta_DD": 2,
+            "penta_LD": 4,
+            "penta_LL": 5
+        },
+        "a3-history vs b2-singular": {
+            "wins": 9,
+            "losses": 11,
+            "draws": 4,
+            "penta_WW": 1,
+            "penta_WD": 2,
+            "penta_WL": 5,
+            "penta_DD": 0,
+            "penta_LD": 2,
+            "penta_LL": 2
+        },
+        "a2-movepick vs a3-history": {
+            "wins": 6,
+            "losses": 10,
+            "draws": 8,
+            "penta_WW": 0,
+            "penta_WD": 3,
+            "penta_WL": 3,
+            "penta_DD": 1,
+            "penta_LD": 3,
+            "penta_LL": 2
+        },
+        "v0.1-rc2 vs b1-hygiene": {
+            "wins": 5,
+            "losses": 11,
+            "draws": 8,
+            "penta_WW": 1,
+            "penta_WD": 1,
+            "penta_WL": 2,
+            "penta_DD": 1,
+            "penta_LD": 5,
+            "penta_LL": 2
+        },
+        "a1-tt vs b4-timeman": {
+            "wins": 2,
+            "losses": 17,
+            "draws": 5,
+            "penta_WW": 0,
+            "penta_WD": 1,
+            "penta_WL": 1,
+            "penta_DD": 0,
+            "penta_LD": 4,
+            "penta_LL": 6
+        },
+        "a1-tt vs r2-reviewfix": {
+            "wins": 2,
+            "losses": 14,
+            "draws": 8,
+            "penta_WW": 0,
+            "penta_WD": 0,
+            "penta_WL": 2,
+            "penta_DD": 2,
+            "penta_LD": 4,
+            "penta_LL": 4
+        },
+        "a1-tt vs b1-hygiene": {
+            "wins": 6,
+            "losses": 9,
+            "draws": 9,
+            "penta_WW": 0,
+            "penta_WD": 3,
+            "penta_WL": 3,
+            "penta_DD": 1,
+            "penta_LD": 4,
+            "penta_LL": 1
+        },
+        "b2-singular vs b4-timeman": {
+            "wins": 2,
+            "losses": 8,
+            "draws": 14,
+            "penta_WW": 0,
+            "penta_WD": 1,
+            "penta_WL": 1,
+            "penta_DD": 4,
+            "penta_LD": 5,
+            "penta_LL": 1
+        },
+        "a1-tt vs b2-singular": {
+            "wins": 3,
+            "losses": 7,
+            "draws": 14,
+            "penta_WW": 0,
+            "penta_WD": 2,
+            "penta_WL": 1,
+            "penta_DD": 3,
+            "penta_LD": 6,
+            "penta_LL": 0
+        }
+    }
+}

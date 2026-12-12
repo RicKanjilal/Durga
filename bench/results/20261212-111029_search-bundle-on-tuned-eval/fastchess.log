@@ -1,0 +1,1258 @@
+Indexing opening suite...
+Started game 1 of 800 (new vs old)
+Started game 2 of 800 (old vs new)
+Finished game 2 (old vs new): 0-1 {Black wins by adjudication}
+Started game 3 of 800 (new vs old)
+Finished game 1 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 4 of 800 (old vs new)
+Finished game 3 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 5 of 800 (new vs old)
+Finished game 4 (old vs new): 0-1 {Black wins by adjudication}
+Started game 6 of 800 (old vs new)
+Finished game 5 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 7 of 800 (new vs old)
+Finished game 6 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 8 of 800 (old vs new)
+Finished game 7 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 9 of 800 (new vs old)
+Finished game 8 (old vs new): 1-0 {White wins by adjudication}
+Started game 10 of 800 (old vs new)
+Finished game 9 (new vs old): 1-0 {White wins by adjudication}
+Started game 11 of 800 (new vs old)
+Finished game 11 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 12 of 800 (old vs new)
+Finished game 10 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 13 of 800 (new vs old)
+Finished game 12 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 14 of 800 (old vs new)
+Finished game 13 (new vs old): 1-0 {White wins by adjudication}
+Started game 15 of 800 (new vs old)
+Finished game 14 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 16 of 800 (old vs new)
+Finished game 15 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 17 of 800 (new vs old)
+Finished game 16 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 18 of 800 (old vs new)
+Finished game 17 (new vs old): 1/2-1/2 {Draw by adjudication}
+Started game 19 of 800 (new vs old)
+Finished game 18 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 20 of 800 (old vs new)
+Finished game 20 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 21 of 800 (new vs old)
+Finished game 19 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 22 of 800 (old vs new)
+Finished game 21 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 23 of 800 (new vs old)
+Finished game 22 (old vs new): 0-1 {Black wins by adjudication}
+Started game 24 of 800 (old vs new)
+Finished game 23 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 25 of 800 (new vs old)
+Finished game 25 (new vs old): 1-0 {White wins by adjudication}
+Started game 26 of 800 (old vs new)
+Finished game 24 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 27 of 800 (new vs old)
+Finished game 26 (old vs new): 1-0 {White wins by adjudication}
+Started game 28 of 800 (old vs new)
+Finished game 27 (new vs old): 1-0 {White wins by adjudication}
+Started game 29 of 800 (new vs old)
+Finished game 28 (old vs new): 1-0 {White wins by adjudication}
+Started game 30 of 800 (old vs new)
+Finished game 29 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 31 of 800 (new vs old)
+Finished game 31 (new vs old): 0-1 {Black wins by adjudication}
+Started game 32 of 800 (old vs new)
+Finished game 30 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 33 of 800 (new vs old)
+Finished game 32 (old vs new): 1-0 {White wins by adjudication}
+Started game 34 of 800 (old vs new)
+Finished game 33 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 35 of 800 (new vs old)
+Finished game 35 (new vs old): 1-0 {White wins by adjudication}
+Started game 36 of 800 (old vs new)
+Finished game 34 (old vs new): 1/2-1/2 {Draw by fifty moves rule}
+Started game 37 of 800 (new vs old)
+Finished game 36 (old vs new): 0-1 {Black wins by adjudication}
+Started game 38 of 800 (old vs new)
+Finished game 37 (new vs old): 0-1 {Black wins by adjudication}
+Started game 39 of 800 (new vs old)
+Finished game 38 (old vs new): 1/2-1/2 {Draw by fifty moves rule}
+Started game 40 of 800 (old vs new)
+Finished game 39 (new vs old): 1-0 {White wins by adjudication}
+Started game 41 of 800 (new vs old)
+Finished game 40 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 34.86 +/- 67.92, nElo: 56.36 +/- 107.67
+LOS: 84.75 %, DrawRatio: 50.00 %, PairsRatio: 2.33
+Games: 40, Wins: 10, Losses: 6, Draws: 24, Points: 22.0 (55.00 %)
+Ptnml(0-2): [1, 2, 10, 6, 1], WL/DD Ratio: 0.25
+LLR: 0.16 (5.4%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 42 of 800 (old vs new)
+Finished game 41 (new vs old): 0-1 {Black wins by adjudication}
+Started game 43 of 800 (new vs old)
+Finished game 43 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 44 of 800 (old vs new)
+Finished game 42 (old vs new): 0-1 {Black wins by adjudication}
+Started game 45 of 800 (new vs old)
+Finished game 44 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 46 of 800 (old vs new)
+Finished game 45 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 47 of 800 (new vs old)
+Finished game 46 (old vs new): 0-1 {Black wins by adjudication}
+Started game 48 of 800 (old vs new)
+Finished game 47 (new vs old): 1-0 {White wins by adjudication}
+Started game 49 of 800 (new vs old)
+Finished game 48 (old vs new): 0-1 {Black wins by adjudication}
+Started game 50 of 800 (old vs new)
+Finished game 49 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 51 of 800 (new vs old)
+Finished game 50 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 52 of 800 (old vs new)
+Finished game 51 (new vs old): 0-1 {Black wins by adjudication}
+Started game 53 of 800 (new vs old)
+Finished game 52 (old vs new): 0-1 {Black wins by adjudication}
+Started game 54 of 800 (old vs new)
+Finished game 53 (new vs old): 0-1 {Black wins by adjudication}
+Started game 55 of 800 (new vs old)
+Finished game 55 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 56 of 800 (old vs new)
+Finished game 54 (old vs new): 0-1 {Black wins by adjudication}
+Started game 57 of 800 (new vs old)
+Finished game 57 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 58 of 800 (old vs new)
+Finished game 56 (old vs new): 0-1 {Black wins by adjudication}
+Started game 59 of 800 (new vs old)
+Finished game 58 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 60 of 800 (old vs new)
+Finished game 59 (new vs old): 0-1 {Black wins by adjudication}
+Started game 61 of 800 (new vs old)
+Finished game 60 (old vs new): 0-1 {Black wins by adjudication}
+Started game 62 of 800 (old vs new)
+Finished game 61 (new vs old): 1-0 {White wins by adjudication}
+Started game 63 of 800 (new vs old)
+Finished game 62 (old vs new): 1-0 {White wins by adjudication}
+Started game 64 of 800 (old vs new)
+Finished game 63 (new vs old): 0-1 {Black wins by adjudication}
+Started game 65 of 800 (new vs old)
+Finished game 65 (new vs old): 1-0 {White wins by adjudication}
+Started game 66 of 800 (old vs new)
+Finished game 64 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 67 of 800 (new vs old)
+Finished game 66 (old vs new): 1-0 {White wins by adjudication}
+Started game 68 of 800 (old vs new)
+Finished game 67 (new vs old): 1-0 {White wins by adjudication}
+Started game 69 of 800 (new vs old)
+Finished game 68 (old vs new): 0-1 {Black wins by adjudication}
+Started game 70 of 800 (old vs new)
+Finished game 69 (new vs old): 1-0 {White wins by adjudication}
+Started game 71 of 800 (new vs old)
+Finished game 70 (old vs new): 1-0 {White wins by adjudication}
+Started game 72 of 800 (old vs new)
+Finished game 71 (new vs old): 1-0 {White wins by adjudication}
+Started game 73 of 800 (new vs old)
+Finished game 72 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 74 of 800 (old vs new)
+Finished game 73 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 75 of 800 (new vs old)
+Finished game 74 (old vs new): 0-1 {Black wins by adjudication}
+Started game 76 of 800 (old vs new)
+Finished game 75 (new vs old): 0-1 {Black wins by adjudication}
+Started game 77 of 800 (new vs old)
+Finished game 76 (old vs new): 0-1 {Black wins by adjudication}
+Started game 78 of 800 (old vs new)
+Finished game 77 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 79 of 800 (new vs old)
+Finished game 78 (old vs new): 1-0 {White wins by adjudication}
+Started game 80 of 800 (old vs new)
+Finished game 80 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 81 of 800 (new vs old)
+Finished game 79 (new vs old): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 39.25 +/- 46.70, nElo: 64.95 +/- 76.13
+LOS: 95.27 %, DrawRatio: 52.50 %, PairsRatio: 2.17
+Games: 80, Wins: 26, Losses: 17, Draws: 37, Points: 44.5 (55.62 %)
+Ptnml(0-2): [1, 5, 21, 10, 3], WL/DD Ratio: 0.91
+LLR: 0.38 (12.9%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 82 of 800 (old vs new)
+Finished game 81 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 83 of 800 (new vs old)
+Finished game 82 (old vs new): 0-1 {Black wins by adjudication}
+Started game 84 of 800 (old vs new)
+Finished game 83 (new vs old): 0-1 {Black wins by adjudication}
+Started game 85 of 800 (new vs old)
+Finished game 84 (old vs new): 0-1 {Black wins by adjudication}
+Started game 86 of 800 (old vs new)
+Finished game 85 (new vs old): 0-1 {Black wins by adjudication}
+Started game 87 of 800 (new vs old)
+Finished game 86 (old vs new): 1-0 {White wins by adjudication}
+Started game 88 of 800 (old vs new)
+Finished game 87 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 89 of 800 (new vs old)
+Finished game 89 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 90 of 800 (old vs new)
+Finished game 88 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 91 of 800 (new vs old)
+Finished game 91 (new vs old): 0-1 {Black wins by adjudication}
+Started game 92 of 800 (old vs new)
+Finished game 90 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 93 of 800 (new vs old)
+Finished game 92 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 94 of 800 (old vs new)
+Finished game 93 (new vs old): 1-0 {White wins by adjudication}
+Started game 95 of 800 (new vs old)
+Finished game 95 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 96 of 800 (old vs new)
+Finished game 94 (old vs new): 1/2-1/2 {Draw by fifty moves rule}
+Started game 97 of 800 (new vs old)
+Finished game 96 (old vs new): 0-1 {Black wins by adjudication}
+Started game 98 of 800 (old vs new)
+Finished game 97 (new vs old): 1-0 {White wins by adjudication}
+Started game 99 of 800 (new vs old)
+Finished game 98 (old vs new): 0-1 {Black wins by adjudication}
+Started game 100 of 800 (old vs new)
+Finished game 99 (new vs old): 1-0 {White wins by adjudication}
+Started game 101 of 800 (new vs old)
+Finished game 100 (old vs new): 1-0 {White wins by adjudication}
+Started game 102 of 800 (old vs new)
+Finished game 101 (new vs old): 1-0 {White wins by adjudication}
+Started game 103 of 800 (new vs old)
+Finished game 102 (old vs new): 1-0 {White wins by adjudication}
+Started game 104 of 800 (old vs new)
+Finished game 103 (new vs old): 1-0 {White wins by adjudication}
+Started game 105 of 800 (new vs old)
+Finished game 104 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 106 of 800 (old vs new)
+Finished game 105 (new vs old): 1-0 {White wins by adjudication}
+Started game 107 of 800 (new vs old)
+Finished game 106 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 108 of 800 (old vs new)
+Finished game 107 (new vs old): 1-0 {White wins by adjudication}
+Started game 109 of 800 (new vs old)
+Finished game 109 (new vs old): 1-0 {White wins by adjudication}
+Started game 110 of 800 (old vs new)
+Finished game 108 (old vs new): 0-1 {Black wins by adjudication}
+Started game 111 of 800 (new vs old)
+Finished game 110 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 112 of 800 (old vs new)
+Finished game 111 (new vs old): 0-1 {Black wins by adjudication}
+Started game 113 of 800 (new vs old)
+Finished game 112 (old vs new): 1-0 {White wins by adjudication}
+Started game 114 of 800 (old vs new)
+Finished game 114 (old vs new): 1-0 {White wins by adjudication}
+Started game 115 of 800 (new vs old)
+Finished game 113 (new vs old): 0-1 {Black wins by adjudication}
+Started game 116 of 800 (old vs new)
+Finished game 116 (old vs new): 0-1 {Black wins by adjudication}
+Started game 117 of 800 (new vs old)
+Finished game 115 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 118 of 800 (old vs new)
+Finished game 117 (new vs old): 1-0 {White wins by adjudication}
+Started game 119 of 800 (new vs old)
+Finished game 118 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 120 of 800 (old vs new)
+Finished game 119 (new vs old): 1-0 {White wins by adjudication}
+Started game 121 of 800 (new vs old)
+Finished game 120 (old vs new): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 46.60 +/- 44.91, nElo: 65.66 +/- 62.16
+LOS: 98.08 %, DrawRatio: 43.33 %, PairsRatio: 2.40
+Games: 120, Wins: 43, Losses: 27, Draws: 50, Points: 68.0 (56.67 %)
+Ptnml(0-2): [4, 6, 26, 18, 6], WL/DD Ratio: 1.00
+LLR: 0.56 (19.0%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 122 of 800 (old vs new)
+Finished game 121 (new vs old): 1-0 {White wins by adjudication}
+Started game 123 of 800 (new vs old)
+Finished game 122 (old vs new): 1-0 {White wins by adjudication}
+Started game 124 of 800 (old vs new)
+Finished game 124 (old vs new): 1-0 {White wins by adjudication}
+Started game 125 of 800 (new vs old)
+Finished game 123 (new vs old): 1-0 {White wins by adjudication}
+Started game 126 of 800 (old vs new)
+Finished game 125 (new vs old): 1-0 {White wins by adjudication}
+Started game 127 of 800 (new vs old)
+Finished game 126 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 128 of 800 (old vs new)
+Finished game 127 (new vs old): 0-1 {Black wins by adjudication}
+Started game 129 of 800 (new vs old)
+Finished game 128 (old vs new): 0-1 {Black wins by adjudication}
+Started game 130 of 800 (old vs new)
+Finished game 129 (new vs old): 1-0 {White wins by adjudication}
+Started game 131 of 800 (new vs old)
+Finished game 130 (old vs new): 1-0 {White wins by adjudication}
+Started game 132 of 800 (old vs new)
+Finished game 131 (new vs old): 1-0 {White wins by adjudication}
+Started game 133 of 800 (new vs old)
+Finished game 132 (old vs new): 1-0 {White wins by adjudication}
+Started game 134 of 800 (old vs new)
+Finished game 133 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 135 of 800 (new vs old)
+Finished game 134 (old vs new): 1/2-1/2 {Draw by fifty moves rule}
+Started game 136 of 800 (old vs new)
+Finished game 135 (new vs old): 0-1 {Black wins by adjudication}
+Started game 137 of 800 (new vs old)
+Finished game 137 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 138 of 800 (old vs new)
+Finished game 136 (old vs new): 0-1 {Black wins by adjudication}
+Started game 139 of 800 (new vs old)
+Finished game 138 (old vs new): 0-1 {Black wins by adjudication}
+Started game 140 of 800 (old vs new)
+Finished game 139 (new vs old): 1-0 {White wins by adjudication}
+Started game 141 of 800 (new vs old)
+Finished game 140 (old vs new): 0-1 {Black wins by adjudication}
+Started game 142 of 800 (old vs new)
+Finished game 141 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 143 of 800 (new vs old)
+Finished game 142 (old vs new): 1-0 {White wins by adjudication}
+Started game 144 of 800 (old vs new)
+Finished game 144 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 145 of 800 (new vs old)
+Finished game 143 (new vs old): 1/2-1/2 {Draw by adjudication}
+Started game 146 of 800 (old vs new)
+Finished game 145 (new vs old): 1-0 {White wins by adjudication}
+Started game 147 of 800 (new vs old)
+Finished game 146 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 148 of 800 (old vs new)
+Finished game 147 (new vs old): 1-0 {White wins by adjudication}
+Started game 149 of 800 (new vs old)
+Finished game 149 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 150 of 800 (old vs new)
+Finished game 148 (old vs new): 0-1 {Black wins by adjudication}
+Started game 151 of 800 (new vs old)
+Finished game 150 (old vs new): 1-0 {White wins by adjudication}
+Started game 152 of 800 (old vs new)
+Finished game 151 (new vs old): 1-0 {White wins by adjudication}
+Started game 153 of 800 (new vs old)
+Finished game 153 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 154 of 800 (old vs new)
+Finished game 152 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 155 of 800 (new vs old)
+Finished game 154 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 156 of 800 (old vs new)
+Finished game 155 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 157 of 800 (new vs old)
+Finished game 156 (old vs new): 0-1 {Black wins by adjudication}
+Started game 158 of 800 (old vs new)
+Finished game 157 (new vs old): 1-0 {White wins by adjudication}
+Started game 159 of 800 (new vs old)
+Finished game 158 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 160 of 800 (old vs new)
+Finished game 159 (new vs old): 0-1 {Black wins by adjudication}
+Started game 161 of 800 (new vs old)
+Finished game 160 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 50.29 +/- 37.64, nElo: 73.25 +/- 53.83
+LOS: 99.62 %, DrawRatio: 43.75 %, PairsRatio: 2.46
+Games: 160, Wins: 59, Losses: 36, Draws: 65, Points: 91.5 (57.19 %)
+Ptnml(0-2): [4, 9, 35, 24, 8], WL/DD Ratio: 1.19
+LLR: 0.84 (28.4%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 162 of 800 (old vs new)
+Finished game 161 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 163 of 800 (new vs old)
+Finished game 162 (old vs new): 0-1 {Black wins by adjudication}
+Started game 164 of 800 (old vs new)
+Finished game 163 (new vs old): 0-1 {Black wins by adjudication}
+Started game 165 of 800 (new vs old)
+Finished game 164 (old vs new): 0-1 {Black wins by adjudication}
+Started game 166 of 800 (old vs new)
+Finished game 165 (new vs old): 1-0 {White wins by adjudication}
+Started game 167 of 800 (new vs old)
+Finished game 166 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 168 of 800 (old vs new)
+Finished game 167 (new vs old): 1-0 {White wins by adjudication}
+Started game 169 of 800 (new vs old)
+Finished game 168 (old vs new): 1-0 {White wins by adjudication}
+Started game 170 of 800 (old vs new)
+Finished game 169 (new vs old): 1-0 {White wins by adjudication}
+Started game 171 of 800 (new vs old)
+Finished game 170 (old vs new): 1-0 {White wins by adjudication}
+Started game 172 of 800 (old vs new)
+Finished game 171 (new vs old): 0-1 {Black wins by adjudication}
+Started game 173 of 800 (new vs old)
+Finished game 172 (old vs new): 0-1 {Black wins by adjudication}
+Started game 174 of 800 (old vs new)
+Finished game 173 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 175 of 800 (new vs old)
+Finished game 175 (new vs old): 1-0 {White wins by adjudication}
+Started game 176 of 800 (old vs new)
+Finished game 174 (old vs new): 1/2-1/2 {Draw by fifty moves rule}
+Started game 177 of 800 (new vs old)
+Finished game 176 (old vs new): 1-0 {White wins by adjudication}
+Started game 178 of 800 (old vs new)
+Finished game 178 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 179 of 800 (new vs old)
+Finished game 177 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 180 of 800 (old vs new)
+Finished game 180 (old vs new): 0-1 {Black wins by adjudication}
+Started game 181 of 800 (new vs old)
+Finished game 179 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 182 of 800 (old vs new)
+Finished game 182 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 183 of 800 (new vs old)
+Finished game 181 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 184 of 800 (old vs new)
+Finished game 183 (new vs old): 0-1 {Black wins by adjudication}
+Started game 185 of 800 (new vs old)
+Finished game 184 (old vs new): 1-0 {White wins by adjudication}
+Started game 186 of 800 (old vs new)
+Finished game 185 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 187 of 800 (new vs old)
+Finished game 186 (old vs new): 1-0 {White wins by adjudication}
+Started game 188 of 800 (old vs new)
+Finished game 187 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 189 of 800 (new vs old)
+Finished game 188 (old vs new): 0-1 {Black wins by adjudication}
+Started game 190 of 800 (old vs new)
+Finished game 189 (new vs old): 1-0 {White wins by adjudication}
+Started game 191 of 800 (new vs old)
+Finished game 190 (old vs new): 1-0 {White wins by adjudication}
+Started game 192 of 800 (old vs new)
+Finished game 191 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 193 of 800 (new vs old)
+Finished game 192 (old vs new): 1-0 {White wins by adjudication}
+Started game 194 of 800 (old vs new)
+Finished game 194 (old vs new): 1-0 {White wins by adjudication}
+Started game 195 of 800 (new vs old)
+Finished game 193 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 196 of 800 (old vs new)
+Finished game 195 (new vs old): 0-1 {Black wins by adjudication}
+Started game 197 of 800 (new vs old)
+Finished game 196 (old vs new): 0-1 {Black wins by adjudication}
+Started game 198 of 800 (old vs new)
+Finished game 197 (new vs old): 1-0 {White wins by adjudication}
+Started game 199 of 800 (new vs old)
+Finished game 198 (old vs new): 1-0 {White wins by adjudication}
+Started game 200 of 800 (old vs new)
+Finished game 199 (new vs old): 0-1 {Black wins by adjudication}
+Started game 201 of 800 (new vs old)
+Finished game 200 (old vs new): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 38.37 +/- 32.27, nElo: 57.89 +/- 48.15
+LOS: 99.08 %, DrawRatio: 47.00 %, PairsRatio: 2.12
+Games: 200, Wins: 72, Losses: 50, Draws: 78, Points: 111.0 (55.50 %)
+Ptnml(0-2): [5, 12, 47, 28, 8], WL/DD Ratio: 1.47
+LLR: 0.83 (28.1%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 202 of 800 (old vs new)
+Finished game 201 (new vs old): 0-1 {Black wins by adjudication}
+Started game 203 of 800 (new vs old)
+Finished game 203 (new vs old): 1-0 {White wins by adjudication}
+Started game 204 of 800 (old vs new)
+Finished game 202 (old vs new): 0-1 {Black wins by adjudication}
+Started game 205 of 800 (new vs old)
+Finished game 204 (old vs new): 0-1 {Black wins by adjudication}
+Started game 206 of 800 (old vs new)
+Finished game 205 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 207 of 800 (new vs old)
+Finished game 206 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 208 of 800 (old vs new)
+Finished game 207 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 209 of 800 (new vs old)
+Finished game 208 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 210 of 800 (old vs new)
+Finished game 209 (new vs old): 1-0 {White wins by adjudication}
+Started game 211 of 800 (new vs old)
+Finished game 211 (new vs old): 0-1 {Black wins by adjudication}
+Started game 212 of 800 (old vs new)
+Finished game 210 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 213 of 800 (new vs old)
+Finished game 212 (old vs new): 0-1 {Black wins by adjudication}
+Started game 214 of 800 (old vs new)
+Finished game 213 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 215 of 800 (new vs old)
+Finished game 214 (old vs new): 1-0 {White wins by adjudication}
+Started game 216 of 800 (old vs new)
+Finished game 215 (new vs old): 0-1 {Black wins by adjudication}
+Started game 217 of 800 (new vs old)
+Finished game 216 (old vs new): 0-1 {Black wins by adjudication}
+Started game 218 of 800 (old vs new)
+Finished game 217 (new vs old): 0-1 {Black wins by adjudication}
+Started game 219 of 800 (new vs old)
+Finished game 218 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 220 of 800 (old vs new)
+Finished game 219 (new vs old): 0-1 {Black wins by adjudication}
+Started game 221 of 800 (new vs old)
+Finished game 220 (old vs new): 0-1 {Black wins by adjudication}
+Started game 222 of 800 (old vs new)
+Finished game 222 (old vs new): 0-1 {Black wins by adjudication}
+Started game 223 of 800 (new vs old)
+Finished game 221 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 224 of 800 (old vs new)
+Finished game 223 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 225 of 800 (new vs old)
+Finished game 224 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 226 of 800 (old vs new)
+Finished game 225 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 227 of 800 (new vs old)
+Finished game 226 (old vs new): 1/2-1/2 {Draw by fifty moves rule}
+Started game 228 of 800 (old vs new)
+Finished game 227 (new vs old): 1-0 {White wins by adjudication}
+Started game 229 of 800 (new vs old)
+Finished game 228 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 230 of 800 (old vs new)
+Finished game 229 (new vs old): 1-0 {White wins by adjudication}
+Started game 231 of 800 (new vs old)
+Finished game 230 (old vs new): 1-0 {White wins by adjudication}
+Started game 232 of 800 (old vs new)
+Finished game 232 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 233 of 800 (new vs old)
+Finished game 231 (new vs old): 1-0 {White wins by adjudication}
+Started game 234 of 800 (old vs new)
+Finished game 233 (new vs old): 1-0 {White wins by adjudication}
+Started game 235 of 800 (new vs old)
+Finished game 234 (old vs new): 0-1 {Black wins by adjudication}
+Started game 236 of 800 (old vs new)
+Finished game 235 (new vs old): 1/2-1/2 {Draw by adjudication}
+Started game 237 of 800 (new vs old)
+Finished game 236 (old vs new): 0-1 {Black wins by adjudication}
+Started game 238 of 800 (old vs new)
+Finished game 237 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 239 of 800 (new vs old)
+Finished game 239 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 240 of 800 (old vs new)
+Finished game 238 (old vs new): 0-1 {Black wins by adjudication}
+Started game 241 of 800 (new vs old)
+Finished game 240 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 43.66 +/- 28.97, nElo: 67.11 +/- 43.96
+LOS: 99.86 %, DrawRatio: 47.50 %, PairsRatio: 2.32
+Games: 240, Wins: 87, Losses: 57, Draws: 96, Points: 135.0 (56.25 %)
+Ptnml(0-2): [5, 14, 57, 34, 10], WL/DD Ratio: 1.38
+LLR: 1.16 (39.2%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 242 of 800 (old vs new)
+Finished game 242 (old vs new): 1-0 {White wins by adjudication}
+Started game 243 of 800 (new vs old)
+Finished game 241 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 244 of 800 (old vs new)
+Finished game 244 (old vs new): 0-1 {Black wins by adjudication}
+Started game 245 of 800 (new vs old)
+Finished game 243 (new vs old): 1-0 {White wins by adjudication}
+Started game 246 of 800 (old vs new)
+Finished game 245 (new vs old): 1-0 {White wins by adjudication}
+Started game 247 of 800 (new vs old)
+Finished game 247 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 248 of 800 (old vs new)
+Finished game 246 (old vs new): 1-0 {White wins by adjudication}
+Started game 249 of 800 (new vs old)
+Finished game 248 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 250 of 800 (old vs new)
+Finished game 249 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 251 of 800 (new vs old)
+Finished game 250 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 252 of 800 (old vs new)
+Finished game 251 (new vs old): 0-1 {Black wins by adjudication}
+Started game 253 of 800 (new vs old)
+Finished game 252 (old vs new): 0-1 {Black wins by adjudication}
+Started game 254 of 800 (old vs new)
+Finished game 253 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 255 of 800 (new vs old)
+Finished game 254 (old vs new): 1-0 {White wins by adjudication}
+Started game 256 of 800 (old vs new)
+Finished game 255 (new vs old): 0-1 {Black wins by adjudication}
+Started game 257 of 800 (new vs old)
+Finished game 256 (old vs new): 0-1 {Black wins by adjudication}
+Started game 258 of 800 (old vs new)
+Finished game 257 (new vs old): 0-1 {Black wins by adjudication}
+Started game 259 of 800 (new vs old)
+Finished game 258 (old vs new): 0-1 {Black wins by adjudication}
+Started game 260 of 800 (old vs new)
+Finished game 259 (new vs old): 1-0 {White wins by adjudication}
+Started game 261 of 800 (new vs old)
+Finished game 260 (old vs new): 1-0 {White wins by adjudication}
+Started game 262 of 800 (old vs new)
+Finished game 262 (old vs new): 0-1 {Black wins by adjudication}
+Started game 263 of 800 (new vs old)
+Finished game 261 (new vs old): 0-1 {Black wins by adjudication}
+Started game 264 of 800 (old vs new)
+Finished game 263 (new vs old): 1-0 {White wins by adjudication}
+Started game 265 of 800 (new vs old)
+Finished game 264 (old vs new): 0-1 {Black wins by adjudication}
+Started game 266 of 800 (old vs new)
+Finished game 266 (old vs new): 0-1 {Black wins by adjudication}
+Started game 267 of 800 (new vs old)
+Finished game 265 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 268 of 800 (old vs new)
+Finished game 267 (new vs old): 1-0 {White wins by adjudication}
+Started game 269 of 800 (new vs old)
+Finished game 268 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 270 of 800 (old vs new)
+Finished game 269 (new vs old): 0-1 {Black wins by adjudication}
+Started game 271 of 800 (new vs old)
+Finished game 270 (old vs new): 0-1 {Black wins by adjudication}
+Started game 272 of 800 (old vs new)
+Finished game 272 (old vs new): 0-1 {Black wins by adjudication}
+Started game 273 of 800 (new vs old)
+Finished game 271 (new vs old): 1/2-1/2 {Draw by adjudication}
+Started game 274 of 800 (old vs new)
+Finished game 274 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 275 of 800 (new vs old)
+Finished game 273 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 276 of 800 (old vs new)
+Finished game 275 (new vs old): 1-0 {White wins by adjudication}
+Started game 277 of 800 (new vs old)
+Finished game 276 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 278 of 800 (old vs new)
+Finished game 278 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 279 of 800 (new vs old)
+Finished game 277 (new vs old): 1-0 {White wins by adjudication}
+Started game 280 of 800 (old vs new)
+Finished game 279 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 281 of 800 (new vs old)
+Finished game 280 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 46.18 +/- 26.39, nElo: 72.20 +/- 40.70
+LOS: 99.97 %, DrawRatio: 48.57 %, PairsRatio: 2.43
+Games: 280, Wins: 103, Losses: 66, Draws: 111, Points: 158.5 (56.61 %)
+Ptnml(0-2): [5, 16, 68, 39, 12], WL/DD Ratio: 1.43
+LLR: 1.45 (49.3%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 282 of 800 (old vs new)
+Finished game 282 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 283 of 800 (new vs old)
+Finished game 281 (new vs old): 1-0 {White wins by adjudication}
+Started game 284 of 800 (old vs new)
+Finished game 284 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 285 of 800 (new vs old)
+Finished game 283 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 286 of 800 (old vs new)
+Finished game 285 (new vs old): 0-1 {Black wins by adjudication}
+Started game 287 of 800 (new vs old)
+Finished game 286 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 288 of 800 (old vs new)
+Finished game 287 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 289 of 800 (new vs old)
+Finished game 288 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 290 of 800 (old vs new)
+Finished game 289 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 291 of 800 (new vs old)
+Finished game 290 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 292 of 800 (old vs new)
+Finished game 291 (new vs old): 1-0 {White wins by adjudication}
+Started game 293 of 800 (new vs old)
+Finished game 292 (old vs new): 0-1 {Black wins by adjudication}
+Started game 294 of 800 (old vs new)
+Finished game 293 (new vs old): 1-0 {White wins by adjudication}
+Started game 295 of 800 (new vs old)
+Finished game 295 (new vs old): 1-0 {White wins by adjudication}
+Started game 296 of 800 (old vs new)
+Finished game 294 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 297 of 800 (new vs old)
+Finished game 296 (old vs new): 1-0 {White wins by adjudication}
+Started game 298 of 800 (old vs new)
+Finished game 297 (new vs old): 1-0 {White wins by adjudication}
+Started game 299 of 800 (new vs old)
+Finished game 298 (old vs new): 1-0 {White wins by adjudication}
+Started game 300 of 800 (old vs new)
+Finished game 299 (new vs old): 0-1 {Black wins by adjudication}
+Started game 301 of 800 (new vs old)
+Finished game 301 (new vs old): 1-0 {White wins by adjudication}
+Started game 302 of 800 (old vs new)
+Finished game 300 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 303 of 800 (new vs old)
+Finished game 302 (old vs new): 0-1 {Black wins by adjudication}
+Started game 304 of 800 (old vs new)
+Finished game 303 (new vs old): 1-0 {White wins by adjudication}
+Started game 305 of 800 (new vs old)
+Finished game 304 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 306 of 800 (old vs new)
+Finished game 305 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 307 of 800 (new vs old)
+Finished game 306 (old vs new): 1-0 {White wins by adjudication}
+Started game 308 of 800 (old vs new)
+Finished game 307 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 309 of 800 (new vs old)
+Finished game 308 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 310 of 800 (old vs new)
+Finished game 310 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 311 of 800 (new vs old)
+Finished game 309 (new vs old): 1-0 {White wins by adjudication}
+Started game 312 of 800 (old vs new)
+Finished game 311 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 313 of 800 (new vs old)
+Finished game 312 (old vs new): 0-1 {Black wins by adjudication}
+Started game 314 of 800 (old vs new)
+Finished game 313 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 315 of 800 (new vs old)
+Finished game 314 (old vs new): 0-1 {Black wins by adjudication}
+Started game 316 of 800 (old vs new)
+Finished game 315 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 317 of 800 (new vs old)
+Finished game 316 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 318 of 800 (old vs new)
+Finished game 317 (new vs old): 1/2-1/2 {Draw by adjudication}
+Started game 319 of 800 (new vs old)
+Finished game 319 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 320 of 800 (old vs new)
+Finished game 318 (old vs new): 0-1 {Black wins by adjudication}
+Started game 321 of 800 (new vs old)
+Finished game 320 (old vs new): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 48.08 +/- 24.77, nElo: 74.98 +/- 38.07
+LOS: 99.99 %, DrawRatio: 46.88 %, PairsRatio: 2.40
+Games: 320, Wins: 116, Losses: 72, Draws: 132, Points: 182.0 (56.88 %)
+Ptnml(0-2): [5, 20, 75, 46, 14], WL/DD Ratio: 1.27
+LLR: 1.73 (58.9%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 322 of 800 (old vs new)
+Finished game 321 (new vs old): 1-0 {White wins by adjudication}
+Started game 323 of 800 (new vs old)
+Finished game 322 (old vs new): 1-0 {White wins by adjudication}
+Started game 324 of 800 (old vs new)
+Finished game 323 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 325 of 800 (new vs old)
+Finished game 325 (new vs old): 0-1 {Black wins by adjudication}
+Started game 326 of 800 (old vs new)
+Finished game 324 (old vs new): 1-0 {White wins by adjudication}
+Started game 327 of 800 (new vs old)
+Finished game 327 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 328 of 800 (old vs new)
+Finished game 326 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 329 of 800 (new vs old)
+Finished game 328 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 330 of 800 (old vs new)
+Finished game 329 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 331 of 800 (new vs old)
+Finished game 330 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 332 of 800 (old vs new)
+Finished game 331 (new vs old): 0-1 {Black wins by adjudication}
+Started game 333 of 800 (new vs old)
+Finished game 332 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 334 of 800 (old vs new)
+Finished game 333 (new vs old): 1-0 {White wins by adjudication}
+Started game 335 of 800 (new vs old)
+Finished game 335 (new vs old): 0-1 {Black wins by adjudication}
+Started game 336 of 800 (old vs new)
+Finished game 334 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 337 of 800 (new vs old)
+Finished game 336 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 338 of 800 (old vs new)
+Finished game 337 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 339 of 800 (new vs old)
+Finished game 338 (old vs new): 0-1 {Black wins by adjudication}
+Started game 340 of 800 (old vs new)
+Finished game 339 (new vs old): 0-1 {Black wins by adjudication}
+Started game 341 of 800 (new vs old)
+Finished game 340 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 342 of 800 (old vs new)
+Finished game 341 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 343 of 800 (new vs old)
+Finished game 343 (new vs old): 1-0 {White wins by adjudication}
+Started game 344 of 800 (old vs new)
+Finished game 342 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 345 of 800 (new vs old)
+Finished game 344 (old vs new): 1-0 {White wins by adjudication}
+Started game 346 of 800 (old vs new)
+Finished game 345 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 347 of 800 (new vs old)
+Finished game 346 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 348 of 800 (old vs new)
+Finished game 348 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 349 of 800 (new vs old)
+Finished game 347 (new vs old): 1-0 {White wins by adjudication}
+Started game 350 of 800 (old vs new)
+Finished game 350 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 351 of 800 (new vs old)
+Finished game 349 (new vs old): 1-0 {White wins by adjudication}
+Started game 352 of 800 (old vs new)
+Finished game 351 (new vs old): 0-1 {Black wins by adjudication}
+Started game 353 of 800 (new vs old)
+Finished game 352 (old vs new): 0-1 {Black wins by adjudication}
+Started game 354 of 800 (old vs new)
+Finished game 353 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 355 of 800 (new vs old)
+Finished game 354 (old vs new): 0-1 {Black wins by adjudication}
+Started game 356 of 800 (old vs new)
+Finished game 355 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 357 of 800 (new vs old)
+Finished game 356 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 358 of 800 (old vs new)
+Finished game 357 (new vs old): 0-1 {Black wins by adjudication}
+Started game 359 of 800 (new vs old)
+Finished game 358 (old vs new): 0-1 {Black wins by adjudication}
+Started game 360 of 800 (old vs new)
+Finished game 359 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 361 of 800 (new vs old)
+Finished game 360 (old vs new): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 43.66 +/- 22.91, nElo: 69.21 +/- 35.89
+LOS: 99.99 %, DrawRatio: 46.67 %, PairsRatio: 2.20
+Games: 360, Wins: 126, Losses: 81, Draws: 153, Points: 202.5 (56.25 %)
+Ptnml(0-2): [5, 25, 84, 52, 14], WL/DD Ratio: 1.21
+LLR: 1.81 (61.6%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 362 of 800 (old vs new)
+Finished game 361 (new vs old): 1-0 {White wins by adjudication}
+Started game 363 of 800 (new vs old)
+Finished game 362 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 364 of 800 (old vs new)
+Finished game 364 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 365 of 800 (new vs old)
+Finished game 365 (new vs old): 0-1 {Black wins by adjudication}
+Started game 366 of 800 (old vs new)
+Finished game 363 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 367 of 800 (new vs old)
+Finished game 366 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 368 of 800 (old vs new)
+Finished game 367 (new vs old): 1-0 {White wins by adjudication}
+Started game 369 of 800 (new vs old)
+Finished game 369 (new vs old): 1-0 {White wins by adjudication}
+Started game 370 of 800 (old vs new)
+Finished game 368 (old vs new): 0-1 {Black wins by adjudication}
+Started game 371 of 800 (new vs old)
+Finished game 370 (old vs new): 1-0 {White wins by adjudication}
+Started game 372 of 800 (old vs new)
+Finished game 371 (new vs old): 0-1 {Black wins by adjudication}
+Started game 373 of 800 (new vs old)
+Finished game 372 (old vs new): 0-1 {Black wins by adjudication}
+Started game 374 of 800 (old vs new)
+Finished game 373 (new vs old): 1-0 {White wins by adjudication}
+Started game 375 of 800 (new vs old)
+Finished game 374 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 376 of 800 (old vs new)
+Finished game 375 (new vs old): 1-0 {White wins by adjudication}
+Started game 377 of 800 (new vs old)
+Finished game 377 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 378 of 800 (old vs new)
+Finished game 376 (old vs new): 0-1 {Black wins by adjudication}
+Started game 379 of 800 (new vs old)
+Finished game 378 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 380 of 800 (old vs new)
+Finished game 379 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 381 of 800 (new vs old)
+Finished game 380 (old vs new): 1-0 {White wins by adjudication}
+Started game 382 of 800 (old vs new)
+Finished game 381 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 383 of 800 (new vs old)
+Finished game 382 (old vs new): 1-0 {White wins by adjudication}
+Started game 384 of 800 (old vs new)
+Finished game 384 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 385 of 800 (new vs old)
+Finished game 383 (new vs old): 1-0 {White wins by adjudication}
+Started game 386 of 800 (old vs new)
+Finished game 386 (old vs new): 0-1 {Black wins by adjudication}
+Started game 387 of 800 (new vs old)
+Finished game 385 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 388 of 800 (old vs new)
+Finished game 387 (new vs old): 0-1 {Black wins by adjudication}
+Started game 389 of 800 (new vs old)
+Finished game 388 (old vs new): 0-1 {Black wins by adjudication}
+Started game 390 of 800 (old vs new)
+Finished game 389 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 391 of 800 (new vs old)
+Finished game 391 (new vs old): 1-0 {White wins by adjudication}
+Started game 392 of 800 (old vs new)
+Finished game 390 (old vs new): 0-1 {Black wins by adjudication}
+Started game 393 of 800 (new vs old)
+Finished game 392 (old vs new): 1-0 {White wins by adjudication}
+Started game 394 of 800 (old vs new)
+Finished game 393 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 395 of 800 (new vs old)
+Finished game 394 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 396 of 800 (old vs new)
+Finished game 395 (new vs old): 1-0 {White wins by adjudication}
+Started game 397 of 800 (new vs old)
+Finished game 396 (old vs new): 1-0 {White wins by adjudication}
+Started game 398 of 800 (old vs new)
+Finished game 397 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 399 of 800 (new vs old)
+Finished game 398 (old vs new): 0-1 {Black wins by adjudication}
+Started game 400 of 800 (old vs new)
+Finished game 399 (new vs old): 0-1 {Black wins by adjudication}
+Started game 401 of 800 (new vs old)
+Finished game 400 (old vs new): 1/2-1/2 {Draw by adjudication}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 44.54 +/- 21.78, nElo: 70.48 +/- 34.05
+LOS: 100.00 %, DrawRatio: 46.00 %, PairsRatio: 2.18
+Games: 400, Wins: 141, Losses: 90, Draws: 169, Points: 225.5 (56.38 %)
+Ptnml(0-2): [5, 29, 92, 58, 16], WL/DD Ratio: 1.24
+LLR: 2.06 (70.1%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 402 of 800 (old vs new)
+Finished game 401 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 403 of 800 (new vs old)
+Finished game 402 (old vs new): 0-1 {Black wins by adjudication}
+Started game 404 of 800 (old vs new)
+Finished game 403 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 405 of 800 (new vs old)
+Finished game 404 (old vs new): 1-0 {White wins by adjudication}
+Started game 406 of 800 (old vs new)
+Finished game 405 (new vs old): 1-0 {White wins by adjudication}
+Started game 407 of 800 (new vs old)
+Finished game 407 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 408 of 800 (old vs new)
+Finished game 406 (old vs new): 1/2-1/2 {Draw by fifty moves rule}
+Started game 409 of 800 (new vs old)
+Finished game 408 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 410 of 800 (old vs new)
+Finished game 409 (new vs old): 1-0 {White wins by adjudication}
+Started game 411 of 800 (new vs old)
+Finished game 410 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 412 of 800 (old vs new)
+Finished game 411 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 413 of 800 (new vs old)
+Finished game 412 (old vs new): 1-0 {White wins by adjudication}
+Started game 414 of 800 (old vs new)
+Finished game 413 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 415 of 800 (new vs old)
+Finished game 414 (old vs new): 0-1 {Black wins by adjudication}
+Started game 416 of 800 (old vs new)
+Finished game 416 (old vs new): 0-1 {Black wins by adjudication}
+Started game 417 of 800 (new vs old)
+Finished game 415 (new vs old): 0-1 {Black wins by adjudication}
+Started game 418 of 800 (old vs new)
+Finished game 418 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 419 of 800 (new vs old)
+Finished game 417 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 420 of 800 (old vs new)
+Finished game 420 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 421 of 800 (new vs old)
+Finished game 419 (new vs old): 1/2-1/2 {Draw by adjudication}
+Started game 422 of 800 (old vs new)
+Finished game 421 (new vs old): 0-1 {Black wins by adjudication}
+Started game 423 of 800 (new vs old)
+Finished game 422 (old vs new): 0-1 {Black wins by adjudication}
+Started game 424 of 800 (old vs new)
+Finished game 423 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 425 of 800 (new vs old)
+Finished game 424 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 426 of 800 (old vs new)
+Finished game 425 (new vs old): 1-0 {White wins by adjudication}
+Started game 427 of 800 (new vs old)
+Finished game 426 (old vs new): 0-1 {Black wins by adjudication}
+Started game 428 of 800 (old vs new)
+Finished game 427 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 429 of 800 (new vs old)
+Finished game 428 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 430 of 800 (old vs new)
+Finished game 430 (old vs new): 0-1 {Black wins by adjudication}
+Started game 431 of 800 (new vs old)
+Finished game 429 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 432 of 800 (old vs new)
+Finished game 432 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 433 of 800 (new vs old)
+Finished game 431 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 434 of 800 (old vs new)
+Finished game 433 (new vs old): 1-0 {White wins by adjudication}
+Started game 435 of 800 (new vs old)
+Finished game 434 (old vs new): 0-1 {Black wins by adjudication}
+Started game 436 of 800 (old vs new)
+Finished game 435 (new vs old): 1-0 {White wins by adjudication}
+Started game 437 of 800 (new vs old)
+Finished game 436 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 438 of 800 (old vs new)
+Finished game 438 (old vs new): 0-1 {Black wins by adjudication}
+Started game 439 of 800 (new vs old)
+Finished game 437 (new vs old): 1-0 {White wins by adjudication}
+Started game 440 of 800 (old vs new)
+Finished game 439 (new vs old): 0-1 {Black wins by adjudication}
+Started game 441 of 800 (new vs old)
+Finished game 441 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 442 of 800 (old vs new)
+Finished game 440 (old vs new): 1/2-1/2 {Draw by fifty moves rule}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 47.67 +/- 20.93, nElo: 74.99 +/- 32.46
+LOS: 100.00 %, DrawRatio: 45.45 %, PairsRatio: 2.24
+Games: 440, Wins: 155, Losses: 95, Draws: 190, Points: 250.0 (56.82 %)
+Ptnml(0-2): [5, 32, 100, 64, 19], WL/DD Ratio: 1.13
+LLR: 2.42 (82.3%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 443 of 800 (new vs old)
+Finished game 442 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 444 of 800 (old vs new)
+Finished game 444 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 445 of 800 (new vs old)
+Finished game 443 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 446 of 800 (old vs new)
+Finished game 445 (new vs old): 0-1 {Black wins by adjudication}
+Started game 447 of 800 (new vs old)
+Finished game 446 (old vs new): 1-0 {White wins by adjudication}
+Started game 448 of 800 (old vs new)
+Finished game 447 (new vs old): 1-0 {White wins by adjudication}
+Started game 449 of 800 (new vs old)
+Finished game 448 (old vs new): 0-1 {Black wins by adjudication}
+Started game 450 of 800 (old vs new)
+Finished game 450 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 451 of 800 (new vs old)
+Finished game 449 (new vs old): 1-0 {White wins by adjudication}
+Started game 452 of 800 (old vs new)
+Finished game 451 (new vs old): 1-0 {White wins by adjudication}
+Started game 453 of 800 (new vs old)
+Finished game 452 (old vs new): 0-1 {Black wins by adjudication}
+Started game 454 of 800 (old vs new)
+Finished game 453 (new vs old): 0-1 {Black wins by adjudication}
+Started game 455 of 800 (new vs old)
+Finished game 454 (old vs new): 1-0 {White wins by adjudication}
+Started game 456 of 800 (old vs new)
+Finished game 455 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 457 of 800 (new vs old)
+Finished game 456 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 458 of 800 (old vs new)
+Finished game 457 (new vs old): 1-0 {White wins by adjudication}
+Started game 459 of 800 (new vs old)
+Finished game 458 (old vs new): 1-0 {White wins by adjudication}
+Started game 460 of 800 (old vs new)
+Finished game 460 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 461 of 800 (new vs old)
+Finished game 459 (new vs old): 1/2-1/2 {Draw by adjudication}
+Started game 462 of 800 (old vs new)
+Finished game 461 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 463 of 800 (new vs old)
+Finished game 462 (old vs new): 0-1 {Black wins by adjudication}
+Started game 464 of 800 (old vs new)
+Finished game 463 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 465 of 800 (new vs old)
+Finished game 464 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 466 of 800 (old vs new)
+Finished game 466 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 467 of 800 (new vs old)
+Finished game 465 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 468 of 800 (old vs new)
+Finished game 467 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 469 of 800 (new vs old)
+Finished game 469 (new vs old): 0-1 {Black wins by adjudication}
+Started game 470 of 800 (old vs new)
+Finished game 468 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 471 of 800 (new vs old)
+Finished game 471 (new vs old): 0-1 {Black wins by adjudication}
+Started game 472 of 800 (old vs new)
+Finished game 470 (old vs new): 0-1 {Black wins by adjudication}
+Started game 473 of 800 (new vs old)
+Finished game 472 (old vs new): 1-0 {White wins by adjudication}
+Started game 474 of 800 (old vs new)
+Finished game 473 (new vs old): 0-1 {Black wins by adjudication}
+Started game 475 of 800 (new vs old)
+Finished game 474 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 476 of 800 (old vs new)
+Finished game 475 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 477 of 800 (new vs old)
+Finished game 476 (old vs new): 0-1 {Black wins by adjudication}
+Started game 478 of 800 (old vs new)
+Finished game 477 (new vs old): 0-1 {Black wins by adjudication}
+Started game 479 of 800 (new vs old)
+Finished game 478 (old vs new): 1-0 {White wins by adjudication}
+Started game 480 of 800 (old vs new)
+Finished game 479 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 481 of 800 (new vs old)
+Finished game 480 (old vs new): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 41.45 +/- 20.75, nElo: 62.76 +/- 31.08
+LOS: 100.00 %, DrawRatio: 45.42 %, PairsRatio: 2.05
+Games: 480, Wins: 164, Losses: 107, Draws: 209, Points: 268.5 (55.94 %)
+Ptnml(0-2): [9, 34, 109, 67, 21], WL/DD Ratio: 1.02
+LLR: 2.19 (74.5%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 482 of 800 (old vs new)
+Finished game 481 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 483 of 800 (new vs old)
+Finished game 482 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 484 of 800 (old vs new)
+Finished game 483 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 485 of 800 (new vs old)
+Finished game 484 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 486 of 800 (old vs new)
+Finished game 485 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 487 of 800 (new vs old)
+Finished game 487 (new vs old): 1-0 {White wins by adjudication}
+Started game 488 of 800 (old vs new)
+Finished game 486 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 489 of 800 (new vs old)
+Finished game 489 (new vs old): 1-0 {White wins by adjudication}
+Started game 490 of 800 (old vs new)
+Finished game 488 (old vs new): 0-1 {Black wins by adjudication}
+Started game 491 of 800 (new vs old)
+Finished game 490 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 492 of 800 (old vs new)
+Finished game 491 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 493 of 800 (new vs old)
+Finished game 493 (new vs old): 1-0 {White wins by adjudication}
+Started game 494 of 800 (old vs new)
+Finished game 492 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 495 of 800 (new vs old)
+Finished game 495 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 496 of 800 (old vs new)
+Finished game 494 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 497 of 800 (new vs old)
+Finished game 496 (old vs new): 1-0 {White wins by adjudication}
+Started game 498 of 800 (old vs new)
+Finished game 497 (new vs old): 0-1 {Black wins by adjudication}
+Started game 499 of 800 (new vs old)
+Finished game 498 (old vs new): 0-1 {Black wins by adjudication}
+Started game 500 of 800 (old vs new)
+Finished game 499 (new vs old): 0-1 {Black wins by adjudication}
+Started game 501 of 800 (new vs old)
+Finished game 500 (old vs new): 0-1 {Black wins by adjudication}
+Started game 502 of 800 (old vs new)
+Finished game 501 (new vs old): 1-0 {White wins by adjudication}
+Started game 503 of 800 (new vs old)
+Finished game 502 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 504 of 800 (old vs new)
+Finished game 503 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 505 of 800 (new vs old)
+Finished game 504 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 506 of 800 (old vs new)
+Finished game 505 (new vs old): 0-1 {Black wins by adjudication}
+Started game 507 of 800 (new vs old)
+Finished game 506 (old vs new): 0-1 {Black wins by adjudication}
+Started game 508 of 800 (old vs new)
+Finished game 508 (old vs new): 0-1 {Black wins by adjudication}
+Started game 509 of 800 (new vs old)
+Finished game 507 (new vs old): 0-1 {Black wins by adjudication}
+Started game 510 of 800 (old vs new)
+Finished game 509 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 511 of 800 (new vs old)
+Finished game 510 (old vs new): 0-1 {Black wins by adjudication}
+Started game 512 of 800 (old vs new)
+Finished game 512 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 513 of 800 (new vs old)
+Finished game 511 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 514 of 800 (old vs new)
+Finished game 513 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 515 of 800 (new vs old)
+Finished game 514 (old vs new): 0-1 {Black wins by adjudication}
+Started game 516 of 800 (old vs new)
+Finished game 516 (old vs new): 1-0 {White wins by adjudication}
+Started game 517 of 800 (new vs old)
+Finished game 515 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 518 of 800 (old vs new)
+Finished game 518 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 519 of 800 (new vs old)
+Finished game 517 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 520 of 800 (old vs new)
+Finished game 519 (new vs old): 1-0 {White wins by adjudication}
+Started game 521 of 800 (new vs old)
+Finished game 520 (old vs new): 1/2-1/2 {Draw by fifty moves rule}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 42.30 +/- 19.63, nElo: 65.05 +/- 29.86
+LOS: 100.00 %, DrawRatio: 46.15 %, PairsRatio: 2.11
+Games: 520, Wins: 176, Losses: 113, Draws: 231, Points: 291.5 (56.06 %)
+Ptnml(0-2): [9, 36, 120, 73, 22], WL/DD Ratio: 0.97
+LLR: 2.46 (83.6%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 522 of 800 (old vs new)
+Finished game 521 (new vs old): 1-0 {White wins by adjudication}
+Started game 523 of 800 (new vs old)
+Finished game 523 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 524 of 800 (old vs new)
+Finished game 522 (old vs new): 1-0 {White wins by adjudication}
+Started game 525 of 800 (new vs old)
+Finished game 524 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 526 of 800 (old vs new)
+Finished game 526 (old vs new): 0-1 {Black wins by adjudication}
+Started game 527 of 800 (new vs old)
+Finished game 525 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 528 of 800 (old vs new)
+Finished game 528 (old vs new): 1/2-1/2 {Draw by adjudication}
+Started game 529 of 800 (new vs old)
+Finished game 527 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 530 of 800 (old vs new)
+Finished game 529 (new vs old): 0-1 {Black wins by adjudication}
+Started game 531 of 800 (new vs old)
+Finished game 530 (old vs new): 0-1 {Black wins by adjudication}
+Started game 532 of 800 (old vs new)
+Finished game 531 (new vs old): 1/2-1/2 {Draw by adjudication}
+Started game 533 of 800 (new vs old)
+Finished game 533 (new vs old): 1-0 {White wins by adjudication}
+Started game 534 of 800 (old vs new)
+Finished game 532 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 535 of 800 (new vs old)
+Finished game 535 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 536 of 800 (old vs new)
+Finished game 534 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 537 of 800 (new vs old)
+Finished game 536 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 538 of 800 (old vs new)
+Finished game 538 (old vs new): 0-1 {Black wins by adjudication}
+Started game 539 of 800 (new vs old)
+Finished game 537 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 540 of 800 (old vs new)
+Finished game 539 (new vs old): 1-0 {White wins by adjudication}
+Started game 541 of 800 (new vs old)
+Finished game 540 (old vs new): 1-0 {White wins by adjudication}
+Started game 542 of 800 (old vs new)
+Finished game 541 (new vs old): 1/2-1/2 {Draw by fifty moves rule}
+Started game 543 of 800 (new vs old)
+Finished game 542 (old vs new): 1/2-1/2 {Draw by insufficient mating material}
+Started game 544 of 800 (old vs new)
+Finished game 544 (old vs new): 0-1 {Black wins by adjudication}
+Started game 545 of 800 (new vs old)
+Finished game 543 (new vs old): 1-0 {White wins by adjudication}
+Started game 546 of 800 (old vs new)
+Finished game 545 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 547 of 800 (new vs old)
+Finished game 547 (new vs old): 1/2-1/2 {Draw by adjudication}
+Started game 548 of 800 (old vs new)
+Finished game 546 (old vs new): 1/2-1/2 {Draw by fifty moves rule}
+Started game 549 of 800 (new vs old)
+Finished game 548 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 550 of 800 (old vs new)
+Finished game 549 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 551 of 800 (new vs old)
+Finished game 550 (old vs new): 0-1 {Black wins by adjudication}
+Started game 552 of 800 (old vs new)
+Finished game 552 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 553 of 800 (new vs old)
+Finished game 551 (new vs old): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 554 of 800 (old vs new)
+Finished game 554 (old vs new): 0-1 {Black wins by adjudication}
+Started game 555 of 800 (new vs old)
+Finished game 553 (new vs old): 0-1 {Black wins by adjudication}
+Started game 556 of 800 (old vs new)
+Finished game 556 (old vs new): 0-1 {Black wins by adjudication}
+Started game 557 of 800 (new vs old)
+Finished game 555 (new vs old): 0-1 {Black wins by adjudication}
+Started game 558 of 800 (old vs new)
+Finished game 557 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 559 of 800 (new vs old)
+Finished game 558 (old vs new): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 560 of 800 (old vs new)
+Finished game 559 (new vs old): 1-0 {White wins by adjudication}
+Started game 561 of 800 (new vs old)
+Finished game 560 (old vs new): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 44.29 +/- 18.64, nElo: 69.19 +/- 28.78
+LOS: 100.00 %, DrawRatio: 47.86 %, PairsRatio: 2.24
+Games: 560, Wins: 189, Losses: 118, Draws: 253, Points: 315.5 (56.34 %)
+Ptnml(0-2): [9, 36, 134, 77, 24], WL/DD Ratio: 0.91
+LLR: 2.81 (95.6%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 562 of 800 (old vs new)
+Finished game 561 (new vs old): 1/2-1/2 {Draw by insufficient mating material}
+Started game 563 of 800 (new vs old)
+Finished game 562 (old vs new): 0-1 {Black wins by adjudication}
+Started game 564 of 800 (old vs new)
+Finished game 563 (new vs old): 1-0 {White wins by adjudication}
+Started game 565 of 800 (new vs old)
+Finished game 564 (old vs new): 0-1 {Black wins by adjudication}
+Started game 566 of 800 (old vs new)
+Finished game 565 (new vs old): 1-0 {White wins by adjudication}
+Started game 567 of 800 (new vs old)
+Finished game 566 (old vs new): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of new vs old (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 46.94 +/- 18.74, nElo: 72.62 +/- 28.62
+LOS: 100.00 %, DrawRatio: 47.35 %, PairsRatio: 2.31
+Games: 566, Wins: 194, Losses: 118, Draws: 254, Points: 321.0 (56.71 %)
+Ptnml(0-2): [9, 36, 134, 78, 26], WL/DD Ratio: 0.91
+LLR: 2.99 (101.5%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+SPRT ([0.00, 10.00]) completed - H1 was accepted
+Finished match
+Total Time: 00:39:41 (hours:minutes:seconds)
+

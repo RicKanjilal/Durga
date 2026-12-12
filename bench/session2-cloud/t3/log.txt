@@ -1,0 +1,1764 @@
+Indexing opening suite...
+Started game 1 of 800 (e3 vs e2)
+Started game 2 of 800 (e2 vs e3)
+Finished game 2 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 3 of 800 (e3 vs e2)
+Finished game 1 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 4 of 800 (e2 vs e3)
+Finished game 4 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 5 of 800 (e3 vs e2)
+Finished game 3 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 6 of 800 (e2 vs e3)
+Finished game 5 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 7 of 800 (e3 vs e2)
+Finished game 6 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 8 of 800 (e2 vs e3)
+Finished game 7 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 9 of 800 (e3 vs e2)
+Finished game 8 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 10 of 800 (e2 vs e3)
+Finished game 9 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 11 of 800 (e3 vs e2)
+Finished game 10 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 12 of 800 (e2 vs e3)
+Finished game 11 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 13 of 800 (e3 vs e2)
+Finished game 13 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 14 of 800 (e2 vs e3)
+Finished game 12 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 15 of 800 (e3 vs e2)
+Finished game 14 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 16 of 800 (e2 vs e3)
+Finished game 15 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 17 of 800 (e3 vs e2)
+Finished game 17 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 18 of 800 (e2 vs e3)
+Finished game 16 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 19 of 800 (e3 vs e2)
+Finished game 18 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 20 of 800 (e2 vs e3)
+Finished game 19 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 21 of 800 (e3 vs e2)
+Finished game 21 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 22 of 800 (e2 vs e3)
+Finished game 20 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 23 of 800 (e3 vs e2)
+Finished game 22 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 24 of 800 (e2 vs e3)
+Finished game 23 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 25 of 800 (e3 vs e2)
+Finished game 25 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 26 of 800 (e2 vs e3)
+Finished game 24 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 27 of 800 (e3 vs e2)
+Finished game 26 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 28 of 800 (e2 vs e3)
+Finished game 27 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 29 of 800 (e3 vs e2)
+Finished game 28 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 30 of 800 (e2 vs e3)
+Finished game 29 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 31 of 800 (e3 vs e2)
+Finished game 30 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 32 of 800 (e2 vs e3)
+Finished game 31 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 33 of 800 (e3 vs e2)
+Finished game 32 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 34 of 800 (e2 vs e3)
+Finished game 33 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 35 of 800 (e3 vs e2)
+Finished game 34 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 36 of 800 (e2 vs e3)
+Finished game 36 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 37 of 800 (e3 vs e2)
+Finished game 35 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 38 of 800 (e2 vs e3)
+Finished game 37 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 39 of 800 (e3 vs e2)
+Finished game 38 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 40 of 800 (e2 vs e3)
+Finished game 39 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 41 of 800 (e3 vs e2)
+Finished game 40 (e2 vs e3): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: -43.66 +/- 82.23, nElo: -58.90 +/- 107.67
+LOS: 14.18 %, DrawRatio: 30.00 %, PairsRatio: 0.56
+Games: 40, Wins: 8, Losses: 13, Draws: 19, Points: 17.5 (43.75 %)
+Ptnml(0-2): [2, 7, 6, 4, 1], WL/DD Ratio: 0.50
+LLR: -0.20 (-6.9%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 42 of 800 (e2 vs e3)
+Finished game 41 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 43 of 800 (e3 vs e2)
+Finished game 42 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 44 of 800 (e2 vs e3)
+Finished game 44 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 45 of 800 (e3 vs e2)
+Finished game 43 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 46 of 800 (e2 vs e3)
+Finished game 45 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 47 of 800 (e3 vs e2)
+Finished game 46 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 48 of 800 (e2 vs e3)
+Finished game 47 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 49 of 800 (e3 vs e2)
+Finished game 48 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 50 of 800 (e2 vs e3)
+Finished game 49 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 51 of 800 (e3 vs e2)
+Finished game 51 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 52 of 800 (e2 vs e3)
+Finished game 50 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 53 of 800 (e3 vs e2)
+Finished game 53 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 54 of 800 (e2 vs e3)
+Finished game 52 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 55 of 800 (e3 vs e2)
+Finished game 55 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 56 of 800 (e2 vs e3)
+Finished game 56 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 57 of 800 (e3 vs e2)
+Finished game 54 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 58 of 800 (e2 vs e3)
+Finished game 57 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 59 of 800 (e3 vs e2)
+Finished game 58 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 60 of 800 (e2 vs e3)
+Finished game 59 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 61 of 800 (e3 vs e2)
+Finished game 60 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 62 of 800 (e2 vs e3)
+Finished game 61 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 63 of 800 (e3 vs e2)
+Finished game 62 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 64 of 800 (e2 vs e3)
+Finished game 63 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 65 of 800 (e3 vs e2)
+Finished game 64 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 66 of 800 (e2 vs e3)
+Finished game 65 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 67 of 800 (e3 vs e2)
+Finished game 66 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 68 of 800 (e2 vs e3)
+Finished game 67 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 69 of 800 (e3 vs e2)
+Finished game 68 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 70 of 800 (e2 vs e3)
+Finished game 69 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 71 of 800 (e3 vs e2)
+Finished game 70 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 72 of 800 (e2 vs e3)
+Finished game 71 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 73 of 800 (e3 vs e2)
+Finished game 72 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 74 of 800 (e2 vs e3)
+Finished game 73 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 75 of 800 (e3 vs e2)
+Finished game 74 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 76 of 800 (e2 vs e3)
+Finished game 75 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 77 of 800 (e3 vs e2)
+Finished game 76 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 78 of 800 (e2 vs e3)
+Finished game 77 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 79 of 800 (e3 vs e2)
+Finished game 78 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 80 of 800 (e2 vs e3)
+Finished game 79 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 81 of 800 (e3 vs e2)
+Finished game 81 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 82 of 800 (e2 vs e3)
+Finished game 80 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 21.74 +/- 54.75, nElo: 30.57 +/- 76.13
+LOS: 78.43 %, DrawRatio: 27.50 %, PairsRatio: 1.42
+Games: 80, Wins: 26, Losses: 21, Draws: 33, Points: 42.5 (53.12 %)
+Ptnml(0-2): [2, 10, 11, 15, 2], WL/DD Ratio: 1.75
+LLR: 0.17 (5.6%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 83 of 800 (e3 vs e2)
+Finished game 83 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 84 of 800 (e2 vs e3)
+Finished game 82 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 85 of 800 (e3 vs e2)
+Finished game 84 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 86 of 800 (e2 vs e3)
+Finished game 86 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 87 of 800 (e3 vs e2)
+Finished game 85 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 88 of 800 (e2 vs e3)
+Finished game 87 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 89 of 800 (e3 vs e2)
+Finished game 88 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 90 of 800 (e2 vs e3)
+Finished game 89 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 91 of 800 (e3 vs e2)
+Finished game 90 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 92 of 800 (e2 vs e3)
+Finished game 92 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 93 of 800 (e3 vs e2)
+Finished game 91 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 94 of 800 (e2 vs e3)
+Finished game 93 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 95 of 800 (e3 vs e2)
+Finished game 94 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 96 of 800 (e2 vs e3)
+Finished game 95 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 97 of 800 (e3 vs e2)
+Finished game 96 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 98 of 800 (e2 vs e3)
+Finished game 97 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 99 of 800 (e3 vs e2)
+Finished game 98 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 100 of 800 (e2 vs e3)
+Finished game 99 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 101 of 800 (e3 vs e2)
+Finished game 100 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 102 of 800 (e2 vs e3)
+Finished game 102 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 103 of 800 (e3 vs e2)
+Finished game 101 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 104 of 800 (e2 vs e3)
+Finished game 103 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 105 of 800 (e3 vs e2)
+Finished game 104 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 106 of 800 (e2 vs e3)
+Finished game 105 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 107 of 800 (e3 vs e2)
+Finished game 107 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 108 of 800 (e2 vs e3)
+Finished game 106 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 109 of 800 (e3 vs e2)
+Finished game 108 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 110 of 800 (e2 vs e3)
+Finished game 109 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 111 of 800 (e3 vs e2)
+Finished game 111 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 112 of 800 (e2 vs e3)
+Finished game 110 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 113 of 800 (e3 vs e2)
+Finished game 112 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 114 of 800 (e2 vs e3)
+Finished game 113 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 115 of 800 (e3 vs e2)
+Finished game 114 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 116 of 800 (e2 vs e3)
+Finished game 115 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 117 of 800 (e3 vs e2)
+Finished game 116 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 118 of 800 (e2 vs e3)
+Finished game 117 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 119 of 800 (e3 vs e2)
+Finished game 118 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 120 of 800 (e2 vs e3)
+Finished game 119 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 121 of 800 (e3 vs e2)
+Finished game 120 (e2 vs e3): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 31.94 +/- 47.13, nElo: 42.63 +/- 62.16
+LOS: 91.05 %, DrawRatio: 30.00 %, PairsRatio: 1.62
+Games: 120, Wins: 43, Losses: 32, Draws: 45, Points: 65.5 (54.58 %)
+Ptnml(0-2): [4, 12, 18, 21, 5], WL/DD Ratio: 2.00
+LLR: 0.36 (12.3%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 122 of 800 (e2 vs e3)
+Finished game 121 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 123 of 800 (e3 vs e2)
+Finished game 122 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 124 of 800 (e2 vs e3)
+Finished game 123 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 125 of 800 (e3 vs e2)
+Finished game 124 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 126 of 800 (e2 vs e3)
+Finished game 125 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 127 of 800 (e3 vs e2)
+Finished game 126 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 128 of 800 (e2 vs e3)
+Finished game 127 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 129 of 800 (e3 vs e2)
+Finished game 128 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 130 of 800 (e2 vs e3)
+Finished game 129 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 131 of 800 (e3 vs e2)
+Finished game 130 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 132 of 800 (e2 vs e3)
+Finished game 132 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 133 of 800 (e3 vs e2)
+Finished game 133 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 134 of 800 (e2 vs e3)
+Finished game 131 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 135 of 800 (e3 vs e2)
+Finished game 134 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 136 of 800 (e2 vs e3)
+Finished game 135 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 137 of 800 (e3 vs e2)
+Finished game 137 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 138 of 800 (e2 vs e3)
+Finished game 136 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 139 of 800 (e3 vs e2)
+Finished game 139 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 140 of 800 (e2 vs e3)
+Finished game 138 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 141 of 800 (e3 vs e2)
+Finished game 140 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 142 of 800 (e2 vs e3)
+Finished game 141 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 143 of 800 (e3 vs e2)
+Finished game 142 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 144 of 800 (e2 vs e3)
+Finished game 143 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 145 of 800 (e3 vs e2)
+Finished game 145 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 146 of 800 (e2 vs e3)
+Finished game 144 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 147 of 800 (e3 vs e2)
+Finished game 146 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 148 of 800 (e2 vs e3)
+Finished game 147 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 149 of 800 (e3 vs e2)
+Finished game 148 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 150 of 800 (e2 vs e3)
+Finished game 149 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 151 of 800 (e3 vs e2)
+Finished game 151 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 152 of 800 (e2 vs e3)
+Finished game 150 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 153 of 800 (e3 vs e2)
+Finished game 153 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 154 of 800 (e2 vs e3)
+Finished game 152 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 155 of 800 (e3 vs e2)
+Finished game 154 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 156 of 800 (e2 vs e3)
+Finished game 155 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 157 of 800 (e3 vs e2)
+Finished game 157 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 158 of 800 (e2 vs e3)
+Finished game 156 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 159 of 800 (e3 vs e2)
+Finished game 159 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 160 of 800 (e2 vs e3)
+Finished game 158 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 161 of 800 (e3 vs e2)
+Finished game 161 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 162 of 800 (e2 vs e3)
+Finished game 160 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 32.67 +/- 38.61, nElo: 46.01 +/- 53.83
+LOS: 95.30 %, DrawRatio: 33.75 %, PairsRatio: 1.79
+Games: 160, Wins: 57, Losses: 42, Draws: 61, Points: 87.5 (54.69 %)
+Ptnml(0-2): [5, 14, 27, 29, 5], WL/DD Ratio: 2.00
+LLR: 0.52 (17.7%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 163 of 800 (e3 vs e2)
+Finished game 162 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 164 of 800 (e2 vs e3)
+Finished game 163 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 165 of 800 (e3 vs e2)
+Finished game 164 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 166 of 800 (e2 vs e3)
+Finished game 165 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 167 of 800 (e3 vs e2)
+Finished game 166 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 168 of 800 (e2 vs e3)
+Finished game 168 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 169 of 800 (e3 vs e2)
+Finished game 167 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 170 of 800 (e2 vs e3)
+Finished game 169 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 171 of 800 (e3 vs e2)
+Finished game 170 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 172 of 800 (e2 vs e3)
+Finished game 171 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 173 of 800 (e3 vs e2)
+Finished game 172 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 174 of 800 (e2 vs e3)
+Finished game 173 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 175 of 800 (e3 vs e2)
+Finished game 174 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 176 of 800 (e2 vs e3)
+Finished game 175 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 177 of 800 (e3 vs e2)
+Finished game 176 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 178 of 800 (e2 vs e3)
+Finished game 177 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 179 of 800 (e3 vs e2)
+Finished game 178 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 180 of 800 (e2 vs e3)
+Finished game 179 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 181 of 800 (e3 vs e2)
+Finished game 180 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 182 of 800 (e2 vs e3)
+Finished game 181 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 183 of 800 (e3 vs e2)
+Finished game 182 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 184 of 800 (e2 vs e3)
+Finished game 183 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 185 of 800 (e3 vs e2)
+Finished game 184 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 186 of 800 (e2 vs e3)
+Finished game 185 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 187 of 800 (e3 vs e2)
+Finished game 186 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 188 of 800 (e2 vs e3)
+Finished game 188 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 189 of 800 (e3 vs e2)
+Finished game 187 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 190 of 800 (e2 vs e3)
+Finished game 189 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 191 of 800 (e3 vs e2)
+Finished game 190 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 192 of 800 (e2 vs e3)
+Finished game 191 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 193 of 800 (e3 vs e2)
+Finished game 192 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 194 of 800 (e2 vs e3)
+Finished game 193 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 195 of 800 (e3 vs e2)
+Finished game 195 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 196 of 800 (e2 vs e3)
+Finished game 194 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 197 of 800 (e3 vs e2)
+Finished game 196 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 198 of 800 (e2 vs e3)
+Finished game 198 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 199 of 800 (e3 vs e2)
+Finished game 197 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 200 of 800 (e2 vs e3)
+Finished game 200 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 201 of 800 (e3 vs e2)
+Finished game 199 (e3 vs e2): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 27.85 +/- 33.94, nElo: 39.82 +/- 48.15
+LOS: 94.75 %, DrawRatio: 36.00 %, PairsRatio: 1.67
+Games: 200, Wins: 67, Losses: 51, Draws: 82, Points: 108.0 (54.00 %)
+Ptnml(0-2): [6, 18, 36, 34, 6], WL/DD Ratio: 1.40
+LLR: 0.56 (18.9%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 202 of 800 (e2 vs e3)
+Finished game 202 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 203 of 800 (e3 vs e2)
+Finished game 201 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 204 of 800 (e2 vs e3)
+Finished game 204 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 205 of 800 (e3 vs e2)
+Finished game 203 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 206 of 800 (e2 vs e3)
+Finished game 205 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 207 of 800 (e3 vs e2)
+Finished game 206 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 208 of 800 (e2 vs e3)
+Finished game 207 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 209 of 800 (e3 vs e2)
+Finished game 208 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 210 of 800 (e2 vs e3)
+Finished game 209 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 211 of 800 (e3 vs e2)
+Finished game 210 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 212 of 800 (e2 vs e3)
+Finished game 211 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 213 of 800 (e3 vs e2)
+Finished game 212 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 214 of 800 (e2 vs e3)
+Finished game 213 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 215 of 800 (e3 vs e2)
+Finished game 215 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 216 of 800 (e2 vs e3)
+Finished game 216 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 217 of 800 (e3 vs e2)
+Finished game 214 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 218 of 800 (e2 vs e3)
+Finished game 218 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 219 of 800 (e3 vs e2)
+Finished game 217 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 220 of 800 (e2 vs e3)
+Finished game 220 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 221 of 800 (e3 vs e2)
+Finished game 219 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 222 of 800 (e2 vs e3)
+Finished game 221 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 223 of 800 (e3 vs e2)
+Finished game 222 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 224 of 800 (e2 vs e3)
+Finished game 223 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 225 of 800 (e3 vs e2)
+Finished game 225 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 226 of 800 (e2 vs e3)
+Finished game 224 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 227 of 800 (e3 vs e2)
+Finished game 227 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 228 of 800 (e2 vs e3)
+Finished game 226 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 229 of 800 (e3 vs e2)
+Finished game 228 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 230 of 800 (e2 vs e3)
+Finished game 229 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 231 of 800 (e3 vs e2)
+Finished game 230 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 232 of 800 (e2 vs e3)
+Finished game 231 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 233 of 800 (e3 vs e2)
+Finished game 232 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 234 of 800 (e2 vs e3)
+Finished game 233 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 235 of 800 (e3 vs e2)
+Finished game 234 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 236 of 800 (e2 vs e3)
+Finished game 235 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 237 of 800 (e3 vs e2)
+Finished game 236 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 238 of 800 (e2 vs e3)
+Finished game 237 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 239 of 800 (e3 vs e2)
+Finished game 238 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 240 of 800 (e2 vs e3)
+Finished game 239 (e3 vs e2): 1/2-1/2 {Draw by stalemate}
+Started game 241 of 800 (e3 vs e2)
+Finished game 240 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 21.74 +/- 29.55, nElo: 32.50 +/- 43.96
+LOS: 92.64 %, DrawRatio: 39.17 %, PairsRatio: 1.52
+Games: 240, Wins: 76, Losses: 61, Draws: 103, Points: 127.5 (53.12 %)
+Ptnml(0-2): [6, 23, 47, 38, 6], WL/DD Ratio: 1.24
+LLR: 0.53 (18.1%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 242 of 800 (e2 vs e3)
+Finished game 241 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 243 of 800 (e3 vs e2)
+Finished game 242 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 244 of 800 (e2 vs e3)
+Finished game 243 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 245 of 800 (e3 vs e2)
+Finished game 244 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 246 of 800 (e2 vs e3)
+Finished game 245 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 247 of 800 (e3 vs e2)
+Finished game 246 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 248 of 800 (e2 vs e3)
+Finished game 248 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 249 of 800 (e3 vs e2)
+Finished game 247 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 250 of 800 (e2 vs e3)
+Finished game 249 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 251 of 800 (e3 vs e2)
+Finished game 250 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 252 of 800 (e2 vs e3)
+Finished game 251 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 253 of 800 (e3 vs e2)
+Finished game 253 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 254 of 800 (e2 vs e3)
+Finished game 252 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 255 of 800 (e3 vs e2)
+Finished game 254 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 256 of 800 (e2 vs e3)
+Finished game 255 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 257 of 800 (e3 vs e2)
+Finished game 256 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 258 of 800 (e2 vs e3)
+Finished game 257 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 259 of 800 (e3 vs e2)
+Finished game 258 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 260 of 800 (e2 vs e3)
+Finished game 260 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 261 of 800 (e3 vs e2)
+Finished game 259 (e3 vs e2): 1/2-1/2 {Draw by stalemate}
+Started game 262 of 800 (e2 vs e3)
+Finished game 261 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 263 of 800 (e3 vs e2)
+Finished game 262 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 264 of 800 (e2 vs e3)
+Finished game 263 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 265 of 800 (e3 vs e2)
+Finished game 264 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 266 of 800 (e2 vs e3)
+Finished game 265 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 267 of 800 (e3 vs e2)
+Finished game 266 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 268 of 800 (e2 vs e3)
+Finished game 267 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 269 of 800 (e3 vs e2)
+Finished game 269 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 270 of 800 (e2 vs e3)
+Finished game 268 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 271 of 800 (e3 vs e2)
+Finished game 270 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 272 of 800 (e2 vs e3)
+Finished game 271 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 273 of 800 (e3 vs e2)
+Finished game 272 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 274 of 800 (e2 vs e3)
+Finished game 273 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 275 of 800 (e3 vs e2)
+Finished game 274 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 276 of 800 (e2 vs e3)
+Finished game 275 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 277 of 800 (e3 vs e2)
+Finished game 276 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 278 of 800 (e2 vs e3)
+Finished game 277 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 279 of 800 (e3 vs e2)
+Finished game 278 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 280 of 800 (e2 vs e3)
+Finished game 279 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 281 of 800 (e3 vs e2)
+Finished game 280 (e2 vs e3): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 21.12 +/- 26.90, nElo: 32.10 +/- 40.70
+LOS: 93.89 %, DrawRatio: 40.00 %, PairsRatio: 1.47
+Games: 280, Wins: 88, Losses: 71, Draws: 121, Points: 148.5 (53.04 %)
+Ptnml(0-2): [6, 28, 56, 43, 7], WL/DD Ratio: 1.24
+LLR: 0.62 (20.9%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 282 of 800 (e2 vs e3)
+Finished game 281 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 283 of 800 (e3 vs e2)
+Finished game 282 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 284 of 800 (e2 vs e3)
+Finished game 283 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 285 of 800 (e3 vs e2)
+Finished game 284 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 286 of 800 (e2 vs e3)
+Finished game 285 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 287 of 800 (e3 vs e2)
+Finished game 286 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 288 of 800 (e2 vs e3)
+Finished game 287 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 289 of 800 (e3 vs e2)
+Finished game 288 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 290 of 800 (e2 vs e3)
+Finished game 289 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 291 of 800 (e3 vs e2)
+Finished game 290 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 292 of 800 (e2 vs e3)
+Finished game 291 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 293 of 800 (e3 vs e2)
+Finished game 292 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 294 of 800 (e2 vs e3)
+Finished game 293 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 295 of 800 (e3 vs e2)
+Finished game 294 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 296 of 800 (e2 vs e3)
+Finished game 295 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 297 of 800 (e3 vs e2)
+Finished game 297 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 298 of 800 (e2 vs e3)
+Finished game 296 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 299 of 800 (e3 vs e2)
+Finished game 298 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 300 of 800 (e2 vs e3)
+Finished game 299 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 301 of 800 (e3 vs e2)
+Finished game 300 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 302 of 800 (e2 vs e3)
+Finished game 302 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 303 of 800 (e3 vs e2)
+Finished game 301 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 304 of 800 (e2 vs e3)
+Finished game 303 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 305 of 800 (e3 vs e2)
+Finished game 304 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 306 of 800 (e2 vs e3)
+Finished game 306 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 307 of 800 (e3 vs e2)
+Finished game 305 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 308 of 800 (e2 vs e3)
+Finished game 307 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 309 of 800 (e3 vs e2)
+Finished game 308 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 310 of 800 (e2 vs e3)
+Finished game 309 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 311 of 800 (e3 vs e2)
+Finished game 310 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 312 of 800 (e2 vs e3)
+Finished game 311 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 313 of 800 (e3 vs e2)
+Finished game 312 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 314 of 800 (e2 vs e3)
+Finished game 313 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 315 of 800 (e3 vs e2)
+Finished game 314 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 316 of 800 (e2 vs e3)
+Finished game 315 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 317 of 800 (e3 vs e2)
+Finished game 317 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 318 of 800 (e2 vs e3)
+Finished game 316 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 319 of 800 (e3 vs e2)
+Finished game 318 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 320 of 800 (e2 vs e3)
+Finished game 319 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 321 of 800 (e3 vs e2)
+Finished game 320 (e2 vs e3): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 20.65 +/- 25.56, nElo: 30.89 +/- 38.07
+LOS: 94.41 %, DrawRatio: 39.38 %, PairsRatio: 1.43
+Games: 320, Wins: 103, Losses: 84, Draws: 133, Points: 169.5 (52.97 %)
+Ptnml(0-2): [7, 33, 63, 48, 9], WL/DD Ratio: 1.42
+LLR: 0.68 (23.0%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 322 of 800 (e2 vs e3)
+Finished game 321 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 323 of 800 (e3 vs e2)
+Finished game 323 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 324 of 800 (e2 vs e3)
+Finished game 322 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 325 of 800 (e3 vs e2)
+Finished game 324 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 326 of 800 (e2 vs e3)
+Finished game 325 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 327 of 800 (e3 vs e2)
+Finished game 326 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 328 of 800 (e2 vs e3)
+Finished game 327 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 329 of 800 (e3 vs e2)
+Finished game 329 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 330 of 800 (e2 vs e3)
+Finished game 328 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 331 of 800 (e3 vs e2)
+Finished game 331 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 332 of 800 (e2 vs e3)
+Finished game 330 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 333 of 800 (e3 vs e2)
+Finished game 332 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 334 of 800 (e2 vs e3)
+Finished game 333 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 335 of 800 (e3 vs e2)
+Finished game 334 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 336 of 800 (e2 vs e3)
+Finished game 335 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 337 of 800 (e3 vs e2)
+Finished game 336 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 338 of 800 (e2 vs e3)
+Finished game 338 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 339 of 800 (e3 vs e2)
+Finished game 337 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 340 of 800 (e2 vs e3)
+Finished game 340 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 341 of 800 (e3 vs e2)
+Finished game 339 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 342 of 800 (e2 vs e3)
+Finished game 341 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 343 of 800 (e3 vs e2)
+Finished game 342 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 344 of 800 (e2 vs e3)
+Finished game 343 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 345 of 800 (e3 vs e2)
+Finished game 344 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 346 of 800 (e2 vs e3)
+Finished game 346 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 347 of 800 (e3 vs e2)
+Finished game 345 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 348 of 800 (e2 vs e3)
+Finished game 347 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 349 of 800 (e3 vs e2)
+Finished game 348 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 350 of 800 (e2 vs e3)
+Finished game 350 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 351 of 800 (e3 vs e2)
+Finished game 349 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 352 of 800 (e2 vs e3)
+Finished game 351 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 353 of 800 (e3 vs e2)
+Finished game 352 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 354 of 800 (e2 vs e3)
+Finished game 353 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 355 of 800 (e3 vs e2)
+Finished game 354 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 356 of 800 (e2 vs e3)
+Finished game 355 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 357 of 800 (e3 vs e2)
+Finished game 356 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 358 of 800 (e2 vs e3)
+Finished game 357 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 359 of 800 (e3 vs e2)
+Finished game 358 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 360 of 800 (e2 vs e3)
+Finished game 359 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 361 of 800 (e3 vs e2)
+Finished game 360 (e2 vs e3): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 19.32 +/- 23.87, nElo: 29.16 +/- 35.89
+LOS: 94.43 %, DrawRatio: 41.11 %, PairsRatio: 1.41
+Games: 360, Wins: 112, Losses: 92, Draws: 156, Points: 190.0 (52.78 %)
+Ptnml(0-2): [8, 36, 74, 52, 10], WL/DD Ratio: 1.18
+LLR: 0.71 (24.1%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 362 of 800 (e2 vs e3)
+Finished game 361 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 363 of 800 (e3 vs e2)
+Finished game 362 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 364 of 800 (e2 vs e3)
+Finished game 363 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 365 of 800 (e3 vs e2)
+Finished game 364 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 366 of 800 (e2 vs e3)
+Finished game 365 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 367 of 800 (e3 vs e2)
+Finished game 366 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 368 of 800 (e2 vs e3)
+Finished game 367 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 369 of 800 (e3 vs e2)
+Finished game 368 (e2 vs e3): 1/2-1/2 {Draw by stalemate}
+Started game 370 of 800 (e2 vs e3)
+Finished game 369 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 371 of 800 (e3 vs e2)
+Finished game 370 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 372 of 800 (e2 vs e3)
+Finished game 371 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 373 of 800 (e3 vs e2)
+Finished game 372 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 374 of 800 (e2 vs e3)
+Finished game 373 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 375 of 800 (e3 vs e2)
+Finished game 374 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 376 of 800 (e2 vs e3)
+Finished game 375 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 377 of 800 (e3 vs e2)
+Finished game 377 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 378 of 800 (e2 vs e3)
+Finished game 376 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 379 of 800 (e3 vs e2)
+Finished game 379 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 380 of 800 (e2 vs e3)
+Finished game 378 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 381 of 800 (e3 vs e2)
+Finished game 380 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 382 of 800 (e2 vs e3)
+Finished game 381 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 383 of 800 (e3 vs e2)
+Finished game 383 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 384 of 800 (e2 vs e3)
+Finished game 382 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 385 of 800 (e3 vs e2)
+Finished game 384 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 386 of 800 (e2 vs e3)
+Finished game 385 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 387 of 800 (e3 vs e2)
+Finished game 386 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 388 of 800 (e2 vs e3)
+Finished game 388 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 389 of 800 (e3 vs e2)
+Finished game 387 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 390 of 800 (e2 vs e3)
+Finished game 389 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 391 of 800 (e3 vs e2)
+Finished game 390 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 392 of 800 (e2 vs e3)
+Finished game 391 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 393 of 800 (e3 vs e2)
+Finished game 392 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 394 of 800 (e2 vs e3)
+Finished game 394 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 395 of 800 (e3 vs e2)
+Finished game 393 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 396 of 800 (e2 vs e3)
+Finished game 396 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 397 of 800 (e3 vs e2)
+Finished game 395 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 398 of 800 (e2 vs e3)
+Finished game 397 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 399 of 800 (e3 vs e2)
+Finished game 399 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 400 of 800 (e2 vs e3)
+Finished game 398 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 401 of 800 (e3 vs e2)
+Finished game 400 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 22.62 +/- 22.36, nElo: 34.58 +/- 34.05
+LOS: 97.67 %, DrawRatio: 41.50 %, PairsRatio: 1.49
+Games: 400, Wins: 126, Losses: 100, Draws: 174, Points: 213.0 (53.25 %)
+Ptnml(0-2): [8, 39, 83, 59, 11], WL/DD Ratio: 1.18
+LLR: 0.96 (32.7%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 402 of 800 (e2 vs e3)
+Finished game 402 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 403 of 800 (e3 vs e2)
+Finished game 401 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 404 of 800 (e2 vs e3)
+Finished game 403 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 405 of 800 (e3 vs e2)
+Finished game 405 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 406 of 800 (e2 vs e3)
+Finished game 404 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 407 of 800 (e3 vs e2)
+Finished game 406 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 408 of 800 (e2 vs e3)
+Finished game 407 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 409 of 800 (e3 vs e2)
+Finished game 408 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 410 of 800 (e2 vs e3)
+Finished game 410 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 411 of 800 (e3 vs e2)
+Finished game 409 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 412 of 800 (e2 vs e3)
+Finished game 412 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 413 of 800 (e3 vs e2)
+Finished game 411 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 414 of 800 (e2 vs e3)
+Finished game 413 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 415 of 800 (e3 vs e2)
+Finished game 414 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 416 of 800 (e2 vs e3)
+Finished game 415 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 417 of 800 (e3 vs e2)
+Finished game 416 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 418 of 800 (e2 vs e3)
+Finished game 417 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 419 of 800 (e3 vs e2)
+Finished game 419 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 420 of 800 (e2 vs e3)
+Finished game 418 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 421 of 800 (e3 vs e2)
+Finished game 421 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 422 of 800 (e2 vs e3)
+Finished game 420 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 423 of 800 (e3 vs e2)
+Finished game 423 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 424 of 800 (e2 vs e3)
+Finished game 422 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 425 of 800 (e3 vs e2)
+Finished game 425 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 426 of 800 (e2 vs e3)
+Finished game 424 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 427 of 800 (e3 vs e2)
+Finished game 427 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 428 of 800 (e2 vs e3)
+Finished game 426 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 429 of 800 (e3 vs e2)
+Finished game 429 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 430 of 800 (e2 vs e3)
+Finished game 428 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 431 of 800 (e3 vs e2)
+Finished game 430 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 432 of 800 (e2 vs e3)
+Finished game 431 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 433 of 800 (e3 vs e2)
+Finished game 432 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 434 of 800 (e2 vs e3)
+Finished game 434 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 435 of 800 (e3 vs e2)
+Finished game 433 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 436 of 800 (e2 vs e3)
+Finished game 436 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 437 of 800 (e3 vs e2)
+Finished game 435 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 438 of 800 (e2 vs e3)
+Finished game 437 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 439 of 800 (e3 vs e2)
+Finished game 439 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 440 of 800 (e2 vs e3)
+Finished game 438 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 441 of 800 (e3 vs e2)
+Finished game 440 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 26.90 +/- 21.53, nElo: 40.78 +/- 32.46
+LOS: 99.31 %, DrawRatio: 40.91 %, PairsRatio: 1.55
+Games: 440, Wins: 142, Losses: 108, Draws: 190, Points: 237.0 (53.86 %)
+Ptnml(0-2): [8, 43, 90, 65, 14], WL/DD Ratio: 1.20
+LLR: 1.28 (43.5%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 442 of 800 (e2 vs e3)
+Finished game 441 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 443 of 800 (e3 vs e2)
+Finished game 442 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 444 of 800 (e2 vs e3)
+Finished game 444 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 445 of 800 (e3 vs e2)
+Finished game 443 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 446 of 800 (e2 vs e3)
+Finished game 445 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 447 of 800 (e3 vs e2)
+Finished game 446 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 448 of 800 (e2 vs e3)
+Finished game 447 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 449 of 800 (e3 vs e2)
+Finished game 448 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 450 of 800 (e2 vs e3)
+Finished game 449 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 451 of 800 (e3 vs e2)
+Finished game 450 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 452 of 800 (e2 vs e3)
+Finished game 451 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 453 of 800 (e3 vs e2)
+Finished game 453 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 454 of 800 (e2 vs e3)
+Finished game 454 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 455 of 800 (e3 vs e2)
+Finished game 452 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 456 of 800 (e2 vs e3)
+Finished game 455 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 457 of 800 (e3 vs e2)
+Finished game 456 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 458 of 800 (e2 vs e3)
+Finished game 457 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 459 of 800 (e3 vs e2)
+Finished game 458 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 460 of 800 (e2 vs e3)
+Finished game 459 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 461 of 800 (e3 vs e2)
+Finished game 460 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 462 of 800 (e2 vs e3)
+Finished game 462 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 463 of 800 (e3 vs e2)
+Finished game 461 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 464 of 800 (e2 vs e3)
+Finished game 463 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 465 of 800 (e3 vs e2)
+Finished game 464 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 466 of 800 (e2 vs e3)
+Finished game 465 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 467 of 800 (e3 vs e2)
+Finished game 466 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 468 of 800 (e2 vs e3)
+Finished game 467 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 469 of 800 (e3 vs e2)
+Finished game 468 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 470 of 800 (e2 vs e3)
+Finished game 470 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 471 of 800 (e3 vs e2)
+Finished game 469 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 472 of 800 (e2 vs e3)
+Finished game 471 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 473 of 800 (e3 vs e2)
+Finished game 472 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 474 of 800 (e2 vs e3)
+Finished game 473 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 475 of 800 (e3 vs e2)
+Finished game 474 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 476 of 800 (e2 vs e3)
+Finished game 475 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 477 of 800 (e3 vs e2)
+Finished game 476 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 478 of 800 (e2 vs e3)
+Finished game 477 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 479 of 800 (e3 vs e2)
+Finished game 478 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 480 of 800 (e2 vs e3)
+Finished game 479 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 481 of 800 (e3 vs e2)
+Finished game 481 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 482 of 800 (e2 vs e3)
+Finished game 480 (e2 vs e3): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 22.47 +/- 20.52, nElo: 34.17 +/- 31.08
+LOS: 98.44 %, DrawRatio: 40.83 %, PairsRatio: 1.45
+Games: 480, Wins: 152, Losses: 121, Draws: 207, Points: 255.5 (53.23 %)
+Ptnml(0-2): [9, 49, 98, 70, 14], WL/DD Ratio: 1.23
+LLR: 1.14 (38.8%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 483 of 800 (e3 vs e2)
+Finished game 483 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 484 of 800 (e2 vs e3)
+Finished game 482 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 485 of 800 (e3 vs e2)
+Finished game 484 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 486 of 800 (e2 vs e3)
+Finished game 485 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 487 of 800 (e3 vs e2)
+Finished game 486 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 488 of 800 (e2 vs e3)
+Finished game 487 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 489 of 800 (e3 vs e2)
+Finished game 489 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 490 of 800 (e2 vs e3)
+Finished game 488 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 491 of 800 (e3 vs e2)
+Finished game 490 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 492 of 800 (e2 vs e3)
+Finished game 491 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 493 of 800 (e3 vs e2)
+Finished game 492 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 494 of 800 (e2 vs e3)
+Finished game 493 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 495 of 800 (e3 vs e2)
+Finished game 494 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 496 of 800 (e2 vs e3)
+Finished game 495 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 497 of 800 (e3 vs e2)
+Finished game 496 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 498 of 800 (e2 vs e3)
+Finished game 497 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 499 of 800 (e3 vs e2)
+Finished game 498 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 500 of 800 (e2 vs e3)
+Finished game 499 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 501 of 800 (e3 vs e2)
+Finished game 500 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 502 of 800 (e2 vs e3)
+Finished game 501 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 503 of 800 (e3 vs e2)
+Finished game 502 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 504 of 800 (e2 vs e3)
+Finished game 503 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 505 of 800 (e3 vs e2)
+Finished game 504 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 506 of 800 (e2 vs e3)
+Finished game 506 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 507 of 800 (e3 vs e2)
+Finished game 505 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 508 of 800 (e2 vs e3)
+Finished game 507 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 509 of 800 (e3 vs e2)
+Finished game 509 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 510 of 800 (e2 vs e3)
+Finished game 508 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 511 of 800 (e3 vs e2)
+Finished game 511 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 512 of 800 (e2 vs e3)
+Finished game 510 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 513 of 800 (e3 vs e2)
+Finished game 512 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 514 of 800 (e2 vs e3)
+Finished game 514 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 515 of 800 (e3 vs e2)
+Finished game 513 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 516 of 800 (e2 vs e3)
+Finished game 515 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 517 of 800 (e3 vs e2)
+Finished game 516 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 518 of 800 (e2 vs e3)
+Finished game 517 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 519 of 800 (e3 vs e2)
+Finished game 519 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 520 of 800 (e2 vs e3)
+Finished game 518 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 521 of 800 (e3 vs e2)
+Finished game 521 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 522 of 800 (e2 vs e3)
+Finished game 520 (e2 vs e3): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 24.09 +/- 19.58, nElo: 36.89 +/- 29.86
+LOS: 99.23 %, DrawRatio: 41.92 %, PairsRatio: 1.52
+Games: 520, Wins: 167, Losses: 131, Draws: 222, Points: 278.0 (53.46 %)
+Ptnml(0-2): [10, 50, 109, 76, 15], WL/DD Ratio: 1.27
+LLR: 1.35 (45.8%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 523 of 800 (e3 vs e2)
+Finished game 522 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 524 of 800 (e2 vs e3)
+Finished game 523 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 525 of 800 (e3 vs e2)
+Finished game 524 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 526 of 800 (e2 vs e3)
+Finished game 525 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 527 of 800 (e3 vs e2)
+Finished game 526 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 528 of 800 (e2 vs e3)
+Finished game 527 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 529 of 800 (e3 vs e2)
+Finished game 528 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 530 of 800 (e2 vs e3)
+Finished game 529 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 531 of 800 (e3 vs e2)
+Finished game 530 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 532 of 800 (e2 vs e3)
+Finished game 531 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 533 of 800 (e3 vs e2)
+Finished game 532 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 534 of 800 (e2 vs e3)
+Finished game 533 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 535 of 800 (e3 vs e2)
+Finished game 535 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 536 of 800 (e2 vs e3)
+Finished game 534 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 537 of 800 (e3 vs e2)
+Finished game 536 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 538 of 800 (e2 vs e3)
+Finished game 537 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 539 of 800 (e3 vs e2)
+Finished game 539 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 540 of 800 (e2 vs e3)
+Finished game 538 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 541 of 800 (e3 vs e2)
+Finished game 540 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 542 of 800 (e2 vs e3)
+Finished game 541 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 543 of 800 (e3 vs e2)
+Finished game 542 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 544 of 800 (e2 vs e3)
+Finished game 543 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 545 of 800 (e3 vs e2)
+Finished game 544 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 546 of 800 (e2 vs e3)
+Finished game 545 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 547 of 800 (e3 vs e2)
+Finished game 547 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 548 of 800 (e2 vs e3)
+Finished game 548 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 549 of 800 (e3 vs e2)
+Finished game 546 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 550 of 800 (e2 vs e3)
+Finished game 550 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 551 of 800 (e3 vs e2)
+Finished game 549 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 552 of 800 (e2 vs e3)
+Finished game 552 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 553 of 800 (e3 vs e2)
+Finished game 551 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 554 of 800 (e2 vs e3)
+Finished game 553 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 555 of 800 (e3 vs e2)
+Finished game 555 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 556 of 800 (e2 vs e3)
+Finished game 554 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 557 of 800 (e3 vs e2)
+Finished game 556 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 558 of 800 (e2 vs e3)
+Finished game 557 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 559 of 800 (e3 vs e2)
+Finished game 559 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 560 of 800 (e2 vs e3)
+Finished game 558 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 561 of 800 (e3 vs e2)
+Finished game 560 (e2 vs e3): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 22.99 +/- 18.79, nElo: 35.35 +/- 28.78
+LOS: 99.20 %, DrawRatio: 41.79 %, PairsRatio: 1.51
+Games: 560, Wins: 179, Losses: 142, Draws: 239, Points: 298.5 (53.30 %)
+Ptnml(0-2): [11, 54, 117, 83, 15], WL/DD Ratio: 1.29
+LLR: 1.38 (46.9%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 562 of 800 (e2 vs e3)
+Finished game 561 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 563 of 800 (e3 vs e2)
+Finished game 562 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 564 of 800 (e2 vs e3)
+Finished game 563 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 565 of 800 (e3 vs e2)
+Finished game 564 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 566 of 800 (e2 vs e3)
+Finished game 565 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 567 of 800 (e3 vs e2)
+Finished game 567 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 568 of 800 (e2 vs e3)
+Finished game 566 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 569 of 800 (e3 vs e2)
+Finished game 569 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 570 of 800 (e2 vs e3)
+Finished game 568 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 571 of 800 (e3 vs e2)
+Finished game 570 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 572 of 800 (e2 vs e3)
+Finished game 571 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 573 of 800 (e3 vs e2)
+Finished game 572 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 574 of 800 (e2 vs e3)
+Finished game 573 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 575 of 800 (e3 vs e2)
+Finished game 574 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 576 of 800 (e2 vs e3)
+Finished game 575 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 577 of 800 (e3 vs e2)
+Finished game 576 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 578 of 800 (e2 vs e3)
+Finished game 577 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 579 of 800 (e3 vs e2)
+Finished game 578 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 580 of 800 (e2 vs e3)
+Finished game 580 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 581 of 800 (e3 vs e2)
+Finished game 579 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 582 of 800 (e2 vs e3)
+Finished game 581 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 583 of 800 (e3 vs e2)
+Finished game 582 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 584 of 800 (e2 vs e3)
+Finished game 583 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 585 of 800 (e3 vs e2)
+Finished game 584 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 586 of 800 (e2 vs e3)
+Finished game 585 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 587 of 800 (e3 vs e2)
+Finished game 586 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 588 of 800 (e2 vs e3)
+Finished game 588 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 589 of 800 (e3 vs e2)
+Finished game 587 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 590 of 800 (e2 vs e3)
+Finished game 589 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 591 of 800 (e3 vs e2)
+Finished game 590 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 592 of 800 (e2 vs e3)
+Finished game 592 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 593 of 800 (e3 vs e2)
+Finished game 591 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 594 of 800 (e2 vs e3)
+Finished game 593 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 595 of 800 (e3 vs e2)
+Finished game 594 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 596 of 800 (e2 vs e3)
+Finished game 595 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 597 of 800 (e3 vs e2)
+Finished game 597 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 598 of 800 (e2 vs e3)
+Finished game 596 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 599 of 800 (e3 vs e2)
+Finished game 598 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 600 of 800 (e2 vs e3)
+Finished game 599 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 601 of 800 (e3 vs e2)
+Finished game 600 (e2 vs e3): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 26.11 +/- 18.29, nElo: 39.87 +/- 27.80
+LOS: 99.75 %, DrawRatio: 41.33 %, PairsRatio: 1.55
+Games: 600, Wins: 195, Losses: 150, Draws: 255, Points: 322.5 (53.75 %)
+Ptnml(0-2): [11, 58, 124, 89, 18], WL/DD Ratio: 1.30
+LLR: 1.70 (57.7%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 602 of 800 (e2 vs e3)
+Finished game 601 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 603 of 800 (e3 vs e2)
+Finished game 602 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 604 of 800 (e2 vs e3)
+Finished game 603 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 605 of 800 (e3 vs e2)
+Finished game 604 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 606 of 800 (e2 vs e3)
+Finished game 605 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 607 of 800 (e3 vs e2)
+Finished game 606 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 608 of 800 (e2 vs e3)
+Finished game 607 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 609 of 800 (e3 vs e2)
+Finished game 608 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 610 of 800 (e2 vs e3)
+Finished game 609 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 611 of 800 (e3 vs e2)
+Finished game 610 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 612 of 800 (e2 vs e3)
+Finished game 611 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 613 of 800 (e3 vs e2)
+Finished game 612 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 614 of 800 (e2 vs e3)
+Finished game 613 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 615 of 800 (e3 vs e2)
+Finished game 614 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 616 of 800 (e2 vs e3)
+Finished game 615 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 617 of 800 (e3 vs e2)
+Finished game 616 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 618 of 800 (e2 vs e3)
+Finished game 617 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 619 of 800 (e3 vs e2)
+Finished game 618 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 620 of 800 (e2 vs e3)
+Finished game 619 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 621 of 800 (e3 vs e2)
+Finished game 620 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 622 of 800 (e2 vs e3)
+Finished game 621 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 623 of 800 (e3 vs e2)
+Finished game 622 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 624 of 800 (e2 vs e3)
+Finished game 623 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 625 of 800 (e3 vs e2)
+Finished game 624 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 626 of 800 (e2 vs e3)
+Finished game 626 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 627 of 800 (e3 vs e2)
+Finished game 625 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 628 of 800 (e2 vs e3)
+Finished game 627 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 629 of 800 (e3 vs e2)
+Finished game 628 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 630 of 800 (e2 vs e3)
+Finished game 629 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 631 of 800 (e3 vs e2)
+Finished game 631 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 632 of 800 (e2 vs e3)
+Finished game 630 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 633 of 800 (e3 vs e2)
+Finished game 632 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 634 of 800 (e2 vs e3)
+Finished game 633 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 635 of 800 (e3 vs e2)
+Finished game 634 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 636 of 800 (e2 vs e3)
+Finished game 635 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 637 of 800 (e3 vs e2)
+Finished game 637 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 638 of 800 (e2 vs e3)
+Finished game 636 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 639 of 800 (e3 vs e2)
+Finished game 639 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 640 of 800 (e2 vs e3)
+Finished game 638 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 641 of 800 (e3 vs e2)
+Finished game 640 (e2 vs e3): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 23.92 +/- 17.97, nElo: 35.99 +/- 26.92
+LOS: 99.56 %, DrawRatio: 40.94 %, PairsRatio: 1.52
+Games: 640, Wins: 207, Losses: 163, Draws: 270, Points: 342.0 (53.44 %)
+Ptnml(0-2): [14, 61, 131, 95, 19], WL/DD Ratio: 1.30
+LLR: 1.61 (54.7%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 642 of 800 (e2 vs e3)
+Finished game 641 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 643 of 800 (e3 vs e2)
+Finished game 642 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 644 of 800 (e2 vs e3)
+Finished game 644 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 645 of 800 (e3 vs e2)
+Finished game 645 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 646 of 800 (e2 vs e3)
+Finished game 643 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 647 of 800 (e3 vs e2)
+Finished game 646 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 648 of 800 (e2 vs e3)
+Finished game 647 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 649 of 800 (e3 vs e2)
+Finished game 649 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 650 of 800 (e2 vs e3)
+Finished game 648 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 651 of 800 (e3 vs e2)
+Finished game 651 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 652 of 800 (e2 vs e3)
+Finished game 650 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 653 of 800 (e3 vs e2)
+Finished game 652 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 654 of 800 (e2 vs e3)
+Finished game 653 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 655 of 800 (e3 vs e2)
+Finished game 655 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 656 of 800 (e2 vs e3)
+Finished game 654 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 657 of 800 (e3 vs e2)
+Finished game 657 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 658 of 800 (e2 vs e3)
+Finished game 656 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 659 of 800 (e3 vs e2)
+Finished game 658 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 660 of 800 (e2 vs e3)
+Finished game 659 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 661 of 800 (e3 vs e2)
+Finished game 660 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 662 of 800 (e2 vs e3)
+Finished game 661 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 663 of 800 (e3 vs e2)
+Finished game 663 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 664 of 800 (e2 vs e3)
+Finished game 662 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 665 of 800 (e3 vs e2)
+Finished game 664 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 666 of 800 (e2 vs e3)
+Finished game 665 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 667 of 800 (e3 vs e2)
+Finished game 666 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 668 of 800 (e2 vs e3)
+Finished game 667 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 669 of 800 (e3 vs e2)
+Finished game 669 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 670 of 800 (e2 vs e3)
+Finished game 668 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 671 of 800 (e3 vs e2)
+Finished game 671 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 672 of 800 (e2 vs e3)
+Finished game 672 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 673 of 800 (e3 vs e2)
+Finished game 670 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 674 of 800 (e2 vs e3)
+Finished game 673 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 675 of 800 (e3 vs e2)
+Finished game 674 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 676 of 800 (e2 vs e3)
+Finished game 675 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 677 of 800 (e3 vs e2)
+Finished game 676 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 678 of 800 (e2 vs e3)
+Finished game 677 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 679 of 800 (e3 vs e2)
+Finished game 678 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 680 of 800 (e2 vs e3)
+Finished game 680 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 681 of 800 (e3 vs e2)
+Finished game 679 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 25.59 +/- 17.36, nElo: 38.68 +/- 26.11
+LOS: 99.82 %, DrawRatio: 40.59 %, PairsRatio: 1.59
+Games: 680, Wins: 221, Losses: 171, Draws: 288, Points: 365.0 (53.68 %)
+Ptnml(0-2): [15, 63, 138, 105, 19], WL/DD Ratio: 1.30
+LLR: 1.85 (62.8%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 682 of 800 (e2 vs e3)
+Finished game 681 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 683 of 800 (e3 vs e2)
+Finished game 683 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 684 of 800 (e2 vs e3)
+Finished game 682 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 685 of 800 (e3 vs e2)
+Finished game 684 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 686 of 800 (e2 vs e3)
+Finished game 686 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 687 of 800 (e3 vs e2)
+Finished game 685 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 688 of 800 (e2 vs e3)
+Finished game 688 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 689 of 800 (e3 vs e2)
+Finished game 687 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 690 of 800 (e2 vs e3)
+Finished game 689 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 691 of 800 (e3 vs e2)
+Finished game 690 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 692 of 800 (e2 vs e3)
+Finished game 691 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 693 of 800 (e3 vs e2)
+Finished game 692 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 694 of 800 (e2 vs e3)
+Finished game 694 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 695 of 800 (e3 vs e2)
+Finished game 693 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 696 of 800 (e2 vs e3)
+Finished game 696 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 697 of 800 (e3 vs e2)
+Finished game 695 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 698 of 800 (e2 vs e3)
+Finished game 697 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 699 of 800 (e3 vs e2)
+Finished game 698 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 700 of 800 (e2 vs e3)
+Finished game 699 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 701 of 800 (e3 vs e2)
+Finished game 700 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 702 of 800 (e2 vs e3)
+Finished game 701 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 703 of 800 (e3 vs e2)
+Finished game 702 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 704 of 800 (e2 vs e3)
+Finished game 703 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 705 of 800 (e3 vs e2)
+Finished game 704 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 706 of 800 (e2 vs e3)
+Finished game 706 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 707 of 800 (e3 vs e2)
+Finished game 705 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 708 of 800 (e2 vs e3)
+Finished game 707 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 709 of 800 (e3 vs e2)
+Finished game 708 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 710 of 800 (e2 vs e3)
+Finished game 709 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 711 of 800 (e3 vs e2)
+Finished game 710 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 712 of 800 (e2 vs e3)
+Finished game 711 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 713 of 800 (e3 vs e2)
+Finished game 713 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 714 of 800 (e2 vs e3)
+Finished game 712 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 715 of 800 (e3 vs e2)
+Finished game 714 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 716 of 800 (e2 vs e3)
+Finished game 715 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 717 of 800 (e3 vs e2)
+Finished game 717 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 718 of 800 (e2 vs e3)
+Finished game 716 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 719 of 800 (e3 vs e2)
+Finished game 718 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 720 of 800 (e2 vs e3)
+Finished game 719 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 721 of 800 (e3 vs e2)
+Finished game 720 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 24.17 +/- 16.72, nElo: 36.83 +/- 25.38
+LOS: 99.78 %, DrawRatio: 41.39 %, PairsRatio: 1.54
+Games: 720, Wins: 231, Losses: 181, Draws: 308, Points: 385.0 (53.47 %)
+Ptnml(0-2): [15, 68, 149, 108, 20], WL/DD Ratio: 1.26
+LLR: 1.86 (63.1%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 722 of 800 (e2 vs e3)
+Finished game 721 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 723 of 800 (e3 vs e2)
+Finished game 722 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 724 of 800 (e2 vs e3)
+Finished game 724 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 725 of 800 (e3 vs e2)
+Finished game 723 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 726 of 800 (e2 vs e3)
+Finished game 725 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 727 of 800 (e3 vs e2)
+Finished game 726 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 728 of 800 (e2 vs e3)
+Finished game 727 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 729 of 800 (e3 vs e2)
+Finished game 729 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 730 of 800 (e2 vs e3)
+Finished game 728 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 731 of 800 (e3 vs e2)
+Finished game 731 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 732 of 800 (e2 vs e3)
+Finished game 730 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 733 of 800 (e3 vs e2)
+Finished game 732 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 734 of 800 (e2 vs e3)
+Finished game 734 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 735 of 800 (e3 vs e2)
+Finished game 733 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 736 of 800 (e2 vs e3)
+Finished game 736 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 737 of 800 (e3 vs e2)
+Finished game 735 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 738 of 800 (e2 vs e3)
+Finished game 737 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 739 of 800 (e3 vs e2)
+Finished game 738 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 740 of 800 (e2 vs e3)
+Finished game 739 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 741 of 800 (e3 vs e2)
+Finished game 740 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 742 of 800 (e2 vs e3)
+Finished game 741 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 743 of 800 (e3 vs e2)
+Finished game 742 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 744 of 800 (e2 vs e3)
+Finished game 743 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 745 of 800 (e3 vs e2)
+Finished game 744 (e2 vs e3): 1/2-1/2 {Draw by insufficient mating material}
+Started game 746 of 800 (e2 vs e3)
+Finished game 745 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 747 of 800 (e3 vs e2)
+Finished game 747 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 748 of 800 (e2 vs e3)
+Finished game 746 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 749 of 800 (e3 vs e2)
+Finished game 748 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 750 of 800 (e2 vs e3)
+Finished game 749 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 751 of 800 (e3 vs e2)
+Finished game 750 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 752 of 800 (e2 vs e3)
+Finished game 751 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 753 of 800 (e3 vs e2)
+Finished game 752 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 754 of 800 (e2 vs e3)
+Finished game 754 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 755 of 800 (e3 vs e2)
+Finished game 753 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 756 of 800 (e2 vs e3)
+Finished game 755 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 757 of 800 (e3 vs e2)
+Finished game 756 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 758 of 800 (e2 vs e3)
+Finished game 757 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 759 of 800 (e3 vs e2)
+Finished game 758 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 760 of 800 (e2 vs e3)
+Finished game 759 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 761 of 800 (e3 vs e2)
+Finished game 760 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 23.81 +/- 16.34, nElo: 36.14 +/- 24.70
+LOS: 99.79 %, DrawRatio: 41.58 %, PairsRatio: 1.49
+Games: 760, Wins: 242, Losses: 190, Draws: 328, Points: 406.0 (53.42 %)
+Ptnml(0-2): [15, 74, 158, 110, 23], WL/DD Ratio: 1.19
+LLR: 1.93 (65.4%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Started game 762 of 800 (e2 vs e3)
+Finished game 761 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 763 of 800 (e3 vs e2)
+Finished game 762 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 764 of 800 (e2 vs e3)
+Finished game 763 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 765 of 800 (e3 vs e2)
+Finished game 764 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 766 of 800 (e2 vs e3)
+Finished game 766 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 767 of 800 (e3 vs e2)
+Finished game 765 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 768 of 800 (e2 vs e3)
+Finished game 767 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 769 of 800 (e3 vs e2)
+Finished game 769 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 770 of 800 (e2 vs e3)
+Finished game 768 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 771 of 800 (e3 vs e2)
+Finished game 770 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 772 of 800 (e2 vs e3)
+Finished game 771 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 773 of 800 (e3 vs e2)
+Finished game 772 (e2 vs e3): 1/2-1/2 {Draw by fifty moves rule}
+Started game 774 of 800 (e2 vs e3)
+Finished game 773 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 775 of 800 (e3 vs e2)
+Finished game 775 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 776 of 800 (e2 vs e3)
+Finished game 774 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 777 of 800 (e3 vs e2)
+Finished game 777 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 778 of 800 (e2 vs e3)
+Finished game 776 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 779 of 800 (e3 vs e2)
+Finished game 779 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 780 of 800 (e2 vs e3)
+Finished game 778 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 781 of 800 (e3 vs e2)
+Finished game 781 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 782 of 800 (e2 vs e3)
+Finished game 780 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 783 of 800 (e3 vs e2)
+Finished game 782 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 784 of 800 (e2 vs e3)
+Finished game 783 (e3 vs e2): 1/2-1/2 {Draw by insufficient mating material}
+Started game 785 of 800 (e3 vs e2)
+Finished game 784 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 786 of 800 (e2 vs e3)
+Finished game 785 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 787 of 800 (e3 vs e2)
+Finished game 786 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 788 of 800 (e2 vs e3)
+Finished game 787 (e3 vs e2): 1-0 {White wins by adjudication}
+Started game 789 of 800 (e3 vs e2)
+Finished game 788 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 790 of 800 (e2 vs e3)
+Finished game 789 (e3 vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 791 of 800 (e3 vs e2)
+Finished game 790 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 792 of 800 (e2 vs e3)
+Finished game 791 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 793 of 800 (e3 vs e2)
+Finished game 792 (e2 vs e3): 1/2-1/2 {Draw by adjudication}
+Started game 794 of 800 (e2 vs e3)
+Finished game 793 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 795 of 800 (e3 vs e2)
+Finished game 795 (e3 vs e2): 0-1 {Black wins by adjudication}
+Started game 796 of 800 (e2 vs e3)
+Finished game 794 (e2 vs e3): 1-0 {White wins by adjudication}
+Started game 797 of 800 (e3 vs e2)
+Finished game 796 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 798 of 800 (e2 vs e3)
+Finished game 797 (e3 vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 799 of 800 (e3 vs e2)
+Finished game 798 (e2 vs e3): 0-1 {Black wins by adjudication}
+Started game 800 of 800 (e2 vs e3)
+Finished game 799 (e3 vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Finished game 800 (e2 vs e3): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of e3 vs e2 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 22.62 +/- 16.03, nElo: 34.08 +/- 24.08
+LOS: 99.72 %, DrawRatio: 41.25 %, PairsRatio: 1.47
+Games: 800, Wins: 255, Losses: 203, Draws: 342, Points: 426.0 (53.25 %)
+Ptnml(0-2): [17, 78, 165, 116, 24], WL/DD Ratio: 1.23
+LLR: 1.90 (64.4%) (-2.94, 2.94) [0.00, 10.00]
+--------------------------------------------------
+Finished match
+Total Time: 00:58:32 (hours:minutes:seconds)
+

@@ -1,0 +1,87 @@
+Indexing opening suite...
+Started game 1 of 360 (head vs s1-search)
+Started game 2 of 360 (s1-search vs head)
+Finished game 1 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 3 of 360 (head vs e1-eval)
+Finished game 2 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 4 of 360 (e1-eval vs head)
+Finished game 3 (head vs e1-eval): 1-0 {White wins by adjudication}
+Started game 5 of 360 (s1-search vs e1-eval)
+Finished game 4 (e1-eval vs head): 1/2-1/2 {Draw by adjudication}
+Started game 6 of 360 (e1-eval vs s1-search)
+Finished game 5 (s1-search vs e1-eval): 1-0 {White wins by adjudication}
+Started game 7 of 360 (head vs s1-search)
+Finished game 6 (e1-eval vs s1-search): 0-1 {Black wins by adjudication}
+Started game 8 of 360 (s1-search vs head)
+Finished game 7 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 9 of 360 (head vs e1-eval)
+Finished game 8 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 10 of 360 (e1-eval vs head)
+Finished game 9 (head vs e1-eval): 0-1 {Black wins by adjudication}
+Started game 11 of 360 (s1-search vs e1-eval)
+Finished game 10 (e1-eval vs head): 0-1 {Black wins by adjudication}
+Started game 12 of 360 (e1-eval vs s1-search)
+Finished game 11 (s1-search vs e1-eval): 0-1 {Black wins by adjudication}
+Started game 13 of 360 (head vs s1-search)
+Finished game 12 (e1-eval vs s1-search): 0-1 {Black wins by adjudication}
+Started game 14 of 360 (s1-search vs head)
+Finished game 14 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 15 of 360 (head vs e1-eval)
+Finished game 13 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 16 of 360 (e1-eval vs head)
+Finished game 15 (head vs e1-eval): 1-0 {White wins by adjudication}
+Started game 17 of 360 (s1-search vs e1-eval)
+Finished game 17 (s1-search vs e1-eval): 1-0 {White wins by adjudication}
+Started game 18 of 360 (e1-eval vs s1-search)
+Finished game 16 (e1-eval vs head): 0-1 {Black wins by adjudication}
+Started game 19 of 360 (head vs s1-search)
+Finished game 18 (e1-eval vs s1-search): 0-1 {Black wins by adjudication}
+Started game 20 of 360 (s1-search vs head)
+Finished game 20 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 21 of 360 (head vs e1-eval)
+Finished game 19 (head vs s1-search): 1/2-1/2 {Draw by fifty moves rule}
+Started game 22 of 360 (e1-eval vs head)
+Finished game 21 (head vs e1-eval): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 23 of 360 (s1-search vs e1-eval)
+Finished game 22 (e1-eval vs head): 0-1 {Black wins by adjudication}
+Started game 24 of 360 (e1-eval vs s1-search)
+Finished game 23 (s1-search vs e1-eval): 1-0 {White wins by adjudication}
+Started game 25 of 360 (head vs s1-search)
+Finished game 24 (e1-eval vs s1-search): 0-1 {Black wins by adjudication}
+Started game 26 of 360 (s1-search vs head)
+Finished game 25 (head vs s1-search): 1/2-1/2 {Draw by insufficient mating material}
+Started game 27 of 360 (head vs e1-eval)
+Finished game 26 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 28 of 360 (e1-eval vs head)
+Finished game 27 (head vs e1-eval): 1-0 {White wins by adjudication}
+Started game 29 of 360 (s1-search vs e1-eval)
+Finished game 28 (e1-eval vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 30 of 360 (e1-eval vs s1-search)
+Finished game 29 (s1-search vs e1-eval): 1-0 {White wins by adjudication}
+Started game 31 of 360 (head vs s1-search)
+Finished game 30 (e1-eval vs s1-search): 1-0 {White wins by adjudication}
+Started game 32 of 360 (s1-search vs head)
+Finished game 31 (head vs s1-search): 1/2-1/2 {Draw by insufficient mating material}
+Started game 33 of 360 (head vs e1-eval)
+Finished game 33 (head vs e1-eval): 1-0 {White mates}
+Started game 34 of 360 (e1-eval vs head)
+Finished game 32 (s1-search vs head): 1/2-1/2 {Draw by adjudication}
+Started game 35 of 360 (s1-search vs e1-eval)
+Finished game 34 (e1-eval vs head): 1-0 {White wins by adjudication}
+Started game 36 of 360 (e1-eval vs s1-search)
+Finished game 35 (s1-search vs e1-eval): 1-0 {White wins by adjudication}
+Started game 37 of 360 (head vs s1-search)
+Finished game 36 (e1-eval vs s1-search): 0-1 {Black wins by adjudication}
+Started game 38 of 360 (s1-search vs head)
+Finished game 37 (head vs s1-search): 1/2-1/2 {Draw by fifty moves rule}
+Started game 39 of 360 (head vs e1-eval)
+Finished game 38 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 40 of 360 (e1-eval vs head)
+Finished game 39 (head vs e1-eval): 0-1 {Black wins by adjudication}
+Started game 41 of 360 (s1-search vs e1-eval)
+Finished game 40 (e1-eval vs head): 0-1 {Black wins by adjudication}
+Started game 42 of 360 (e1-eval vs s1-search)
+Tournament was interrupted. To resume the tournament, run: third_party/fastchess/fastchess -config file=config.json
+Finished match
+Total Time: 00:02:38 (hours:minutes:seconds)
+

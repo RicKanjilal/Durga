@@ -1,0 +1,625 @@
+Indexing opening suite...
+Started game 1 of 600 (head vs s1-search)
+Started game 2 of 600 (s1-search vs head)
+Started game 3 of 600 (head vs e2)
+Started game 4 of 600 (e2 vs head)
+Finished game 3 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 5 of 600 (s1-search vs e2)
+Finished game 1 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 6 of 600 (e2 vs s1-search)
+Finished game 4 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 7 of 600 (head vs s1-search)
+Finished game 2 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 8 of 600 (s1-search vs head)
+Finished game 5 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 9 of 600 (head vs e2)
+Finished game 6 (e2 vs s1-search): 0-1 {Black wins by adjudication}
+Started game 10 of 600 (e2 vs head)
+Finished game 8 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 11 of 600 (s1-search vs e2)
+Finished game 10 (e2 vs head): 0-1 {Black wins by adjudication}
+Started game 12 of 600 (e2 vs s1-search)
+Finished game 11 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 13 of 600 (head vs s1-search)
+Finished game 7 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 14 of 600 (s1-search vs head)
+Finished game 9 (head vs e2): 1-0 {White wins by adjudication}
+Started game 15 of 600 (head vs e2)
+Finished game 13 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 16 of 600 (e2 vs head)
+Finished game 15 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 17 of 600 (s1-search vs e2)
+Finished game 14 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 18 of 600 (e2 vs s1-search)
+Finished game 16 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 19 of 600 (head vs s1-search)
+Finished game 12 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 20 of 600 (s1-search vs head)
+Finished game 17 (s1-search vs e2): 1-0 {White wins by adjudication}
+Started game 21 of 600 (head vs e2)
+Finished game 18 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 22 of 600 (e2 vs head)
+Finished game 19 (head vs s1-search): 1/2-1/2 {Draw by adjudication}
+Started game 23 of 600 (s1-search vs e2)
+Finished game 22 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 24 of 600 (e2 vs s1-search)
+Finished game 20 (s1-search vs head): 1/2-1/2 {Draw by fifty moves rule}
+Started game 25 of 600 (head vs s1-search)
+Finished game 21 (head vs e2): 1-0 {White wins by adjudication}
+Started game 26 of 600 (s1-search vs head)
+Finished game 23 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 27 of 600 (head vs e2)
+Finished game 26 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 28 of 600 (e2 vs head)
+Finished game 25 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 29 of 600 (s1-search vs e2)
+Finished game 27 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 30 of 600 (e2 vs s1-search)
+Finished game 24 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 31 of 600 (head vs s1-search)
+Finished game 28 (e2 vs head): 0-1 {Black wins by adjudication}
+Started game 32 of 600 (s1-search vs head)
+Finished game 29 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 33 of 600 (head vs e2)
+Finished game 33 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 34 of 600 (e2 vs head)
+Finished game 30 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 35 of 600 (s1-search vs e2)
+Finished game 32 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 36 of 600 (e2 vs s1-search)
+Finished game 31 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 37 of 600 (head vs s1-search)
+Finished game 36 (e2 vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 38 of 600 (s1-search vs head)
+Finished game 34 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 39 of 600 (head vs e2)
+Finished game 35 (s1-search vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 40 of 600 (e2 vs head)
+Finished game 37 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 41 of 600 (s1-search vs e2)
+Finished game 40 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 42 of 600 (e2 vs s1-search)
+Finished game 38 (s1-search vs head): 1/2-1/2 {Draw by adjudication}
+Started game 43 of 600 (head vs s1-search)
+Finished game 39 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 44 of 600 (s1-search vs head)
+Finished game 41 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 45 of 600 (head vs e2)
+Finished game 43 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 46 of 600 (e2 vs head)
+Finished game 42 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 47 of 600 (s1-search vs e2)
+Finished game 45 (head vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 48 of 600 (e2 vs s1-search)
+Finished game 46 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 49 of 600 (head vs s1-search)
+Finished game 44 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 50 of 600 (s1-search vs head)
+Finished game 49 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 51 of 600 (head vs e2)
+Finished game 47 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 52 of 600 (e2 vs head)
+Finished game 48 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 53 of 600 (s1-search vs e2)
+Finished game 50 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 54 of 600 (e2 vs s1-search)
+Finished game 51 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 55 of 600 (head vs s1-search)
+Finished game 53 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 56 of 600 (s1-search vs head)
+Finished game 52 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 57 of 600 (head vs e2)
+Finished game 54 (e2 vs s1-search): 0-1 {Black wins by adjudication}
+Started game 58 of 600 (e2 vs head)
+Finished game 56 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 59 of 600 (s1-search vs e2)
+Finished game 57 (head vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 60 of 600 (e2 vs s1-search)
+Finished game 55 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 61 of 600 (head vs s1-search)
+Finished game 58 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 62 of 600 (s1-search vs head)
+Finished game 59 (s1-search vs e2): 1-0 {White wins by adjudication}
+Started game 63 of 600 (head vs e2)
+Finished game 60 (e2 vs s1-search): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 e2                            190.85     124.56     215.47     107.67         40      75.0%      35.0%     [1, 0, 7, 2, 10]
+   2 s1-search                     -70.44      94.33     -84.89     107.67         40      40.0%      40.0%      [6, 1, 8, 5, 0]
+   3 head                         -107.54     104.25    -122.84     107.67         40      35.0%      25.0%      [5, 7, 5, 1, 2]
+--------------------------------------------------
+Started game 64 of 600 (e2 vs head)
+Finished game 61 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 65 of 600 (s1-search vs e2)
+Finished game 63 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 66 of 600 (e2 vs s1-search)
+Finished game 65 (s1-search vs e2): 1-0 {White wins by adjudication}
+Started game 67 of 600 (head vs s1-search)
+Finished game 64 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 68 of 600 (s1-search vs head)
+Finished game 62 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 69 of 600 (head vs e2)
+Finished game 69 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 70 of 600 (e2 vs head)
+Finished game 66 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 71 of 600 (s1-search vs e2)
+Finished game 67 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 72 of 600 (e2 vs s1-search)
+Finished game 68 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 73 of 600 (head vs s1-search)
+Finished game 70 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 74 of 600 (s1-search vs head)
+Finished game 72 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 75 of 600 (head vs e2)
+Finished game 74 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 76 of 600 (e2 vs head)
+Finished game 71 (s1-search vs e2): 1/2-1/2 {Draw by adjudication}
+Started game 77 of 600 (s1-search vs e2)
+Finished game 73 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 78 of 600 (e2 vs s1-search)
+Finished game 75 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 79 of 600 (head vs s1-search)
+Finished game 76 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 80 of 600 (s1-search vs head)
+Finished game 78 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 81 of 600 (head vs e2)
+Finished game 77 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 82 of 600 (e2 vs head)
+Finished game 81 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 83 of 600 (s1-search vs e2)
+Finished game 79 (head vs s1-search): 1/2-1/2 {Draw by fifty moves rule}
+Started game 84 of 600 (e2 vs s1-search)
+Finished game 80 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 85 of 600 (head vs s1-search)
+Finished game 82 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 86 of 600 (s1-search vs head)
+Finished game 86 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 87 of 600 (head vs e2)
+Finished game 83 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 88 of 600 (e2 vs head)
+Finished game 85 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 89 of 600 (s1-search vs e2)
+Finished game 84 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 90 of 600 (e2 vs s1-search)
+Finished game 87 (head vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 91 of 600 (head vs s1-search)
+Finished game 88 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 92 of 600 (s1-search vs head)
+Finished game 90 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 93 of 600 (head vs e2)
+Finished game 89 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 94 of 600 (e2 vs head)
+Finished game 91 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 95 of 600 (s1-search vs e2)
+Finished game 93 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 96 of 600 (e2 vs s1-search)
+Finished game 92 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 97 of 600 (head vs s1-search)
+Finished game 94 (e2 vs head): 1/2-1/2 {Draw by adjudication}
+Started game 98 of 600 (s1-search vs head)
+Finished game 97 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 99 of 600 (head vs e2)
+Finished game 96 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 100 of 600 (e2 vs head)
+Finished game 95 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 101 of 600 (s1-search vs e2)
+Finished game 99 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 102 of 600 (e2 vs s1-search)
+Finished game 98 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 103 of 600 (head vs s1-search)
+Finished game 100 (e2 vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 104 of 600 (s1-search vs head)
+Finished game 101 (s1-search vs e2): 1-0 {White wins by adjudication}
+Started game 105 of 600 (head vs e2)
+Finished game 102 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 106 of 600 (e2 vs head)
+Finished game 103 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 107 of 600 (s1-search vs e2)
+Finished game 105 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 108 of 600 (e2 vs s1-search)
+Finished game 104 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 109 of 600 (head vs s1-search)
+Finished game 106 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 110 of 600 (s1-search vs head)
+Finished game 107 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 111 of 600 (head vs e2)
+Finished game 109 (head vs s1-search): 1/2-1/2 {Draw by insufficient mating material}
+Started game 112 of 600 (e2 vs head)
+Finished game 108 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 113 of 600 (s1-search vs e2)
+Finished game 110 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 114 of 600 (e2 vs s1-search)
+Finished game 111 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 115 of 600 (head vs s1-search)
+Finished game 113 (s1-search vs e2): 1-0 {White wins by adjudication}
+Started game 116 of 600 (s1-search vs head)
+Finished game 112 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 117 of 600 (head vs e2)
+Finished game 114 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 118 of 600 (e2 vs head)
+Finished game 115 (head vs s1-search): 1/2-1/2 {Draw by adjudication}
+Started game 119 of 600 (s1-search vs e2)
+Finished game 116 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 120 of 600 (e2 vs s1-search)
+Finished game 117 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 121 of 600 (head vs s1-search)
+Finished game 118 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 122 of 600 (s1-search vs head)
+Finished game 119 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 123 of 600 (head vs e2)
+Finished game 121 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 124 of 600 (e2 vs head)
+Finished game 120 (e2 vs s1-search): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 e2                            240.82      88.36     293.35      76.13         80      80.0%      27.5%    [1, 0, 11, 6, 22]
+   2 s1-search                     -88.74      62.37    -114.55      76.13         80      37.5%      42.5%    [11, 5, 17, 7, 0]
+   3 head                         -126.97      71.58    -150.25      76.13         80      32.5%      25.0%   [12, 12, 10, 4, 2]
+--------------------------------------------------
+Started game 125 of 600 (s1-search vs e2)
+Finished game 123 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 126 of 600 (e2 vs s1-search)
+Finished game 122 (s1-search vs head): 1/2-1/2 {Draw by fifty moves rule}
+Started game 127 of 600 (head vs s1-search)
+Finished game 125 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 128 of 600 (s1-search vs head)
+Finished game 124 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 129 of 600 (head vs e2)
+Finished game 126 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 130 of 600 (e2 vs head)
+Finished game 127 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 131 of 600 (s1-search vs e2)
+Finished game 128 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 132 of 600 (e2 vs s1-search)
+Finished game 129 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 133 of 600 (head vs s1-search)
+Finished game 130 (e2 vs head): 1/2-1/2 {Draw by fifty moves rule}
+Started game 134 of 600 (s1-search vs head)
+Finished game 131 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 135 of 600 (head vs e2)
+Finished game 132 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 136 of 600 (e2 vs head)
+Finished game 133 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 137 of 600 (s1-search vs e2)
+Finished game 134 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 138 of 600 (e2 vs s1-search)
+Finished game 135 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 139 of 600 (head vs s1-search)
+Finished game 136 (e2 vs head): 1/2-1/2 {Draw by adjudication}
+Started game 140 of 600 (s1-search vs head)
+Finished game 137 (s1-search vs e2): 1-0 {White wins by adjudication}
+Started game 141 of 600 (head vs e2)
+Finished game 138 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 142 of 600 (e2 vs head)
+Finished game 139 (head vs s1-search): 1/2-1/2 {Draw by fifty moves rule}
+Started game 143 of 600 (s1-search vs e2)
+Finished game 140 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 144 of 600 (e2 vs s1-search)
+Finished game 141 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 145 of 600 (head vs s1-search)
+Finished game 142 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 146 of 600 (s1-search vs head)
+Finished game 143 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 147 of 600 (head vs e2)
+Finished game 144 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 148 of 600 (e2 vs head)
+Finished game 145 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 149 of 600 (s1-search vs e2)
+Finished game 146 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 150 of 600 (e2 vs s1-search)
+Finished game 147 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 151 of 600 (head vs s1-search)
+Finished game 148 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 152 of 600 (s1-search vs head)
+Finished game 149 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 153 of 600 (head vs e2)
+Finished game 150 (e2 vs s1-search): 0-1 {Black wins by adjudication}
+Started game 154 of 600 (e2 vs head)
+Finished game 151 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 155 of 600 (s1-search vs e2)
+Finished game 153 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 156 of 600 (e2 vs s1-search)
+Finished game 152 (s1-search vs head): 1/2-1/2 {Draw by insufficient mating material}
+Started game 157 of 600 (head vs s1-search)
+Finished game 155 (s1-search vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 158 of 600 (s1-search vs head)
+Finished game 156 (e2 vs s1-search): 0-1 {Black wins by adjudication}
+Started game 159 of 600 (head vs e2)
+Finished game 154 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 160 of 600 (e2 vs head)
+Finished game 158 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 161 of 600 (s1-search vs e2)
+Finished game 157 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 162 of 600 (e2 vs s1-search)
+Finished game 159 (head vs e2): 1-0 {White wins by adjudication}
+Started game 163 of 600 (head vs s1-search)
+Finished game 160 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 164 of 600 (s1-search vs head)
+Finished game 161 (s1-search vs e2): 1-0 {White wins by adjudication}
+Started game 165 of 600 (head vs e2)
+Finished game 162 (e2 vs s1-search): 1/2-1/2 {Draw by insufficient mating material}
+Started game 166 of 600 (e2 vs head)
+Finished game 164 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 167 of 600 (s1-search vs e2)
+Finished game 165 (head vs e2): 1-0 {White wins by adjudication}
+Started game 168 of 600 (e2 vs s1-search)
+Finished game 163 (head vs s1-search): 1/2-1/2 {Draw by insufficient mating material}
+Started game 169 of 600 (head vs s1-search)
+Finished game 166 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 170 of 600 (s1-search vs head)
+Finished game 167 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 171 of 600 (head vs e2)
+Finished game 168 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 172 of 600 (e2 vs head)
+Finished game 169 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 173 of 600 (s1-search vs e2)
+Finished game 170 (s1-search vs head): 1/2-1/2 {Draw by fifty moves rule}
+Started game 174 of 600 (e2 vs s1-search)
+Finished game 171 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 175 of 600 (head vs s1-search)
+Finished game 172 (e2 vs head): 1/2-1/2 {Draw by insufficient mating material}
+Started game 176 of 600 (s1-search vs head)
+Finished game 173 (s1-search vs e2): 1-0 {White wins by adjudication}
+Started game 177 of 600 (head vs e2)
+Finished game 174 (e2 vs s1-search): 0-1 {Black wins by adjudication}
+Started game 178 of 600 (e2 vs head)
+Finished game 175 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 179 of 600 (s1-search vs e2)
+Finished game 177 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 180 of 600 (e2 vs s1-search)
+Finished game 176 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 181 of 600 (head vs s1-search)
+Finished game 178 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 182 of 600 (s1-search vs head)
+Finished game 180 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 183 of 600 (head vs e2)
+Finished game 179 (s1-search vs e2): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 e2                            219.03      72.00     250.12      62.16        120      77.9%      25.0%    [2, 2, 15, 9, 32]
+   2 s1-search                     -79.53      53.56     -96.44      62.16        120      38.8%      38.3%   [16, 9, 23, 10, 2]
+   3 head                         -120.41      56.81    -144.26      62.16        120      33.3%      26.7%   [18, 16, 16, 8, 2]
+--------------------------------------------------
+Started game 184 of 600 (e2 vs head)
+Finished game 181 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 185 of 600 (s1-search vs e2)
+Finished game 182 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 186 of 600 (e2 vs s1-search)
+Finished game 184 (e2 vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 187 of 600 (head vs s1-search)
+Finished game 185 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 188 of 600 (s1-search vs head)
+Finished game 183 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 189 of 600 (head vs e2)
+Finished game 189 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 190 of 600 (e2 vs head)
+Finished game 187 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 191 of 600 (s1-search vs e2)
+Finished game 186 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 192 of 600 (e2 vs s1-search)
+Finished game 188 (s1-search vs head): 1/2-1/2 {Draw by adjudication}
+Started game 193 of 600 (head vs s1-search)
+Finished game 190 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 194 of 600 (s1-search vs head)
+Finished game 191 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 195 of 600 (head vs e2)
+Finished game 192 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 196 of 600 (e2 vs head)
+Finished game 193 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 197 of 600 (s1-search vs e2)
+Finished game 194 (s1-search vs head): 1/2-1/2 {Draw by insufficient mating material}
+Started game 198 of 600 (e2 vs s1-search)
+Finished game 196 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 199 of 600 (head vs s1-search)
+Finished game 195 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 200 of 600 (s1-search vs head)
+Finished game 197 (s1-search vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 201 of 600 (head vs e2)
+Finished game 198 (e2 vs s1-search): 1-0 {White mates}
+Started game 202 of 600 (e2 vs head)
+Finished game 200 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 203 of 600 (s1-search vs e2)
+Finished game 199 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 204 of 600 (e2 vs s1-search)
+Finished game 201 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 205 of 600 (head vs s1-search)
+Finished game 203 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 206 of 600 (s1-search vs head)
+Finished game 204 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 207 of 600 (head vs e2)
+Finished game 202 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 208 of 600 (e2 vs head)
+Finished game 205 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 209 of 600 (s1-search vs e2)
+Finished game 206 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 210 of 600 (e2 vs s1-search)
+Finished game 208 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 211 of 600 (head vs s1-search)
+Finished game 207 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 212 of 600 (s1-search vs head)
+Finished game 209 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 213 of 600 (head vs e2)
+Finished game 211 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 214 of 600 (e2 vs head)
+Finished game 210 (e2 vs s1-search): 0-1 {Black wins by adjudication}
+Started game 215 of 600 (s1-search vs e2)
+Finished game 212 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 216 of 600 (e2 vs s1-search)
+Finished game 214 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 217 of 600 (head vs s1-search)
+Finished game 213 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 218 of 600 (s1-search vs head)
+Finished game 215 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 219 of 600 (head vs e2)
+Finished game 218 (s1-search vs head): 1/2-1/2 {Draw by adjudication}
+Started game 220 of 600 (e2 vs head)
+Finished game 219 (head vs e2): 1-0 {White wins by adjudication}
+Started game 221 of 600 (s1-search vs e2)
+Finished game 216 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 222 of 600 (e2 vs s1-search)
+Finished game 217 (head vs s1-search): 1/2-1/2 {Draw by fifty moves rule}
+Started game 223 of 600 (head vs s1-search)
+Finished game 221 (s1-search vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 224 of 600 (s1-search vs head)
+Finished game 220 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 225 of 600 (head vs e2)
+Finished game 222 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 226 of 600 (e2 vs head)
+Finished game 224 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 227 of 600 (s1-search vs e2)
+Finished game 223 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 228 of 600 (e2 vs s1-search)
+Finished game 225 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 229 of 600 (head vs s1-search)
+Finished game 226 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 230 of 600 (s1-search vs head)
+Finished game 228 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 231 of 600 (head vs e2)
+Finished game 227 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 232 of 600 (e2 vs head)
+Finished game 229 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 233 of 600 (s1-search vs e2)
+Finished game 230 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 234 of 600 (e2 vs s1-search)
+Finished game 232 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 235 of 600 (head vs s1-search)
+Finished game 231 (head vs e2): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 236 of 600 (s1-search vs head)
+Finished game 233 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 237 of 600 (head vs e2)
+Finished game 235 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 238 of 600 (e2 vs head)
+Finished game 236 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 239 of 600 (s1-search vs e2)
+Finished game 237 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 240 of 600 (e2 vs s1-search)
+Finished game 234 (e2 vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 241 of 600 (head vs s1-search)
+Finished game 238 (e2 vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 242 of 600 (s1-search vs head)
+Finished game 240 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 243 of 600 (head vs e2)
+Finished game 239 (s1-search vs e2): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 e2                            244.24      62.87     291.77      53.83        160      80.3%      21.2%   [2, 2, 17, 15, 44]
+   2 s1-search                     -91.06      46.79    -110.44      53.83        160      37.2%      37.5%  [22, 14, 30, 11, 3]
+   3 head                         -126.97      48.64    -154.75      53.83        160      32.5%      28.7%  [25, 20, 23, 10, 2]
+--------------------------------------------------
+Started game 244 of 600 (e2 vs head)
+Finished game 241 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 245 of 600 (s1-search vs e2)
+Finished game 242 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 246 of 600 (e2 vs s1-search)
+Finished game 243 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 247 of 600 (head vs s1-search)
+Finished game 244 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 248 of 600 (s1-search vs head)
+Finished game 245 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 249 of 600 (head vs e2)
+Finished game 246 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 250 of 600 (e2 vs head)
+Finished game 247 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 251 of 600 (s1-search vs e2)
+Finished game 248 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 252 of 600 (e2 vs s1-search)
+Finished game 249 (head vs e2): 1-0 {White wins by adjudication}
+Started game 253 of 600 (head vs s1-search)
+Finished game 250 (e2 vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 254 of 600 (s1-search vs head)
+Finished game 251 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 255 of 600 (head vs e2)
+Finished game 252 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 256 of 600 (e2 vs head)
+Finished game 253 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 257 of 600 (s1-search vs e2)
+Finished game 254 (s1-search vs head): 1/2-1/2 {Draw by adjudication}
+Started game 258 of 600 (e2 vs s1-search)
+Finished game 255 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 259 of 600 (head vs s1-search)
+Finished game 257 (s1-search vs e2): 1-0 {White wins by adjudication}
+Started game 260 of 600 (s1-search vs head)
+Finished game 256 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 261 of 600 (head vs e2)
+Finished game 258 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 262 of 600 (e2 vs head)
+Finished game 260 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 263 of 600 (s1-search vs e2)
+Finished game 261 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 264 of 600 (e2 vs s1-search)
+Finished game 262 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 265 of 600 (head vs s1-search)
+Finished game 259 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 266 of 600 (s1-search vs head)
+Finished game 263 (s1-search vs e2): 1-0 {White wins by adjudication}
+Started game 267 of 600 (head vs e2)
+Finished game 265 (head vs s1-search): 1-0 {White wins by adjudication}
+Started game 268 of 600 (e2 vs head)
+Finished game 264 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 269 of 600 (s1-search vs e2)
+Finished game 266 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 270 of 600 (e2 vs s1-search)
+Finished game 267 (head vs e2): 1-0 {White wins by adjudication}
+Started game 271 of 600 (head vs s1-search)
+Finished game 268 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 272 of 600 (s1-search vs head)
+Finished game 269 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 273 of 600 (head vs e2)
+Finished game 271 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 274 of 600 (e2 vs head)
+Finished game 272 (s1-search vs head): 1-0 {White wins by adjudication}
+Started game 275 of 600 (s1-search vs e2)
+Finished game 273 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 276 of 600 (e2 vs s1-search)
+Finished game 274 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 277 of 600 (head vs s1-search)
+Finished game 270 (e2 vs s1-search): 1/2-1/2 {Draw by insufficient mating material}
+Started game 278 of 600 (s1-search vs head)
+Finished game 275 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 279 of 600 (head vs e2)
+Finished game 276 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 280 of 600 (e2 vs head)
+Finished game 278 (s1-search vs head): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 281 of 600 (s1-search vs e2)
+Finished game 277 (head vs s1-search): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 282 of 600 (e2 vs s1-search)
+Finished game 279 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 283 of 600 (head vs s1-search)
+Finished game 280 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 284 of 600 (s1-search vs head)
+Finished game 282 (e2 vs s1-search): 1-0 {White wins by adjudication}
+Started game 285 of 600 (head vs e2)
+Finished game 281 (s1-search vs e2): 1/2-1/2 {Draw by fifty moves rule}
+Started game 286 of 600 (e2 vs head)
+Finished game 284 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 287 of 600 (s1-search vs e2)
+Finished game 285 (head vs e2): 1-0 {White wins by adjudication}
+Started game 288 of 600 (e2 vs s1-search)
+Finished game 283 (head vs s1-search): 1/2-1/2 {Draw by fifty moves rule}
+Started game 289 of 600 (head vs s1-search)
+Finished game 286 (e2 vs head): 1-0 {White wins by adjudication}
+Started game 290 of 600 (s1-search vs head)
+Finished game 287 (s1-search vs e2): 0-1 {Black wins by adjudication}
+Started game 291 of 600 (head vs e2)
+Finished game 288 (e2 vs s1-search): 0-1 {Black wins by adjudication}
+Started game 292 of 600 (e2 vs head)
+Finished game 289 (head vs s1-search): 0-1 {Black wins by adjudication}
+Started game 293 of 600 (s1-search vs e2)
+Finished game 291 (head vs e2): 0-1 {Black wins by adjudication}
+Started game 294 of 600 (e2 vs s1-search)
+Finished game 290 (s1-search vs head): 0-1 {Black wins by adjudication}
+Started game 295 of 600 (head vs s1-search)
+Warning; Engine head is not responsive
+Warning; Engine e2 is not responsive
+
+Player: e2
+  Timeouts: 0
+  Crashed: 1
+Player: head
+  Timeouts: 0
+  Crashed: 1
+
+Tournament was interrupted. To resume the tournament, run: third_party/fastchess/fastchess -config file=config.json
+Finished match
+Total Time: 00:09:50 (hours:minutes:seconds)
+

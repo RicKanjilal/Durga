@@ -33,6 +33,7 @@ struct SearchInfo {
     int64_t nodes;
     int64_t time_ms;
     int hashfull;
+    int64_t tbhits;   // tablebase probes that succeeded
     Move pv[MAX_PLY];
     int  pv_len;
 };
@@ -61,6 +62,7 @@ extern std::function<void(const SearchInfo&)> info_callback;
 // Engine options (set while idle).
 extern int multi_pv;          // number of PV lines to report
 extern int move_overhead_ms;  // safety margin subtracted from clock budgets
+extern int tb_probe_depth;    // minimum depth for a tablebase probe at the largest table size
 
 void init();
 void clear();              // reset history / countermoves on every thread

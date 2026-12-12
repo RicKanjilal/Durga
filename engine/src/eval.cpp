@@ -1,238 +1,401 @@
 // eval.cpp - tapered hand-crafted evaluation
 //
-// Score is from White's POV internally; returned from side-to-move POV.
-// Tapered between midgame and endgame based on remaining non-pawn material.
+// The score is built from White's point of view as a (midgame, endgame) pair,
+// interpolated by the remaining material, scaled down in drawish endgames and
+// returned from the side to move's point of view.
+//
+// All weights are in Eval::P (eval_params.inc, written by the tuner). The
+// evaluation is one template: the engine instantiates it without a trace; the
+// tuner instantiates it with one and gets, for every weight, how often it was
+// applied (White minus Black). The two can therefore never disagree.
 
 #include "eval.h"
 #include "nnue.h"
+#include <algorithm>
+#include <cstring>
 
 namespace Eval {
 
+// Used by the search (delta pruning). Not tuned.
 const int MATERIAL_MG[7] = {0, 82, 337, 365, 477, 1025, 0};
 const int MATERIAL_EG[7] = {0, 94, 281, 297, 512, 936, 0};
 
-// PSTs from white's perspective (a1 = index 0, h8 = index 63).
-// Written rank-1 first to match python-chess indexing.
-// Values chosen to encode standard principles: centralization, pawn advancement,
-// king safety in MG, king activity in EG, knights hate the rim, etc.
-
-// Pawn PST
-static const int PAWN_MG[64] = {
-     0,   0,   0,   0,   0,   0,   0,   0,
-   -35,  -1, -20, -23, -15,  24,  38, -22,
-   -26,  -4,  -4, -10,   3,   3,  33, -12,
-   -27,  -2,  -5,  12,  17,   6,  10, -25,
-   -14,  13,   6,  21,  23,  12,  17, -23,
-    -6,   7,  26,  31,  65,  56,  25, -20,
-    98, 134,  61,  95,  68, 126,  34, -11,
-     0,   0,   0,   0,   0,   0,   0,   0
-};
-static const int PAWN_EG[64] = {
-     0,   0,   0,   0,   0,   0,   0,   0,
-    13,   8,   8,  10,  13,   0,   2,  -7,
-     4,   7,  -6,   1,   0,  -5,  -1,  -8,
-    13,   9,  -3,  -7,  -7,  -8,   3,  -1,
-    32,  24,  13,   5,  -2,   4,  17,  17,
-    94, 100,  85,  67,  56,  53,  82,  84,
-   178, 173, 158, 134, 147, 132, 165, 187,
-     0,   0,   0,   0,   0,   0,   0,   0
+ScorePair P[NPARAMS] = {
+#include "eval_params.inc"
 };
 
-static const int KNIGHT_MG[64] = {
-  -105, -21, -58, -33, -17, -28, -19, -23,
-   -29, -53, -12,  -3,  -1,  18, -14, -19,
-   -23,  -9,  12,  10,  19,  17,  25, -16,
-   -13,   4,  16,  13,  28,  19,  21,  -8,
-    -9,  17,  19,  53,  37,  69,  18,  22,
-   -47,  60,  37,  65,  84, 129,  73,  44,
-   -73, -41,  72,  36,  23,  62,   7, -17,
-  -167, -89, -34, -49,  61, -97, -15, -107
+const TermInfo TERMS[] = {
+#define X(name, n) { #name, name, n },
+    DURGA_EVAL_TERMS(X)
+#undef X
 };
-static const int KNIGHT_EG[64] = {
-   -29, -51, -23, -15, -22, -18, -50, -64,
-   -42, -20, -10,  -5,  -2, -20, -23, -44,
-   -23,  -3,  -1,  15,  10,  -3, -20, -22,
-   -18,  -6,  16,  25,  16,  17,   4, -18,
-   -17,   3,  22,  22,  22,  11,   8, -18,
-   -24, -20,  10,   9,  -1,  -9, -19, -41,
-   -25,  -8, -25,  -2,  -9, -25, -24, -52,
-   -58, -38, -13, -28, -31, -27, -63, -99
-};
+const int NTERMS = int(sizeof(TERMS) / sizeof(TERMS[0]));
 
-static const int BISHOP_MG[64] = {
-   -33,  -3, -14, -21, -13, -12, -39, -21,
-     4,  15,  16,   0,   7,  21,  33,   1,
-     0,  15,  15,  15,  14,  27,  18,  10,
-    -6,  13,  13,  26,  34,  12,  10,   4,
-    -4,   5,  19,  50,  37,  37,   7,  -2,
-   -16,  37,  43,  40,  35,  50,  37,  -2,
-   -26,  16, -18, -13,  30,  59,  18, -47,
-   -29,   4, -82, -37, -25, -42,   7,  -8
-};
-static const int BISHOP_EG[64] = {
-   -23,  -9, -23,  -5,  -9, -16,  -5, -17,
-   -14, -18,  -7,  -1,   4,  -9, -15, -27,
-   -12,  -3,   8,  10,  13,   3,  -7, -15,
-    -6,   3,  13,  19,   7,  10,  -3,  -9,
-    -3,   9,  12,   9,  14,  10,   3,   2,
-     2,  -8,   0,  -1,  -2,   6,   0,   4,
-    -8,  -4,   7, -12,  -3, -13,  -4, -14,
-   -14, -21, -11,  -8,  -7,  -9, -17, -24
-};
+namespace {
 
-static const int ROOK_MG[64] = {
-   -19, -13,   1,  17,  16,   7, -37, -26,
-   -44, -16, -20,  -9,  -1,  11,  -6, -71,
-   -45, -25, -16, -17,   3,   0,  -5, -33,
-   -36, -26, -12,  -1,   9,  -7,   6, -23,
-   -24, -11,   7,  26,  24,  35,  -8, -20,
-    -5,  19,  26,  36,  17,  45,  61,  16,
-    27,  32,  58,  62,  80,  67,  26,  44,
-    32,  42,  32,  51,  63,   9,  31,  43
-};
-static const int ROOK_EG[64] = {
-    -9,   2,   3,  -1,  -5, -13,   4, -20,
-    -6,  -6,   0,   2,  -9,  -9, -11,  -3,
-    -4,   0,  -5,  -1,  -7, -12,  -8, -16,
-     3,   5,   8,   4,  -5,  -6,  -8, -11,
-     4,   3,  13,   1,   2,   1,  -1,   2,
-     7,   7,   7,   5,   4,  -3,  -5,  -3,
-    11,  13,  13,  11,  -3,   3,   8,   3,
-    13,  10,  18,  15,  12,  12,   8,   5
-};
+constexpr U64 LIGHT_SQUARES = 0x55AA55AA55AA55AAULL;
 
-static const int QUEEN_MG[64] = {
-    -1, -18,  -9,  10, -15, -25, -31, -50,
-   -35,  -8,  11,   2,   8,  15,  -3,   1,
-   -14,   2, -11,  -2,  -5,   2,  14,   5,
-    -9, -26,  -9, -10,  -2,  -4,   3,  -3,
-   -27, -27, -16, -16,  -1,  17,  -2,   1,
-   -13, -17,   7,   8,  29,  56,  47,  57,
-   -24, -39,  -5,   1, -16,  57,  28,  54,
-   -28,   0,  29,  12,  59,  44,  43,  45
+U64 FILE_BB[8];
+U64 ADJ_FILES[8];
+U64 PASSED_MASK[2][64];     // own file and both neighbours, strictly ahead
+U64 FRONT_FILE[2][64];      // own file, strictly ahead
+U64 SUPPORT_MASK[2][64];    // neighbour files, same rank or behind
+U64 KING_AREA[2][64];
+
+inline int rel_rank(Color c, Square s) { return c == WHITE ? rank_of(s) : 7 - rank_of(s); }
+inline Square rel_sq(Color c, Square s) { return c == WHITE ? s : flip_sq(s); }
+inline U64 shift_up(Color c, U64 b) { return c == WHITE ? b << 8 : b >> 8; }
+inline Square msb(U64 b) { return Square(63 - __builtin_clzll(b)); }
+
+// Pawn-structure cache: everything that depends on the pawns alone.
+struct PawnEntry {
+    U64       key;
+    U64       passed;
+    ScorePair score;
+    bool      valid;
 };
-// (The baseline had ranks 4, 5 and 7 of this table corrupted - rank 4 was a
-// copy of QUEEN_MG rank 1. Restored to the PeSTO values the other tables use.)
-static const int QUEEN_EG[64] = {
-   -33, -28, -22, -43,  -5, -32, -20, -41,
-   -22, -23, -30, -16, -16, -23, -36, -32,
-   -16, -27,  15,   6,   9,  17,  10,   5,
-   -18,  28,  19,  47,  31,  34,  39,  23,
-     3,  22,  24,  45,  57,  40,  57,  36,
-   -20,   6,   9,  49,  47,  35,  19,   9,
-   -17,  20,  32,  41,  58,  25,  30,   0,
-    -9,  22,  22,  27,  27,  19,  10,  20
-};
+constexpr int PAWN_CACHE_SIZE = 1 << 14;
+thread_local PawnEntry pawn_cache[PAWN_CACHE_SIZE];
 
-static const int KING_MG[64] = {
-   -15,  36,  12, -54,   8, -28,  24,  14,
-     1,   7,  -8, -64, -43, -16,   9,   8,
-   -14, -14, -22, -46, -44, -30, -15, -27,
-   -49,  -1, -27, -39, -46, -44, -33, -51,
-   -17, -20, -12, -27, -30, -25, -14, -36,
-    -9,  24,   2, -16, -20,   6,  22, -22,
-    29,  -1, -20,  -7,  -8,  -4, -38, -29,
-   -65,  23,  16, -15, -56, -34,   2,  13
-};
-static const int KING_EG[64] = {
-   -53, -34, -21, -11, -28, -14, -24, -43,
-   -27, -11,   4,  13,  14,   4,  -5, -17,
-   -19,  -3,  11,  21,  23,  16,   7,  -9,
-   -18,  -4,  21,  24,  27,  23,   9, -11,
-    -8,  22,  24,  27,  26,  33,  26,   3,
-    10,  17,  23,  15,  20,  45,  44,  13,
-   -12,  17,  14,  17,  17,  38,  23,  11,
-   -74, -35, -18, -18, -11,  15,   4, -17
-};
+template<bool TR>
+struct Evaluator {
+    const Position& pos;
+    Trace* tr;
+    ScorePair score{0, 0};
 
-// Lookup tables: [piece_type][square] -> mg/eg
-static int PSQT_MG[7][64];
-static int PSQT_EG[7][64];
+    U64 occ;
+    U64 pawns[2];
+    Square ksq[2];
+    U64 pawn_att[2];
+    U64 att_by[2][7];
+    U64 att[2], att2[2];
+    U64 mob_area[2];
+    U64 king_area[2];
+    int k_attackers[2] = {0, 0};        // enemy pieces attacking this king's area
+    int k_att_pieces[2][4] = {};        // ... by type (knight, bishop, rook, queen)
+    int k_att_count[2] = {0, 0};        // attacked area squares, summed over those pieces
 
-// Mobility tables: extra bonus per attacked square (excluding own pieces)
-// Indexed by piece type and count.
-static const ScorePair MOBILITY[7][28] = {
-    {}, {},  // NONE, PAWN unused
-    // KNIGHT (max ~8)
-    {S(-62,-79),S(-53,-57),S(-12,-31),S(-3,-17),S(3,7),S(12,13),S(21,16),S(28,21),S(37,26)},
-    // BISHOP (max ~14)
-    {S(-47,-59),S(-20,-25),S(14,-8),S(29,12),S(39,21),S(53,40),S(53,56),S(60,58),
-     S(62,65),S(69,72),S(78,78),S(83,87),S(91,88),S(96,98)},
-    // ROOK (max ~14)
-    {S(-60,-82),S(-24,-15),S(0,17),S(3,43),S(4,72),S(14,100),S(20,102),S(30,122),
-     S(41,133),S(41,139),S(41,153),S(45,160),S(57,165),S(58,170),S(67,175)},
-    // QUEEN (max ~27)
-    {S(-29,-49),S(-16,-29),S(-8,-8),S(-8,17),S(18,39),S(25,54),S(23,59),S(37,73),
-     S(41,76),S(54,95),S(65,95),S(68,101),S(69,124),S(70,128),S(70,132),S(70,133),
-     S(71,136),S(72,140),S(74,147),S(76,149),S(90,153),S(104,169),S(105,171),S(106,171),
-     S(112,178),S(114,185),S(114,187),S(119,221)},
-    // KING (excluded from mobility)
-    {}
-};
+    Evaluator(const Position& p, Trace* t) : pos(p), tr(t) {}
 
-// Bonuses
-constexpr ScorePair BISHOP_PAIR    = S(30, 50);
-constexpr ScorePair ROOK_OPEN      = S(28, 12);
-constexpr ScorePair ROOK_SEMIOPEN  = S(14,  6);
-constexpr ScorePair ROOK_7TH       = S(15, 30);
-constexpr ScorePair DOUBLED_PAWN   = S(-10, -25);
-constexpr ScorePair ISOLATED_PAWN  = S(-15, -15);
-constexpr ScorePair BACKWARD_PAWN  = S(-10, -10);
-constexpr ScorePair CONNECTED_PASSED = S(15, 25);
-constexpr ScorePair KNIGHT_OUTPOST = S(25, 10);
-constexpr ScorePair BISHOP_OUTPOST = S(15,  5);
-constexpr ScorePair TEMPO          = S(10,  5);
-
-// Passed pawn bonuses by rank (from owner's perspective: rank 2..7)
-static const ScorePair PASSED_PAWN_RANK[8] = {
-    S(0,0), S(0,0), S(10,18), S(15,25), S(20,40), S(35,70), S(60,120), S(90,180)
-};
-
-// King safety: weight per attacker on king's zone
-static const int KING_ATTACK_WEIGHT[7] = {0, 0, 20, 20, 40, 80, 0};
-
-void init() {
-    for (int sq = 0; sq < 64; ++sq) {
-        PSQT_MG[PAWN][sq]   = PAWN_MG[sq];
-        PSQT_EG[PAWN][sq]   = PAWN_EG[sq];
-        PSQT_MG[KNIGHT][sq] = KNIGHT_MG[sq];
-        PSQT_EG[KNIGHT][sq] = KNIGHT_EG[sq];
-        PSQT_MG[BISHOP][sq] = BISHOP_MG[sq];
-        PSQT_EG[BISHOP][sq] = BISHOP_EG[sq];
-        PSQT_MG[ROOK][sq]   = ROOK_MG[sq];
-        PSQT_EG[ROOK][sq]   = ROOK_EG[sq];
-        PSQT_MG[QUEEN][sq]  = QUEEN_MG[sq];
-        PSQT_EG[QUEEN][sq]  = QUEEN_EG[sq];
-        PSQT_MG[KING][sq]   = KING_MG[sq];
-        PSQT_EG[KING][sq]   = KING_EG[sq];
+    inline void add(int idx, int n) {
+        score.mg += P[idx].mg * n;
+        score.eg += P[idx].eg * n;
+        if (TR) tr->coef[idx] = int16_t(tr->coef[idx] + n);
     }
-}
 
-// Returns true if this pawn is passed.
-static bool is_passed_pawn(const Position& pos, Color c, Square s) {
-    Color them = ~c;
-    int f = file_of(s);
-    U64 enemy_pawns = pos.pieces(them, PAWN);
-    // Build a forward span: 3 files (own, left, right), all ranks ahead.
-    U64 front = 0;
-    int dir = (c == WHITE) ? 1 : -1;
-    int rs = rank_of(s);
-    for (int r = rs + dir; r >= 0 && r < 8; r += dir) {
-        for (int df = -1; df <= 1; ++df) {
-            int nf = f + df;
-            if (nf >= 0 && nf < 8) front |= BB::sq_bb(make_square(nf, r));
+    // ---- pawns (cached) ----
+    ScorePair eval_pawns(U64& passed) {
+        ScorePair saved = score;
+        score = ScorePair{0, 0};
+        passed = 0;
+        for (Color us = WHITE; us <= BLACK; us = Color(us + 1)) {
+            const Color them = ~us;
+            const int sign = us == WHITE ? 1 : -1;
+            const U64 mine = pawns[us], theirs = pawns[them];
+            U64 b = mine;
+            while (b) {
+                Square s = BB::pop_lsb(b);
+                const int f = file_of(s), r = rel_rank(us, s);
+                add(MATERIAL + 0, sign);
+                add(PSQT + rel_sq(us, s), sign);
+
+                const bool isolated  = !(mine & ADJ_FILES[f]);
+                const bool doubled   = mine & FRONT_FILE[us][s];
+                const bool supported = mine & BB::pawn_attacks(them, s);
+                const bool phalanx   = mine & ADJ_FILES[f] & (BB::RANK_1 << (8 * rank_of(s)));
+                const bool open      = !(theirs & FRONT_FILE[us][s]);
+                const U64  stop      = shift_up(us, BB::sq_bb(s));
+                const bool backward  = !isolated && !(mine & SUPPORT_MASK[us][s]) && (pawn_att[them] & stop);
+
+                if (isolated) add(PAWN_ISOLATED, sign);
+                if (doubled)  add(PAWN_DOUBLED, sign);
+                if (backward) add(PAWN_BACKWARD + open, sign);
+                if (supported || phalanx) add(PAWN_CONNECTED + r, sign);
+                if (!(theirs & PASSED_MASK[us][s])) passed |= BB::sq_bb(s);
+            }
+        }
+        ScorePair result = score;
+        score = saved;
+        return result;
+    }
+
+    // ---- knights, bishops, rooks, queens ----
+    void eval_pieces(Color us) {
+        const Color them = ~us;
+        const int sign = us == WHITE ? 1 : -1;
+        const U64 all_pawns = pawns[WHITE] | pawns[BLACK];
+
+        for (PieceType pt = KNIGHT; pt <= QUEEN; pt = PieceType(pt + 1)) {
+            U64 b = pos.pieces(us, pt);
+            while (b) {
+                Square s = BB::pop_lsb(b);
+                add(MATERIAL + pt - 1, sign);
+                add(PSQT + (pt - 1) * 64 + rel_sq(us, s), sign);
+
+                U64 atk;
+                if (pt == KNIGHT)      atk = BB::knight_attacks(s);
+                else if (pt == BISHOP) atk = BB::bishop_attacks(s, occ ^ pos.pieces(us, BISHOP) ^ pos.pieces(us, QUEEN));
+                else if (pt == ROOK)   atk = BB::rook_attacks(s, occ ^ pos.pieces(us, ROOK) ^ pos.pieces(us, QUEEN));
+                else                   atk = BB::queen_attacks(s, occ);
+
+                att2[us] |= att[us] & atk;
+                att[us] |= atk;
+                att_by[us][pt] |= atk;
+
+                const int mob = BB::popcount(atk & mob_area[us]);
+                add((pt == KNIGHT ? MOB_KNIGHT : pt == BISHOP ? MOB_BISHOP : pt == ROOK ? MOB_ROOK : MOB_QUEEN) + mob, sign);
+
+                if (U64 ka = atk & king_area[them]) {
+                    ++k_attackers[them];
+                    ++k_att_pieces[them][pt - KNIGHT];
+                    k_att_count[them] += BB::popcount(ka);
+                }
+
+                if (pt == KNIGHT || pt == BISHOP) {
+                    const int r = rel_rank(us, s);
+                    if (r >= 3 && r <= 5 && !(pawns[them] & PASSED_MASK[us][s] & ADJ_FILES[file_of(s)])) {
+                        const int defended = (pawn_att[us] & BB::sq_bb(s)) ? 1 : 0;
+                        add((pt == KNIGHT ? KNIGHT_OUTPOST : BISHOP_OUTPOST) + defended, sign);
+                    }
+                    if (shift_up(us, BB::sq_bb(s)) & all_pawns) add(MINOR_BEHIND_PAWN, sign);
+                    if (pt == BISHOP) {
+                        const U64 same = (BB::sq_bb(s) & LIGHT_SQUARES) ? LIGHT_SQUARES : ~LIGHT_SQUARES;
+                        add(BISHOP_BAD_PAWNS, sign * BB::popcount(pawns[us] & same));
+                    }
+                } else if (pt == ROOK) {
+                    const U64 file = FILE_BB[file_of(s)];
+                    if (!(pawns[us] & file)) add((pawns[them] & file) ? ROOK_SEMIOPEN : ROOK_OPEN, sign);
+                    if (rel_rank(us, s) == 6) add(ROOK_SEVENTH, sign);
+                }
+            }
+        }
+        if (BB::popcount(pos.pieces(us, BISHOP)) >= 2) add(BISHOP_PAIR, sign);
+    }
+
+    // ---- king: placement, pawn shelter, attack ----
+    void eval_king(Color us) {
+        const Color them = ~us;
+        const int sign = us == WHITE ? 1 : -1;
+        const Square k = ksq[us];
+        add(PSQT + 5 * 64 + rel_sq(us, k), sign);
+
+        const int center = std::max(1, std::min(6, file_of(k)));
+        const U64 ahead = us == WHITE ? ~0ULL << (8 * rank_of(k)) : ~0ULL >> (8 * (7 - rank_of(k)));
+        for (int f = center - 1; f <= center + 1; ++f) {
+            const U64 own = pawns[us] & FILE_BB[f] & ahead;
+            const U64 en  = pawns[them] & FILE_BB[f] & ahead;
+            const int own_rank = own ? rel_rank(us, us == WHITE ? BB::lsb(own) : msb(own)) : 0;
+            const int en_rank  = en  ? rel_rank(us, us == WHITE ? BB::lsb(en)  : msb(en))  : 0;
+            const int d = std::min(f, 7 - f);
+            add(SHELTER + d * 8 + own_rank, sign);
+            add(STORM + d * 8 + en_rank, sign);
+        }
+
+        // King danger. Only when the attack is real: two attackers, or one
+        // if the opponent still has a queen.
+        const U64 enemy_queens = pos.pieces(them, QUEEN);
+        if (k_attackers[us] > 1 - BB::popcount(enemy_queens)) {
+            const U64 weak = att[them] & ~att2[us] & (~att[us] | att_by[us][QUEEN] | att_by[us][KING]);
+            const U64 safe = ~pos.pieces(them) & (~att[us] | (weak & att2[them]));
+            const U64 n_threats = BB::knight_attacks(k);
+            const U64 b_threats = BB::bishop_attacks(k, occ);
+            const U64 r_threats = BB::rook_attacks(k, occ);
+
+            int f[NSAFETY];
+            f[SAFETY_ATTACKER - NLINEAR + 0] = k_att_pieces[us][0];
+            f[SAFETY_ATTACKER - NLINEAR + 1] = k_att_pieces[us][1];
+            f[SAFETY_ATTACKER - NLINEAR + 2] = k_att_pieces[us][2];
+            f[SAFETY_ATTACKER - NLINEAR + 3] = k_att_pieces[us][3];
+            f[SAFETY_ATTACKS - NLINEAR] = 9 * k_att_count[us] / BB::popcount(king_area[us]);
+            f[SAFETY_WEAK - NLINEAR] = BB::popcount(weak & king_area[us]);
+            f[SAFETY_NO_QUEEN - NLINEAR] = enemy_queens ? 0 : 1;
+            f[SAFETY_CHECK - NLINEAR + 0] = BB::popcount(n_threats & safe & att_by[them][KNIGHT]);
+            f[SAFETY_CHECK - NLINEAR + 1] = BB::popcount(b_threats & safe & att_by[them][BISHOP]);
+            f[SAFETY_CHECK - NLINEAR + 2] = BB::popcount(r_threats & safe & att_by[them][ROOK]);
+            f[SAFETY_CHECK - NLINEAR + 3] = BB::popcount((b_threats | r_threats) & safe & att_by[them][QUEEN]);
+            f[SAFETY_ADJUST - NLINEAR] = 1;
+
+            int mg = 0, eg = 0;
+            for (int i = 0; i < NSAFETY; ++i) {
+                mg += P[NLINEAR + i].mg * f[i];
+                eg += P[NLINEAR + i].eg * f[i];
+                if (TR) tr->safety[us][i] = int16_t(f[i]);
+            }
+            score.mg -= sign * (mg * std::max(0, mg) / 720);
+            score.eg -= sign * (std::max(0, eg) / 20);
         }
     }
-    return !(enemy_pawns & front);
-}
 
-static bool is_isolated_pawn(const Position& pos, Color c, Square s) {
-    int f = file_of(s);
-    U64 own_pawns = pos.pieces(c, PAWN);
-    U64 adj_files = 0;
-    if (f > 0) adj_files |= BB::FILE_A << (f - 1);
-    if (f < 7) adj_files |= BB::FILE_A << (f + 1);
-    return !(own_pawns & adj_files);
+    // ---- threats against enemy pieces ----
+    void eval_threats(Color us) {
+        const Color them = ~us;
+        const int sign = us == WHITE ? 1 : -1;
+        const U64 enemies = pos.pieces(them) & ~pos.pieces(them, KING);
+        const U64 non_pawn = enemies & ~pawns[them];
+
+        U64 b = non_pawn & pawn_att[us];
+        while (b) add(THREAT_BY_PAWN + type_of(pos.piece_at(BB::pop_lsb(b))) - 1, sign);
+
+        const U64 strongly_protected = pawn_att[them] | (att2[them] & ~att2[us]);
+        const U64 defended = non_pawn & strongly_protected;
+        const U64 weak = enemies & ~strongly_protected & att[us];
+
+        b = (defended | weak) & (att_by[us][KNIGHT] | att_by[us][BISHOP]);
+        while (b) add(THREAT_BY_MINOR + type_of(pos.piece_at(BB::pop_lsb(b))) - 1, sign);
+
+        b = weak & att_by[us][ROOK];
+        while (b) add(THREAT_BY_ROOK + type_of(pos.piece_at(BB::pop_lsb(b))) - 1, sign);
+
+        const int hanging = BB::popcount(weak & (~att[them] | (non_pawn & att2[us])));
+        if (hanging) add(HANGING, sign * hanging);
+
+        // Safe pawn pushes that would attack a piece.
+        const U64 rank3 = us == WHITE ? BB::RANK_3 : BB::RANK_6;
+        U64 pushes = shift_up(us, pawns[us]) & ~occ;
+        pushes |= shift_up(us, pushes & rank3) & ~occ;
+        pushes &= ~pawn_att[them] & (att[us] | ~att[them]);
+        const U64 push_att = us == WHITE ? (BB::shift<NE>(pushes) | BB::shift<NW>(pushes))
+                                         : (BB::shift<SE>(pushes) | BB::shift<SW>(pushes));
+        const int n = BB::popcount(push_att & non_pawn);
+        if (n) add(PAWN_PUSH_THREAT, sign * n);
+    }
+
+    // ---- passed pawns ----
+    void eval_passed(Color us, U64 passed) {
+        const Color them = ~us;
+        const int sign = us == WHITE ? 1 : -1;
+        U64 b = passed & pawns[us];
+        while (b) {
+            Square s = BB::pop_lsb(b);
+            const int r = rel_rank(us, s);
+            const Square stop = Square(us == WHITE ? s + 8 : s - 8);
+            const U64 stop_bb = BB::sq_bb(stop);
+            add(PASSED_RANK + r, sign);
+            if (pos.pieces(them) & stop_bb) add(PASSED_BLOCKED + r, sign);
+            else if (!(occ & stop_bb) && !(att[them] & stop_bb)) add(PASSED_FREE + r, sign);
+            add(PASSED_OWN_KING + r, sign * BB::DISTANCE[ksq[us]][stop]);
+            add(PASSED_ENEMY_KING + r, sign * BB::DISTANCE[ksq[them]][stop]);
+            if (pos.pieces(us, ROOK) & FRONT_FILE[them][s]) add(PASSED_ROOK_BEHIND, sign);
+        }
+    }
+
+    // Endgame scale factor out of 128 for the side that is ahead.
+    int scale_factor() const {
+        const Color strong = score.eg > 0 ? WHITE : BLACK;
+        const Color weak = ~strong;
+        auto npm = [&](Color c) {
+            return 3 * BB::popcount(pos.pieces(c, KNIGHT) | pos.pieces(c, BISHOP))
+                 + 5 * BB::popcount(pos.pieces(c, ROOK)) + 9 * BB::popcount(pos.pieces(c, QUEEN));
+        };
+        const int strong_pawns = BB::popcount(pawns[strong]);
+        const int ns = npm(strong), nw = npm(weak);
+
+        if (strong_pawns == 0) {
+            if (ns <= 3) return 0;                                      // a lone minor cannot win
+            if (ns == 6 && BB::popcount(pos.pieces(strong, KNIGHT)) == 2) return 8;   // two knights
+            if (ns - nw <= 3) return 24;                                // e.g. rook v minor, rook+minor v rook
+        }
+
+        const U64 wb = pos.pieces(WHITE, BISHOP), bb = pos.pieces(BLACK, BISHOP);
+        if (BB::popcount(wb) == 1 && BB::popcount(bb) == 1
+            && ((wb & LIGHT_SQUARES) != 0) != ((bb & LIGHT_SQUARES) != 0)) {
+            const U64 knights = pos.pieces(KNIGHT), rooks = pos.pieces(ROOK), queens = pos.pieces(QUEEN);
+            if (!(knights | rooks | queens)) return 64;
+            if (!(rooks | queens) && BB::popcount(pos.pieces(WHITE, KNIGHT)) == 1
+                && BB::popcount(pos.pieces(BLACK, KNIGHT)) == 1) return 106;
+            if (!(knights | queens) && BB::popcount(pos.pieces(WHITE, ROOK)) == 1
+                && BB::popcount(pos.pieces(BLACK, ROOK)) == 1) return 96;
+        }
+        return std::min(128, 96 + 8 * strong_pawns);
+    }
+
+    Score run() {
+        occ = pos.pieces();
+        pawns[WHITE] = pos.pieces(WHITE, PAWN);
+        pawns[BLACK] = pos.pieces(BLACK, PAWN);
+        ksq[WHITE] = pos.king_sq(WHITE);
+        ksq[BLACK] = pos.king_sq(BLACK);
+        const U64 wl = BB::shift<NW>(pawns[WHITE]), wr = BB::shift<NE>(pawns[WHITE]);
+        const U64 bl = BB::shift<SW>(pawns[BLACK]), br = BB::shift<SE>(pawns[BLACK]);
+        pawn_att[WHITE] = wl | wr;
+        pawn_att[BLACK] = bl | br;
+        std::memset(att_by, 0, sizeof(att_by));
+        for (Color c = WHITE; c <= BLACK; c = Color(c + 1)) {
+            const U64 k_att = BB::king_attacks(ksq[c]);
+            att_by[c][PAWN] = pawn_att[c];
+            att_by[c][KING] = k_att;
+            att[c] = pawn_att[c] | k_att;
+            att2[c] = (pawn_att[c] & k_att) | (c == WHITE ? (wl & wr) : (bl & br));
+            king_area[c] = KING_AREA[c][ksq[c]];
+            const U64 low = c == WHITE ? (BB::RANK_2 | BB::RANK_3) : (BB::RANK_7 | BB::RANK_6);
+            const U64 blocked = pawns[c] & (c == WHITE ? occ >> 8 : occ << 8);
+            mob_area[c] = ~(pawn_att[~c] | (pawns[c] & low) | blocked | BB::sq_bb(ksq[c]));
+        }
+
+        // Pawn structure, from the cache when possible.
+        U64 passed;
+        if (TR) {
+            score += eval_pawns(passed);
+        } else {
+            const U64 key = pos.pawn_zobrist();
+            PawnEntry& e = pawn_cache[key & (PAWN_CACHE_SIZE - 1)];
+            if (!e.valid || e.key != key) {
+                e.score = eval_pawns(e.passed);
+                e.key = key;
+                e.valid = true;
+            }
+            score += e.score;
+            passed = e.passed;
+        }
+
+        eval_pieces(WHITE);
+        eval_pieces(BLACK);
+        for (Color c = WHITE; c <= BLACK; c = Color(c + 1)) {
+            eval_king(c);
+            eval_threats(c);
+            eval_passed(c, passed);
+        }
+        add(TEMPO, pos.side_to_move() == WHITE ? 1 : -1);
+
+        static const int PHASE_W[7] = {0, 0, 1, 1, 2, 4, 0};
+        int phase = 0;
+        for (PieceType pt = KNIGHT; pt <= QUEEN; pt = PieceType(pt + 1))
+            phase += BB::popcount(pos.pieces(pt)) * PHASE_W[pt];
+        if (phase > 24) phase = 24;
+
+        const int scale = scale_factor();
+        const int v = (score.mg * phase + score.eg * (24 - phase) * scale / 128) / 24;
+        if (TR) { tr->phase = phase; tr->scale = scale; tr->eval = v; }
+        return pos.side_to_move() == WHITE ? v : -v;
+    }
+};
+
+} // namespace
+
+void init() {
+    for (int f = 0; f < 8; ++f) FILE_BB[f] = BB::FILE_A << f;
+    for (int f = 0; f < 8; ++f)
+        ADJ_FILES[f] = (f > 0 ? FILE_BB[f - 1] : 0) | (f < 7 ? FILE_BB[f + 1] : 0);
+    for (int s = 0; s < 64; ++s) {
+        const int f = s & 7, r = s >> 3;
+        U64 ahead_w = 0, ahead_b = 0, behind_w = 0, behind_b = 0;
+        for (int rr = 0; rr < 8; ++rr) {
+            const U64 rank = BB::RANK_1 << (8 * rr);
+            if (rr > r) ahead_w |= rank;
+            if (rr < r) ahead_b |= rank;
+            if (rr <= r) behind_w |= rank;
+            if (rr >= r) behind_b |= rank;
+        }
+        FRONT_FILE[WHITE][s] = FILE_BB[f] & ahead_w;
+        FRONT_FILE[BLACK][s] = FILE_BB[f] & ahead_b;
+        PASSED_MASK[WHITE][s] = (FILE_BB[f] | ADJ_FILES[f]) & ahead_w;
+        PASSED_MASK[BLACK][s] = (FILE_BB[f] | ADJ_FILES[f]) & ahead_b;
+        SUPPORT_MASK[WHITE][s] = ADJ_FILES[f] & behind_w;
+        SUPPORT_MASK[BLACK][s] = ADJ_FILES[f] & behind_b;
+        const U64 ring = BB::king_attacks(Square(s)) | BB::sq_bb(Square(s));
+        KING_AREA[WHITE][s] = ring | (ring << 8);
+        KING_AREA[BLACK][s] = ring | (ring >> 8);
+    }
 }
 
 Score evaluate(const Position& pos) {
@@ -240,142 +403,12 @@ Score evaluate(const Position& pos) {
 }
 
 Score evaluate_hce(const Position& pos) {
-    // Tapered phase: 24 = midgame, 0 = endgame
-    int phase = 0;
-    static const int PHASE_W[7] = {0, 0, 1, 1, 2, 4, 0};
-    for (PieceType pt = KNIGHT; pt <= QUEEN; pt = PieceType(pt + 1))
-        phase += BB::popcount(pos.pieces(pt)) * PHASE_W[pt];
-    if (phase > 24) phase = 24;
+    return Evaluator<false>(pos, nullptr).run();
+}
 
-    ScorePair score{0, 0};
-    U64 occ = pos.pieces();
-
-    // King zones
-    Square ksq[2] = { pos.king_sq(WHITE), pos.king_sq(BLACK) };
-    U64 king_zone[2] = { BB::king_attacks(ksq[0]) | BB::sq_bb(ksq[0]),
-                         BB::king_attacks(ksq[1]) | BB::sq_bb(ksq[1]) };
-    int king_attack_count[2] = {0, 0};
-    int king_attack_weight[2] = {0, 0};
-
-    U64 pawn_attacks_w = BB::shift<NE>(pos.pieces(WHITE, PAWN)) | BB::shift<NW>(pos.pieces(WHITE, PAWN));
-    U64 pawn_attacks_b = BB::shift<SE>(pos.pieces(BLACK, PAWN)) | BB::shift<SW>(pos.pieces(BLACK, PAWN));
-    U64 pawn_attacks[2] = {pawn_attacks_w, pawn_attacks_b};
-
-    // Pieces: material + PST + mobility + king attack tracking + outposts + rook bonuses
-    for (Color c = WHITE; c <= BLACK; c = Color(c + 1)) {
-        int sign = (c == WHITE) ? 1 : -1;
-        U64 own = pos.pieces(c);
-        U64 mobility_area = ~own & ~pawn_attacks[~c];  // can't move into squares own pieces or attacked by enemy pawn
-
-        for (PieceType pt = PAWN; pt <= KING; pt = PieceType(pt + 1)) {
-            U64 pieces = pos.pieces(c, pt);
-            while (pieces) {
-                Square s = BB::pop_lsb(pieces);
-                Square ps = (c == WHITE) ? s : flip_sq(s);  // for PST: black mirrors
-
-                // Material + PST
-                int mg = MATERIAL_MG[pt] + PSQT_MG[pt][ps];
-                int eg = MATERIAL_EG[pt] + PSQT_EG[pt][ps];
-                score.mg += sign * mg;
-                score.eg += sign * eg;
-
-                // Mobility and king attacks (knight/bishop/rook/queen)
-                if (pt >= KNIGHT && pt <= QUEEN) {
-                    U64 atk = 0;
-                    if (pt == KNIGHT) atk = BB::knight_attacks(s);
-                    else if (pt == BISHOP) atk = BB::bishop_attacks(s, occ ^ pos.pieces(c, BISHOP) ^ pos.pieces(c, QUEEN));
-                    else if (pt == ROOK)   atk = BB::rook_attacks(s, occ ^ pos.pieces(c, ROOK) ^ pos.pieces(c, QUEEN));
-                    else if (pt == QUEEN)  atk = BB::queen_attacks(s, occ);
-
-                    U64 mob_sq = atk & mobility_area;
-                    int mcount = BB::popcount(mob_sq);
-                    if (mcount > 27) mcount = 27;
-                    score += MOBILITY[pt][mcount] * sign;
-
-                    // King zone attacks
-                    U64 ka = atk & king_zone[~c];
-                    if (ka) {
-                        king_attack_count[c]++;
-                        king_attack_weight[c] += KING_ATTACK_WEIGHT[pt] * BB::popcount(ka);
-                    }
-
-                    // Knight outpost: on rank 4-6 (for white), supported by own pawn, not attackable by enemy pawn
-                    if (pt == KNIGHT) {
-                        int r = rank_of(s);
-                        int rank_zone = (c == WHITE) ? (r >= 3 && r <= 5) : (r >= 2 && r <= 4);
-                        if (rank_zone && (pawn_attacks[c] & BB::sq_bb(s)) && !(pawn_attacks[~c] & BB::sq_bb(s))) {
-                            score += KNIGHT_OUTPOST * sign;
-                        }
-                    }
-                    if (pt == BISHOP) {
-                        int r = rank_of(s);
-                        int rank_zone = (c == WHITE) ? (r >= 3 && r <= 5) : (r >= 2 && r <= 4);
-                        if (rank_zone && (pawn_attacks[c] & BB::sq_bb(s)) && !(pawn_attacks[~c] & BB::sq_bb(s))) {
-                            score += BISHOP_OUTPOST * sign;
-                        }
-                    }
-                }
-
-                // Rook open / semi-open / 7th
-                if (pt == ROOK) {
-                    int f = file_of(s);
-                    U64 file_bb = BB::FILE_A << f;
-                    bool own_on_file = (pos.pieces(c, PAWN) & file_bb);
-                    bool enemy_on_file = (pos.pieces(~c, PAWN) & file_bb);
-                    if (!own_on_file && !enemy_on_file) score += ROOK_OPEN * sign;
-                    else if (!own_on_file)              score += ROOK_SEMIOPEN * sign;
-                    int seventh = (c == WHITE) ? 6 : 1;
-                    if (rank_of(s) == seventh) score += ROOK_7TH * sign;
-                }
-            }
-        }
-
-        // Bishop pair
-        if (BB::popcount(pos.pieces(c, BISHOP)) >= 2) score += BISHOP_PAIR * sign;
-    }
-
-    // Pawn structure: doubled, isolated, passed
-    for (Color c = WHITE; c <= BLACK; c = Color(c + 1)) {
-        int sign = (c == WHITE) ? 1 : -1;
-        U64 my_pawns = pos.pieces(c, PAWN);
-
-        // Doubled: any file with 2+ own pawns
-        for (int f = 0; f < 8; ++f) {
-            int n = BB::popcount(my_pawns & (BB::FILE_A << f));
-            if (n > 1) score += DOUBLED_PAWN * (n - 1) * sign;
-        }
-
-        U64 tmp = my_pawns;
-        while (tmp) {
-            Square s = BB::pop_lsb(tmp);
-            if (is_isolated_pawn(pos, c, s)) score += ISOLATED_PAWN * sign;
-            if (is_passed_pawn(pos, c, s)) {
-                int rank_from_own = (c == WHITE) ? rank_of(s) : 7 - rank_of(s);
-                score += PASSED_PAWN_RANK[rank_from_own] * sign;
-            }
-        }
-    }
-
-    // King safety from accumulated attacks
-    for (Color c = WHITE; c <= BLACK; c = Color(c + 1)) {
-        int sign = (c == WHITE) ? 1 : -1;
-        // Penalty grows quadratically with attacker count
-        int n = king_attack_count[c];
-        if (n >= 2) {
-            int penalty = (king_attack_weight[c] * (n - 1)) / 8;
-            // The attack penalty applies AGAINST the king being attacked, i.e. enemy of `c` is being attacked
-            // `c` is the attacker -> penalize ~c -> subtract from enemy's score = add to ours.
-            score.mg += sign * penalty;
-            score.eg += sign * (penalty / 4);  // less relevant in endgame
-        }
-    }
-
-    // Tempo
-    score += TEMPO * (pos.side_to_move() == WHITE ? 1 : -1);
-
-    // Interpolate
-    int taper = (score.mg * phase + score.eg * (24 - phase)) / 24;
-    return (pos.side_to_move() == WHITE) ? taper : -taper;
+Score evaluate_trace(const Position& pos, Trace& trace) {
+    std::memset(&trace, 0, sizeof(trace));
+    return Evaluator<true>(pos, &trace).run();
 }
 
 } // namespace Eval

@@ -1,0 +1,235 @@
+{
+ "label": "c1-gauntlet-stc",
+ "date": "2026-12-12 11:53",
+ "dir": "bench/results/20261212-115326_c1-gauntlet-stc",
+ "note": "Cloud container (4 vCPU), not the project laptop; another 2-game match (e3 vs e2 retune check) ran alongside for part of the run, then a short trainer test. Tracking gauntlet of durga-c1 (tuned eval v3 + search bundle + Syzygy code, no tables loaded) against rated engines at the vxpp-scout time control. Tracking only, not a rating.",
+ "limit": "4+0.04",
+ "threads": 1,
+ "hash": 16,
+ "concurrency": 2,
+ "rounds_requested": 50,
+ "book": "8moves_v3.pgn",
+ "book_sha": "5835239f88cc2c75",
+ "seed": 20261212,
+ "adjudication": true,
+ "sprt": null,
+ "hero": {
+  "name": "c1",
+  "id": "Durga 0.1",
+  "sha": "edf7f60ac7f0",
+  "cmd": "bench/bin/durga-c1"
+ },
+ "opponents": {
+  "stash-27": {
+   "id": "Stash v27.0",
+   "sha": "f5b1d2c79c1e",
+   "cmd": "third_party/engines/stash-27.0/stash",
+   "list_rating": {
+    "value": 3049,
+    "plus": 16,
+    "minus": 16,
+    "games": 989,
+    "list": "CCRL Blitz 1CPU",
+    "entry": "Stash 27.0 64-bit",
+    "date": "2026-12-05",
+    "read": "2026-12-12",
+    "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+    "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+    "verified_by": "Rook"
+   }
+  },
+  "stash-30": {
+   "id": "Stash v30.0",
+   "sha": "b814c125f09e",
+   "cmd": "third_party/engines/stash-30.0/stash",
+   "list_rating": {
+    "value": 3153,
+    "plus": 16,
+    "minus": 16,
+    "games": 953,
+    "list": "CCRL Blitz 1CPU",
+    "entry": "Stash 30.0 64-bit",
+    "date": "2026-12-05",
+    "read": "2026-12-12",
+    "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+    "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+    "verified_by": "Rook"
+   }
+  },
+  "stash-33": {
+   "id": "Stash v33.0",
+   "sha": "d95f403046cf",
+   "cmd": "third_party/engines/stash-33.0/stash",
+   "list_rating": {
+    "value": 3273,
+    "plus": 14,
+    "minus": 14,
+    "games": 1374,
+    "list": "CCRL Blitz 1CPU",
+    "entry": "Stash 33.0 64-bit",
+    "date": "2026-12-05",
+    "read": "2026-12-12",
+    "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+    "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+    "verified_by": "Rook"
+   }
+  },
+  "weiss-2.0": {
+   "id": "Weiss 2.0",
+   "sha": "c98092f8df77",
+   "cmd": "third_party/engines/weiss-2.0/weiss",
+   "list_rating": {
+    "value": 3318,
+    "plus": 7,
+    "minus": 7,
+    "games": 6718,
+    "list": "CCRL Blitz 1CPU",
+    "entry": "Weiss 2.0 64-bit",
+    "date": "2026-12-05",
+    "read": "2026-12-12",
+    "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+    "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+    "verified_by": "Rook"
+   }
+  }
+ },
+ "git": {
+  "head": "74c54b4",
+  "engine_dirty": false
+ },
+ "host": {
+  "cores": 4,
+  "mem_gb": 15.7,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "fastchess": "fastchess alpha 1.8.3 20261206-319f46b",
+  "loadavg_start": [
+   "2.12",
+   "3.26",
+   "3.92"
+  ],
+  "loadavg_end": [
+   "3.78",
+   "4.22",
+   "4.30"
+  ]
+ },
+ "command": "third_party/fastchess/fastchess -engine cmd=/home/user/w/durga/bench/bin/durga-c1 name=c1 dir=/home/user/w/durga/bench/bin option.Hash=16 option.Threads=1 -engine cmd=/home/user/w/durga/third_party/engines/stash-27.0/stash name=stash-27 dir=/home/user/w/durga/third_party/engines/stash-27.0 option.Hash=16 option.Threads=1 -engine cmd=/home/user/w/durga/third_party/engines/stash-30.0/stash name=stash-30 dir=/home/user/w/durga/third_party/engines/stash-30.0 option.Hash=16 option.Threads=1 -engine cmd=/home/user/w/durga/third_party/engines/stash-33.0/stash name=stash-33 dir=/home/user/w/durga/third_party/engines/stash-33.0 option.Hash=16 option.Threads=1 -engine cmd=/home/user/w/durga/third_party/engines/weiss-2.0/weiss name=weiss-2.0 dir=/home/user/w/durga/third_party/engines/weiss-2.0 option.OnlineSyzygy=false option.NoobBook=false option.Hash=16 option.Threads=1 -each proto=uci tc=4+0.04 -tournament gauntlet -seeds 1 -rounds 50 -games 2 -concurrency 2 -openings file=/home/user/w/durga/third_party/books/8moves_v3.pgn format=pgn order=random -srand 20261212 -recover -ratinginterval 20 -report penta=true -pgnout file=/home/user/w/durga/bench/results/20261212-115326_c1-gauntlet-stc/games.pgn nodes=true nps=true -draw movenumber=40 movecount=8 score=10 -resign movecount=3 score=600 twosided=true",
+ "wall_seconds": 2318,
+ "fastchess_exit": 0,
+ "sprt_result": null,
+ "results": {
+  "per_opponent": {
+   "stash-27": {
+    "games": 100,
+    "wins": 65,
+    "draws": 26,
+    "losses": 9,
+    "ci_model": "pentanomial",
+    "score": 0.78,
+    "elo": 219.9,
+    "elo_lo": 162.8,
+    "elo_hi": 289.9,
+    "los": 1.0,
+    "penta": [
+     1,
+     0,
+     11,
+     18,
+     20
+    ]
+   },
+   "stash-30": {
+    "games": 100,
+    "wins": 43,
+    "draws": 38,
+    "losses": 19,
+    "ci_model": "pentanomial",
+    "score": 0.62,
+    "elo": 85.0,
+    "elo_lo": 37.1,
+    "elo_hi": 136.4,
+    "los": 0.9998,
+    "penta": [
+     0,
+     9,
+     16,
+     17,
+     8
+    ]
+   },
+   "stash-33": {
+    "games": 100,
+    "wins": 24,
+    "draws": 39,
+    "losses": 37,
+    "ci_model": "pentanomial",
+    "score": 0.435,
+    "elo": -45.4,
+    "elo_lo": -98.5,
+    "elo_hi": 5.6,
+    "los": 0.0407,
+    "penta": [
+     6,
+     15,
+     18,
+     8,
+     3
+    ]
+   },
+   "weiss-2.0": {
+    "games": 100,
+    "wins": 21,
+    "draws": 35,
+    "losses": 44,
+    "ci_model": "pentanomial",
+    "score": 0.385,
+    "elo": -81.4,
+    "elo_lo": -147.7,
+    "elo_hi": -20.4,
+    "los": 0.0043,
+    "penta": [
+     13,
+     13,
+     11,
+     10,
+     3
+    ]
+   }
+  },
+  "abnormal_terminations": {},
+  "engine_stats": {
+   "stash-27": {
+    "moves": 6078,
+    "avg_depth": 16.23,
+    "avg_move_s": 0.0973,
+    "median_nps": 3312000
+   },
+   "c1": {
+    "moves": 24698,
+    "avg_depth": 18.85,
+    "avg_move_s": 0.0864,
+    "median_nps": 2270450
+   },
+   "stash-30": {
+    "moves": 5892,
+    "avg_depth": 15.52,
+    "avg_move_s": 0.1,
+    "median_nps": 2994000
+   },
+   "stash-33": {
+    "moves": 6610,
+    "avg_depth": 16.93,
+    "avg_move_s": 0.0933,
+    "median_nps": 2812000
+   },
+   "weiss-2.0": {
+    "moves": 6159,
+    "avg_depth": 16.9,
+    "avg_move_s": 0.0979,
+    "median_nps": 3046857
+   }
+  },
+  "games_parsed": 400
+ },
+ "valid": true
+}

@@ -1,0 +1,78 @@
+Indexing opening suite...
+Started game 1 of 30 (nnue128 vs c1)
+Finished game 1 (nnue128 vs c1): 0-1 {Black wins by adjudication}
+Started game 2 of 30 (c1 vs nnue128)
+Finished game 2 (c1 vs nnue128): 1-0 {White wins by adjudication}
+Started game 3 of 30 (nnue128 vs c1)
+Finished game 3 (nnue128 vs c1): 0-1 {Black wins by adjudication}
+Started game 4 of 30 (c1 vs nnue128)
+Finished game 4 (c1 vs nnue128): 0-1 {Black wins by adjudication}
+Started game 5 of 30 (nnue128 vs c1)
+Finished game 5 (nnue128 vs c1): 0-1 {Black wins by adjudication}
+Started game 6 of 30 (c1 vs nnue128)
+Finished game 6 (c1 vs nnue128): 1-0 {White wins by adjudication}
+Started game 7 of 30 (nnue128 vs c1)
+Finished game 7 (nnue128 vs c1): 1-0 {White wins by adjudication}
+Started game 8 of 30 (c1 vs nnue128)
+Finished game 8 (c1 vs nnue128): 1-0 {White wins by adjudication}
+Started game 9 of 30 (nnue128 vs c1)
+Finished game 9 (nnue128 vs c1): 0-1 {Black wins by adjudication}
+Started game 10 of 30 (c1 vs nnue128)
+Finished game 10 (c1 vs nnue128): 0-1 {Black wins by adjudication}
+Started game 11 of 30 (nnue128 vs c1)
+Finished game 11 (nnue128 vs c1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 12 of 30 (c1 vs nnue128)
+Finished game 12 (c1 vs nnue128): 1-0 {White wins by adjudication}
+Started game 13 of 30 (nnue128 vs c1)
+Finished game 13 (nnue128 vs c1): 0-1 {Black wins by adjudication}
+Started game 14 of 30 (c1 vs nnue128)
+Finished game 14 (c1 vs nnue128): 1-0 {White wins by adjudication}
+Started game 15 of 30 (nnue128 vs c1)
+Finished game 15 (nnue128 vs c1): 0-1 {Black wins by adjudication}
+Started game 16 of 30 (c1 vs nnue128)
+Finished game 16 (c1 vs nnue128): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 17 of 30 (nnue128 vs c1)
+Finished game 17 (nnue128 vs c1): 1-0 {White wins by adjudication}
+Started game 18 of 30 (c1 vs nnue128)
+Finished game 18 (c1 vs nnue128): 1-0 {White wins by adjudication}
+Started game 19 of 30 (nnue128 vs c1)
+Finished game 19 (nnue128 vs c1): 0-1 {Black wins by adjudication}
+Started game 20 of 30 (c1 vs nnue128)
+Finished game 20 (c1 vs nnue128): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of nnue128 vs c1 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: -147.19 +/- 118.21, nElo: -225.45 +/- 152.27
+LOS: 0.19 %, DrawRatio: 50.00 %, PairsRatio: 0.00
+Games: 20, Wins: 5, Losses: 13, Draws: 2, Points: 6.0 (30.00 %)
+Ptnml(0-2): [3, 2, 5, 0, 0], WL/DD Ratio: inf
+--------------------------------------------------
+Started game 21 of 30 (nnue128 vs c1)
+Finished game 21 (nnue128 vs c1): 0-1 {Black wins by adjudication}
+Started game 22 of 30 (c1 vs nnue128)
+Finished game 22 (c1 vs nnue128): 1-0 {White wins by adjudication}
+Started game 23 of 30 (nnue128 vs c1)
+Finished game 23 (nnue128 vs c1): 1/2-1/2 {Draw by adjudication}
+Started game 24 of 30 (c1 vs nnue128)
+Finished game 24 (c1 vs nnue128): 0-1 {Black wins by adjudication}
+Started game 25 of 30 (nnue128 vs c1)
+Finished game 25 (nnue128 vs c1): 0-1 {Black wins by adjudication}
+Started game 26 of 30 (c1 vs nnue128)
+Finished game 26 (c1 vs nnue128): 1/2-1/2 {Draw by adjudication}
+Started game 27 of 30 (nnue128 vs c1)
+Finished game 27 (nnue128 vs c1): 0-1 {Black wins by adjudication}
+Started game 28 of 30 (c1 vs nnue128)
+Finished game 28 (c1 vs nnue128): 1-0 {White wins by adjudication}
+Started game 29 of 30 (nnue128 vs c1)
+Finished game 29 (nnue128 vs c1): 1-0 {White wins by adjudication}
+Started game 30 of 30 (c1 vs nnue128)
+Finished game 30 (c1 vs nnue128): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of nnue128 vs c1 (3+0.03, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: -147.19 +/- 107.43, nElo: -200.59 +/- 124.33
+LOS: 0.08 %, DrawRatio: 40.00 %, PairsRatio: 0.12
+Games: 30, Wins: 7, Losses: 19, Draws: 4, Points: 9.0 (30.00 %)
+Ptnml(0-2): [5, 3, 6, 1, 0], WL/DD Ratio: inf
+--------------------------------------------------
+Finished match
+Total Time: 00:03:39 (hours:minutes:seconds)
+

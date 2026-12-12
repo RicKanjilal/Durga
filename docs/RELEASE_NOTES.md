@@ -4,6 +4,29 @@
 `durga-v0.1` tag. This file records what each build contains and what has been shown about it. Strength
 figures come from `bench/HISTORY.md` only.
 
+## Unreleased — session 2 (2026-12-12, cloud container, owner's assistant; not reviewed by the team)
+
+Full account, including what was not done: `docs/SESSION2_CLOUD.md`.
+
+| Build | Commit | Contents | Measured |
+|---|---|---|---|
+| C1 | `74c54b4` | R2 + tunable hand-crafted evaluation tuned on 40 000 of Durga's own games + search bundle (correction history, ProbCut, history pruning, double extension, aspiration, qsearch stand pat) + Syzygy probing (Fathom) | search bundle: SPRT [0, 10] H1, +46.9 [28.3, 65.8], 566 games, 3+0.03 (`search-bundle-on-tuned-eval`). Tracking gauntlet `c1-gauntlet-stc`: 400 games at 4+0.04: Stash 27 65-26-9, Stash 30 43-38-19, Stash 33 24-39-37, Weiss 2.0 21-35-44 (tracking only, no estimate may be quoted). `c1-vs-r2`: 148-36-16 over 200 games at 4+0.04, +275.5 [228.6, 332.6]. Scouting only (not in the ledger): 75-12-10 vs R2 for the previous parameter set |
+
+* `bench` signature of C1: 620555 (`engine/tests/bench_signature.txt`).
+* New UCI options `SyzygyPath`, `SyzygyProbeDepth`; optional `tbhits` in `info` (UCI contract 1.4, not signed off).
+* New tools: `make -C engine tune` (evaluation tuner), streaming NNUE trainer with checkpoints for a Raspberry Pi 5
+  (`docs/PI_TRAINING.md`).
+* Engine test suite on C1: 45 of 45 pass; UCI conformance 66 of 66 required and 10 of 10 recommended (run by the assistant, not by Rook).
+
+**Known issues.**
+
+* Everything in this section was measured in a cloud container at 3+0.03 or 4+0.04. Nothing was rerun on the
+  laptop, at 8+0.08, or against VX++; no gate of the roadmap is claimed.
+* Search changes were accepted as one bundle. On the old evaluation the same bundle measured no gain.
+* Syzygy: tested with 3 and 4 piece tables only; no match played with tables.
+* TSan, UCI conformance and the perft differential were not rerun (move generation is unchanged).
+* The NNUE trainer has not been run on a Pi.
+
 ## Unreleased — state at the end of session 1 (2026-12-12)
 
 ### Durga engine

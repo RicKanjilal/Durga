@@ -21,6 +21,7 @@
 #include "tt.h"
 #include "bitboard.h"
 #include "movepick.h"
+#include "tb.h"
 #include <cmath>
 #include <cstring>
 #include <algorithm>
@@ -36,6 +37,7 @@ std::atomic<bool> stop_flag(false);
 std::function<void(const SearchInfo&)> info_callback;
 int multi_pv = 1;
 int move_overhead_ms = 10;
+int tb_probe_depth = 1;
 
 namespace {
 
@@ -53,6 +55,12 @@ constexpr int NULL_MIN_DEPTH   = 2;
 constexpr int IIR_MIN_DEPTH    = 4;
 constexpr int CHECK_EXT        = 1;
 constexpr int SE_MIN_DEPTH     = 7;     // singular extension search from this depth
+constexpr int PROBCUT_MIN_DEPTH = 5;
+constexpr int PROBCUT_MARGIN   = 200;
+constexpr int VALUE_TB_WIN     = 30000;  // tablebase win; below the mate range, above any evaluation
+constexpr int CORR_SIZE        = 16384;
+constexpr int CORR_GRAIN       = 256;
+constexpr int CORR_MAX         = 64 * CORR_GRAIN;   // at most 64 cp of correction
 
 // Move-ordering bonuses
 constexpr int MO_TT          = 1 << 28;
@@ -77,6 +85,7 @@ struct Stack {
     int  ply;
     int  move_count;
     Piece moved_piece;
+    int  dext;           // double extensions on the path to this node
     PieceTo* cont;       // continuation-history table of the move made at this ply (never null)
 };
 
@@ -109,11 +118,15 @@ struct Thread {
     bool      is_main = false;
 
     History   hist;                   // move-ordering statistics
+    // Correction history: how far the search result has recently been from
+    // the static evaluation, for positions with this pawn structure.
+    int16_t   corr[2][CORR_SIZE];
     Stack stack[MAX_PLY + 10];
 
     // Written by the owning thread only; read by the main thread for the
     // node total, hence atomic (relaxed, no contention).
     std::atomic<int64_t> nodes{0};
+    std::atomic<int64_t> tb_hits{0};
     int     seldepth = 0;
     int     completed_depth = 0;
     int     root_depth = 0;           // depth of the iteration in progress
@@ -129,6 +142,7 @@ struct Thread {
 
     void clear_tables() {
         hist.clear();
+        std::memset(corr, 0, sizeof(corr));
     }
 };
 
@@ -144,6 +158,7 @@ int64_t soft_time_limit_ms;
 int64_t node_limit;
 int64_t soft_node_limit;
 int     max_depth_limit;
+int     g_tb_limit;       // probe positions with at most this many pieces (0 = no probing in the search)
 bool    g_exact_time;     // true for `go movetime` — use the whole budget
 bool    g_infinite;       // `go infinite`: never finish before `stop`
 
@@ -155,6 +170,12 @@ int elapsed_ms() {
 int64_t total_nodes() {
     int64_t n = 0;
     for (auto& t : g_threads) n += t->node_count();
+    return n;
+}
+
+int64_t total_tb_hits() {
+    int64_t n = 0;
+    for (auto& t : g_threads) n += t->tb_hits.load(std::memory_order_relaxed);
     return n;
 }
 
@@ -200,6 +221,20 @@ int quiet_history(const Thread& th, const Position& pos, const Stack* ss, Move m
          + (*(ss - 1)->cont)[pc][to] + (*(ss - 2)->cont)[pc][to] + (*(ss - 4)->cont)[pc][to];
 }
 
+// Static evaluation adjusted by the correction history.
+int corrected_eval(const Thread& th, const Position& pos, int raw) {
+    int c = th.corr[pos.side_to_move()][pos.pawn_zobrist() & (CORR_SIZE - 1)];
+    return std::max(-VALUE_MATE_IN_MAX + 1, std::min(VALUE_MATE_IN_MAX - 1, raw + c / CORR_GRAIN));
+}
+
+void update_correction(Thread& th, const Position& pos, int depth, int diff) {
+    int16_t& e = th.corr[pos.side_to_move()][pos.pawn_zobrist() & (CORR_SIZE - 1)];
+    int scaled = std::max(-CORR_MAX, std::min(CORR_MAX, diff * CORR_GRAIN));
+    int w = std::min(16, depth + 1);
+    int nv = (e * (256 - w) + scaled * w) / 256;
+    e = int16_t(std::max(-CORR_MAX, std::min(CORR_MAX, nv)));
+}
+
 // ---------- Quiescence -------------------------------------
 int qsearch(Position& pos, int alpha, int beta, int ply, Stack* ss, Thread& th) {
     if (time_up(th)) return 0;
@@ -221,13 +256,20 @@ int qsearch(Position& pos, int alpha, int beta, int ply, Stack* ss, Thread& th) 
         if (tt.bound == TT_UPPER && tt_score <= alpha) return tt_score;
     }
 
+    int raw_eval = VALUE_NONE;
     int stand_pat;
     int best_value;
     if (in_check) {
         stand_pat = -VALUE_INF;
         best_value = -VALUE_INF;
     } else {
-        stand_pat = (hit && tt.static_eval != VALUE_NONE) ? tt.static_eval : Eval::evaluate(pos);
+        raw_eval = (hit && tt.static_eval != VALUE_NONE) ? tt.static_eval : Eval::evaluate(pos);
+        stand_pat = corrected_eval(th, pos, raw_eval);
+        // A searched score that bounds the position from the useful side is
+        // a better estimate than the static one.
+        if (hit && !is_mate_score(tt_score)
+            && ((tt.bound == TT_LOWER && tt_score > stand_pat) || (tt.bound == TT_UPPER && tt_score < stand_pat)))
+            stand_pat = tt_score;
         if (stand_pat >= beta) return stand_pat;
         if (stand_pat > alpha) alpha = stand_pat;
         best_value = stand_pat;
@@ -272,7 +314,7 @@ int qsearch(Position& pos, int alpha, int beta, int ply, Stack* ss, Thread& th) 
     TTBound bound = (best_value >= beta) ? TT_LOWER
                   : (best_value > alpha_orig) ? TT_EXACT : TT_UPPER;
     TT::store(pos.zobrist(), best_move, TT::score_to_tt(best_value, ply),
-              in_check ? VALUE_NONE : stand_pat, 0, bound);
+              raw_eval, 0, bound);
     return best_value;
 }
 
@@ -322,11 +364,35 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         if (tt_bound == TT_UPPER && tt_score <= alpha) return tt_score;
     }
 
-    int static_eval;
-    if (in_check) static_eval = VALUE_NONE;
-    else if (hit && tt.static_eval != VALUE_NONE) static_eval = tt.static_eval;
-    else static_eval = Eval::evaluate(pos);
+    // Tablebase probe: the exact result of the position, when it is small
+    // enough and a capture or pawn move has just reset the move counter.
+    if (!root && !excluded && g_tb_limit) {
+        const int pieces = BB::popcount(pos.pieces());
+        if (pieces <= g_tb_limit && (pieces < g_tb_limit || depth >= tb_probe_depth)
+            && pos.halfmove_clock() == 0 && pos.castling() == 0) {
+            const int wdl = TB::probe_wdl(pos);
+            if (wdl != TB::WDL_FAIL) {
+                th.tb_hits.store(th.tb_hits.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed);
+                // Wins and losses that the 50-move rule turns into draws count as (almost) draws.
+                const int v = wdl == TB::WDL_WIN ? VALUE_TB_WIN - ply
+                            : wdl == TB::WDL_LOSS ? -VALUE_TB_WIN + ply : wdl;
+                const TTBound b = wdl == TB::WDL_WIN ? TT_LOWER : wdl == TB::WDL_LOSS ? TT_UPPER : TT_EXACT;
+                if (b == TT_EXACT || (b == TT_LOWER && v >= beta) || (b == TT_UPPER && v <= alpha)) {
+                    TT::store(key, MOVE_NONE, v, VALUE_NONE, std::min(MAX_PLY - 1, depth + 6), b);
+                    return v;
+                }
+            }
+        }
+    }
+
+    int raw_eval, static_eval;
+    if (in_check) raw_eval = static_eval = VALUE_NONE;
+    else {
+        raw_eval = (hit && tt.static_eval != VALUE_NONE) ? tt.static_eval : Eval::evaluate(pos);
+        static_eval = corrected_eval(th, pos, raw_eval);
+    }
     ss->static_eval = static_eval;
+    (ss + 1)->dext = ss->dext;
 
     // `eval` is the static evaluation corrected by the TT score when that
     // score is a bound in the useful direction: a searched value is a better
@@ -376,6 +442,32 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
                 return v;
             }
         }
+
+        // ProbCut: a capture that still beats beta by a margin in a reduced
+        // search will almost always beat beta at full depth.
+        const int pc_beta = beta + PROBCUT_MARGIN - 50 * improving;
+        if (depth >= PROBCUT_MIN_DEPTH && !is_mate_score(beta)
+            && !(hit && tt_depth >= depth - 3 && tt_score < pc_beta)) {
+            MovePicker pc(pos, th.hist, tt_move);
+            for (Move m; (m = pc.next()) != MOVE_NONE; ) {
+                if (!pos.is_legal(m)) continue;
+                if (!pos.see_ge(m, pc_beta - static_eval)) continue;
+                ss->move = m;
+                ss->moved_piece = pos.piece_at(from_sq(m));
+                ss->cont = &th.hist.continuation[ss->moved_piece][to_sq(m)];
+                StateInfo st;
+                pos.make_move(m, st);
+                int v = -qsearch(pos, -pc_beta, -pc_beta + 1, ply + 1, ss + 1, th);
+                if (v >= pc_beta)
+                    v = -search<false>(pos, -pc_beta, -pc_beta + 1, depth - 4, ply + 1, ss + 1, !cut_node, th);
+                pos.unmake_move(m);
+                if (time_up(th)) return 0;
+                if (v >= pc_beta) {
+                    TT::store(key, m, TT::score_to_tt(v, ply), raw_eval, depth - 3, TT_LOWER);
+                    return v;
+                }
+            }
+        }
     }
 
     // Internal iterative reduction: without a TT move the ordering here is
@@ -399,6 +491,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
     Move captures_tried[32];
 
     bool skip_quiets = false;
+    const bool tt_capture = tt_move != MOVE_NONE && pos.is_capture_or_promo(tt_move);
 
     for (Move m; (m = picker.next()) != MOVE_NONE; ) {
         if (m == excluded) continue;
@@ -444,6 +537,8 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
 
             if (sv < s_beta) {
                 extension = 1;
+                // Far from every alternative: extend twice (bounded per line).
+                if (!PV && sv < s_beta - 24 && ss->dext < 6) extension = 2;
             } else if (s_beta >= beta) {
                 // Multi-cut: even without the TT move something reaches a bound
                 // that is already above beta, so this node fails high.
@@ -472,12 +567,18 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
             continue;
         }
 
+        // Quiets with a very bad history at low depth.
+        if (may_prune && !PV && !in_check && is_quiet && depth <= 4 && !gives_check
+            && hist_score < -3500 * depth)
+            continue;
+
         if (may_prune && !root && depth <= 8) {
             int see_threshold = is_cap ? (-30 * depth) : (-60 * depth);
             if (!pos.see_ge(m, see_threshold)) continue;
         }
 
         int new_depth = depth - 1 + extension;
+        (ss + 1)->dext = ss->dext + (extension >= 2);
         const int64_t nodes_before = root ? th.node_count() : 0;
         StateInfo st;
         pos.make_move(m, st);
@@ -495,6 +596,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
                 if (is_cap) r -= 1;
                 if (!improving) ++r;
                 if (gives_check) r -= 1;
+                if (tt_capture && is_quiet) ++r;
                 r -= hist_score / 12000;
                 if (r < 0) r = 0;
                 if (r > new_depth - 1) r = new_depth - 1;
@@ -599,7 +701,16 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
     TTBound bound = (best_value >= beta) ? TT_LOWER
                   : (best_value > alpha_orig ? TT_EXACT : TT_UPPER);
     if (!excluded && !(root && th.pv_idx > 0))
-        TT::store(key, best_move, TT::score_to_tt(best_value, ply), static_eval, depth, bound);
+        TT::store(key, best_move, TT::score_to_tt(best_value, ply), raw_eval, depth, bound);
+
+    // Teach the correction history what the search found, when the result
+    // says something about the static evaluation (a quiet outcome, and a
+    // bound on the right side of it).
+    if (!in_check && !excluded && std::abs(best_value) < VALUE_TB_WIN - MAX_PLY
+        && (best_move == MOVE_NONE || !pos.is_capture_or_promo(best_move))
+        && !(bound == TT_LOWER && best_value <= static_eval)
+        && !(bound == TT_UPPER && best_value >= static_eval))
+        update_correction(th, pos, depth, best_value - static_eval);
 
     return best_value;
 }
@@ -627,6 +738,7 @@ void report(Thread& th, int depth) {
         info.nodes = nodes;
         info.time_ms = ms;
         info.hashfull = hashfull;
+        info.tbhits = total_tb_hits();
         info.pv_len = rm.pv_len;
         for (int j = 0; j < rm.pv_len; ++j) info.pv[j] = rm.pv[j];
         info_callback(info);
@@ -647,7 +759,7 @@ void thread_loop(Thread& th) {
         s.killers[0] = s.killers[1] = MOVE_NONE;
         s.move = MOVE_NONE; s.moved_piece = NO_PIECE;
         s.cont = &th.hist.continuation[NO_PIECE][0];
-        s.static_eval = VALUE_NONE; s.ply = i; s.move_count = 0;
+        s.static_eval = VALUE_NONE; s.ply = i; s.move_count = 0; s.dext = 0;
     }
     th.seldepth = 0;
     th.completed_depth = 0;
@@ -677,8 +789,9 @@ void thread_loop(Thread& th) {
             int alpha = windowed ? std::max(-VALUE_INF, prev - delta) : -VALUE_INF;
             int beta  = windowed ? std::min( VALUE_INF, prev + delta) :  VALUE_INF;
 
+            int fail_highs = 0;
             while (true) {
-                int score = search<true>(th.pos, alpha, beta, depth, 0, ss, false, th);
+                int score = search<true>(th.pos, alpha, beta, std::max(1, depth - fail_highs), 0, ss, false, th);
 
                 // Bring the best move of this slice to the front. Stable, so
                 // unresolved moves (-VALUE_INF) keep their previous order; this
@@ -691,10 +804,12 @@ void thread_loop(Thread& th) {
                     beta = (alpha + beta) / 2;
                     alpha = std::max(-VALUE_INF, alpha - delta);
                     delta += delta / 2 + 5;
+                    fail_highs = 0;
                 } else if (score >= beta) {
                     if (th.is_main && pv_count == 1 && elapsed_ms() > 1000) report(th, depth);
                     beta = std::min(VALUE_INF, beta + delta);
                     delta += delta / 2 + 5;
+                    if (fail_highs < 3) ++fail_highs;
                 } else {
                     break;
                 }
@@ -858,6 +973,7 @@ Result go(const RootPosition& root, const Limits& limits) {
         for (size_t i = 0; i < root.moves.size(); ++i)
             t->pos.make_move(root.moves[i], t->game_states[i + 1]);
         t->nodes.store(0, std::memory_order_relaxed);
+        t->tb_hits.store(0, std::memory_order_relaxed);
         for (int c = 0; c < 2; ++c)
             for (int f = 0; f < 64; ++f)
                 for (int s = 0; s < 64; ++s)
@@ -883,6 +999,23 @@ Result go(const RootPosition& root, const Limits& limits) {
             rm.pv[0] = legal[i];
             rm.pv_len = 1;
             root_moves.push_back(rm);
+        }
+    }
+
+    // Tablebases. A root position that is itself in the tables is handled
+    // here: only moves that keep its result are searched (and, when winning,
+    // only those that still win inside the 50-move rule, so the win cannot
+    // be shuffled away); the search then picks among them and is not probed
+    // again. Otherwise positions are probed inside the search.
+    g_tb_limit = TB::largest();
+    if (g_tb_limit && !root_moves.empty()) {
+        TB::RootResult rr;
+        if (TB::probe_root(main.pos, rr)) {
+            std::vector<RootMove> kept;
+            for (const RootMove& rm : root_moves)
+                if (std::find(rr.keep.begin(), rr.keep.end(), rm.move) != rr.keep.end()) kept.push_back(rm);
+            if (!kept.empty()) root_moves = kept;
+            g_tb_limit = 0;
         }
     }
 

@@ -4,6 +4,8 @@
 and **Durga Studio**, a chess analysis application that drives it (or any UCI engine).
 
 > **Status: in development.** No version is tagged yet and no strength figure is claimed.
+> Session 2 (2026-12-12, cloud container): tuned hand-crafted evaluation, search additions, Syzygy probing and a
+> Raspberry-Pi-ready NNUE trainer. What was measured and what was not: [`docs/SESSION2_CLOUD.md`](docs/SESSION2_CLOUD.md).
 > What has actually been measured is in [`bench/HISTORY.md`](bench/HISTORY.md); where the engine stands against the
 > 3500 objective is in [`docs/STRENGTH_ROADMAP.md`](docs/STRENGTH_ROADMAP.md).
 
@@ -34,7 +36,14 @@ make -C engine test            # perft suite, bench signature, UCI smoke tests
 ```
 
 Useful commands inside the engine besides standard UCI: `bench` (deterministic node signature + speed),
-`perft N`, `d` (print board), `eval`. Options: `Hash`, `Threads`, `MultiPV`, `Move Overhead`.
+`perft N`, `d` (print board), `eval`. Options: `Hash`, `Threads`, `MultiPV`, `Move Overhead`, `EvalFile`,
+`SyzygyPath`, `SyzygyProbeDepth`.
+
+Syzygy tablebases: download the 3-4-5 piece WDL and DTZ files (about 1 GB) into one directory and send
+`setoption name SyzygyPath value /path/to/syzygy`. The engine answers with the largest table size it found.
+
+Other build targets: `make -C engine tune` (evaluation tuner, `engine/tools/tune.cpp`) and
+`make -C engine nnue-train` (network trainer; runs on a Raspberry Pi 5, see [`docs/PI_TRAINING.md`](docs/PI_TRAINING.md)).
 The exact protocol behaviour both products rely on is specified in [`docs/UCI_CONTRACT.md`](docs/UCI_CONTRACT.md).
 
 Use Durga in any UCI GUI (Cute Chess, Arena, BanksiaGUI, …) by pointing it at `engine/build/durga`.
@@ -83,6 +92,8 @@ generation) or `tools/lightlock` (builds, tests) — see [`docs/ARCHITECTURE.md`
 ## Documents
 
 * [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md) — audit of the original engine, defects, bottlenecks, plan, results to date
+* [`docs/SESSION2_CLOUD.md`](docs/SESSION2_CLOUD.md) — session 2: evaluation tuning, search additions, Syzygy, measurements and their limits
+* [`docs/PI_TRAINING.md`](docs/PI_TRAINING.md) — the NNUE loop: games on the laptop, training on a Raspberry Pi 5
 * [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) — what each build contains, what has been measured, known issues (nothing is tagged yet)
 * [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — products, module ownership, working rules
 * [`docs/UCI_CONTRACT.md`](docs/UCI_CONTRACT.md) — the engine ⇄ application interface
@@ -94,4 +105,4 @@ generation) or `tools/lightlock` (builds, tests) — see [`docs/ARCHITECTURE.md`
 ## Licence and provenance
 
 Monstrosity VX++ is MIT-licensed; Durga and Durga Studio continue under MIT. No GPL code is linked into or shipped
-with either product. GPL-licensed reference engines are used only as local test opponents and are not redistributed.
+with either product. Syzygy probing uses Fathom (MIT; `engine/src/syzygy/LICENSE`). GPL-licensed reference engines are used only as local test opponents and are not redistributed.

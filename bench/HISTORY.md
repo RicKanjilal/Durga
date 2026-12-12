@@ -12,6 +12,10 @@ Permanent record of every recorded engine match on the project machine
   Estimates anchored to a rating list are reported separately, under the rules of `docs/RATING_METHODOLOGY.md`.
 * Failed and inconclusive experiments stay in the ledger. Rows are never deleted; a run later found to be
   flawed is marked INVALID with the reason in its `result.json`.
+* **Rows whose note starts with "Cloud container" were not played on the project machine.** They come from a
+  4-vCPU cloud container (session 2, 2026-12-12, `docs/SESSION2_CLOUD.md`); their dates are that machine's clock
+  (UTC). Elo differences inside such a row are valid for its conditions; depth and nps are not comparable with
+  the laptop rows.
 
 ## Match ledger (auto-generated from `bench/ledger.jsonl` — do not edit by hand)
 
@@ -23,6 +27,12 @@ Permanent record of every recorded engine match on the project machine
 | 4 | 2026-12-12 12:05 | vxpp-scout | vxpp (Monstrosity VX++ 1.0, 754eff7bb31f) | weiss-2.0 (Weiss 2.0) | 4+0.04 | 1T/16MB | 40 | 2-0-38 | 5.0% | -512 [−∞, -353] | d14.9 / 1.19M · d15.5 / 1.65M | – | – | `bench/results/20261212-120516_vxpp-scout` |
 | 5 | 2026-12-12 12:05 | vxpp-scout | vxpp (Monstrosity VX++ 1.0, 754eff7bb31f) | ethereal-12.75 (Ethereal 12.75 (POPCNT)) | 4+0.04 | 1T/16MB | 40 | 0-0-40 | 0.0% | −∞ [−∞, −∞] | d14.9 / 1.19M · d14.7 / 1.40M | – | – | `bench/results/20261212-120516_vxpp-scout` |
 | 6 | 2026-12-12 12:59 | g1-rc2-vs-vxpp | durga-v0.1-rc2 (Durga 0.1, 296518300f8a) | vxpp (Monstrosity VX++ 1.0) | 8+0.08 | 1T/16MB | 400 | 117-181-102 | 51.9% | +13 [-11, +37] | d17.2 / 1.16M · d17.2 / 1.16M | – | – | `bench/results/20261212-125927_g1-rc2-vs-vxpp` |
+| 7 | 2026-12-12 11:10 | search-bundle-on-tuned-eval | new (Durga 0.1, 60817ae090ff) | old (Durga 0.1) | 3+0.03 | 1T/16MB | 566 | 194-254-118 | 56.7% | +47 [+28, +66] | d18.6 / 2.38M · d18.0 / 2.42M | H1 accepted (LLR 2.99 ≥ 2.94) [0, 10] | – | `bench/results/20261212-111029_search-bundle-on-tuned-eval` |
+| 8 | 2026-12-12 11:53 | c1-gauntlet-stc | c1 (Durga 0.1, edf7f60ac7f0) | stash-27 (Stash v27.0) | 4+0.04 | 1T/16MB | 100 | 65-26-9 | 78.0% | +220 [+163, +290] | d18.9 / 2.27M · d16.2 / 3.31M | – | – | `bench/results/20261212-115326_c1-gauntlet-stc` |
+| 9 | 2026-12-12 11:53 | c1-gauntlet-stc | c1 (Durga 0.1, edf7f60ac7f0) | stash-30 (Stash v30.0) | 4+0.04 | 1T/16MB | 100 | 43-38-19 | 62.0% | +85 [+37, +136] | d18.9 / 2.27M · d15.5 / 2.99M | – | – | `bench/results/20261212-115326_c1-gauntlet-stc` |
+| 10 | 2026-12-12 11:53 | c1-gauntlet-stc | c1 (Durga 0.1, edf7f60ac7f0) | stash-33 (Stash v33.0) | 4+0.04 | 1T/16MB | 100 | 24-39-37 | 43.5% | -45 [-98, +6] | d18.9 / 2.27M · d16.9 / 2.81M | – | – | `bench/results/20261212-115326_c1-gauntlet-stc` |
+| 11 | 2026-12-12 11:53 | c1-gauntlet-stc | c1 (Durga 0.1, edf7f60ac7f0) | weiss-2.0 (Weiss 2.0) | 4+0.04 | 1T/16MB | 100 | 21-35-44 | 38.5% | -81 [-148, -20] | d18.9 / 2.27M · d16.9 / 3.05M | – | – | `bench/results/20261212-115326_c1-gauntlet-stc` |
+| 12 | 2026-12-12 12:42 | c1-vs-r2 | c1 (Durga 0.1, edf7f60ac7f0) | r2 (Durga 0.1) | 4+0.04 | 1T/16MB | 200 | 148-36-16 | 83.0% | +276 [+229, +333] | d17.6 / 2.10M · d16.6 / 2.18M | – | – | `bench/results/20261212-124228_c1-vs-r2` |
 
 Elo diff is from the point of view of the engine under test. CI = 95%, pentanomial (paired openings) unless noted in result.json.
 Notes for each run (purpose, conclusions) live in the run's `result.json` → `note`.
@@ -38,3 +48,4 @@ Runs that finished or started but whose evidence is incomplete or whose conditio
 | 2026-12-12 12:21–12:37 | a2-staged-movepicker, a3-cont-capture-history, b1-search-hygiene, b2-singular-extensions | Queued on the CPU lock behind the rc2 match; never started. (a1-lockfree-tt and durga-0.1rc1-vs-vxpp were cancelled by Juno before the crash and also never played a game.) | empty run dirs in bench/recovery/2026-12-12-power-loss/run-dirs-as-found/; the five frozen binaries in bench/bin/ are intact and reproduce byte-for-byte from their commits | none — no game was played | re-queue after recovery |
 | 2026-12-12 13:41–13:44 | b2-singular-vs-vxpp | Started by Juno at 13:41:27 for the user's 13:26 request; stopped by Wemmbu at 13:44:45 because the user ordered the session to end at 13:45. 31 of 200 games had finished. | bench/recovery/2026-12-12-session-stop/20261212-132827_b2-singular-vs-vxpp/ (partial log and raw PGN) | frozen durga-b2-singular (48a455d) vs vxpp, 8+0.08: 21-6-4 after 31 games. An interrupted fragment a sixth of the planned length — early scores swing widely; this is not a result and must not be quoted as one. | full run next session |
 | 2026-12-12 13:09–13:44 | a2-staged-movepicker (second placeholder), g0-vxpp-blunder (second placeholder) | Queued on the CPU lock and cancelled before starting (Juno's SPRT queue at 13:28; Wemmbu's G0 queue at 13:42 for the 13:45 stop). No game was played. | placeholder dirs with STATUS=QUEUED in bench/recovery/2026-12-12-session-stop/ | none | re-queue next session |
+| 2026-12-12 11:00–11:10 (cloud container clock, UTC) | search-bundle-on-tuned-eval (first attempt) | Cloud session 2: the assistant's shell command had a 580 s timeout, which killed bench/match.py and fastchess at about 130 of 800 games. Nothing was wrong with the conditions, but the run is incomplete and STATUS was left at RUNNING. | bench/recovery/2026-12-12-cloud-session/20261212-110027_search-bundle-on-tuned-eval/ (config, partial log, raw PGN) | durga-e2 (new search) vs durga-e2-oldsearch, 3+0.03, UHO: 43-66-21 (wins-draws-losses) for new over the 130 game results in the log. A fragment, not a result. | search-bundle-on-tuned-eval (ledger, 566 games, H1) |
