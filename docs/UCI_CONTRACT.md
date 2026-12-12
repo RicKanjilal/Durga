@@ -4,9 +4,9 @@ Owner: Wemmbu. This is the only interface between the engine and the application
 Juno implements the engine side; Pax implements the client side; Rook tests both.
 Standard UCI semantics apply wherever this document is silent.
 
-**Contract version 1.1 (2026-12-12).** Changes go through Wemmbu and are announced in the group chat.
+**Contract version 1.2 (2026-12-12).** Changes go through Wemmbu and are announced in the group chat.
 Sign-off (each party confirms in chat that they build to this version, not to assumptions):
-engine side — Juno: _pending_ · client side — Pax: _pending_ · verification — Rook: _pending_
+engine side — Juno: **OK** (1.2 wording is Juno's amendment; implemented in 0.1-rc2) · client side — Pax: _pending_ · verification — Rook: _pending_
 
 ## 1. Process model
 
@@ -102,8 +102,13 @@ Rules both sides rely on:
    never fire: `stop` → `bestmove` in < 50 ms at any thread count and any hash size.
 5. **MultiPV.** Set via `setoption name MultiPV value k` while idle. For each completed depth the engine prints lines
    `multipv 1..min(k, legal moves)`, best first, all with the same `depth`. Lines printed for a completed depth carry
-   exact scores (no `lowerbound`/`upperbound`); bound-flagged lines are allowed only as intermediate aspiration output
-   and the client ignores them. `bestmove` is always the first move of the latest complete `multipv 1` line.
+   exact scores (no `lowerbound`/`upperbound`).
+   **`bestmove` equals the first move of the last `multipv 1` line printed for that search.** If a MultiPV = 1 search is
+   interrupted mid-iteration after its best move or score changed, the engine prints one final `multipv 1` line
+   (bound-flagged if not exact) immediately before `bestmove`. With MultiPV > 1 an interrupted iteration is discarded
+   and the engine falls back to the last complete depth. Consequences for the client: never drop bound-flagged
+   `multipv 1` lines when tracking the best move (display may mark them ≥/≤); for reproducible review results use
+   `go depth N` or `go nodes N`, which end on a complete iteration.
 6. **Game review** uses bounded searches (`go depth N` or `go movetime T` or `go nodes N`), one position at a time, same
    rules as above; the engine's `bestmove` ends each one. No engine-side "analyse game" command exists or is needed.
 7. **Crash/exit.** If the process exits without `quit`, the client reports it with the last stderr lines and offers a
