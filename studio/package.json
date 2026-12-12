@@ -1,0 +1,7 @@
+{
+  "name": "durga-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server/main.js", "test": "node --experimental-websocket --test tests/*.test.js" }
+}
