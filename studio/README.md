@@ -1,0 +1,81 @@
+# Durga Studio
+
+A local chess analysis application. It talks to engines over UCI only.
+
+## Requirements
+
+Node 20 or later and a modern browser. No packages, no build step.
+
+## Run
+
+```sh
+cd studio
+node server/main.js
+```
+
+Open the printed address (default `http://127.0.0.1:8321`).
+
+Options:
+
+| Flag | Meaning |
+|---|---|
+| `--port N` | listen port |
+| `--engine "Name=/path/to/engine"` | add a UCI engine; repeatable |
+
+Engines found automatically: `engine/build/durga` and `baseline/cpp/monstrosity`.
+You can also list engines in `studio/engines.json`:
+
+```json
+[{ "name": "My engine", "path": "/path/to/engine", "args": [] }]
+```
+
+The browser can choose among these but can never name a program to run. The
+server listens on the loopback interface only and refuses other origins.
+
+## Using it
+
+- Move pieces by clicking or dragging. A different move from the middle of a game
+  starts a variation; the loaded game is not overwritten.
+- **Analyse** shows the live evaluation, up to three best-move arrows and the
+  engine's lines. Click a line to expand it, then a move in it to play it out.
+- **Game review** searches every position of the main line for a fixed time and
+  marks inaccuracies (`?!`), mistakes (`?`) and blunders (`??`). Thresholds are in
+  `design/DESIGN.md` §5. **Save PGN** then includes the marks and evaluations.
+- **Open PGN** accepts pasted text or a file (or drop a file on the window).
+  The current game is also kept in the browser and restored on reload.
+- **Settings**: engine, threads, hash, number of lines, when to stop, board theme,
+  and every other option the engine reports.
+
+| Key | Action |
+|---|---|
+| ← → | previous / next move |
+| Home End, ↑ ↓ | first / last move |
+| Space | start / stop analysis |
+| F | flip board |
+| A | arrows on / off |
+| N P | next / previous critical moment |
+| Ctrl+O, Ctrl+S | open / save PGN |
+| T | light / dark |
+| ? | shortcut list |
+
+## Limits
+
+- Standard chess only; variants such as Chess960 are rejected.
+- Review judgements are only as good as the engine and time chosen.
+
+## Tests
+
+```sh
+npm test       # rules (perft), PGN, review logic, UCI bridge
+npm run e2e    # the real UI in headless Firefox; ENGINE=/path to choose the engine
+```
+
+## Layout
+
+```
+web/          browser app (ES modules); web/js/chess/ is the rules library
+server/       static files, WebSocket protocol (session.js), UCI process (uci-engine.js)
+tests/        node:test suites and the browser driver
+```
+
+Styles, tokens and the piece set are served from `../design/`.
