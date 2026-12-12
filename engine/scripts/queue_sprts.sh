@@ -30,11 +30,7 @@ step() {
 
 ONLY="$*"
 
-# A1 is a correctness change (the old table was a data race under Lazy SMP), not
-# a gainer: fixed 400 games, no SPRT, read as "no measurable regression at 1 thread".
-step a1 a1-lockfree-tt a1-tt v0.1-rc2 \
-  "A1 lock-free TT (89a9bed) vs 0.1-rc2. Correctness change justified by TSan; this run only checks for a 1-thread regression. Fixed 400 games, no SPRT." \
-  --book uho
+# A1 (lock-free TT) and the review fixes are not gainers: see queue_checks.sh.
 step a2 a2-staged-movepicker a2-movepick a1-tt \
   "A2 staged move picker (21ecb44) vs A1. Gainer bounds." --sprt 0 10
 step a3 a3-cont-capture-history a3-history a2-movepick \
