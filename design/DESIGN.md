@@ -31,7 +31,7 @@ Fonts: Manrope (UI), JetBrains Mono (eval chips). Both are installed here; keep 
 - Piece slide 120ms; none with `prefers-reduced-motion`.
 
 ## 4. Analysis panel
-**Engine card:** on/off switch, engine name (from `id name`), threads/hash/lines, Stop/Resume. Then a large score, depth/seldepth, nodes, speed, time, then one row per MultiPV line.
+**Engine card:** on/off switch, engine name (from `id name`; the UI never shows an Elo or rating for any engine), threads/hash/lines, Stop/Resume. Then a large score, depth/seldepth, nodes, speed, time, then one row per MultiPV line.
 
 - **Scores are always from White's point of view.** UCI reports side-to-move: negate when Black is to move. `+1.25`, `−0.40`, `0.00`, `#5` (White mates), `#−3` (Black mates).
 - Nodes `14.2 M`; speed `2.10 Mn/s`; time `6.8 s`, then `1:04`.
