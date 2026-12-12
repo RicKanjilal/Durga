@@ -1,0 +1,12 @@
+# pristine upstream clone (pinned by baseline/README.md) and all built binaries
+baseline/MonstrosityVX-v2/
+baseline/bin/
+third_party/
+.locks/
+node_modules/
+dist/
+build/
+*.o
+*.tmp
+.venv/
+__pycache__/

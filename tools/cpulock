@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Serialise CPU-heavy, timing-sensitive jobs (engine matches, NPS benchmarks,
+# data generation) on this 4-core machine.  Usage:
+#   tools/cpulock <label> <command...>
+# Blocks until the lock is free, records who holds it, runs the command.
+# Check the holder with:  cat .locks/cpu.holder
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "$root/.locks"
+label="$1"; shift
+exec 9>"$root/.locks/cpu.lock"
+if ! flock -n 9; then
+  echo "[cpulock] waiting; held by: $(cat "$root/.locks/cpu.holder" 2>/dev/null || echo '?')" >&2
+  flock 9
+fi
+echo "$label (pid $$, since $(date '+%H:%M:%S'))" > "$root/.locks/cpu.holder"
+trap 'rm -f "$root/.locks/cpu.holder"' EXIT
+"$@"

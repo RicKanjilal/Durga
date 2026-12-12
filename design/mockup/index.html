@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-board="slate">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Durga Studio design mockup</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../studio.css"></head>
+<body>
+<!-- STATIC MOCKUP. All evaluations, speeds and accuracy figures are invented placeholder data.
+     Views: ?view=analyse|review|settings & theme=dark|light & board=slate|walnut|moss|paper -->
+<header class="topbar">
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--brand)"/><path d="M7 9l5 8 4-11 4 11 5-8-3 15H10z" fill="#FFF6EC"/><rect x="10" y="25" width="12" height="2.5" rx="1" fill="#FFF6EC"/></svg>Durga <span>Studio</span></div>
+  <nav class="tabs" role="tablist"><button class="tab" role="tab" id="tabA">Analyse</button><button class="tab" role="tab" id="tabR">Game review</button></nav>
+  <div class="actions"><button class="btn opt">New</button><button class="btn">Open PGN</button><button class="btn opt">Save PGN</button><button class="btn opt">FEN</button><button class="btn icon" aria-label="Settings"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7v1.600H2zM12 4h2v1.600h-2zM2 10.400h2V12H2zM7 10.400h7V12H7z"/><circle cx="10.500" cy="4.800" r="2"/><circle cx="5.500" cy="11.200" r="2"/></svg></button><button class="btn icon" aria-label="Toggle light or dark theme"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 1 0 12A6 6 0 0 1 8 2zm0 1.500v9a4.500 4.500 0 0 0 0-9z"/></svg></button></div>
+</header>
+<main class="workspace">
+  <section class="stage">
+    <div class="player">Duke Karl / Count Isouard <small>Black</small></div>
+    <div class="board-row"><div class="evalbar" id="evalbar"><i></i><b></b></div><div class="board" id="board" role="grid" aria-label="Chess board"></div></div>
+    <div class="player">Paul Morphy <small>White</small></div>
+    <div class="board-tools"><button class="btn icon" aria-label="First move"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button><button class="btn icon" aria-label="Previous move"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3v10L4 8z"/></svg></button><button class="btn icon" aria-label="Next move"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10l7-5z"/></svg></button><button class="btn icon" aria-label="Last move"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM3 3l7 5-7 5z"/></svg></button><button class="btn">Flip board</button></div>
+  </section>
+  <aside class="panel" id="panel"></aside>
+</main>
+<div id="overlay"></div>
+<script>
+const q=new URLSearchParams(location.search), view=q.get('view')||'analyse', root=document.documentElement;
+root.dataset.theme=q.get('theme')||'dark'; root.dataset.board=q.get('board')||'slate';
+const review=view==='review';
+(review?tabR:tabA).setAttribute('aria-selected','true');
+
+/* board */
+const fen=review?'rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R':'rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R';
+const map={};fen.split('/').forEach((row,r)=>{let f=0;for(const c of row){if(+c){f+=+c;continue}map['abcdefgh'[f]+(8-r)]=(c===c.toUpperCase()?'w':'b')+c.toUpperCase();f++}});
+for(let r=0;r<8;r++)for(let f=0;f<8;f++){const name='abcdefgh'[f]+(8-r),d=document.createElement('div');d.className='sq'+((r+f)%2?' dark':'');
+ if(name==='b7'||name==='b5')d.classList.add('last');
+ if(map[name])d.innerHTML=`<img src="../pieces/${map[name]}.svg" alt="${map[name]}">`;
+ if(f===0)d.innerHTML+=`<span class="coord rank">${8-r}</span>`; if(r===7)d.innerHTML+=`<span class="coord file">${'abcdefgh'[f]}</span>`;
+ if(review&&name==='b5')d.innerHTML+='<span class="badge bg-mistake">?</span>'; board.appendChild(d)}
+const xy=s=>[s.charCodeAt(0)-97+.5,8-+s[1]+.5];
+function arrow(from,to,color,w,op){const[a,b]=xy(from),[c,d]=xy(to),ang=Math.atan2(d-b,c-a),hl=.42,hw=w*1.6;
+ const ex=c-Math.cos(ang)*hl,ey=d-Math.sin(ang)*hl,sx=a+Math.cos(ang)*.28,sy=b+Math.sin(ang)*.28,px=-Math.sin(ang),py=Math.cos(ang);
+ return `<g opacity="${op}" style="fill:var(${color})"><path d="M${sx+px*w/2} ${sy+py*w/2}L${ex+px*w/2} ${ey+py*w/2}L${ex+px*hw} ${ey+py*hw}L${c} ${d}L${ex-px*hw} ${ey-py*hw}L${ex-px*w/2} ${ey-py*w/2}L${sx-px*w/2} ${sy-py*w/2}Z"/></g>`}
+board.insertAdjacentHTML('beforeend',`<svg class="arrows" viewBox="0 0 8 8">${review?arrow('e7','c7','--arrow-review',.19,.85):arrow('c3','b5','--arrow-best',.2,.9)+arrow('c4','e2','--arrow-alt',.12,.55)+arrow('c4','d3','--arrow-alt',.09,.4)}</svg>`);
+const win=cp=>50+50*(2/(1+Math.exp(-0.00368208*cp))-1);
+evalbar.firstChild.style.height=win(review?248:261)+'%'; evalbar.lastChild.textContent=review?'2.5':'2.6';
+
+/* panels */
+const sans='e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#'.split(' ');
+const marks={5:['?!','inacc'],11:['?!','inacc'],17:['?','mistake'],27:['??','blunder']};
+function moves(){let h='';sans.forEach((s,i)=>{if(i%2===0)h+=`<div class="n">${i/2+1}</div>`;const m=review&&marks[i];
+ h+=`<button class="mv" aria-current="${i===17}">${s}${m?`<span class="g-${m[1]}">${m[0]}</span>`:''}</button>`});return `<div class="moves">${h}</div>`}
+const pv=(score,line)=>`<div class="pv"><span class="chip">${score}</span><span class="line">${line}</span></div>`;
+function analyse(){return `
+<div class="card"><div class="card-h"><button class="switch" role="switch" aria-checked="true" aria-label="Analysis"></button><h2>Durga</h2><span class="sub">4 threads · 256 MB · 3 lines</span><span class="right"><button class="btn">Stop <small>Space</small></button></span></div>
+<div class="stats"><div class="score">+2.61</div><div class="stat"><span>Depth</span><b>22 / 34</b></div><div class="stat"><span>Nodes</span><b>14.2 M</b></div><div class="stat"><span>Speed</span><b>2.10 Mn/s</b></div><div class="stat opt"><span>Time</span><b>6.8 s</b></div></div>
+${pv('+2.61','<strong>10. Nxb5</strong> cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1')}
+${pv('+1.12','<strong>10. Be2</strong> Qc7 11. O-O-O Be7 12. f4 Nbd7 13. fxe5 Nxe5')}
+${pv('+0.74','<strong>10. Bd3</strong> Nbd7 11. O-O-O h6 12. Be3 a6 13. h3')}</div>
+<div class="card grow"><div class="card-h"><h2>Moves</h2><span class="sub">Morphy vs Duke Karl, Paris 1858</span></div>${moves()}</div>
+<div class="statusline"><i class="dot"></i>Analysing position after 9…b5 · White to move</div>`}
+function graph(){const v=[30,35,30,55,50,110,105,110,108,115,120,135,150,140,140,155,150,260,250,270,265,280,300,330,340,350,360,620,640,650,900,1000,1000];
+ const W=400,H=112,y=c=>H-win(c)/100*H,x=i=>i/(v.length-1)*W;
+ return `<svg class="graph" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Evaluation graph"><path d="M0 ${H}${v.map((c,i)=>`L${x(i)} ${y(c)}`).join('')}L${W} ${H}Z" style="fill:var(--eval-white)"/><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#8a8f99" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><line x1="${x(17)}" x2="${x(17)}" y1="0" y2="${H}" style="stroke:var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/>${Object.entries(marks).map(([i,m])=>`<circle cx="${x(+i)}" cy="${y(v[i])}" r="4" style="fill:var(--${m[1]})"/>`).join('')}</svg>`}
+function rev(){const row=(l,a,b,c)=>`<span class="label ${c||''}">${l}</span><span>${a}</span><span>${b}</span>`;return `
+<div class="card">${graph()}<div class="summary"><span class="head">Summary</span><span class="head">White</span><span class="head">Black</span>${row('Accuracy','<span class="acc">97%</span>','<span class="acc">71%</span>')}${row('?! Inaccuracy',0,2,'g-inacc')}${row('? Mistake',0,1,'g-mistake')}${row('?? Blunder',0,1,'g-blunder')}</div></div>
+<div class="card"><div class="card-h"><h2 class="g-mistake">9…b5 is a mistake</h2><span class="right"><button class="btn icon" aria-label="Previous critical moment">‹</button><button class="btn">Next ›</button></span></div>
+<div class="compare"><span>Played</span><b>b5</b><span class="line"><span class="chip">+2.48</span> 10. Nxb5 cxb5 11. Bxb5+</span><span>Best</span><b class="g-best">Qc7</b><span class="line"><span class="chip">+1.20</span> 10. O-O-O b5 11. Be2</span></div></div>
+<div class="card grow">${moves()}</div>
+<div class="statusline"><i class="dot"></i>Reviewed 33 of 33 positions · depth 18 · Durga</div>`}
+panel.innerHTML=review?rev():analyse();
+if(view==='settings')overlay.innerHTML=`<div class="scrim"><div class="dialog" role="dialog" aria-label="Settings"><h2>Settings</h2>
+<div class="field"><label>Engine</label><select class="input"><option>Durga (built in)</option><option>Custom UCI engine…</option></select></div>
+<div class="field"><label>Threads</label><input class="input" type="number" value="4"></div>
+<div class="field"><label>Hash (MB)</label><input class="input" type="number" value="256"></div>
+<div class="field"><label>Lines (MultiPV)</label><input class="input" type="number" value="3"></div>
+<div class="field"><label>Stop analysis</label><select class="input"><option>Never (until I stop it)</option><option>After a set time</option><option>At a set depth</option></select></div>
+<div class="field"><label>Board</label><div style="display:flex;gap:8px">${['slate','walnut','moss','paper'].map((b,i)=>`<button class="swatch" data-board="${b}" aria-checked="${!i}" aria-label="${b}"></button>`).join('')}</div></div>
+<div class="field"><label></label><span class="help">Engine changes restart the current analysis.</span></div>
+<div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn">Cancel</button><button class="btn primary">Apply</button></div></div></div>`;
+</script>
+</body></html>

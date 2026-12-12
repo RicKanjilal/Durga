@@ -1,0 +1,35 @@
+/* Durga Studio design tokens. Theme: <html data-theme="dark|light" data-board="slate|walnut|moss|paper"> */
+:root{
+  --font-ui:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --fs-xs:11px; --fs-sm:12.5px; --fs-md:14px; --fs-lg:17px; --fs-xl:30px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px;
+  --r1:4px; --r2:8px; --r3:12px;
+  --topbar-h:56px; --panel-w:430px;
+  --t-fast:120ms ease-out; --t-bar:350ms cubic-bezier(.2,.7,.2,1);
+  --brand:#D9472B;               /* logo only: never used for UI state */
+}
+:root,[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111316; --surface:#181B20; --surface-2:#20242B; --line:#2B3038;
+  --text:#E9E7E2; --text-2:#A6ABB4; --text-3:#828893;
+  --accent:#53B7C4; --accent-ink:#06181B; --accent-soft:rgba(83,183,196,.14);
+  --best:#6FBF73; --inacc:#E3BC45; --mistake:#EC8A3D; --blunder:#EC5B57;
+  --eval-white:#ECE9E2; --eval-black:#2A2E36;
+  --shadow:0 8px 28px rgba(0,0,0,.45);
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F2F0EB; --surface:#FFFFFF; --surface-2:#F5F3EF; --line:#DEDAD2;
+  --text:#1C1E22; --text-2:#51565F; --text-3:#6C717A;
+  --accent:#0C6E78; --accent-ink:#FFFFFF; --accent-soft:rgba(12,110,120,.11);
+  --best:#2E7D38; --inacc:#8A6A00; --mistake:#B4530D; --blunder:#C12F2C;
+  --eval-white:#FDFCF9; --eval-black:#3A3E46;
+  --shadow:0 8px 28px rgba(30,25,15,.16);
+}
+:root,[data-board="slate"]{--sq-light:#D7DDE4;--sq-dark:#7C8DA3}
+[data-board="walnut"]{--sq-light:#E9D9B9;--sq-dark:#A87C55}
+[data-board="moss"]{--sq-light:#E8E6CF;--sq-dark:#6E8B5B}
+[data-board="paper"]{--sq-light:#EDEBE6;--sq-dark:#A7A49D}
+:root{--sq-last:rgba(240,200,40,.44);--sq-select:rgba(30,150,170,.52);--sq-check:rgba(225,40,35,.85);
+  --arrow-best:#1C8FA0;--arrow-alt:#1C8FA0;--arrow-review:#3C9D46}
