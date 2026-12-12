@@ -10,6 +10,13 @@
 // responsive to `stop`, `isready` and `quit` at all times. Everything that
 // mutates engine state (position, options, hash) first stops and joins a
 // running search, so no state is ever changed underneath it.
+//
+// The tooling commands (bench, perft, verify, datagen) run on the same worker
+// as "jobs". `stop` and `quit` cut a job short; every other command that reads
+// or changes engine state, and EOF, waits for it to finish. Note for scripts:
+// `isready` is answered at once even while a job runs, so `readyok` is NOT a
+// "job finished" barrier - wait for the job's own last line instead
+// ("Nodes searched: ...", "<nodes> nodes <nps> nps", "verify depth ...").
 #include "types.h"
 #include "bitboard.h"
 #include "position.h"
