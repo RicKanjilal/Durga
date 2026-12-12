@@ -31,3 +31,10 @@ Rook, 2026-12-12. This was a read-only review of the diffs plus the surrounding 
 - Run `mt_checks.sh` on r1 and r2 (heavy lock) before either build becomes `engine/build/durga`.
 - Run the R2 non-regression check per the rule above.
 - Both are for next session; the session is closed for heavy jobs.
+
+## Addendum: move generation rechecked on R2 (run under lightlock, 2026-12-12 ~14:50)
+Since A3 (e564487), where my perft-diff and pseudo-legal runs were done, `position.cpp`/`movegen` changed in 63bcf4a (NNUE infrastructure). `make_move`/`make_null` now copy only the inherited prefix of `StateInfo` (up to `dirty_count`). I checked the layout: every inherited field (castling, ep, halfmove, captured, zobrist, pawn_zobrist, checkers, blockers, pinners, repetition, plies_from_null) sits before `dirty_count`, and `previous`/`move` are set afterwards. The build of `git archive 7a59f23` sources:
+- `perft_diff.py all -n 600` vs python-chess: curated, hashcheck 35/35, random 600/600, **ALL PASS**
+- `pseudo_legal_test`: 19,386 positions × 65,536 encodings, **0 false positives, 0 false negatives**
+
+Movegen correctness evidence therefore now covers R2, and by extension B1–R1, because position/movegen are unchanged since 63bcf4a.
