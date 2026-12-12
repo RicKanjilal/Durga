@@ -93,6 +93,7 @@ int64_t run(const Options& opt) {
     int64_t results[3] = {0, 0, 0};          // white losses / draws / white wins
     double last_report = 0;
 
+    bool aborted = false;
     struct Pending { Record rec; Color stm; };
     std::vector<Pending> pending;
 
@@ -145,7 +146,8 @@ int64_t run(const Options& opt) {
             Search::Limits lim;
             lim.soft_nodes = opt.soft_nodes;
             lim.nodes = opt.soft_nodes * 8;
-            Search::stop_flag.store(false);
+            if (opt.rearm) { if (!opt.rearm()) { aborted = true; break; } }
+            else Search::stop_flag.store(false);
             Search::Result res = Search::go(root, lim);
             searched_nodes += res.nodes;
             if (res.best == MOVE_NONE) { result_white = 1; break; }
@@ -178,6 +180,7 @@ int64_t run(const Options& opt) {
             pos.make_move(res.best, states.back());
             root.moves.push_back(res.best);
         }
+        if (aborted) break;
         if (result_white < 0) continue;                    // discarded opening
 
         ++games;

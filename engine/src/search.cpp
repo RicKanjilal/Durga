@@ -162,6 +162,10 @@ int64_t total_nodes() {
 // load). Only the main thread looks at the clock; when it decides time is up
 // it raises stop_flag so the helpers see it on their next check.
 bool time_up(Thread& th) {
+    // Depth 1 always runs to completion, whatever the limits and even after a
+    // `stop`: it is a few hundred nodes at most, and it guarantees a searched
+    // best move with an info line behind every `bestmove`.
+    if (th.completed_depth == 0) return false;
     if (stop_flag.load(std::memory_order_relaxed)) return true;
     if (!th.is_main) return false;
     int64_t n = th.node_count();
@@ -646,7 +650,8 @@ void thread_loop(Thread& th) {
     th.completed_depth = 0;
 
     const int pv_count = std::min<int>(multi_pv, int(th.root_moves.size()));
-    auto stopped = [] { return stop_flag.load(std::memory_order_relaxed); };
+    // Not "stopped" until depth 1 is complete (see time_up).
+    auto stopped = [&th] { return th.completed_depth > 0 && stop_flag.load(std::memory_order_relaxed); };
     std::vector<RootMove> completed;            // MultiPV > 1: state after the last complete depth
     Move last_reported_move = MOVE_NONE;
     int  last_reported_score = VALUE_NONE;

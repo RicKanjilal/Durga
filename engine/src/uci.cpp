@@ -81,8 +81,12 @@ Position pos;
 std::deque<StateInfo> states;          // deque: element addresses are stable
 Search::RootPosition root;
 
+// The worker thread runs either a search (`go`) or a tooling job (perft,
+// bench, verify, datagen), so the command loop always stays responsive.
 std::thread search_thread;
 std::atomic<bool> searching{false};
+bool worker_is_job = false;            // command thread only: the worker was started by start_job()
+std::atomic<bool> job_abort{false};    // asks a running tooling job to give up (`stop`, `quit`)
 
 struct Options {
     int hash_mb = 64;
@@ -104,10 +108,44 @@ bool set_root(const std::string& fen) {
     return true;
 }
 
+// `stop` / `quit`: ends whatever the worker is doing, search or tooling job,
+// and joins it. job_abort is raised before stop_flag: see rearm_search().
 void stop_search() {
+    job_abort.store(true);
     Search::stop_flag.store(true);
     if (search_thread.joinable()) search_thread.join();
     searching.store(false);
+    worker_is_job = false;
+}
+
+// Called before every command that reads or changes engine state. A search
+// is stopped; a tooling job is finite and is allowed to finish, so a script
+// like "position ... / perft 5 / position ... / perft 5" runs in order, just
+// as if the jobs were synchronous. Only `stop` and `quit` cut a job short.
+void settle() {
+    if (worker_is_job && search_thread.joinable()) search_thread.join();
+    stop_search();
+}
+
+// Runs a tooling command on the worker thread. The caller has already called
+// settle(), so the worker is idle and owns the position until joined.
+template <typename F>
+void start_job(F&& fn) {
+    job_abort.store(false);
+    Search::stop_flag.store(false);
+    worker_is_job = true;
+    search_thread = std::thread(std::forward<F>(fn));
+}
+
+// A job that runs several searches clears stop_flag before each one. Doing
+// that blindly could swallow a `quit` that arrived in between, so re-check
+// job_abort afterwards (stop_search raises job_abort first, stop_flag second).
+// Returns false if the job has been asked to give up.
+bool rearm_search() {
+    if (job_abort.load()) return false;
+    Search::stop_flag.store(false);
+    if (job_abort.load()) { Search::stop_flag.store(true); return false; }
+    return true;
 }
 
 bool resize_hash(int mb) {
@@ -188,7 +226,7 @@ void cmd_setoption(std::istringstream& iss) {
     };
 
     if (name == "hash") {
-        stop_search();
+        settle();
         int mb = to_int(1, 4096, options.hash_mb);
         if (resize_hash(mb)) {
             options.hash_mb = mb;
@@ -198,25 +236,25 @@ void cmd_setoption(std::istringstream& iss) {
             resize_hash(options.hash_mb);
         }
     } else if (name == "threads") {
-        stop_search();
+        settle();
         options.threads = to_int(1, 256, options.threads);
         Search::set_threads(options.threads);
     } else if (name == "multipv") {
-        stop_search();
+        settle();
         options.multi_pv = to_int(1, 256, options.multi_pv);
         Search::multi_pv = options.multi_pv;
     } else if (name == "move overhead") {
-        stop_search();
+        settle();
         options.move_overhead = to_int(0, 5000, options.move_overhead);
         Search::move_overhead_ms = options.move_overhead;
     } else if (name == "clear hash") {
-        stop_search();
+        settle();
         TT::clear();
         Search::clear();
     } else if (name == "evalfile") {
         // <none> = hand-crafted evaluation, <embedded> = compiled-in network,
         // anything else = path of a network file.
-        stop_search();
+        settle();
         bool ok = true;
         if (value.empty() || value == "<none>") NNUE::unload();
         else if (value == "<embedded>") ok = NNUE::load_embedded();
@@ -315,6 +353,7 @@ U64 perft(Position& p, int depth) {
     for (int i = 0; i < list.size(); ++i) {
         if (!p.is_legal(list[i])) continue;
         if (depth <= 1) { ++nodes; continue; }
+        if (depth >= 3 && job_abort.load(std::memory_order_relaxed)) return 0;
         StateInfo st;
         p.make_move(list[i], st);
         nodes += perft(p, depth - 1);
@@ -323,10 +362,7 @@ U64 perft(Position& p, int depth) {
     return nodes;
 }
 
-void cmd_perft(std::istringstream& iss) {
-    int depth = 1;
-    iss >> depth;
-    if (depth < 1) depth = 1;
+void cmd_perft(int depth) {
     auto t0 = std::chrono::steady_clock::now();
     MoveList list;
     generate_legal(pos, list);
@@ -339,6 +375,7 @@ void cmd_perft(std::istringstream& iss) {
             n = perft(pos, depth - 1);
             pos.unmake_move(list[i]);
         }
+        if (job_abort.load()) { say("info string perft aborted"); return; }
         total += n;
         say(move_to_uci(list[i]) + ": " + std::to_string(n));
     }
@@ -357,6 +394,7 @@ void cmd_perft(std::istringstream& iss) {
 struct VerifyStats { U64 nodes = 0; U64 errors = 0; };
 
 void verify_walk(Position& p, int depth, VerifyStats& vs) {
+    if (job_abort.load(std::memory_order_relaxed)) return;
     MoveList list;
     generate<GEN_ALL>(p, list);
     const U64 key_before = p.zobrist();
@@ -420,18 +458,16 @@ void verify_walk(Position& p, int depth, VerifyStats& vs) {
     }
 }
 
-void cmd_verify(std::istringstream& iss) {
-    int depth = 3;
-    if (!(iss >> depth) || depth < 1) depth = 3;
+void cmd_verify(int depth) {
     VerifyStats vs;
     verify_walk(pos, depth, vs);
+    if (job_abort.load()) { say("info string verify aborted"); return; }
     say("verify depth " + std::to_string(depth) + ": " + std::to_string(vs.nodes) + " nodes, "
         + std::to_string(vs.errors) + " errors");
 }
 
 // datagen out <file> [nodes N] [seconds S] [games G] [seed X] [randomplies P]
-void cmd_datagen(std::istringstream& iss) {
-    Datagen::Options opt;
+bool parse_datagen(std::istringstream& iss, Datagen::Options& opt) {
     std::string token;
     while (iss >> token) {
         if      (token == "out")         iss >> opt.out;
@@ -443,8 +479,13 @@ void cmd_datagen(std::istringstream& iss) {
     }
     if (opt.out.empty() || (opt.max_seconds <= 0 && opt.max_games <= 0)) {
         say("info string usage: datagen out <file> [nodes N] [seconds S] [games G] [seed X] [randomplies P]");
-        return;
+        return false;
     }
+    return true;
+}
+
+void cmd_datagen(Datagen::Options opt) {
+    opt.rearm = rearm_search;
     Datagen::run(opt);
     // Restore the user's configuration.
     Search::set_threads(options.threads);
@@ -514,9 +555,7 @@ const char* BENCH_FENS[] = {
     "8/k7/3p4/p2P1p2/P2P1P2/8/8/K7 w - - 0 1",
 };
 
-void cmd_bench(std::istringstream& iss) {
-    int depth = 11;
-    if (!(iss >> depth) || depth < 1) depth = 11;
+void cmd_bench(int depth) {
 
     // Fixed, isolated configuration: 1 thread, 16 MB, MultiPV 1, fresh tables
     // before every position. The user's options are restored afterwards.
@@ -543,8 +582,9 @@ void cmd_bench(std::istringstream& iss) {
         rp.fen = fen;
         Search::Limits lim;
         lim.depth = depth;
-        Search::stop_flag.store(false);
+        if (!rearm_search()) break;
         Search::Result r = Search::go(rp, lim);
+        if (job_abort.load()) break;
         total_nodes += r.nodes;
         std::ostringstream os;
         os << "info string bench " << idx << "/" << (sizeof(BENCH_FENS) / sizeof(BENCH_FENS[0]))
@@ -560,6 +600,9 @@ void cmd_bench(std::istringstream& iss) {
     resize_hash(options.hash_mb);
     TT::clear();
     Search::clear();
+
+    // An aborted bench must not print something that looks like a signature.
+    if (job_abort.load()) { say("info string bench aborted"); return; }
 
     std::ostringstream os;
     os << total_nodes << " nodes " << int64_t(ms > 0 ? total_nodes / (ms / 1000.0) : total_nodes) << " nps";
@@ -584,34 +627,41 @@ bool execute(const std::string& line) {
     } else if (cmd == "ponderhit" || cmd == "debug" || cmd == "register") {
         // accepted, nothing to do
     } else if (cmd == "ucinewgame") {
-        stop_search();
+        settle();
         TT::clear();
         Search::clear();
     } else if (cmd == "setoption") {
         cmd_setoption(iss);
     } else if (cmd == "position") {
-        stop_search();
+        settle();
         cmd_position(iss);
     } else if (cmd == "go") {
-        stop_search();
+        settle();
         cmd_go(iss);
     } else if (cmd == "perft") {
-        stop_search();
-        cmd_perft(iss);
+        settle();
+        int depth = 1;
+        if (!(iss >> depth) || depth < 1) depth = 1;
+        start_job([depth] { cmd_perft(depth); });
     } else if (cmd == "bench") {
-        stop_search();
-        cmd_bench(iss);
+        settle();
+        int depth = 11;
+        if (!(iss >> depth) || depth < 1) depth = 11;
+        start_job([depth] { cmd_bench(depth); });
     } else if (cmd == "datagen") {
-        stop_search();
-        cmd_datagen(iss);
+        settle();
+        Datagen::Options opt;
+        if (parse_datagen(iss, opt)) start_job([opt] { cmd_datagen(opt); });
     } else if (cmd == "verify") {
-        stop_search();
-        cmd_verify(iss);
+        settle();
+        int depth = 3;
+        if (!(iss >> depth) || depth < 1) depth = 3;
+        start_job([depth] { cmd_verify(depth); });
     } else if (cmd == "d") {
-        stop_search();
+        settle();
         cmd_d();
     } else if (cmd == "eval") {
-        stop_search();
+        settle();
         cmd_eval();
     } else {
         say("info string unknown command '" + cmd + "'");
@@ -646,11 +696,14 @@ int main(int argc, char* argv[]) {
     }
 
     std::string line;
+    bool eof = true;
     while (std::getline(std::cin, line)) {
         if (!line.empty() && line.back() == '\r') line.pop_back();
-        if (!execute(line)) break;
+        if (!execute(line)) { eof = false; break; }
     }
-    // EOF is treated as quit.
-    stop_search();
+    // EOF is treated as quit, with one allowance for shell use
+    // (`echo bench | durga`): a tooling job that is already running is finite
+    // and is allowed to finish. A search is stopped at once.
+    if (eof) settle(); else stop_search();
     return 0;
 }

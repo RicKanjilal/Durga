@@ -28,6 +28,10 @@ struct Options {
     int64_t  max_games = 0;     // stop after this many games; 0 = off
     U64      seed = 1;
     int      random_plies = 8;  // random opening plies (one extra for every other game)
+    // Called before every search instead of clearing Search::stop_flag directly;
+    // returns false when the run has been asked to end early (the unfinished
+    // game is dropped, everything written so far is kept). Null = never.
+    bool   (*rearm)() = nullptr;
 };
 
 // Runs until a limit is hit. Returns the number of positions written.

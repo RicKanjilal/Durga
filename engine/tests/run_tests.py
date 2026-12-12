@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Durga developer test suite.  Usage: run_tests.py <engine-binary> [--quick] [--filter substr]"""
+"""Durga developer test suite.  Usage: run_tests.py <engine-binary> [--quick] [--light] [--filter substr]
+
+--light skips the tests that use more than one search thread, so the suite may
+run under tools/lightlock while a match holds the heavy lock (docs/ARCHITECTURE.md §3).
+Run the full suite under tools/cpulock."""
 import argparse, os, queue, random, re, string, subprocess, sys, threading, time
 
 ENGINE = None
@@ -200,12 +204,16 @@ def assert_legal_bestmove(e, lines, what=""):
     return mv
 
 
+KIWI = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1"
 TESTS = []
+MULTI_THREADED = set()      # names of tests that set Threads > 1 (skipped by --light)
 
 
-def test(name, quick=True):
+def test(name, quick=True, threads=False):
     def deco(fn):
         TESTS.append((name, fn))
+        if threads:
+            MULTI_THREADED.add(name)
         return fn
     return deco
 
@@ -569,7 +577,7 @@ def t_fifty():
         return "%s, score %s %d" % (mv, s["kind"], s["score"])
 
 
-@test("threads-and-hash")
+@test("threads-and-hash", threads=True)
 def t_threads():
     with engine() as e:
         e.send("setoption name Threads value 4"); setpos(e); e.send("go movetime 300")
@@ -583,6 +591,77 @@ def t_threads():
             e.send("setoption name Hash value %d" % h); e.send("go movetime 100")
             assert_legal_bestmove(e, e.wait_for("bestmove", 10), "Hash %d: " % h)
         return "4-thread nodes %d" % inf[-1]["nodes"]
+
+
+@test("tiny-budget-has-searched-move")
+def t_tiny_budget():
+    # However small the budget, depth 1 completes: there is an info line and
+    # bestmove is its first PV move (contract: bestmove == last multipv 1 line).
+    for go in ("go wtime 1 btime 1", "go movetime 1", "go nodes 1", "go wtime 12 btime 12 winc 0 binc 0"):
+        for fen in (None, KIWI):
+            with engine() as e:
+                setpos(e, fen); e.send(go)
+                lines = e.wait_for("bestmove", 10)
+                mv = assert_legal_bestmove(e, lines, go + ": ")
+                inf = [i for i in infos(lines) if i.get("pv")]
+                check(inf, "%s: bestmove %s without any info line" % (go, mv))
+                check(inf[-1]["pv"][0] == mv, "%s: bestmove %s != last pv %s" % (go, mv, inf[-1]["pv"][0]))
+    return "4 limits x 2 positions"
+
+
+@test("stop-right-after-go-has-searched-move")
+def t_stop_at_once():
+    for _ in range(20):
+        with engine() as e:
+            setpos(e, KIWI); e.send("go infinite"); e.send("stop")
+            lines = e.wait_for("bestmove", 10)
+            mv = assert_legal_bestmove(e, lines)
+            inf = [i for i in infos(lines) if i.get("pv")]
+            check(inf and inf[-1]["pv"][0] == mv, "bestmove %s not backed by an info line" % mv)
+    return "20 go/stop pairs"
+
+
+@test("quit-during-tooling-job")
+def t_quit_job():
+    # bench / perft / verify run on the worker thread: quit ends the process within 1 s.
+    out = []
+    for cmd in ("bench 30", "perft 9", "verify 9"):
+        with engine() as e:
+            setpos(e); e.send(cmd); time.sleep(0.3)
+            check(e.p.poll() is None, "%s finished before quit could be tested" % cmd)
+            e.send("isready"); e.wait_for("readyok", 2)          # still responsive
+            t = time.monotonic(); e.send("quit")
+            try:
+                e.p.wait(timeout=1.0)
+            except subprocess.TimeoutExpired:
+                raise Fail("%s: no exit within 1 s of quit" % cmd)
+            out.append("%s %.0fms" % (cmd.split()[0], (time.monotonic() - t) * 1000))
+    return ", ".join(out)
+
+
+@test("stop-aborts-job-and-engine-stays-usable")
+def t_stop_job():
+    with engine() as e:
+        setpos(e); e.send("perft 9"); time.sleep(0.2); e.send("stop")
+        e.wait_for("info string perft aborted", 3)
+        e.send("bench 30"); time.sleep(0.2); e.send("stop")
+        lines = e.wait_for("info string bench aborted", 3)
+        check(not any(re.match(r"^\d+ nodes \d+ nps$", l) for l in lines), "aborted bench printed a signature line")
+        e.send("go depth 5")
+        assert_legal_bestmove(e, e.wait_for("bestmove", 10))
+    return "perft, bench"
+
+
+@test("piped-commands-run-in-order")
+def t_piped():
+    # A job is allowed to finish before the next state-changing command and at EOF.
+    script = "position startpos\nperft 4\nposition fen %s\nperft 3\n" % KIWI
+    out = subprocess.run([ENGINE], input=script, capture_output=True, text=True, timeout=60).stdout
+    got = [int(l.split(":")[1]) for l in out.splitlines() if l.startswith("Nodes searched")]
+    check(got == [197281, 97862], "piped perft results %s, expected [197281, 97862]" % got)
+    out = subprocess.run([ENGINE], input="bench 6\n", capture_output=True, text=True, timeout=120).stdout
+    check(re.search(r"^\d+ nodes \d+ nps$", out, re.M), "`echo bench 6 | engine` printed no result line")
+    return "perft x2, bench at EOF"
 
 
 @test("long-game")
@@ -611,6 +690,7 @@ def main():
     ap.add_argument("engine")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--filter", default="")
+    ap.add_argument("--light", action="store_true", help="skip tests that use more than one search thread")
     a = ap.parse_args()
     ENGINE, QUICK = os.path.abspath(a.engine), a.quick
     if not os.access(ENGINE, os.X_OK):
@@ -619,6 +699,9 @@ def main():
     t_all = time.monotonic()
     for name, fn in TESTS:
         if a.filter not in name:
+            continue
+        if a.light and name in MULTI_THREADED:
+            print("SKIP  %s  (multi-threaded; run under tools/cpulock)" % name, flush=True)
             continue
         Engine.live = []
         t = time.monotonic()
