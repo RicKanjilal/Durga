@@ -173,9 +173,51 @@ Syzygy probing (if tablebases are available to the test setup), pondering,
 * **Compute.** Four cores shared by the whole team. A [0, 10] SPRT costs 10–60 minutes
   of exclusive machine time; small-gain patches (2–5 Elo) cannot be resolved
   individually here and will be tested in bundles. NNUE data volume is bounded by
-  wall-clock: at ~5 k nodes per position, roughly 1,000–1,500 positions per second on
-  this machine, i.e. ~4–5 M positions per hour of exclusive use. Top engines train on
-  billions.
+  wall-clock. **The generation rate has not been measured yet**: the only run so far is
+  a 20-game smoke test (1,916 positions, 186 positions/s, one process, 3,000 nodes per
+  move, on a loaded machine). My working estimate of a few million positions per hour
+  on three cores is an estimate until the first chunk under the CPU lock reports a
+  number. Top engines train on billions.
 * **Therefore:** the order of work is chosen by Elo per machine-hour — infrastructure
   and ordering first, the big selectivity items next, NNUE as soon as the datagen can
   run in the background. Where we actually stand is whatever the ledger says.
+
+## 8. Implementation status at the end of the first session (2026-12-12, 13:45)
+
+What exists in `engine/` on `main`, in commit order. "Bench" is the fixed-depth node
+signature (`durga bench`, depth 11). "Checks" lists what was actually run on that
+commit. **"Measured" is the only column that says anything about playing strength, and
+it is empty for everything after 0.1-rc2**: every per-change match was queued and none
+has played a game (power loss at 12:38, then the session stop at 13:45).
+
+| Step | Commit | What | Bench | Checks run | Measured in games |
+|---|---|---|---|---|---|
+| 0.1-rc2 | `b4d8de1` | Foundation: identity, build, UCI contract incl. MultiPV/searchmoves, all audited defects of §3 fixed | 1139543 | own suite; Rook: conformance 64/64 required, perft-diff, pseudo-legal exhaustive, TSan 4T; code approved for correctness | vs VX++, 400 games, 8+0.08: **+13.0 Elo [−10.6, +36.7]**. Missed the pre-set pass mark (lower bound > −10) by 0.6. Not tagged |
+| A1 | `89a9bed` | Lock-free TT, multiply-shift index, prefetch, `is_pseudo_legal` | 1141733 | own suite, TSan 4T clean; Rook review | none |
+| A2 | `21ecb44` | Staged move picker, CAPTURES/QUIETS generators | 939887 | own suite, `verify` walks, ASan; Rook: 6.8 M picker trials | none |
+| A3 | `e564487` | Continuation (1/2/4 plies) + capture history, null-move stack fix | 1144314 | own suite, ASan; Rook review | none |
+| — | `e32baa5` `63bcf4a` `f3c6a4f` | `datagen` mode, soft node limit; NNUE inference `(768→H)×2→1` SCReLU with incremental accumulators; C++ trainer; cross-check script | 1144314 (no net → HCE unchanged) | inference == pure-Python reference on 213 positions × 2 colours with a toy net; trainer loss falls on a smoke set | no data generated, no network trained |
+| B1 | `209446e` | IIR instead of IID, TT-corrected static eval, best move only when alpha is raised, no TT cutoff near the 50-move limit | 900832 | own suite; Rook review | none |
+| B2 | `48a455d` | Singular extensions, multi-cut, negative extension | 1143525 | own suite, ASan; Rook deep review: no critical or major defect | 31 of 200 games vs VX++ when the session was stopped: voided, **not a result** |
+| B4 | `0f22a12` | Time management: stability / score-drop / node-fraction scaling, new budget | 1143525 | own suite, Rook's probe, clock probe (never above 50 % of the clock); Rook: 24 k-combination limit sweep | none |
+| R1 | `3293c5c` | Depth 1 always completes; tooling commands run as abortable jobs | 1143525 | own suite single-threaded (44 pass, 1 skipped), ASan; Rook code review: approved | not needed (identical search) |
+| R2 | `7a59f23` | Root scores reset per iteration; continuation sentinel never written | 1124197 | as R1; Rook code review: approved | none |
+
+Not done on R1/R2: the 4-thread test, TSan and the conformance suite
+(`engine/scripts/mt_checks.sh`, needs the heavy lock). Until that passes,
+`engine/build/durga` stays at B4.
+
+Open items from Rook's search review that are strength questions, to be tested and
+not assumed: multi-cut firing in PV nodes; continuation and capture history never
+ageing between searches.
+
+Plan items of §6 not started: A4 TT-PV flag, ProbCut, NMP verification, LMR retune,
+correction history, pruning refresh, SMP depth skipping/voting, SPSA tuning, first
+data generation run and first network, Stage D.
+
+How each unmeasured step gets its number (`engine/scripts/`):
+`queue_sprts.sh` (A2, A3, B1, B2, B4: SPRT [0, 10] against the predecessor's frozen
+binary), `queue_checks.sh` (A1: 400 games for the record; R2: non-regression SPRT
+[−5, 0], rules set by Rook before the runs), `run_vs_vxpp.sh` (any frozen build
+against the baseline at gate conditions). A step whose test fails is reverted.
+
