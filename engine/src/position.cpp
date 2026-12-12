@@ -6,6 +6,7 @@
 #include <sstream>
 #include <cstring>
 #include <cassert>
+#include <cstddef>
 
 U64 Position::z_psq[16][64];
 U64 Position::z_castle[16];
@@ -271,7 +272,10 @@ void Position::update_check_info() {
 }
 
 void Position::make_move(Move m, StateInfo& new_st) {
-    new_st = *st_;
+    // Copy the small "inherited" part only; the accumulator is recomputed lazily.
+    std::memcpy(static_cast<void*>(&new_st), static_cast<const void*>(st_), offsetof(StateInfo, dirty_count));
+    new_st.dirty_count = 0;
+    new_st.acc_valid = false;
     new_st.previous = st_;
     new_st.move = m;
     st_ = &new_st;
@@ -305,6 +309,8 @@ void Position::make_move(Move m, StateInfo& new_st) {
         move_piece(rook_from, rook_to);
         z ^= z_psq[moving][from] ^ z_psq[moving][to];
         Piece rook = make_piece(us, ROOK);
+        st_->dirty[st_->dirty_count++] = {moving, from, to};
+        st_->dirty[st_->dirty_count++] = {rook, rook_from, rook_to};
         z ^= z_psq[rook][rook_from] ^ z_psq[rook][rook_to];
         st_->captured = NO_PIECE;
     } else {
@@ -315,12 +321,14 @@ void Position::make_move(Move m, StateInfo& new_st) {
             remove_piece(cap_sq);
             z  ^= z_psq[captured][cap_sq];
             pz ^= z_psq[captured][cap_sq];
+            st_->dirty[st_->dirty_count++] = {captured, cap_sq, NO_SQ};
         } else if (board_[to] != NO_PIECE) {
             captured = board_[to];
             remove_piece(to);
             z ^= z_psq[captured][to];
             if (type_of(captured) == PAWN) pz ^= z_psq[captured][to];
             st_->halfmove_clock = 0;
+            st_->dirty[st_->dirty_count++] = {captured, to, NO_SQ};
         }
 
         // Move the piece
@@ -331,10 +339,13 @@ void Position::make_move(Move m, StateInfo& new_st) {
             Piece promoted = make_piece(us, promo_type(m));
             put_piece(promoted, to);
             z ^= z_psq[promoted][to];
+            st_->dirty[st_->dirty_count++] = {moving, from, NO_SQ};
+            st_->dirty[st_->dirty_count++] = {promoted, NO_SQ, to};
         } else {
             move_piece(from, to);
             z ^= z_psq[moving][from] ^ z_psq[moving][to];
             if (pt == PAWN) pz ^= z_psq[moving][from] ^ z_psq[moving][to];
+            st_->dirty[st_->dirty_count++] = {moving, from, to};
         }
 
         // Reset clock on pawn move
@@ -414,7 +425,9 @@ void Position::unmake_move(Move m) {
 }
 
 void Position::make_null(StateInfo& new_st) {
-    new_st = *st_;
+    std::memcpy(static_cast<void*>(&new_st), static_cast<const void*>(st_), offsetof(StateInfo, dirty_count));
+    new_st.dirty_count = 0;       // no piece moved: the accumulator is the parent's
+    new_st.acc_valid = false;
     new_st.previous = st_;
     new_st.move = MOVE_NULL;
     st_ = &new_st;

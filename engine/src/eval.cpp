@@ -4,6 +4,7 @@
 // Tapered between midgame and endgame based on remaining non-pawn material.
 
 #include "eval.h"
+#include "nnue.h"
 
 namespace Eval {
 
@@ -235,6 +236,10 @@ static bool is_isolated_pawn(const Position& pos, Color c, Square s) {
 }
 
 Score evaluate(const Position& pos) {
+    return NNUE::available() ? NNUE::evaluate(pos) : evaluate_hce(pos);
+}
+
+Score evaluate_hce(const Position& pos) {
     // Tapered phase: 24 = midgame, 0 = endgame
     int phase = 0;
     static const int PHASE_W[7] = {0, 0, 1, 1, 2, 4, 0};

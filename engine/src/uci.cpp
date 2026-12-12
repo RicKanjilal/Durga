@@ -160,6 +160,7 @@ void cmd_uci() {
        << "option name MultiPV type spin default 1 min 1 max 256\n"
        << "option name Move Overhead type spin default 10 min 0 max 5000\n"
        << "option name Clear Hash type button\n"
+       << "option name EvalFile type string default " << (NNUE::load_embedded_available ? "<embedded>" : "<none>") << "\n"
        << "uciok";
     say(os.str());
 }
@@ -211,6 +212,18 @@ void cmd_setoption(std::istringstream& iss) {
     } else if (name == "clear hash") {
         stop_search();
         TT::clear();
+        Search::clear();
+    } else if (name == "evalfile") {
+        // <none> = hand-crafted evaluation, <embedded> = compiled-in network,
+        // anything else = path of a network file.
+        stop_search();
+        bool ok = true;
+        if (value.empty() || value == "<none>") NNUE::unload();
+        else if (value == "<embedded>") ok = NNUE::load_embedded();
+        else ok = NNUE::load_file(value);
+        if (!ok) say("info string could not load network '" + value + "', evaluation unchanged");
+        say("info string evaluation: " + NNUE::description());
+        TT::clear();              // stored static evals belong to the old evaluation
         Search::clear();
     } else {
         say("info string unknown option '" + name + "'");
@@ -398,6 +411,9 @@ void verify_walk(Position& p, int depth, VerifyStats& vs) {
         if (!q.set(p.fen(), &qs)) fail("resulting FEN rejected");
         else if (q.zobrist() != p.zobrist() || q.pawn_zobrist() != p.pawn_zobrist()) fail("zobrist mismatch");
         else if (q.checkers() != p.checkers()) fail("checkers mismatch");
+        // NNUE: the incrementally updated accumulator must give exactly the
+        // evaluation of an accumulator rebuilt from the board.
+        else if (NNUE::available() && Eval::evaluate(p) != Eval::evaluate(q)) fail("NNUE incremental update mismatch");
         if (depth > 1) verify_walk(p, depth - 1, vs);
         p.unmake_move(m);
         if (p.zobrist() != key_before || p.fen() != fen_before) fail("unmake did not restore the position");
@@ -453,7 +469,7 @@ void cmd_eval() {
     int stm_score = Eval::evaluate(pos);
     int white = pos.side_to_move() == WHITE ? stm_score : -stm_score;
     say("info string eval " + std::to_string(white) + " cp (white point of view), "
-        + std::to_string(stm_score) + " cp (side to move)");
+        + std::to_string(stm_score) + " cp (side to move), " + NNUE::description());
 }
 
 // Fixed positions for `bench`: openings, middlegames, endgames, tactical and
@@ -612,6 +628,7 @@ int main(int argc, char* argv[]) {
     Eval::init();
     Search::init();
     resize_hash(options.hash_mb);
+    NNUE::load_embedded();        // no-op when the binary was built without a network
     Search::info_callback = info_print;
     set_root(START_FEN);
 

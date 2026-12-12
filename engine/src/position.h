@@ -2,6 +2,7 @@
 #pragma once
 #include "types.h"
 #include "bitboard.h"
+#include "nnue.h"
 #include <string>
 #include <vector>
 
@@ -21,6 +22,13 @@ struct StateInfo {
     int       repetition;       // 0 = none; +d = same position d plies ago; -d = and that one was itself a repeat
     int       plies_from_null;  // plies since the last null move / root of the state chain
     StateInfo* previous;
+
+    // ---- everything below is NOT copied from the previous state by make_move ----
+    // NNUE: which pieces this move moved, and the (lazily computed) accumulator.
+    int              dirty_count;
+    NNUE::DirtyPiece dirty[3];
+    bool             acc_valid;
+    NNUE::Accumulator acc;
 };
 
 class Position {
