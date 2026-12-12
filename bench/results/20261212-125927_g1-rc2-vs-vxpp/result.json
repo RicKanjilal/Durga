@@ -2,7 +2,7 @@
  "label": "g1-rc2-vs-vxpp",
  "date": "2026-12-12 12:59",
  "dir": "bench/results/20261212-125927_g1-rc2-vs-vxpp",
- "note": "G1 gate, fresh after the 12:38 power loss voided run durga-0.1rc2-vs-vxpp-a: frozen durga-v0.1-rc2 (commit b4d8de1) vs unmodified VX++, 400 games, quiet machine (light lock only).",
+ "note": "G1 gate, fresh after the 12:38 power loss voided run durga-0.1rc2-vs-vxpp-a: frozen durga-v0.1-rc2 (commit b4d8de1) vs unmodified VX++, 400 games, quiet machine (light lock only). CORRECTION (Wemmbu, 13:45, after Rook's audit): the machine was NOT fully quiet. Light-lock jobs overlapped the match: Juno's build at ~13:02, Pax's browser tests at ~13:03, 13:31:42-13:32:47 and 13:38:22-13:38:54. Rook's recomputation excluding the overlapping opening pairs: 112-176-100, +10.7 [-13.1, +34.7]; verdict unchanged. GATE VERDICT: FAILED (CI lower bound -10.6, rule > -10). Pre-registered follow-up, ruled before any further games: one additional 400-game block, same binaries and conditions, combined 800 games evaluated once against the same rule (second look acknowledged).",
  "limit": "8+0.08",
  "threads": 1,
  "hash": 16,
