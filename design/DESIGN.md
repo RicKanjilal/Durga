@@ -47,9 +47,9 @@ Fonts: Manrope (UI), JetBrains Mono (eval chips). Both are installed here; keep 
 **Move list:** current move highlighted and kept in view. Playing a different move from the middle of a game creates a variation (indented row below); it must **never overwrite the loaded game**.
 
 ## 5. Game review
-Flow: load PGN → "Review game" button with strength choice **Quick 0.5 s / Standard 1.5 s / Deep 5 s per position** → progress `Reviewing move 12 of 33` with Cancel (keeps partial results) → summary. MultiPV 1. Live analysis is paused while reviewing.
+Flow: load PGN → "Review game" button with a **Search per position** choice: **Quick · 250k nodes / Standard · 1M nodes / Deep · 4M nodes** (a node budget, not a time, so reviewing the same game again gives the same result; default Standard) → progress `Reviewing move 12 of 33` with Cancel (keeps partial results) → summary. MultiPV 1. Live analysis is paused while reviewing.
 
-Once a review finishes, the setup row (time per position, run button) collapses to a small **Review again** button so the results get the height. Positions not yet reviewed are blank on the graph, not dark. If the panel cannot fit, it scrolls inside itself; it never overlaps the status line.
+Once a review finishes, the setup row (search per position, run button) collapses to a small **Review again** button so the results get the height. Positions not yet reviewed are blank on the graph, not dark. If the panel cannot fit, it scrolls inside itself; it never overlaps the status line.
 
 Panel, top to bottom: eval graph, summary table, comparison card (Played vs Best, each with score and line), move list with glyphs.
 
@@ -86,6 +86,8 @@ Panel, top to bottom: eval graph, summary table, comparison card (Played vs Best
 | No `bestmove` after stop | `The engine stopped responding and was closed.` (red, Restart) | |
 | Bad FEN | Inline in dialog: `That FEN isn't valid: <reason>` | Dialog stays open, board unchanged |
 | Bad PGN | `Couldn't read this PGN at move 14 (Nxz9).` | Offer to load the moves up to there |
+| Review tab, game loaded, not yet run | `Ready to review 34 positions.` (grey) | |
+| Review tab, no moves | `Open a game, then start the review.` (grey) | |
 | Empty move list | `Play a move on the board, or open a PGN.` | |
 
 Sentence case everywhere. No exclamation marks, no jokes.

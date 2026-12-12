@@ -1,5 +1,5 @@
-// Design check against the real engine. Uses CPU: run it under the lock.
-//   tools/cpulock iris:design-live node --experimental-websocket design/review/studio-live.mjs <outdir>
+// Design check against a real engine (1 thread). Run under the light lock, with a frozen binary:
+//   tools/lightlock iris:design-live node --experimental-websocket design/review/studio-live.mjs <outdir> [engine-binary]
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { launch } from './bidi.mjs';
@@ -7,7 +7,8 @@ import { launch } from './bidi.mjs';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.argv[2] ?? '/tmp';
 const PORT = 8397;
-const server = spawn('node', [`${here}../../studio/server/main.js`, '--port', String(PORT)], { stdio: ['ignore', 'pipe', 'inherit'] });
+const binary = process.argv[3] ?? `${here}../../bench/bin/durga-v0.1-rc2`;
+const server = spawn('node', [`${here}../../studio/server/main.js`, '--port', String(PORT), '--engine', `Durga=${binary}`], { stdio: ['ignore', 'pipe', 'inherit'] });
 await new Promise((resolve, reject) => { server.stdout.on('data', d => { process.stdout.write(d); if (String(d).includes('http://')) resolve(); }); server.on('exit', () => reject(new Error('server exited'))); });
 const page = await launch();
 const wait = ms => page.eval(`new Promise(r=>setTimeout(r,${ms}))`);
@@ -26,7 +27,7 @@ const pgn = async text => {
 };
 async function review(label, text, budget) {
   await pgn(text); await wait(300);
-  await page.click('#tab-review'); await page.eval(`(document.querySelector('#strength')&&(document.querySelector('#strength').value='500'),1)`);
+  await page.click('#tab-review'); await page.eval(`(document.querySelector('#strength')&&(document.querySelector('#strength').value='250000'),1)`);
   await page.click('#review-run');
   for (let i = 0; i < budget; i++) { await wait(1000); if (await page.eval(`/^Reviewed/.test(document.querySelector('#status').textContent)`)) break; }
   await page.press('n'); await wait(500);
