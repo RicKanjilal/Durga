@@ -17,6 +17,7 @@
 #include "eval.h"
 #include "tt.h"
 #include "search.h"
+#include "datagen.h"
 #include "version.h"
 #include <algorithm>
 #include <atomic>
@@ -412,6 +413,30 @@ void cmd_verify(std::istringstream& iss) {
         + std::to_string(vs.errors) + " errors");
 }
 
+// datagen out <file> [nodes N] [seconds S] [games G] [seed X] [randomplies P]
+void cmd_datagen(std::istringstream& iss) {
+    Datagen::Options opt;
+    std::string token;
+    while (iss >> token) {
+        if      (token == "out")         iss >> opt.out;
+        else if (token == "nodes")       iss >> opt.soft_nodes;
+        else if (token == "seconds")     iss >> opt.max_seconds;
+        else if (token == "games")       iss >> opt.max_games;
+        else if (token == "seed")        iss >> opt.seed;
+        else if (token == "randomplies") iss >> opt.random_plies;
+    }
+    if (opt.out.empty() || (opt.max_seconds <= 0 && opt.max_games <= 0)) {
+        say("info string usage: datagen out <file> [nodes N] [seconds S] [games G] [seed X] [randomplies P]");
+        return;
+    }
+    Datagen::run(opt);
+    // Restore the user's configuration.
+    Search::set_threads(options.threads);
+    Search::multi_pv = options.multi_pv;
+    resize_hash(options.hash_mb);
+    Search::clear();
+}
+
 void cmd_d() {
     std::ostringstream os;
     os << pos.ascii() << "Fen: " << pos.fen() << "\nKey: " << std::hex << pos.zobrist() << std::dec
@@ -560,6 +585,9 @@ bool execute(const std::string& line) {
     } else if (cmd == "bench") {
         stop_search();
         cmd_bench(iss);
+    } else if (cmd == "datagen") {
+        stop_search();
+        cmd_datagen(iss);
     } else if (cmd == "verify") {
         stop_search();
         cmd_verify(iss);

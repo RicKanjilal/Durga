@@ -15,7 +15,8 @@ struct Limits {
     int movestogo = 0;
     int64_t movetime = 0;    // ms
     int depth = 0;            // 0 = unlimited
-    int64_t nodes = 0;        // 0 = unlimited
+    int64_t nodes = 0;        // 0 = unlimited (hard limit, checked inside the search)
+    int64_t soft_nodes = 0;   // 0 = off; no new iteration is started once this many nodes are used
     bool infinite = false;
     std::vector<Move> searchmoves;   // empty = all legal moves
 };

@@ -16,7 +16,7 @@ EXE      ?= build/durga
 CXXSTD   := -std=c++17
 WARN     := -Wall -Wextra -Wno-unused-parameter -Wno-sign-compare
 RELEASE  := -O3 -DNDEBUG -march=$(ARCH) -flto
-SRCS     := $(addprefix src/,bitboard.cpp position.cpp movegen.cpp eval.cpp tt.cpp movepick.cpp search.cpp uci.cpp)
+SRCS     := $(addprefix src/,bitboard.cpp position.cpp movegen.cpp eval.cpp tt.cpp movepick.cpp search.cpp datagen.cpp uci.cpp)
 HEADERS  := $(wildcard src/*.h)
 
 all: $(EXE)

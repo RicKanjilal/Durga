@@ -1,0 +1,4 @@
+build/
+nnue/data/
+*.bin
+!src/*.bin

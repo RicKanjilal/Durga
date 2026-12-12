@@ -139,6 +139,7 @@ std::chrono::steady_clock::time_point start_time;
 int64_t time_limit_ms;
 int64_t soft_time_limit_ms;
 int64_t node_limit;
+int64_t soft_node_limit;
 int     max_depth_limit;
 bool    g_exact_time;     // true for `go movetime` — use the whole budget
 bool    g_infinite;       // `go infinite`: never finish before `stop`
@@ -667,6 +668,8 @@ void thread_loop(Thread& th) {
         if (th.is_main && !g_exact_time && soft_time_limit_ms
             && elapsed_ms() * 2 > soft_time_limit_ms)
             break;
+        if (th.is_main && soft_node_limit && total_nodes() >= soft_node_limit)
+            break;
     }
     th.pv_idx = 0;
 
@@ -748,6 +751,7 @@ Result go(const RootPosition& root, const Limits& limits) {
     start_time = std::chrono::steady_clock::now();
     max_depth_limit = limits.depth > 0 ? std::min(limits.depth, MAX_PLY - 1) : MAX_PLY - 1;
     node_limit = limits.nodes > 0 ? limits.nodes : 0;
+    soft_node_limit = limits.soft_nodes > 0 ? limits.soft_nodes : 0;
 
     if (g_threads.empty()) set_threads(1);
     Thread& main = *g_threads[0];
@@ -771,7 +775,7 @@ Result go(const RootPosition& root, const Limits& limits) {
     set_time_limits(limits, main.pos.side_to_move());
     // `go` with no limit at all is an infinite search, as the protocol says.
     g_infinite = limits.infinite
-              || (!time_limit_ms && !node_limit && limits.depth <= 0);
+              || (!time_limit_ms && !node_limit && !soft_node_limit && limits.depth <= 0);
 
     // Root move list (legal moves, optionally restricted by `searchmoves`).
     std::vector<RootMove> root_moves;
