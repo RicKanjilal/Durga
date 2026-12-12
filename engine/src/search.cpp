@@ -50,7 +50,7 @@ constexpr int FUTILITY_MARGIN  = 100;
 constexpr int LMR_MIN_DEPTH    = 3;
 constexpr int LMR_MIN_MOVES    = 3;
 constexpr int NULL_MIN_DEPTH   = 2;
-constexpr int IID_MIN_DEPTH    = 5;
+constexpr int IIR_MIN_DEPTH    = 4;
 constexpr int CHECK_EXT        = 1;
 
 // Move-ordering bonuses
@@ -301,7 +301,12 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
     int  tt_score = hit ? TT::score_from_tt(tt.score, ply) : VALUE_NONE;
     TTBound tt_bound = hit ? tt.bound : TT_NONE;
 
-    if (!PV && !excluded && hit && tt_depth >= depth) {
+    // Killers of the grandchildren belong to a different subtree by now.
+    (ss + 2)->killers[0] = (ss + 2)->killers[1] = MOVE_NONE;
+
+    // TT cutoff. Not near the 50-move horizon, where a stored score may not
+    // survive the draw rule in this line.
+    if (!PV && !excluded && hit && tt_depth >= depth && pos.halfmove_clock() < 90) {
         if (tt_bound == TT_EXACT) return tt_score;
         if (tt_bound == TT_LOWER && tt_score >= beta) return tt_score;
         if (tt_bound == TT_UPPER && tt_score <= alpha) return tt_score;
@@ -313,28 +318,38 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
     else static_eval = Eval::evaluate(pos);
     ss->static_eval = static_eval;
 
+    // `eval` is the static evaluation corrected by the TT score when that
+    // score is a bound in the useful direction: a searched value is a better
+    // estimate of the position than the static one. Pruning decisions use it.
+    int eval = static_eval;
+    if (!in_check && hit && !excluded && tt_score != VALUE_NONE && !is_mate_score(tt_score)
+        && (tt_bound == TT_EXACT
+            || (tt_bound == TT_LOWER && tt_score > static_eval)
+            || (tt_bound == TT_UPPER && tt_score < static_eval)))
+        eval = tt_score;
+
     bool improving = !in_check && ply >= 2 && (ss - 2)->static_eval != VALUE_NONE
                      && static_eval > (ss - 2)->static_eval;
 
     if (!PV && !in_check && !excluded) {
         if (depth <= RFP_MAX_DEPTH
-            && static_eval - RFP_MARGIN * (depth - improving) >= beta
+            && eval - RFP_MARGIN * (depth - improving) >= beta
             && !is_mate_score(beta)) {
-            return static_eval;
+            return eval;
         }
 
         if (depth <= RAZOR_MAX_DEPTH
-            && static_eval + RAZOR_MARGIN * depth <= alpha) {
+            && eval + RAZOR_MARGIN * depth <= alpha) {
             int q = qsearch(pos, alpha, beta, ply, ss, th);
             if (q <= alpha) return q;
         }
 
         if (depth >= NULL_MIN_DEPTH
-            && static_eval >= beta
+            && eval >= beta
             && pos.non_pawn_material(pos.side_to_move()) > 0
             && (ss - 1)->move != MOVE_NULL
             && !is_mate_score(beta)) {
-            int R = 3 + depth / 4 + std::min(3, (static_eval - beta) / 200);
+            int R = 3 + depth / 4 + std::min(3, (eval - beta) / 200);
             int nd = std::max(1, depth - R);
             StateInfo st;
             // The null move is this node's move: the child must see it at
@@ -353,11 +368,12 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         }
     }
 
-    if (PV && !root && depth >= IID_MIN_DEPTH && !tt_move) {
-        search<PV>(pos, alpha, beta, depth - 2, ply, ss, cut_node, th);
-        TTData iid;
-        if (TT::probe(key, iid)) tt_move = iid.move;
-    }
+    // Internal iterative reduction: without a TT move the ordering here is
+    // poor and the node is probably less important; search it one ply
+    // shallower now and let the next visit (which will have a TT move) do the
+    // full depth. Replaces the baseline's internal iterative deepening.
+    if (!root && !in_check && !excluded && depth >= IIR_MIN_DEPTH && !tt_move && (PV || cut_node))
+        --depth;
 
     Move counter = (ply > 0 && (ss-1)->move != MOVE_NONE && (ss-1)->move != MOVE_NULL)
                  ? th.hist.countermoves[(ss-1)->moved_piece][to_sq((ss-1)->move)]
@@ -474,8 +490,11 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
 
         if (v > best_value) {
             best_value = v;
-            best_move = m;
-            if (PV) {
+            // Only a move that raised alpha is worth remembering: at a
+            // fail-low node the "best" move is noise and would overwrite a
+            // useful TT move.
+            if (v > alpha) best_move = m;
+            if (PV && v > alpha) {
                 ss->pv[0] = m;
                 int j = 0;
                 while ((ss + 1)->pv[j] != MOVE_NONE && j < MAX_PLY - 2) {
