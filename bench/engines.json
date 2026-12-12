@@ -12,7 +12,19 @@
     "stash-19": {
       "cmd": "third_party/engines/stash-19.0/stash",
       "no_threads": true,
-      "list_rating": null
+      "list_rating": {
+        "value": 2473,
+        "plus": 18,
+        "minus": 18,
+        "games": 1052,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Stash 19.0 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "blunder": {
       "cmd": "third_party/engines/blunder-8.5.5/blunder",
@@ -20,36 +32,109 @@
       "options": {
         "UseBook": "false"
       },
-      "list_rating": null
+      "list_rating": {
+        "value": 2663,
+        "plus": 11,
+        "minus": 11,
+        "games": 2605,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Blunder 8.5.5 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "stash-21": {
       "cmd": "third_party/engines/stash-21.0/stash",
       "no_threads": true,
-      "list_rating": null
+      "list_rating": {
+        "value": 2713,
+        "plus": 14,
+        "minus": 14,
+        "games": 1493,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Stash 21.0 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "weiss-0.10": {
       "cmd": "third_party/engines/weiss-0.10/weiss",
       "no_threads": true,
-      "list_rating": null
+      "list_rating": {
+        "value": 2847,
+        "plus": 17,
+        "minus": 17,
+        "games": 957,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Weiss 0.10 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "stash-23": {
       "cmd": "third_party/engines/stash-23.0/stash",
-      "list_rating": null
+      "list_rating": null,
+      "list_rating_note": "'Stash 23.0' is not listed on CCRL Blitz 1CPU (list of 2026-12-05, read 2026-12-12 by Rook); cannot be used as an anchor"
     },
     "weiss-1.0": {
       "cmd": "third_party/engines/weiss-1.0/weiss",
       "options": {
         "NoobBook": "false"
       },
-      "list_rating": null
+      "list_rating": {
+        "value": 2897,
+        "plus": 17,
+        "minus": 17,
+        "games": 895,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Weiss 1.0 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "stash-25": {
       "cmd": "third_party/engines/stash-25.0/stash",
-      "list_rating": null
+      "list_rating": {
+        "value": 2933,
+        "plus": 18,
+        "minus": 18,
+        "games": 874,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Stash 25.0 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "stash-27": {
       "cmd": "third_party/engines/stash-27.0/stash",
-      "list_rating": null
+      "list_rating": {
+        "value": 3049,
+        "plus": 16,
+        "minus": 16,
+        "games": 989,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Stash 27.0 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "weiss-1.2": {
       "cmd": "third_party/engines/weiss-1.2/weiss",
@@ -57,15 +142,51 @@
         "OnlineSyzygy": "false",
         "NoobBook": "false"
       },
-      "list_rating": null
+      "list_rating": {
+        "value": 3056,
+        "plus": 15,
+        "minus": 15,
+        "games": 1195,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Weiss 1.2 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "stash-30": {
       "cmd": "third_party/engines/stash-30.0/stash",
-      "list_rating": null
+      "list_rating": {
+        "value": 3153,
+        "plus": 16,
+        "minus": 16,
+        "games": 953,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Stash 30.0 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "stash-33": {
       "cmd": "third_party/engines/stash-33.0/stash",
-      "list_rating": null
+      "list_rating": {
+        "value": 3273,
+        "plus": 14,
+        "minus": 14,
+        "games": 1374,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Stash 33.0 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "weiss-2.0": {
       "cmd": "third_party/engines/weiss-2.0/weiss",
@@ -73,19 +194,67 @@
         "OnlineSyzygy": "false",
         "NoobBook": "false"
       },
-      "list_rating": null
+      "list_rating": {
+        "value": 3318,
+        "plus": 7,
+        "minus": 7,
+        "games": 6718,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Weiss 2.0 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "ethereal-12.75": {
       "cmd": "third_party/engines/ethereal-12.75/ethereal",
-      "list_rating": null
+      "list_rating": {
+        "value": 3424,
+        "plus": 11,
+        "minus": 11,
+        "games": 2603,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Ethereal 12.75 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "stash-36": {
       "cmd": "third_party/engines/stash-36.0/stash",
-      "list_rating": null
+      "list_rating": {
+        "value": 3374,
+        "plus": 14,
+        "minus": 14,
+        "games": 1368,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Stash 36.0 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     },
     "stockfish": {
       "cmd": "third_party/engines/stockfish/stockfish",
-      "list_rating": null
+      "list_rating": {
+        "value": 3791,
+        "plus": 9,
+        "minus": 9,
+        "games": 4461,
+        "list": "CCRL Blitz 1CPU",
+        "entry": "Stockfish 19 64-bit",
+        "date": "2026-12-05",
+        "read": "2026-12-12",
+        "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+        "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+        "verified_by": "Rook"
+      }
     }
   }
 }

@@ -1,0 +1,23 @@
+# build outputs
+perft/perft_cli
+perft/perft_*
+!perft/perft_cli.cpp
+!perft/perft_diff.py
+engine_unit/*
+!engine_unit/*.cpp
+!engine_unit/*.py
+!engine_unit/*.md
+# scratch: keep only the hand-written harness sources
+scratch/**
+!scratch/
+!scratch/rev/
+!scratch/rev/revtest.cpp
+!scratch/rev/misc.cpp
+!scratch/rev/evbench.cpp
+!scratch/rev/eval_fast.cpp
+!scratch/infprobe/
+!scratch/infprobe/README.md
+# studio_chess run artefacts
+studio_chess/out.json
+studio_chess/cases.json
+ccrl/*.html

@@ -1,0 +1,1356 @@
+{
+ "counts": {
+  "pos": 2300,
+  "movegen_moves": 54509,
+  "fen_rt": 2300,
+  "san_gen": 54509,
+  "parse:exact": 54509,
+  "parse:fullsq": 45367,
+  "parse:annot": 54509,
+  "parse:nosuffix": 3373,
+  "parse:nocapx": 5251,
+  "insuff_cmp": 2300,
+  "parse:zeros": 64,
+  "perft3": 200,
+  "parse:promo_noeq": 660,
+  "parse:promo_lower": 660,
+  "fen_differs_from_legal_mode": 41,
+  "parse:ep_suffix": 4,
+  "game": 530,
+  "status_nodes": 115495,
+  "status:Insufficient material": 1217,
+  "status:Threefold repetition": 1072,
+  "status:Checkmate": 65,
+  "status:Stalemate": 24,
+  "status:Fifty-move rule": 974,
+  "fen_robust": 66,
+  "fen_accept_mismatch": 9,
+  "pgn_cases": 171,
+  "pgn_rand": 100,
+  "pgn_export_rt": 100,
+  "pgn_nasty_ok": 48,
+  "pgn_illegal_flagged": 9,
+  "FAIL:pgn_nasty_rejected": 1,
+  "pgn_nasty_info": 10
+ },
+ "findings": {
+  "fen_accept_mismatch": [
+   {
+    "fen": "rnbqkbnr/pppppppp/44/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "js_ok": true,
+    "js_err": null,
+    "py_ok": false,
+    "py_status": "exc"
+   },
+   {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq e4 0 1",
+    "js_ok": true,
+    "js_err": null,
+    "py_ok": false,
+    "py_status": "512"
+   },
+   {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KKQQ - 0 1",
+    "js_ok": true,
+    "js_err": null,
+    "py_ok": false,
+    "py_status": "exc"
+   },
+   {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 99999999999999999999 1",
+    "js_ok": false,
+    "js_err": "FenError: Move counters must be small numbers",
+    "py_ok": true,
+    "py_status": "exc"
+   },
+   {
+    "fen": "4k3/8/8/8/8/8/8/4K3 w K - 0 1",
+    "js_ok": true,
+    "js_err": null,
+    "py_ok": false,
+    "py_status": "256"
+   },
+   {
+    "fen": "4k3/8/8/8/8/8/8/R3K3 w K - 0 1",
+    "js_ok": true,
+    "js_err": null,
+    "py_ok": false,
+    "py_status": "256"
+   },
+   {
+    "fen": "4k3/8/8/8/8/8/8/4K3 w - e3 0 1",
+    "js_ok": true,
+    "js_err": null,
+    "py_ok": false,
+    "py_status": "512"
+   },
+   {
+    "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d3 0 1",
+    "js_ok": true,
+    "js_err": null,
+    "py_ok": false,
+    "py_status": "512"
+   },
+   {
+    "fen": "4k3/8/8/3pP3/8/8/8/4K3 b - d6 0 1",
+    "js_ok": true,
+    "js_err": null,
+    "py_ok": false,
+    "py_status": "512"
+   }
+  ],
+  "_info_crlf": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_cr_only": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_bom": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_no_space_after_num": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_black_dots": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_black_dots_nospace": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_space_before_dot": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_zeros_castle": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_one_long_line": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_newline_per_move": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_very_long_line_10k_spaces": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_no_result_tag": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_no_result_at_all": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_no_headers": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_no_headers_no_result": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_trailing_blank_lines": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_tabs": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_escaped_quote": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_tag_extra_spaces": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_tag_with_bracket_in_value": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_tag_lone_backslash": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_tag_unicode": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d3",
+      "e4f6",
+      "b1c3",
+      "f8e7",
+      "c1g5",
+      "e8g8",
+      "d1e2",
+      "d7d6",
+      "a1e1",
+      "c8g4",
+      "h2h3",
+      "g4h5",
+      "g2g4",
+      "h5g6",
+      "f3h4",
+      "f6g4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_comments_brace": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_comment_with_result_and_parens": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_semicolon_comment_paren": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_percent_escape": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_nags": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1g1",
+      "f6e4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_variations": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_variation_first_in_game": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_variation_with_comment_before": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "pgn_nasty_rejected": [
+   {
+    "name": "unterminated_comment",
+    "errors": [
+     {
+      "index": 0,
+      "message": "A comment is opened with \"{\" but never closed",
+      "partial": [
+       "e2e4",
+       "e7e5"
+      ]
+     }
+    ],
+    "parsePgnError": "PgnError: A comment is opened with \"{\" but never closed"
+   }
+  ],
+  "_info_null_move_dashes": [
+   {
+    "games": [],
+    "errors": [
+     {
+      "index": 0,
+      "message": "Illegal or unreadable move 1...--",
+      "token": "--",
+      "moveNumber": 1,
+      "partial": [
+       "e2e4"
+      ]
+     }
+    ],
+    "parsePgnError": "PgnError: Illegal or unreadable move 1...--"
+   }
+  ],
+  "_info_result_in_middle": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5"
+     ],
+     [
+      "g1f3"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_mate_markers": [
+   {
+    "games": [
+     [
+      "f2f3",
+      "e7e5",
+      "g2g4",
+      "d8h4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_missing_check_marks": [
+   {
+    "games": [
+     [
+      "f2f3",
+      "e7e5",
+      "g2g4",
+      "d8h4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_extra_check_marks": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_promotion_forms": [
+   {
+    "games": [
+     [
+      "a7a8q",
+      "a2a1n",
+      "a8a7"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_promotion_noeq": [
+   {
+    "games": [
+     [
+      "a7a8q",
+      "a2a1n"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_promotion_lowercase": [
+   {
+    "games": [
+     [
+      "a7a8q",
+      "a2a1n"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_fen_setup_black": [
+   {
+    "games": [],
+    "errors": [
+     {
+      "index": 0,
+      "message": "Illegal or unreadable move 8...Rf8",
+      "token": "Rf8",
+      "moveNumber": 8,
+      "partial": [
+       "e8g8",
+       "e1c1"
+      ]
+     }
+    ],
+    "parsePgnError": "PgnError: Illegal or unreadable move 8...Rf8"
+   }
+  ],
+  "_info_fen_no_setup_tag": [
+   {
+    "games": [
+     [
+      "e8c8",
+      "e1g1"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_fen_setup_0_but_fen": [
+   {
+    "games": [
+     [
+      "e8c8"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_fen_with_ep": [
+   {
+    "games": [
+     [
+      "e5d6",
+      "e8d7"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_multi_middle_illegal": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5"
+     ],
+     [
+      "d2d4",
+      "d7d5"
+     ]
+    ],
+    "errors": [
+     {
+      "index": 1,
+      "message": "Illegal or unreadable move 1...e4",
+      "token": "e4",
+      "moveNumber": 1,
+      "partial": [
+       "e2e4"
+      ]
+     }
+    ],
+    "parsePgnError": null
+   }
+  ],
+  "_info_multi_no_result_tokens": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5"
+     ],
+     [
+      "d2d4",
+      "d7d5"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_empty_games": [
+   {
+    "games": [
+     [],
+     [
+      "e2e4"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_empty_input": [
+   {
+    "games": [],
+    "errors": [],
+    "parsePgnError": "PgnError: No game found in PGN"
+   }
+  ],
+  "_info_only_whitespace": [
+   {
+    "games": [],
+    "errors": [],
+    "parsePgnError": "PgnError: No game found in PGN"
+   }
+  ],
+  "_info_only_tags": [
+   {
+    "games": [
+     []
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_long_comment": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_deep_variations": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_lone_move_number_and_ellipsis": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_move_numbers_wrong": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5",
+      "g1f3"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_ep_annotation_nospace": [
+   {
+    "games": [
+     [
+      "e5d6",
+      "e8d7"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_ep_annotation": [
+   {
+    "games": [
+     [
+      "e5d6",
+      "e8d7"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_en_dash_result": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_unicode_figurine": [
+   {
+    "games": [],
+    "errors": [
+     {
+      "index": 0,
+      "message": "Illegal or unreadable move 2.\u2658f3",
+      "token": "\u2658f3",
+      "moveNumber": 2,
+      "partial": [
+       "e2e4",
+       "e7e5"
+      ]
+     }
+    ],
+    "parsePgnError": "PgnError: Illegal or unreadable move 2.\u2658f3"
+   }
+  ],
+  "_info_result_with_spaces": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5"
+     ]
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ],
+  "_info_half_result": [
+   {
+    "games": [
+     [
+      "e2e4",
+      "e7e5"
+     ],
+     []
+    ],
+    "errors": [],
+    "parsePgnError": null
+   }
+  ]
+ }
+}
