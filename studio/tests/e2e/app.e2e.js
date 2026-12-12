@@ -305,6 +305,28 @@ test('a reply does not pull you away from an earlier move; End game keeps the mo
   assert.equal(await page.evaluate(`document.querySelectorAll('#moves button.mv').length`), 2);
 });
 
+test('Settings cannot add lines to the engine you are playing', { skip, timeout: 30000 }, async () => {
+  await page.click('#tab-play');
+  await page.evaluate(`document.querySelector('#play-level').value = 'd4'`);
+  await page.click('#play-start');
+  await yourMove(0);
+  await page.evaluate(`(() => { window.__sent = []; const send = WebSocket.prototype.send;
+    WebSocket.prototype.send = function (m) { window.__sent.push(JSON.parse(m)); return send.call(this, m); }; })()`);
+  await page.click('#settings');
+  await page.evaluate(`(() => { const s = document.querySelector('#set-multipv'); s.value = '3'; s.dispatchEvent(new Event('change')); })()`);
+  await clickButton('Apply');
+  await page.click(sq('e2'));
+  await page.click(sq('e4'));
+  await yourMove(2);
+  // What the engine holds when it starts to think: the last MultiPV sent before "analyse".
+  const multipv = await page.evaluate(`window.__sent.slice(0, window.__sent.findLastIndex((m) => m.type === 'analyse'))
+    .findLast((m) => m.type === 'options' && 'MultiPV' in m.options).options.MultiPV`);
+  assert.equal(Number(multipv), 1);
+  // Analysis gets the chosen number of lines back.
+  await page.click('#play-end');
+  await page.waitFor(`document.querySelectorAll('#lines .pv').length === 3`);
+});
+
 test('no errors in the browser console', { skip }, () => {
   assert.deepEqual(page.errors, []);
 });

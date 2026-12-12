@@ -168,7 +168,7 @@ function applyOptions(overrides = {}) {
   if (multipv) (prefs.engineOptions[state.engine.id] ??= {}).MultiPV = values.MultiPV;
   // Against a person the engine searches one line: extra lines cost strength.
   const single = state.view === 'play' && multipv ? { MultiPV: 1 } : {};
-  client.setOptions({ ...values, ...single, ...overrides });
+  client.setOptions({ ...values, ...overrides, ...single }); // "single" must win
 }
 
 function analysisLimits() {
