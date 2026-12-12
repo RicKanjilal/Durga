@@ -12,7 +12,10 @@ import { launch, FIREFOX } from './firefox.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../../..');
-const ENGINE = process.env.ENGINE ?? path.join(root, 'baseline/cpp/monstrosity');
+const ENGINE =
+  process.env.ENGINE ??
+  ['engine/build/durga', 'baseline/cpp/monstrosity'].map((p) => path.join(root, p)).find((p) => existsSync(p)) ??
+  '';
 const SHOTS = path.join(here, 'shots');
 const skip = !FIREFOX || !existsSync(ENGINE) ? 'needs Firefox and an engine binary' : false;
 
@@ -140,8 +143,15 @@ test('review finds a blunder and saves annotations', { skip, timeout: 60000 }, a
   assert.ok(fit.overlap <= 0, `review overlaps the status line by ${fit.overlap}px`);
   await page.screenshot(path.join(SHOTS, 'review-1024.png'));
   await page.setSize(1440, 900);
+  // Reviewing again with the same engine and budget gives the same numbers.
+  const results = () =>
+    page.evaluate(`[document.querySelector('#summary').textContent, document.querySelector('#graph path').getAttribute('d')]`);
+  const first = await results();
   await page.click('#review-again');
   assert.equal(await page.evaluate(`document.querySelector('#review-setup').hidden`), false);
+  await page.click('#review-run');
+  await page.waitFor(`document.querySelector('#review-setup').hidden && document.querySelector('#status').textContent.startsWith('Reviewed 8 of 8')`, 40000);
+  assert.deepEqual(await results(), first);
   await page.click('#tab-analyse');
 });
 
@@ -188,6 +198,33 @@ test('shortcut sheet lists keys as text', { skip }, async () => {
   assert.doesNotMatch(await text('.dialog'), /object/);
   assert.equal(await page.evaluate(`document.querySelectorAll('.dialog kbd').length`), 11);
   await page.key('Escape');
+});
+
+const openText = async (pgn) => {
+  await page.click('#open');
+  await page.evaluate(`document.querySelector('.dialog textarea').value = ${JSON.stringify(pgn)}`);
+  await clickButton('Load');
+};
+
+test('a file with several games offers a picker', { skip }, async () => {
+  await openText('[White "First"]\n\n1. e4 *\n\n[White "Second"]\n\n1. d4 d5 *\n');
+  assert.equal(await text('.dialog h2'), '2 games');
+  await page.evaluate(`document.querySelectorAll('.dialog li button')[1].click()`);
+  assert.deepEqual(await moves(), ['d4', 'd5']);
+});
+
+test('a broken PGN can be loaded up to the error', { skip }, async () => {
+  await openText('1. e4 e5 2. Ke3 *');
+  assert.match(await text('.dialog'), /Couldn't read this PGN at move 2 \(Ke3\)/);
+  await clickButton('Load the moves up to there');
+  assert.deepEqual(await moves(), ['e4', 'e5']);
+});
+
+test('saved PGN holds the game and its variations', { skip }, async () => {
+  await openText('1. e4 e5 (1... c5) 2. Nf3 *');
+  await page.evaluate(`(URL.createObjectURL = (blob) => { window.savedBlob = blob; return 'about:blank'; }, HTMLAnchorElement.prototype.click = () => {}, true)`);
+  await page.click('#save');
+  assert.match(await page.evaluate(`window.savedBlob.text()`), /1\. e4 e5 \(1\.\.\. c5\) 2\. Nf3 \*/);
 });
 
 test('no errors in the browser console', { skip }, () => {

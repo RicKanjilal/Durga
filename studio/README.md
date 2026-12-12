@@ -66,10 +66,17 @@ server listens on the loopback interface only and refuses other origins.
 
 ## Tests
 
+From `studio/`, with npm (`npm test`, `npm run e2e`) or directly:
+
 ```sh
-npm test       # rules (perft), PGN, review logic, UCI bridge
-npm run e2e    # the real UI in headless Firefox; ENGINE=/path to choose the engine
+# rules (perft), PGN, review logic, UCI bridge
+node --experimental-websocket --test tests/*.test.js
+# the real UI in headless Firefox (needs Firefox); ENGINE=/path picks the engine
+node --experimental-websocket --test tests/e2e/app.e2e.js
 ```
+
+In this repository prefix them with `../tools/lightlock <who:what>` (the npm
+scripts already do), so they do not disturb engine matches.
 
 ## Layout
 
