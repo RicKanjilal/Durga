@@ -1,12 +1,12 @@
 [
   { "name": "Durga 0.1 rc2 (match-tested)",      "path": "../bench/bin/durga-v0.1-rc2" },
-  { "name": "Durga R2 newest (untested)",        "path": "../bench/bin/durga-r2-reviewfix" },
-  { "name": "Durga R1 stop fix (untested)",      "path": "../bench/bin/durga-r1-reviewfix" },
-  { "name": "Durga B4 time mgmt (untested)",     "path": "../bench/bin/durga-b4-timeman" },
-  { "name": "Durga B2 singular (untested)",      "path": "../bench/bin/durga-b2-singular" },
-  { "name": "Durga B1 hygiene (untested)",       "path": "../bench/bin/durga-b1-hygiene" },
-  { "name": "Durga A3 history (untested)",       "path": "../bench/bin/durga-a3-history" },
-  { "name": "Durga A2 move picker (untested)",   "path": "../bench/bin/durga-a2-movepick" },
-  { "name": "Durga A1 hash table (untested)",    "path": "../bench/bin/durga-a1-tt" },
+  { "name": "Durga R2 newest (unmeasured)",        "path": "../bench/bin/durga-r2-reviewfix" },
+  { "name": "Durga R1 stop fix (unmeasured)",      "path": "../bench/bin/durga-r1-reviewfix" },
+  { "name": "Durga B4 time mgmt (unmeasured)",     "path": "../bench/bin/durga-b4-timeman" },
+  { "name": "Durga B2 singular (unmeasured)",      "path": "../bench/bin/durga-b2-singular" },
+  { "name": "Durga B1 hygiene (unmeasured)",       "path": "../bench/bin/durga-b1-hygiene" },
+  { "name": "Durga A3 history (unmeasured)",       "path": "../bench/bin/durga-a3-history" },
+  { "name": "Durga A2 move picker (unmeasured)",   "path": "../bench/bin/durga-a2-movepick" },
+  { "name": "Durga A1 hash table (unmeasured)",    "path": "../bench/bin/durga-a1-tt" },
   { "name": "Durga 0.1 rc1 (old, superseded)",   "path": "../bench/bin/durga-v0.1-rc1" }
 ]
