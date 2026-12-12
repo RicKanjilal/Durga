@@ -68,18 +68,20 @@ Lazy SMP details (measured separately at 2/4 threads).
 candidates fail SPRT at [0, 10], tighten bounds to [0, 5] once; if the next three also fail, the stage closes and
 remaining effort moves to evaluation.
 
-### G3 — Evaluation decision: tuned HCE vs NNUE  *(owner Juno; decided by experiment, called by Wemmbu)*
-The baseline's evaluation is untuned and costs ~37 % of search time (audit). Two tracks start in parallel
-because data generation is wall-clock-bound on this machine:
-* **G3a quick HCE:** fix defects, pawn hash, precomputed masks (speed, bench-identical or SPRT), then Texel-tune the
-  existing terms on self-play positions. Gate: SPRT vs untuned.
-* **G3b NNUE pilot:** `datagen` mode in the engine (fixed-node self-play, random opening plies, filtered quiet
-  positions, result + score labels); a CPU trainer; smallest sensible net (768 → N×2 → 1, N ≈ 64–128).
+### G3 — Evaluation decision: hand-crafted eval vs NNUE  *(owner Juno; decided by experiment, called by Wemmbu)*
+The baseline's evaluation is untuned and costs ~35–37 % of search time (both audits). Data generation is
+wall-clock-bound on this machine, so the NNUE pilot starts early and runs whenever the CPU lock is idle.
+* **G3a hand-crafted eval, minimal:** defect fixes (done in 0.1), pawn hash and precomputed masks for speed
+  (bench-identical, or SPRT if not). No Texel tuning for now — the same machine-hours buy more as training data
+  (Juno's call in `docs/engine/AUDIT.md` §6C, accepted).
+* **G3b NNUE pilot:** `datagen` mode in the engine (fixed-node self-play, randomised openings, quiet-position
+  filter, score + result labels); a CPU trainer; smallest sensible net (768 → N×2 → 1).
   Measured first: positions/hour of datagen and trainer throughput on this box — that number, not ambition,
-  sets the net size. Gate: pilot net vs best HCE build, SPRT, at equal time (NNUE must pay for its own nps loss).
-**Decision rule:** if the pilot net wins at equal time, HCE development stops and all eval effort goes to G4.
-If it loses, record why (data volume, trainer, speed) and decide between more data and deeper HCE work on evidence.
-Durga's networks are trained only on Durga's own games; no third-party network or third-party evaluation data.
+  sets the net size. **Gate:** pilot net vs best hand-crafted build, SPRT at equal *time* (NNUE must pay for its
+  own nps loss).
+**Decision rule:** pilot wins → hand-crafted eval is frozen and all eval effort goes to G4. Pilot loses → record why
+(data volume, trainer, speed), then choose on evidence between more data and Texel-tuning the old eval as fallback.
+Durga's networks are trained only on Durga's own games; no third-party network or evaluation data.
 
 ### G4 — NNUE iteration loop  *(conditional on G3b)*
 Loop: generate data with the current best net → train → SPRT vs current best → accept/reject → repeat.
