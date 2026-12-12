@@ -4,6 +4,10 @@ Owner: Wemmbu. This is the only interface between the engine and the application
 Juno implements the engine side; Pax implements the client side; Rook tests both.
 Standard UCI semantics apply wherever this document is silent.
 
+**Contract version 1.1 (2026-12-12).** Changes go through Wemmbu and are announced in the group chat.
+Sign-off (each party confirms in chat that they build to this version, not to assumptions):
+engine side — Juno: _pending_ · client side — Pax: _pending_ · verification — Rook: _pending_
+
 ## 1. Process model
 
 * The engine is a console program: commands on stdin, responses on stdout, one per line, `\n` terminated, flushed immediately.
@@ -18,11 +22,11 @@ Standard UCI semantics apply wherever this document is silent.
 |---|---|
 | `uci` | `id name Durga <version>`, `id author …`, all `option` lines, then `uciok` |
 | `isready` | `readyok`, also during search |
-| `setoption name <N> value <V>` | case-insensitive names; out-of-range values clamped |
+| `setoption name <N> value <V>` | case-insensitive names, names may contain spaces (`Move Overhead`); out-of-range values clamped. Only valid while idle; if received during a search the engine may ignore it but must not crash or corrupt the search |
 | `ucinewgame` | clears TT and history; no output |
 | `position startpos \| fen <FEN> [moves …]` | illegal move in the list: stop applying, `info string`, keep the position reached so far |
-| `go` | `depth N`, `movetime MS`, `nodes N`, `infinite`, `wtime/btime/winc/binc/movestogo`, `searchmoves …` (optional), combinations allowed |
-| `stop` | ends search promptly (< 50 ms), always followed by exactly one `bestmove` |
+| `go` | `depth N`, `movetime MS`, `nodes N`, `infinite`, `wtime/btime/winc/binc/movestogo`, `searchmoves …` (optional), combinations allowed. A `go` or `position` received while a search is running must never deadlock the engine: it behaves as if `stop` had been sent first (the old search still emits its `bestmove`) |
+| `stop` | ends search promptly (< 50 ms), always followed by exactly one `bestmove` — **including when `stop` arrives immediately after `go`**, before the search thread has started (the baseline loses this race and hangs; see audit). `stop` while idle is a no-op: no output |
 | `quit` | exit |
 
 Non-standard but required for our tooling: `bench` (fixed-depth search over a fixed
@@ -69,7 +73,45 @@ info depth <d> seldepth <sd> multipv <k> score cp <x> | mate <y> [lowerbound|upp
 * Detect engine exit/crash, report it to the user, and allow restart. Kill the process on app shutdown.
 * All engine paths/options come from user configuration; nothing Durga-specific is hard-coded beyond the default path.
 
-## 6. Conformance tests
+## 6. Engine lifecycle and analysis flow (agreed sequence)
+
+States as seen by the client: `spawning → handshaking → idle ⇄ searching → (exited | crashed)`.
+
+```
+spawn process
+  → "uci"                      ← id/option lines, "uciok"            (timeout 5 s → report "engine did not respond", kill)
+  → setoption …  → "isready"   ← "readyok"                           (timeout 10 s: Hash allocation may be slow)
+idle
+  → "ucinewgame" → "isready"   ← "readyok"                           (on loading a different game)
+  → "position …" → "go …"                                            state = searching, search id = n
+                               ← info … (multipv 1..k per depth)     shown only if they belong to search n
+  → "stop"                     ← "bestmove …"                        state = idle   (timeout 5 s → kill, report, offer restart)
+  → "quit"                     process exits within 1 s              (else SIGKILL)
+```
+
+Rules both sides rely on:
+
+1. **One search at a time.** The client sends `position`/`go`/`setoption` only in `idle`. To change position or
+   options during analysis: `stop` → wait for `bestmove` → (`setoption …` → `isready` → `readyok`) → `position` → `go`.
+2. **Every `go` yields exactly one `bestmove`**, which is the only thing that moves the client back to `idle`.
+   For `go infinite` it arrives only after `stop`.
+3. **Stale output.** `info` lines and the `bestmove` of a superseded search are discarded by the client using its own
+   search counter; the engine guarantees no `info` line of search n is printed after the `bestmove` of search n.
+4. **Watchdogs (client).** No `uciok` in 5 s, no `readyok` in 10 s, no `bestmove` 5 s after `stop`, or no exit 1 s after
+   `quit` → the client kills the process and reports which step failed. The engine side's obligation is to make these
+   never fire: `stop` → `bestmove` in < 50 ms at any thread count and any hash size.
+5. **MultiPV.** Set via `setoption name MultiPV value k` while idle. For each completed depth the engine prints lines
+   `multipv 1..min(k, legal moves)`, best first, all with the same `depth`. Lines printed for a completed depth carry
+   exact scores (no `lowerbound`/`upperbound`); bound-flagged lines are allowed only as intermediate aspiration output
+   and the client ignores them. `bestmove` is always the first move of the latest complete `multipv 1` line.
+6. **Game review** uses bounded searches (`go depth N` or `go movetime T` or `go nodes N`), one position at a time, same
+   rules as above; the engine's `bestmove` ends each one. No engine-side "analyse game" command exists or is needed.
+7. **Crash/exit.** If the process exits without `quit`, the client reports it with the last stderr lines and offers a
+   restart; a restart re-runs the full handshake and re-applies the user's options.
+8. **Resource hygiene.** The client kills its engine processes on shutdown and never leaves more than one process per
+   configured engine. Changing `Hash` or `Threads` during analysis follows rule 1.
+
+## 7. Conformance tests
 
 `tests/rook/` (Rook) holds an engine-agnostic conformance script that drives any UCI
 binary through this contract. Durga must pass it before each tag; Studio's bridge tests

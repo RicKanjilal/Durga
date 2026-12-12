@@ -278,7 +278,7 @@ def main():
     ap.add_argument("--concurrency", type=int, default=3)
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--hash", type=int, default=16, help="MB per engine")
-    ap.add_argument("--book", default="8moves", choices=sorted(BOOKS))
+    ap.add_argument("--book", default=None, choices=sorted(BOOKS), help="default: uho for --sprt runs, 8moves otherwise (docs/RATING_METHODOLOGY.md §3)")
     ap.add_argument("--seed", type=int, default=20261212)
     ap.add_argument("--sprt", nargs=2, type=float, metavar=("ELO0", "ELO1"), help="stop early by SPRT (alpha=beta=0.05, normalized Elo)")
     ap.add_argument("--no-adjudication", action="store_true", help="play every game to the end")
@@ -287,6 +287,7 @@ def main():
     ap.add_argument("--regen-history", action="store_true", help="only rebuild HISTORY.md from the ledger")
     a = ap.parse_args()
 
+    a.book = a.book or ("uho" if a.sprt else "8moves")
     if a.regen_history:
         regenerate_history(); return
     if not a.label or len(a.engines) < 2:
@@ -352,7 +353,7 @@ def main():
         "opponents": {o["name"]: {"id": uci_id(o["cmd"]), "sha": sha256(o["cmd"], 12), "cmd": os.path.relpath(o["cmd"], ROOT),
                                   "list_rating": o["list_rating"]} for o in opps},
         "git": git_state(),
-        "host": {"cpu": next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), "?"),
+        "host": {"cores": os.cpu_count(), "mem_gb": round(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30, 1), "cpu": next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), "?"),
                  "fastchess": subprocess.run([FASTCHESS, "--version"], capture_output=True, text=True).stdout.strip()},
         "command": " ".join(os.path.relpath(c, ROOT) if c.startswith(ROOT) else c for c in cmd),
     }
