@@ -113,8 +113,8 @@ then confirmation by the list. Until then every statement reads "CCRL-anchored e
 
 | Gate | Status | Evidence (ledger label) | Signed off by Rook |
 |---|---|---|---|
-| G0 baseline on scale B | open — scout done | `vxpp-scout` | – |
-| G1 Durga 0.1 | open | – | – |
+| G0 baseline on scale B | open — scout done; gauntlet queued twice, never ran (power loss, then session stop) | `vxpp-scout` | – |
+| G1 Durga 0.1 | **open — first gate block FAILED by 0.6 Elo**: rc2 vs VX++ 400 games, 117-181-102, +13.0 [−10.6, +36.7], rule was lower bound > −10. Pre-registered follow-up: one more 400-game block, combined 800 evaluated once | `g1-rc2-vs-vxpp` | not signed off |
 | G2 search | not started | – | – |
 | G3 eval decision | not started | – | – |
 | G4 NNUE loop | conditional | – | – |

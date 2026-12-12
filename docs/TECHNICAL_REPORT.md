@@ -133,8 +133,9 @@ both. The project therefore reports where Durga stands on the ledger and what bl
 | What | Result | Ledger |
 |---|---|---|
 | Baseline scouting vs reference pool (4+0.04, 40 games each; scouting only) | Blunder 8.5.5 +44 [−36, +128]; Stash 25 −147 [−306, −32]; Stash 30 −319 [−465, −229]; Weiss 2.0 5 %; Ethereal 12.75 0/40 | `vxpp-scout` |
-| G0 baseline gauntlet | in progress | `g0-vxpp-*` |
-| Durga 0.1-rc2 vs VX++ | in progress | `durga-0.1rc2-vs-vxpp-*` |
+| G0 baseline gauntlet | not yet run (queued twice; lost to a power cut, then to the 13:45 session stop) | – |
+| Durga 0.1-rc2 vs VX++ (8+0.08, 1T, 16 MB, 400 games) | 117-181-102, 51.9 %, **+13.0 [−10.6, +36.7]** — about equal, probably slightly ahead; **fails the G1 pass mark** (lower bound > −10) by 0.6. Verified from the PGN by Rook | `g1-rc2-vs-vxpp` |
+| Builds A1–B4, R1, R2 | no completed match; a B2-vs-VX++ run was stopped at 31 of 200 games and is void | `bench/voided.jsonl` |
 
 ## 10. Open risks
 
