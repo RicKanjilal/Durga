@@ -55,7 +55,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .coord{position:absolute;font-size:10px;font-weight:800;line-height:1;pointer-events:none;color:#1f2a36;opacity:.75}
 .coord.file{right:3px;bottom:2px}.coord.rank{left:3px;top:3px}
 .arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.badge{position:absolute;right:2px;top:2px;width:34%;height:34%;border-radius:50%;z-index:4;display:grid;place-items:center;font-weight:800;font-size:calc(var(--board)/50);color:#111;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.badge{position:absolute;right:2px;top:2px;width:34%;height:34%;border-radius:50%;z-index:4;display:grid;place-items:center;font-weight:800;font-size:calc(var(--board)/50);color:var(--badge-ink);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 
 /* cards */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;flex:none}
