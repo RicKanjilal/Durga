@@ -1,0 +1,9 @@
+[Event "Vars"]
+[Site "?"]
+[Date "2026.12.12"]
+[Round "1"]
+[White "Alpha {x}"]
+[Black "Beta \"q\""]
+[Result "*"]
+
+{Root comment} 1. e4 {King pawn [%clk 0:01:00]} e5 (1... c5 {Sicilian} 2. Nf3 (2. c3 d5) d6) 2. Nf3 $1 Nc6 $6 (2... d6 $2 {Philidor} 3. d4) 3. Bb5 a6 {Morphy defence; semicolon \\ backslash} 4. Ba4 *

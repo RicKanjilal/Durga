@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-board="slate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Durga Studio</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/design/tokens.css">
+  <link rel="stylesheet" href="/design/studio.css">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--brand)"/><path d="M7 9l5 8 4-11 4 11 5-8-3 15H10z" fill="#FFF6EC"/><rect x="10" y="25" width="12" height="2.5" rx="1" fill="#FFF6EC"/></svg>
+    Durga <span>Studio</span>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-analyse" aria-selected="true">Analyse</button>
+    <button class="tab" role="tab" id="tab-review" aria-selected="false">Game review</button>
+  </nav>
+  <div class="actions">
+    <button class="btn opt" id="new">New</button>
+    <button class="btn" id="open" title="Open PGN (Ctrl+O)">Open PGN</button>
+    <button class="btn" id="save" title="Save PGN (Ctrl+S)">Save PGN</button>
+    <button class="btn" id="fen">FEN</button>
+    <button class="btn icon" id="settings" aria-label="Settings" title="Settings"><img class="ic" src="/design/icons/gear.svg" alt=""></button>
+    <button class="btn icon" id="theme" aria-label="Toggle light or dark theme" title="Theme (T)"><img class="ic" src="/design/icons/theme.svg" alt=""></button>
+  </div>
+</header>
+
+<main class="workspace">
+  <section class="stage">
+    <div class="player" id="player-top"></div>
+    <div class="board-row">
+      <div class="evalbar" id="evalbar" role="meter" aria-label="Evaluation"><i></i><b></b></div>
+      <div class="board" id="board" role="grid" aria-label="Chess board"></div>
+    </div>
+    <div class="player" id="player-bottom"></div>
+    <div class="board-tools">
+      <button class="btn icon" id="first" aria-label="First move" title="First move (Home)"><img class="ic" src="/design/icons/first.svg" alt=""></button>
+      <button class="btn icon" id="prev" aria-label="Previous move" title="Previous move (←)"><img class="ic" src="/design/icons/prev.svg" alt=""></button>
+      <button class="btn icon" id="next" aria-label="Next move" title="Next move (→)"><img class="ic" src="/design/icons/next.svg" alt=""></button>
+      <button class="btn icon" id="last" aria-label="Last move" title="Last move (End)"><img class="ic" src="/design/icons/last.svg" alt=""></button>
+      <button class="btn" id="flip" title="Flip board (F)">Flip board</button>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="view" id="view-analyse">
+      <div class="card">
+        <div class="card-h">
+          <button class="switch" id="engine-switch" role="switch" aria-checked="true" aria-label="Analysis" title="Start or stop analysis (Space)"></button>
+          <h2 id="engine-name">Engine</h2>
+          <span class="sub" id="engine-config"></span>
+          <span class="right"><button class="btn" id="engine-toggle">Stop</button></span>
+        </div>
+        <div class="stats">
+          <div class="score" id="score">–</div>
+          <div class="stat"><span>Depth</span><b id="depth">–</b></div>
+          <div class="stat"><span>Nodes</span><b id="nodes">–</b></div>
+          <div class="stat"><span>Speed</span><b id="speed">–</b></div>
+          <div class="stat opt"><span>Time</span><b id="time">–</b></div>
+        </div>
+        <div id="lines"></div>
+      </div>
+      <div class="card grow">
+        <div class="card-h">
+          <h2>Moves</h2>
+          <span class="sub" id="game-title"></span>
+          <span class="right" id="variation-tools" hidden>
+            <button class="btn" id="promote">Make main line</button>
+            <button class="btn" id="delete-line">Delete</button>
+          </span>
+        </div>
+        <div class="moves" id="moves"></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-review" hidden>
+      <div class="card" id="review-intro">
+        <div class="card-h"><h2>Game review</h2><span class="sub" id="review-engine"></span>
+          <span class="right"><button class="btn" id="review-again" hidden>Review again</button></span></div>
+        <div class="review-start" id="review-setup">
+          <label for="strength">Time per position</label>
+          <select class="input" id="strength">
+            <option value="500">Quick · 0.5 s</option>
+            <option value="1500" selected>Standard · 1.5 s</option>
+            <option value="5000">Deep · 5 s</option>
+          </select>
+          <button class="btn primary" id="review-run">Review game</button>
+        </div>
+        <div class="progress" id="review-progress" hidden><i></i></div>
+      </div>
+      <div class="card" id="review-summary" hidden>
+        <svg class="graph" id="graph" viewBox="0 0 400 112" preserveAspectRatio="none" role="img" aria-label="Evaluation graph"></svg>
+        <div class="summary" id="summary"></div>
+        <details class="judged">
+          <summary>How is this judged?</summary>
+          <p>Each score is turned into a winning chance. A move that loses 5 points or more is an inaccuracy, 10 or more a mistake, 15 or more a blunder. The engine's first choice and forced moves are never marked. Accuracy is an estimate derived from the same loss.</p>
+        </details>
+      </div>
+      <div class="card" id="review-compare" hidden>
+        <div class="card-h">
+          <h2 id="compare-title"></h2>
+          <span class="right">
+            <button class="btn" id="critical-prev" aria-label="Previous critical moment" title="Previous critical moment (P)">‹</button>
+            <button class="btn" id="critical-next" title="Next critical moment (N)">Next ›</button>
+          </span>
+        </div>
+        <div class="compare" id="compare"></div>
+      </div>
+      <div class="card grow"><div class="moves" id="review-moves"></div></div>
+    </div>
+
+    <div class="statusline" role="status"><i class="dot off" id="status-dot"></i><span id="status">Connecting…</span><button class="btn" id="restart" hidden>Restart</button></div>
+    <details class="judged" id="details" hidden><summary>Details</summary><pre></pre></details>
+  </aside>
+</main>
+<div id="overlay"></div>
+<input type="file" id="file" accept=".pgn,application/x-chess-pgn,text/plain" hidden>
+</body>
+</html>

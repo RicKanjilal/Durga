@@ -1,0 +1,8 @@
+[Event "From FEN"]
+[White "W"]
+[Black "B"]
+[SetUp "1"]
+[FEN "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3"]
+[Result "1-0"]
+
+3... Nd4 4. Qxf7# 1-0

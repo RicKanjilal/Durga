@@ -21,3 +21,5 @@ scratch/**
 studio_chess/out.json
 studio_chess/cases.json
 ccrl/*.html
+studio_qa/logs/
+studio_qa/shots/
