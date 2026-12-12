@@ -1,0 +1,7 @@
+{
+  "_comment": "Engine aliases for bench/match.py. cmd is relative to the workspace root. list_rating is filled ONLY from a cited rating list (see docs/RATING_METHODOLOGY.md); null = not verified.",
+  "engines": {
+    "vxpp":  { "cmd": "baseline/cpp/monstrosity", "list_rating": null },
+    "durga": { "cmd": "engine/build/durga", "list_rating": null }
+  }
+}
