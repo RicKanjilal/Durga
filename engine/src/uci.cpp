@@ -335,6 +335,51 @@ void cmd_perft(std::istringstream& iss) {
     say(os.str());
 }
 
+// Debug aid: walk the legal move tree and cross-check the incremental
+// machinery against from-scratch recomputation at every node:
+//   gives_check(m)      == "side to move is in check after m"
+//   incremental zobrist == zobrist of the same position loaded from its FEN
+//   unmake_move         restores key and FEN exactly
+struct VerifyStats { U64 nodes = 0; U64 errors = 0; };
+
+void verify_walk(Position& p, int depth, VerifyStats& vs) {
+    MoveList list;
+    generate<GEN_ALL>(p, list);
+    const U64 key_before = p.zobrist();
+    const std::string fen_before = p.fen();
+    for (int i = 0; i < list.size(); ++i) {
+        Move m = list[i];
+        if (!p.is_legal(m)) continue;
+        const bool predicted_check = p.gives_check(m);
+        StateInfo st;
+        p.make_move(m, st);
+        ++vs.nodes;
+        auto fail = [&](const char* what) {
+            if (++vs.errors <= 10)
+                say(std::string("info string verify FAILED: ") + what + " after " + move_to_uci(m)
+                    + " from " + fen_before);
+        };
+        if (predicted_check != p.in_check()) fail("gives_check mismatch");
+        Position q;
+        StateInfo qs;
+        if (!q.set(p.fen(), &qs)) fail("resulting FEN rejected");
+        else if (q.zobrist() != p.zobrist() || q.pawn_zobrist() != p.pawn_zobrist()) fail("zobrist mismatch");
+        else if (q.checkers() != p.checkers()) fail("checkers mismatch");
+        if (depth > 1) verify_walk(p, depth - 1, vs);
+        p.unmake_move(m);
+        if (p.zobrist() != key_before || p.fen() != fen_before) fail("unmake did not restore the position");
+    }
+}
+
+void cmd_verify(std::istringstream& iss) {
+    int depth = 3;
+    if (!(iss >> depth) || depth < 1) depth = 3;
+    VerifyStats vs;
+    verify_walk(pos, depth, vs);
+    say("verify depth " + std::to_string(depth) + ": " + std::to_string(vs.nodes) + " nodes, "
+        + std::to_string(vs.errors) + " errors");
+}
+
 void cmd_d() {
     std::ostringstream os;
     os << pos.ascii() << "Fen: " << pos.fen() << "\nKey: " << std::hex << pos.zobrist() << std::dec
@@ -483,6 +528,9 @@ bool execute(const std::string& line) {
     } else if (cmd == "bench") {
         stop_search();
         cmd_bench(iss);
+    } else if (cmd == "verify") {
+        stop_search();
+        cmd_verify(iss);
     } else if (cmd == "d") {
         stop_search();
         cmd_d();

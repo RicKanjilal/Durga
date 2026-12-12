@@ -84,6 +84,7 @@ struct RootMove {
     Move move = MOVE_NONE;
     int  score = -VALUE_INF;        // -VALUE_INF = not (yet) resolved in this iteration
     int  prev_score = -VALUE_INF;   // score at the end of the previous iteration
+    Bound bound = BOUND_EXACT;      // what `score` is: exact, or a bound from an aspiration window
     int  seldepth = 0;
     Move pv[MAX_PLY];
     int  pv_len = 0;
@@ -318,6 +319,8 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         if (alpha >= beta) return alpha;
     }
 
+    const int alpha_orig = alpha;
+
     TTEntry* tte; bool hit;
     Move excluded = ss->excluded;
     U64 key = pos.zobrist();
@@ -484,6 +487,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
             // be no better than alpha.
             if (legal_moves == 1 || v > alpha) {
                 rm->score = v;
+                rm->bound = v <= alpha_orig ? BOUND_UPPER : (v >= beta ? BOUND_LOWER : BOUND_EXACT);
                 rm->seldepth = th.seldepth;
                 rm->pv[0] = m;
                 int j = 0;
@@ -544,8 +548,10 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         return in_check ? mated_in(ply) : 0;
     }
 
+    // Exact only if some move actually raised alpha; a PV node that failed low
+    // only knows an upper bound (the baseline stored those as exact).
     TTBound bound = (best_value >= beta) ? TT_LOWER
-                  : ((PV && best_move) ? TT_EXACT : TT_UPPER);
+                  : (best_value > alpha_orig ? TT_EXACT : TT_UPPER);
     if (!excluded && !(root && th.pv_idx > 0))
         TT::store(key, best_move, TT::score_to_tt(best_value, ply), static_eval, depth, bound);
 
@@ -553,9 +559,9 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
 }
 
 // ---------- UCI info for the main thread -------------------
-// Emits one line per MultiPV slot. `bound` applies to the slot currently being
-// searched (aspiration fail-high / fail-low), all other slots are exact.
-void report(Thread& th, int depth, Bound bound) {
+// Emits one line per MultiPV slot, best first. A slot not yet resolved in the
+// current iteration is skipped while intermediate (bound) output is printed.
+void report(Thread& th, int depth) {
     if (!info_callback) return;
     int64_t nodes = total_nodes();
     int64_t ms = elapsed_ms();
@@ -571,7 +577,7 @@ void report(Thread& th, int depth, Bound bound) {
         info.seldepth = std::max(rm.seldepth, 1);
         info.multipv = i + 1;
         info.score = score;
-        info.bound = (i == th.pv_idx && updated) ? bound : BOUND_EXACT;
+        info.bound = updated ? rm.bound : BOUND_EXACT;
         info.nodes = nodes;
         info.time_ms = ms;
         info.hashfull = hashfull;
@@ -601,6 +607,9 @@ void thread_loop(Thread& th) {
 
     const int pv_count = std::min<int>(multi_pv, int(th.root_moves.size()));
     auto stopped = [] { return stop_flag.load(std::memory_order_relaxed); };
+    std::vector<RootMove> completed;            // MultiPV > 1: state after the last complete depth
+    Move last_reported_move = MOVE_NONE;
+    int  last_reported_score = VALUE_NONE;
 
     for (int depth = 1; depth <= max_depth_limit && !stopped(); ++depth) {
         for (RootMove& rm : th.root_moves) rm.prev_score = rm.score;
@@ -622,12 +631,12 @@ void thread_loop(Thread& th) {
                 if (stopped()) break;
 
                 if (score <= alpha) {
-                    if (th.is_main && elapsed_ms() > 1000) report(th, depth, BOUND_UPPER);
+                    if (th.is_main && pv_count == 1 && elapsed_ms() > 1000) report(th, depth);
                     beta = (alpha + beta) / 2;
                     alpha = std::max(-VALUE_INF, alpha - delta);
                     delta += delta / 2 + 5;
                 } else if (score >= beta) {
-                    if (th.is_main && elapsed_ms() > 1000) report(th, depth, BOUND_LOWER);
+                    if (th.is_main && pv_count == 1 && elapsed_ms() > 1000) report(th, depth);
                     beta = std::min(VALUE_INF, beta + delta);
                     delta += delta / 2 + 5;
                 } else {
@@ -639,14 +648,35 @@ void thread_loop(Thread& th) {
             // Keep the resolved lines ordered best-first.
             std::stable_sort(th.root_moves.begin(), th.root_moves.begin() + th.pv_idx + 1, root_move_better);
 
-            if (th.is_main && !stopped()
-                && (th.pv_idx + 1 == pv_count || elapsed_ms() > 1000))
-                report(th, depth, BOUND_EXACT);
         }
         th.pv_idx = 0;
 
-        if (stopped()) break;
+        if (stopped()) {
+            // Interrupted iteration. With one PV the partial result is kept:
+            // root_moves[0] is the best move known (a move that displaced the
+            // old best mid-iteration is usually right). The main thread prints
+            // it, so `bestmove` always equals the first move of the last
+            // `multipv 1` line. With MultiPV > 1 a half-finished iteration
+            // would mix depths, so fall back to the last complete one.
+            if (pv_count > 1) {
+                if (!completed.empty()) th.root_moves = completed;
+            } else if (th.is_main && depth > 1
+                       && th.root_moves[0].score != -VALUE_INF
+                       && (th.root_moves[0].move != last_reported_move
+                           || th.root_moves[0].score != last_reported_score)) {
+                report(th, depth);
+            }
+            break;
+        }
+
+        // A completed depth: every reported line is exact and at this depth.
         th.completed_depth = depth;
+        if (pv_count > 1) completed = th.root_moves;
+        if (th.is_main) {
+            report(th, depth);
+            last_reported_move = th.root_moves[0].move;
+            last_reported_score = th.root_moves[0].score;
+        }
 
         // Main thread owns the soft time cutoff between iterations. For a
         // fixed `movetime` search we use the whole budget (the hard limit in

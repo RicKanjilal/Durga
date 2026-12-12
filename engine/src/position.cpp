@@ -494,29 +494,48 @@ bool Position::is_capture_or_promo(Move m) const {
 }
 
 bool Position::gives_check(Move m) const {
-    // Cheaper than make/unmake. Used for ordering and extensions.
+    // Cheaper than make/unmake. Used for ordering, extensions and pruning gates.
     Color us = stm_, them = ~us;
     Square ksq = king_sq(them);
+    U64 king_bb = BB::sq_bb(ksq);
     Square from = from_sq(m), to = to_sq(m);
+    U64 to_bb = BB::sq_bb(to);
+
+    if (is_castle(m)) {
+        // Only the rook can give check; it lands next to the king's destination.
+        Square rook_from = to > from ? Square(from + 3) : Square(from - 4);
+        Square rook_to   = to > from ? Square(from + 1) : Square(from - 1);
+        U64 occ = (pieces() ^ BB::sq_bb(from) ^ BB::sq_bb(rook_from)) | to_bb | BB::sq_bb(rook_to);
+        return (BB::rook_attacks(rook_to, occ) & king_bb) != 0;
+    }
+
     PieceType pt = type_of(board_[from]);
     if (is_promo(m)) pt = promo_type(m);
 
     // Direct check
-    U64 to_bb = BB::sq_bb(to);
-    if (pt == PAWN   && (BB::pawn_attacks(us, to) & BB::sq_bb(ksq))) return true;
-    if (pt == KNIGHT && (BB::knight_attacks(to) & BB::sq_bb(ksq))) return true;
+    if (pt == PAWN   && (BB::pawn_attacks(us, to) & king_bb)) return true;
+    if (pt == KNIGHT && (BB::knight_attacks(to) & king_bb)) return true;
     if (pt == BISHOP || pt == QUEEN) {
         U64 occ = (pieces() ^ BB::sq_bb(from)) | to_bb;
-        if (BB::bishop_attacks(to, occ) & BB::sq_bb(ksq)) return true;
+        if (BB::bishop_attacks(to, occ) & king_bb) return true;
     }
     if (pt == ROOK || pt == QUEEN) {
         U64 occ = (pieces() ^ BB::sq_bb(from)) | to_bb;
-        if (BB::rook_attacks(to, occ) & BB::sq_bb(ksq)) return true;
+        if (BB::rook_attacks(to, occ) & king_bb) return true;
     }
 
     // Discovered check: from-square blocks an attack on enemy king
     if ((st_->blockers[them] & BB::sq_bb(from)) && !(BB::LINE_BB[from][ksq] & to_bb))
         return true;
+
+    if (is_ep(m)) {
+        // The captured pawn leaves the board too, which can open a rank or a
+        // diagonal onto the enemy king that neither test above sees.
+        Square cap_sq = make_square(file_of(to), rank_of(from));
+        U64 occ = (pieces() ^ BB::sq_bb(from) ^ BB::sq_bb(cap_sq)) | to_bb;
+        return (BB::rook_attacks(ksq, occ)   & (pieces(us, ROOK)   | pieces(us, QUEEN)))
+            || (BB::bishop_attacks(ksq, occ) & (pieces(us, BISHOP) | pieces(us, QUEEN)));
+    }
 
     return false;
 }
@@ -560,22 +579,34 @@ bool Position::is_draw(int ply) const {
     return false;
 }
 
-// SEE: returns true iff the side to move can stand pat with at least `threshold` cp
-// after the capture sequence on to_sq. Used to prune bad captures.
+// SEE: returns true iff the static exchange on to_sq(m), started by m, nets the
+// side to move at least `threshold` centipawns. Handles en passant (the pawn
+// is captured off the destination square) and promotions (the pawn gains the
+// promoted piece's value and is then worth that much to recapture).
 bool Position::see_ge(Move m, int threshold) const {
     if (is_castle(m)) return 0 >= threshold;
-    if (is_promo(m))  return true;  // approximate: promotions are good
-    if (is_ep(m))     return 0 >= threshold;  // approximate
 
     Square from = from_sq(m), to = to_sq(m);
     static const int SEE_VAL[7] = {0, 100, 320, 330, 500, 900, 10000};
 
-    int swap = SEE_VAL[type_of(board_[to])] - threshold;
+    // Occupancy after the move, with the destination square itself left out
+    // (attacks *to* a square do not depend on what stands on it).
+    U64 occ = pieces() ^ BB::sq_bb(from) ^ BB::sq_bb(to);
+    PieceType moving = type_of(board_[from]);
+    int gain = SEE_VAL[type_of(board_[to])];
+    if (is_ep(m)) {
+        gain = SEE_VAL[PAWN];
+        occ = pieces() ^ BB::sq_bb(from) ^ BB::sq_bb(make_square(file_of(to), rank_of(from)));
+    } else if (is_promo(m)) {
+        moving = promo_type(m);
+        gain += SEE_VAL[moving] - SEE_VAL[PAWN];
+    }
+
+    int swap = gain - threshold;
     if (swap < 0) return false;
-    swap = SEE_VAL[type_of(board_[from])] - swap;
+    swap = SEE_VAL[moving] - swap;
     if (swap <= 0) return true;
 
-    U64 occ = pieces() ^ BB::sq_bb(from) ^ BB::sq_bb(to);
     U64 attackers = attackers_to(to, occ) & occ;
     Color stm = ~color_of(board_[from]);
     int res = 1;
@@ -585,14 +616,16 @@ bool Position::see_ge(Move m, int threshold) const {
         if (!our) break;
 
         // Pick least valuable attacker
-        Square attacker_sq;
-        PieceType pt;
-        bool found = false;
-        for (pt = PAWN; pt <= KING; pt = PieceType(pt + 1)) {
+        Square attacker_sq = NO_SQ;
+        PieceType pt = PAWN;
+        for (; pt <= KING; pt = PieceType(pt + 1)) {
             U64 b = our & pieces(stm, pt);
-            if (b) { attacker_sq = BB::lsb(b); found = true; break; }
+            if (b) { attacker_sq = BB::lsb(b); break; }
         }
-        if (!found) break;
+
+        res ^= 1;
+        // The king may only recapture if nothing attacks the square afterwards.
+        if (pt == KING) return ((attackers & pieces(~stm)) ? res ^ 1 : res) != 0;
 
         occ ^= BB::sq_bb(attacker_sq);
         // Update attackers (x-ray reveals)
@@ -602,7 +635,6 @@ bool Position::see_ge(Move m, int threshold) const {
             attackers |= BB::rook_attacks(to, occ) & (pieces(ROOK) | pieces(QUEEN));
         attackers &= occ;
 
-        res ^= 1;
         swap = SEE_VAL[pt] - swap;
         if (swap < res) break;
         stm = ~stm;
