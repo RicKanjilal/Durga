@@ -9,7 +9,7 @@ import { EngineClient } from './engine-client.js';
 import {
   whiteScore, winPercent, formatScore, barLabel, leader, formatCount, formatSpeed, formatTime, pvTokens,
 } from './format.js';
-import { reviewGame, summarise, annotator, LABELS } from './review.js';
+import { reviewGame, summarise, annotator, lineForBest, LABELS } from './review.js';
 import * as dialogs from './dialogs.js';
 
 const STORE = 'durga-studio';
@@ -48,6 +48,7 @@ const state = {
   review: null,
   reviewRun: null, // {cancelled}
   reviewProgress: null,
+  reviewSetup: false, // setup row reopened after a finished review
 };
 
 const ENGINE_FAILURES = {
@@ -177,20 +178,30 @@ function refresh() {
 async function runSearch() {
   const node = state.game.current;
   clearAnalysis();
+  const toLine = (info) => ({
+    score: whiteScore(info.score, node.position.turn),
+    // The engine's bounds are for the side to move; flip them for White.
+    bound: info.score.bound && ((info.score.bound === 'lowerbound') === (node.position.turn === 'w') ? '≥' : '≤'),
+    depth: info.depth,
+    pv: info.pv,
+    node,
+  });
+  let exact = null;
+  let last = null;
   try {
     const result = await client.analyse(state.game.uciPosition(node), analysisLimits(), (info) => {
-      if (info.score.bound) return;
+      if (info.multipv === 1 && info.pv?.length) last = info;
+      if (info.score.bound) return; // not shown while the search runs
       state.info = { ...state.info, ...info };
       if (!info.pv?.length) return;
-      state.lines[info.multipv - 1] = {
-        score: whiteScore(info.score, node.position.turn),
-        depth: info.depth,
-        pv: info.pv,
-        node,
-      };
+      if (info.multipv === 1) exact = info;
+      state.lines[info.multipv - 1] = toLine(info);
       schedulePaint();
     });
     if (result.cancelled) return;
+    // Line 1 must agree with the move the engine settled on.
+    const chosen = lineForBest(exact, last, result.bestmove);
+    if (chosen && chosen !== exact) state.lines[0] = toLine(chosen);
     state.search = state.analysisOn ? 'done' : 'paused';
   } catch (error) {
     setEngineError(error.message, true);
@@ -308,19 +319,21 @@ async function runReview() {
   if (!game.mainLine().length) return dialogs.message('Game review', 'Play a move on the board, or open a PGN.');
   const run = { cancelled: false };
   state.reviewRun = run;
+  state.reviewSetup = false;
   state.review = null;
   state.reviewProgress = { done: 0, total: game.mainLine().length + 1 };
   clearTimeout(debounce);
   client.cancel();
   state.search = 'idle';
-  if (optionValue('multipv') !== undefined) client.setOptions({ MultiPV: 1 });
+  // One line, one thread and a node budget: the same game gets the same verdicts.
+  client.setOptions({ MultiPV: 1, Threads: 1 });
   client.newGame();
   renderAll();
 
-  const movetime = Number($('#strength').value);
+  const nodes = Number($('#strength').value) || 1000000;
   let failure = null;
   try {
-    const review = await reviewGame(game, (position, onInfo) => client.analyse(position, { movetime }, onInfo), {
+    const review = await reviewGame(game, (position, onInfo) => client.analyse(position, { nodes }, onInfo), {
       shouldStop: () => run.cancelled || state.game !== game,
       onProgress: ({ done, total, evaluations, moves }) => {
         state.reviewProgress = { done, total };
@@ -335,7 +348,7 @@ async function runReview() {
   }
   if (state.reviewRun !== run) return;
   state.reviewRun = null;
-  if (state.engine) applyOptions();
+  if (state.engine) applyOptions(optionValue('threads') === undefined ? {} : { Threads: optionValue('threads') });
   if (failure) setEngineError(failure.message, true);
   refresh();
   renderAll();
@@ -421,7 +434,8 @@ function renderEngine() {
   const searching = state.search === 'searching';
   $('#engine-switch').setAttribute('aria-checked', String(state.analysisOn));
   $('#engine-toggle').textContent = searching ? 'Stop' : 'Resume';
-  $('#engine-toggle').disabled = !state.engine;
+  const over = Boolean(gameOver());
+  $('#engine-toggle').disabled = !state.engine || over;
   $('#view-analyse .card').classList.toggle('dimmed', state.search === 'paused');
 
   const node = state.game.current;
@@ -435,7 +449,7 @@ function renderEngine() {
 
   const wanted = Math.max(1, Math.min(Number(optionValue('multipv') ?? 1), node.position.legalMoves().length || 1));
   const rows = [];
-  for (let i = 0; i < Math.min(wanted, 10); i++) rows.push(lineRow(node, lines[i], i));
+  for (let i = 0; !over && i < Math.min(wanted, 10); i++) rows.push(lineRow(node, lines[i], i));
   const box = $('#lines');
   const focused = box.contains(document.activeElement) ? document.activeElement.dataset.row : null;
   box.replaceChildren(...rows);
@@ -474,7 +488,7 @@ function lineRow(node, line, index) {
       renderEngine();
     },
   },
-    h('span', { class: line && leader(line.score) === 'b' ? 'chip black' : 'chip' }, line ? formatScore(line.score) : '–'),
+    h('span', { class: line && leader(line.score) === 'b' ? 'chip black' : 'chip' }, line ? `${line.bound || ''}${formatScore(line.score)}` : '–'),
     h('span', { class: 'line' }, spans));
 }
 
@@ -500,7 +514,7 @@ function renderArrows() {
     // At a judged move: the position after it, with the better move shown.
     const move = state.review?.moves.find((m) => m.node === node && m.label);
     const best = move && state.review.evaluations[move.index - 1].bestmove;
-    if (best) arrows = [arrowFor(node.parent.position, best, '--arrow-best', 0.19, 0.85)];
+    if (best) arrows = [arrowFor(node.parent.position, best, '--arrow-review', 0.19, 0.85)];
   }
   board.setArrows(arrows.filter(Boolean));
 }
@@ -612,6 +626,13 @@ function renderGraph() {
     area.style.fill = 'var(--eval-white)';
     parts.push(area);
   }
+  if (evaluations.length < total) {
+    // Positions not reviewed yet are blank, not "Black is winning".
+    const from = x(Math.max(0, evaluations.length - 1));
+    const blank = svg('rect', { x: from, y: 0, width: W - from, height: H });
+    blank.style.fill = 'var(--surface-2)';
+    parts.push(blank);
+  }
   parts.push(svg('line', { x1: 0, x2: W, y1: H / 2, y2: H / 2, stroke: '#8a8f99', 'stroke-dasharray': '3 3', 'vector-effect': 'non-scaling-stroke' }));
   const index = [state.game.root, ...state.game.mainLine()].indexOf(state.game.current);
   if (index >= 0) {
@@ -673,7 +694,11 @@ function renderCompare() {
 
 function renderReview() {
   const running = Boolean(state.reviewRun);
-  $('#review-run').textContent = running ? 'Cancel' : state.review ? 'Review again' : 'Review game';
+  // With results on screen the setup row folds away to give them the height.
+  const folded = Boolean(state.review) && !running && !state.reviewSetup;
+  $('#review-setup').hidden = folded;
+  $('#review-again').hidden = !folded;
+  $('#review-run').textContent = running ? 'Cancel' : 'Review game';
   $('#review-run').disabled = !state.engine;
   $('#strength').disabled = running;
   const progress = $('#review-progress');
@@ -821,6 +846,11 @@ const actions = {
   'engine-switch': toggleAnalysis,
   'engine-toggle': toggleAnalysis,
   'review-run': runReview,
+  'review-again': () => {
+    state.reviewSetup = true;
+    renderReview();
+    $('#strength').focus();
+  },
   'critical-prev': () => gotoCritical(-1),
   'critical-next': () => gotoCritical(1),
   promote: () => {

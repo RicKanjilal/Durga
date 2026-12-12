@@ -1,6 +1,6 @@
 /* Application-only additions on top of design/studio.css. */
 [hidden]{display:none!important}
-.view{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--s3)}
+.view{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--s3);overflow-y:auto}
 img.ic{filter:none}
 [data-theme="dark"] img.ic{filter:invert(.9)}
 .ghost{position:fixed;pointer-events:none;z-index:30}

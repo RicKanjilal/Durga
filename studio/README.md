@@ -38,8 +38,9 @@ server listens on the loopback interface only and refuses other origins.
   starts a variation; the loaded game is not overwritten.
 - **Analyse** shows the live evaluation, up to three best-move arrows and the
   engine's lines. Click a line to expand it, then a move in it to play it out.
-- **Game review** searches every position of the main line for a fixed time and
-  marks inaccuracies (`?!`), mistakes (`?`) and blunders (`??`). Thresholds are in
+- **Game review** searches every position of the main line with a fixed node
+  budget on one thread, so reviewing a game again with the same engine and
+  settings gives the same result. It marks inaccuracies (`?!`), mistakes (`?`) and blunders (`??`). Thresholds are in
   `design/DESIGN.md` §5. **Save PGN** then includes the marks and evaluations.
 - **Open PGN** accepts pasted text or a file (or drop a file on the window).
   The current game is also kept in the browser and restored on reload.
@@ -61,7 +62,7 @@ server listens on the loopback interface only and refuses other origins.
 ## Limits
 
 - Standard chess only; variants such as Chess960 are rejected.
-- Review judgements are only as good as the engine and time chosen.
+- Review judgements are only as good as the engine and node budget chosen.
 
 ## Tests
 

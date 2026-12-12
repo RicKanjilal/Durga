@@ -17,6 +17,13 @@ import { Position } from '../web/js/chess/position.js';
 
 const MAX_MOVES = 2000;
 
+/** Legal moves (UCI) in the position a validated request asks about. */
+export function rootMoves({ fen, moves }) {
+  let position = Position.fromFEN(fen);
+  for (const text of moves) position = position.play(position.parseUci(text));
+  return new Set(position.legalMoves().map((move) => position.uci(move)));
+}
+
 /**
  * Check a request against the rules before any of it reaches the engine.
  * Only values rebuilt here are forwarded, so nothing can inject UCI commands.
@@ -104,8 +111,13 @@ export class Session {
         const request = validateRequest(message);
         const { id } = message;
         const engine = this._requireEngine();
+        // A line that opens with an impossible move belongs to another
+        // position (late output from a misbehaving engine): drop it.
+        const legal = rootMoves(request);
         engine
-          .analyse(request, (line) => this._send({ type: 'info', id, line }))
+          .analyse(request, (line) => {
+            if (!line.pv?.length || legal.has(line.pv[0])) this._send({ type: 'info', id, line });
+          })
           .then((result) => {
             if (!result.cancelled) this._send({ type: 'bestmove', id, ...result });
           })

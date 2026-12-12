@@ -1,12 +1,13 @@
 // Run with --experimental-websocket (see package.json) for the client global.
 import { test as nodeTest, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
 import { request } from 'node:http';
 import { chmodSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { UciEngine, parseInfo, parseOption, goCommand } from '../server/uci-engine.js';
-import { validateRequest } from '../server/session.js';
+import { validateRequest, rootMoves } from '../server/session.js';
 import { createRegistry } from '../server/registry.js';
 import { createStudioServer, resolveAsset } from '../server/server.js';
 import { START_FEN } from '../web/js/chess/position.js';
@@ -61,6 +62,12 @@ test('requests are validated and rebuilt before reaching the engine', () => {
   assert.throws(() => validateRequest({ fen: `${START_FEN}\nquit` }));
 });
 
+test('lines are checked against the position searched', () => {
+  const legal = rootMoves({ fen: START_FEN, moves: ['e2e4'] });
+  assert.ok(legal.has('e7e5'));
+  assert.ok(!legal.has('e2e4'));
+});
+
 test('handshake, search, and stop', async () => {
   const engine = fake();
   await engine.start();
@@ -100,13 +107,15 @@ test('a stop right after go is not lost on engines that race', { timeout: 15000 
   const engine = fake('racy');
   await engine.start();
   for (let i = 0; i < 10; i++) {
+    const sent = once(engine, 'go');
     const search = engine.analyse({ fen: START_FEN });
-    await new Promise(setImmediate); // "go" is on its way; stop right behind it
+    await sent; // stop right behind "go"
     await engine.stop();
     assert.ok((await search).bestmove);
   }
+  const sentLast = once(engine, 'go');
   const last = engine.analyse({ fen: START_FEN });
-  await new Promise(setImmediate);
+  await sentLast;
   await engine.quit();
   await last;
   assert.equal(engine.alive, false);
@@ -195,7 +204,8 @@ test('end to end over WebSocket', { timeout: 15000 }, async () => {
 
   ws.send({ type: 'select', engine: 'fake' });
   assert.equal((await ws.until((m) => m.type === 'engine')).name, 'Fake 1.0');
-  ws.send({ type: 'analyse', id: 2, fen: START_FEN, moves: ['d2d4'], limits: { depth: 3 } });
+  // The fake's line starts with e2e4, which must be legal where it is asked.
+  ws.send({ type: 'analyse', id: 2, fen: START_FEN, moves: ['d2d4', 'd7d5'], limits: { depth: 3 } });
   assert.equal((await ws.until((m) => m.type === 'info')).id, 2);
   assert.equal((await ws.until((m) => m.type === 'bestmove')).id, 2);
   ws.send({ type: 'analyse', id: 3, fen: START_FEN });
@@ -260,8 +270,9 @@ for (const [name, binary] of [['baseline', BASELINE], ['Durga', DURGA]]) {
     const engine = new UciEngine({ path: binary });
     await engine.start();
     for (let i = 0; i < 15; i++) {
+      const sent = once(engine, 'go');
       const search = engine.analyse({ fen: START_FEN });
-      await new Promise(setImmediate);
+      await sent;
       await engine.stop();
       assert.ok((await search).bestmove);
     }
@@ -278,5 +289,46 @@ test('real engine: Durga reports MultiPV lines', { skip: !existsSync(DURGA), tim
   await engine.analyse({ fen: START_FEN, limits: { depth: 6 } }, (l) => lines.set(l.multipv, l));
   assert.deepEqual([...lines.keys()].sort(), [1, 2, 3]);
   assert.equal(new Set([...lines.values()].map((l) => l.pv[0])).size, 3);
+  await engine.quit();
+});
+
+test('option text with keywords and junk info numbers are handled', () => {
+  assert.equal(parseOption('option name Debug Log File type string default /tmp/x min y').default, '/tmp/x min y');
+  assert.equal(parseOption('option name Path type string default <empty>').default, '');
+  assert.equal(parseInfo('info depth 1 score cp abc pv e2e4'), null);
+  assert.deepEqual(parseInfo('info depth x nodes NaN score cp 12 pv e2e4 junk e7e5'), {
+    multipv: 1, score: { cp: 12 }, pv: ['e2e4'],
+  });
+});
+
+test('output after bestmove is not credited to the next search', async () => {
+  const engine = fake('trailing');
+  await engine.start();
+  await engine.analyse({ fen: START_FEN, limits: { depth: 3 } });
+  const lines = [];
+  await engine.analyse({ fen: START_FEN, limits: { depth: 3 } }, (l) => lines.push(l));
+  assert.deepEqual(lines.map((l) => l.score.cp), [3, 6, 9]);
+  await engine.quit();
+});
+
+test('a timed search that never ends is stopped', async () => {
+  const engine = fake(); // the fake ignores movetime
+  await engine.start();
+  const result = await engine.analyse({ fen: START_FEN, limits: { movetime: 50 } });
+  assert.equal(result.bestmove, 'e2e4');
+  await engine.quit();
+});
+
+test('real engine: a node-limited search repeats exactly (Durga)', { skip: !existsSync(DURGA), timeout: 30000 }, async () => {
+  const engine = new UciEngine({ path: DURGA });
+  await engine.start();
+  const run = async () => {
+    await engine.newGame();
+    let last;
+    const fen = 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3';
+    const { bestmove } = await engine.analyse({ fen, limits: { nodes: 100000 } }, (l) => (last = l));
+    return { bestmove, score: last.score, pv: last.pv, nodes: last.nodes };
+  };
+  assert.deepEqual(await run(), await run());
   await engine.quit();
 });

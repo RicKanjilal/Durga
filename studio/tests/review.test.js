@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { whiteScore, winPercent, formatScore, formatTime, pvTokens } from '../web/js/format.js';
-import { judgeMove, labelFor, summarise, reviewGame, annotator } from '../web/js/review.js';
+import { whiteScore, winPercent, formatScore, formatTime, pvTokens, barLabel } from '../web/js/format.js';
+import { judgeMove, labelFor, summarise, reviewGame, annotator, lineForBest } from '../web/js/review.js';
 import { parsePgn, toPgn } from '../web/js/chess/pgn.js';
 import { Position, START_FEN } from '../web/js/chess/position.js';
 
@@ -92,4 +92,20 @@ test('saved PGN carries verdicts and evaluations once', async () => {
   const resaved = toPgn(again, annotator(second));
   assert.equal(resaved.match(/\$4/g).length, 1);
   assert.equal(resaved.match(/%eval 0\.00/g).length, pgn.match(/%eval 0\.00/g).length);
+});
+
+test('bestmove is matched to its line, bound-flagged or not (contract §6.5)', async () => {
+  const exact = { multipv: 1, depth: 8, score: { cp: 20 }, pv: ['e2e4'] };
+  const bound = { multipv: 1, depth: 9, score: { cp: 60, bound: 'lowerbound' }, pv: ['d2d4'] };
+  assert.equal(lineForBest(exact, bound, 'd2d4'), bound);
+  assert.equal(lineForBest(exact, bound, 'e2e4'), exact);
+  const review = await reviewGame(parsePgn('1. e4 *'), async (position, onInfo) => {
+    onInfo(exact);
+    onInfo(bound);
+    return { bestmove: 'd2d4' };
+  });
+  assert.deepEqual(review.evaluations[0].pv, ['d2d4']);
+  assert.deepEqual(review.evaluations[0].score, { cp: 60 });
+  assert.equal(barLabel({ cp: -1020 }), '10');
+  assert.equal(barLabel({ cp: 260 }), '2.6');
 });

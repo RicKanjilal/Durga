@@ -11,6 +11,10 @@ const READY_TIMEOUT = 10000; // contract §6: Hash allocation may be slow
 const STOP_TIMEOUT = 5000;
 const QUIT_TIMEOUT = 1000;
 const STDERR_LINES = 10;
+// Bounded searches must end by themselves; these are the backstops.
+const MOVETIME_SLACK = 5000;
+const NODES_TIMEOUT = 120000;
+const UCI_MOVE = /^([a-h][1-8][a-h][1-8][qrbn]?|0000)$/;
 // Some engines (VX++ among them) lose a "stop" that arrives before their search
 // thread is up, then hang. Hold it until the first scored line, or this long.
 const START_GRACE = 150;
@@ -38,12 +42,17 @@ export function parseInfo(line) {
       const kind = t[++i];
       if (kind !== 'cp' && kind !== 'mate') return null;
       info.score = { [kind]: Number(t[++i]) };
+      if (!Number.isFinite(info.score[kind])) return null;
       if (t[i + 1] === 'lowerbound' || t[i + 1] === 'upperbound') info.score.bound = t[++i];
     } else if (key === 'pv') {
-      info.pv = t.slice(i + 1);
+      const pv = t.slice(i + 1);
+      const bad = pv.findIndex((move) => !UCI_MOVE.test(move));
+      info.pv = bad < 0 ? pv : pv.slice(0, bad);
       break;
     }
   }
+  for (const key of INFO_NUMBERS) if (key in info && !Number.isFinite(info[key])) delete info[key];
+  info.multipv ??= 1;
   return info.score ? info : null;
 }
 
@@ -53,6 +62,12 @@ export function parseOption(line) {
   if (!m) return null;
   const [, name, type, rest] = m;
   const option = { name, type };
+  if (type === 'string') {
+    // The value is free text and may itself contain "min", "max" or "var".
+    const value = /^\s+default(?:\s+(.*))?$/.exec(rest)?.[1]?.trim() ?? '';
+    option.default = value === '<empty>' ? '' : value;
+    return option;
+  }
   const parts = rest.split(/\s+(default|min|max|var)(?=\s|$)/);
   for (let i = 1; i < parts.length; i += 2) {
     const key = parts[i];
@@ -61,7 +76,7 @@ export function parseOption(line) {
     else if (key === 'min' || key === 'max') option[key] = Number(value);
     else if (type === 'spin') option.default = Number(value);
     else if (type === 'check') option.default = value === 'true';
-    else option.default = value === '<empty>' ? '' : value;
+    else option.default = value;
   }
   return option;
 }
@@ -276,6 +291,9 @@ export class UciEngine extends EventEmitter {
 
     this._enqueue(async () => {
       await this._halt();
+      // Anything an engine prints after "bestmove" arrives before "readyok",
+      // so it cannot be taken for output of the next search.
+      if (generation === this._generation) await this._ask('isready', 'readyok', READY_TIMEOUT);
       if (generation !== this._generation) return settle.resolve({ cancelled: true });
 
       let finished;
@@ -313,6 +331,18 @@ export class UciEngine extends EventEmitter {
 
       this._send(`position fen ${fen}${moves.length ? ` moves ${moves.join(' ')}` : ''}`);
       this._send(goCommand(limits));
+      this.emit('go');
+
+      const deadline = limits.movetime > 0 ? limits.movetime + MOVETIME_SLACK : limits.nodes > 0 ? NODES_TIMEOUT : 0;
+      if (deadline) {
+        const search = this._search;
+        const overdue = setTimeout(() => {
+          this._enqueue(async () => {
+            if (this._search === search) await this._halt();
+          }).catch(() => {});
+        }, deadline);
+        done.finally(() => clearTimeout(overdue)).catch(() => {});
+      }
     }).catch((error) => settle.reject(error));
 
     return outcome;

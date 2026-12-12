@@ -92,6 +92,8 @@ test('checkmate is reported and the engine is not started', { skip }, async () =
   await page.drag(sq('a1'), sq('a8'));
   await page.waitFor(`document.querySelector('#status').textContent === 'Checkmate · White wins'`);
   assert.equal(await text('#score'), '1–0');
+  assert.equal(await page.evaluate(`document.querySelectorAll('#lines .pv').length`), 0);
+  assert.equal(await page.evaluate(`document.querySelector('#engine-toggle').disabled`), true);
 });
 
 test('invalid FEN keeps the dialog open', { skip }, async () => {
@@ -116,7 +118,7 @@ test('review finds a blunder and saves annotations', { skip, timeout: 60000 }, a
   await page.evaluate(`document.querySelector('.dialog textarea').value = '[White "A"]\\n[Black "B"]\\n\\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0'`);
   await clickButton('Load');
   await page.click('#tab-review');
-  await page.evaluate(`document.querySelector('#strength').value = '500'`);
+  await page.evaluate(`document.querySelector('#strength').value = '250000'`);
   await page.click('#review-run');
   await page.waitFor(`document.querySelector('#status').textContent.startsWith('Reviewed 8 of 8')`, 40000);
   await page.key('End');
@@ -125,6 +127,21 @@ test('review finds a blunder and saves annotations', { skip, timeout: 60000 }, a
   assert.match(await text('#compare'), /Allows mate in 1/);
   assert.equal(await page.evaluate(`document.querySelectorAll('#board .badge').length`), 1);
   await page.screenshot(path.join(SHOTS, 'review.png'));
+  // Setup folds away after a review; the review fits at 1024x768 without scrolling the page.
+  assert.equal(await page.evaluate(`document.querySelector('#review-setup').hidden`), true);
+  await page.setSize(1024, 768);
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  const fit = await page.evaluate(`(() => {
+    const view = document.querySelector('#view-review').getBoundingClientRect();
+    const status = document.querySelector('.statusline').getBoundingClientRect();
+    return { page: document.documentElement.scrollHeight, overlap: view.bottom - status.top };
+  })()`);
+  assert.ok(fit.page <= 768, `page scrolls to ${fit.page}`);
+  assert.ok(fit.overlap <= 0, `review overlaps the status line by ${fit.overlap}px`);
+  await page.screenshot(path.join(SHOTS, 'review-1024.png'));
+  await page.setSize(1440, 900);
+  await page.click('#review-again');
+  assert.equal(await page.evaluate(`document.querySelector('#review-setup').hidden`), false);
   await page.click('#tab-analyse');
 });
 
@@ -164,6 +181,13 @@ test('a crashing engine is reported with its diagnostics and can be swapped out'
   await choose('test-engine');
   await searching();
   assert.equal(await page.evaluate(`document.querySelector('#details').hidden`), true);
+});
+
+test('shortcut sheet lists keys as text', { skip }, async () => {
+  await page.key('?');
+  assert.doesNotMatch(await text('.dialog'), /object/);
+  assert.equal(await page.evaluate(`document.querySelectorAll('.dialog kbd').length`), 11);
+  await page.key('Escape');
 });
 
 test('no errors in the browser console', { skip }, () => {

@@ -14,7 +14,9 @@ const finish = () => {
   if (!timer) return;
   clearInterval(timer);
   timer = null;
-  out('bestmove e2e4 ponder e7e5');
+  // A misbehaving engine that keeps talking after its bestmove.
+  const late = mode === 'trailing' ? '\ninfo depth 99 score cp 9999 pv a2a3' : '';
+  out(`bestmove e2e4 ponder e7e5${late}`);
 };
 
 createInterface({ input: process.stdin }).on('line', (line) => {

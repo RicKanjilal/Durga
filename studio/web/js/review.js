@@ -69,6 +69,17 @@ export function terminalEvaluation(game, node, isLast) {
 }
 
 /**
+ * The info line that describes `bestmove`. An interrupted search may end with a
+ * bound-flagged line for a new move (contract §6.5); otherwise the last exact
+ * line is the better evaluation.
+ */
+export function lineForBest(exact, last, bestmove) {
+  if (exact?.pv?.[0] === bestmove) return exact;
+  if (last?.pv?.[0] === bestmove) return last;
+  return exact ?? last;
+}
+
+/**
  * Evaluate every main-line position in order.
  * analyse(uciPosition, onInfo) -> Promise<{bestmove} | {cancelled}>
  * Stops early (keeping partial results) when shouldStop() turns true.
@@ -82,17 +93,22 @@ export async function reviewGame(game, analyse, { onProgress = () => {}, shouldS
     const node = nodes[i];
     let evaluation = terminalEvaluation(game, node, i === nodes.length - 1);
     if (!evaluation) {
+      let exact = null;
       let last = null;
       const result = await analyse(game.uciPosition(node), (info) => {
-        if (info.multipv === 1 && !info.score.bound) last = info;
+        if (info.multipv !== 1) return;
+        last = info;
+        if (!info.score.bound) exact = info;
       });
       if (result.cancelled || shouldStop()) break;
-      if (!last) throw new Error('The engine returned no evaluation');
+      const line = lineForBest(exact, last, result.bestmove);
+      if (!line) throw new Error('The engine returned no evaluation');
       evaluation = {
-        score: whiteScore(last.score, node.position.turn),
-        pv: last.pv ?? [],
+        score: whiteScore(line.score, node.position.turn),
+        // Never show a line that starts with a different move than "best".
+        pv: line.pv?.[0] === result.bestmove ? line.pv : [result.bestmove],
         bestmove: result.bestmove,
-        depth: last.depth ?? null,
+        depth: line.depth ?? null,
       };
     }
     evaluations.push(evaluation);

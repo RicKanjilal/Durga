@@ -33,7 +33,8 @@ export function formatScore(score) {
 export function barLabel(score) {
   if (!score) return '';
   if (score.mate !== undefined) return score.mate ? `#${Math.abs(score.mate)}` : '';
-  return (Math.abs(score.cp) / 100).toFixed(1);
+  const pawns = Math.abs(score.cp) / 100;
+  return pawns >= 9.95 ? pawns.toFixed(0) : pawns.toFixed(1); // must fit the bar
 }
 
 export const leader = (score) =>

@@ -80,13 +80,14 @@
 
     <div class="view" id="view-review" hidden>
       <div class="card" id="review-intro">
-        <div class="card-h"><h2>Game review</h2><span class="sub" id="review-engine"></span></div>
-        <div class="review-start">
-          <label for="strength">Time per position</label>
+        <div class="card-h"><h2>Game review</h2><span class="sub" id="review-engine"></span>
+          <span class="right"><button class="btn" id="review-again" hidden>Review again</button></span></div>
+        <div class="review-start" id="review-setup">
+          <label for="strength">Search per position</label>
           <select class="input" id="strength">
-            <option value="500">Quick · 0.5 s</option>
-            <option value="1500" selected>Standard · 1.5 s</option>
-            <option value="5000">Deep · 5 s</option>
+            <option value="250000">Quick · 250k nodes</option>
+            <option value="1000000" selected>Standard · 1M nodes</option>
+            <option value="4000000">Deep · 4M nodes</option>
           </select>
           <button class="btn primary" id="review-run">Review game</button>
         </div>
