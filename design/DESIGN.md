@@ -9,6 +9,7 @@ A calm, dense, professional analysis desk. The board is the hero; numbers are ta
 | `studio.css` | Component styles and responsive rules. Copy into the app and reuse the class names |
 | `pieces/{w,b}{KQRBNP}.svg`, `pieces/sprite.svg` | Original piece set (drawn for this project, no third-party licence). Regenerate with `pieces/make_pieces.py` |
 | `icons/*.svg` | 16px toolbar icons. Do **not** use emoji or ⏮▶ characters (they render as colour emoji) |
+| `review/bidi.mjs` | Zero-dependency headless Firefox driver (click, drag, keys, viewport, screenshot, console errors, overflow check). Self-test: `node --experimental-websocket selftest.mjs` |
 | `mockup/index.html` | Static reference: `?view=analyse\|review\|settings&theme=&board=`. **All numbers in it are invented** |
 | `shots/` | Reference screenshots. `shots/shoot.sh name W,H "query"` |
 
@@ -20,7 +21,7 @@ Fonts: Manrope (UI), JetBrains Mono (eval chips). Both are installed here; keep 
 - Top bar 56px: brand, mode tabs (**Analyse**, **Game review**), actions (New, Open PGN, Save PGN, FEN, Settings, Theme).
 - Workspace: stage (player strip, eval bar + board, player strip, navigation) and a 430px panel.
 - The board is square and sized from available height and width. **The page never scrolls on desktop**; only the move list scrolls.
-- ≤1100px: 360px panel, "Time" stat hidden. ≤820px: single column, page scrolls, secondary top-bar actions hidden (move them to a menu, do not lose them).
+- ≤1100px: 360px panel, "Time" stat hidden. ≤820px: single column, page scrolls, secondary top-bar actions hidden (move them to a menu, do not lose them). ≤560px: mode tabs drop to their own full-width row.
 
 ## 3. Board
 - Move by click-click **and** drag. Selecting a piece shows a dot on empty targets and a ring on captures. Illegal drop snaps back silently.

@@ -133,4 +133,9 @@ textarea.input{height:140px;padding:var(--s2) var(--s3);font:var(--fs-sm)/1.5 va
   .stage{--board:calc(100vw - 46px)}
   .card.grow{max-height:360px}
 }
+@media (max-width:560px){
+  .topbar{height:auto;flex-wrap:wrap;padding:var(--s2)}
+  .topbar .tabs{order:3;width:100%}
+  .topbar .tab{flex:1}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
