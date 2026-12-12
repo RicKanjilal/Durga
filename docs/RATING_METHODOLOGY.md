@@ -65,7 +65,8 @@ So we run three tiers:
 | Tablebases | none (for any engine) |
 | Openings | dev SPRT: `UHO_Lichess_4852_v1.epd` (high-decisiveness, sensitive). Gauntlets / list-anchored runs: `8moves_v3.pgn` (balanced, closer to rating-list practice). Every opening is played with both colours (paired games) |
 | Adjudication | fastchess defaults as configured in `bench/match.py`, recorded in each `result.json` |
-| Dev STC | `8+0.08` (8 s + 0.08 s/move) |
+| Dev SPRT TC | `4+0.04` (Wemmbu ruling, 2026-12-12; ~2× throughput, VX++ still reaches depth ~15). Every change accepted at 4+0.04 is re-verified in bulk at `8+0.08` at tag time (≥ 1000 games vs previous tag). Changes likely to scale differently with time (LMR/NMP/pruning aggressiveness, time management, SMP) additionally need an LTC confirmation before the tag |
+| Dev STC (tag verification) | `8+0.08` (8 s + 0.08 s/move) |
 | Dev LTC | `40+0.4` for changes that pass STC and might scale (search) |
 | Gauntlet TC | routine `20+0.2` (labelled reduced-TC). Milestone confirmation at the CCRL-equivalent TC (§2b) |
 
@@ -110,6 +111,8 @@ GPL engines are used only as **opponents in local testing** and are never linked
 Initial baseline pool for VX++ (the true strength is unknown, so bracket widely): **Stash v19, Blunder 8.5.5, Stash v21, Weiss 0.10, Stash v25**. Once the first estimate lands, re-centre the pool to ±150 Elo around it.
 
 Caveats that must go with any kind-B number:
+* Our pool binaries are built from the tagged sources on our toolchain and are **not byte-identical** to what CCRL tested. Stash 19/21 and Weiss 0.10 have no arch flags (plain `-O3`), and Stash 27/30/33 are popcnt-only builds. Speed differences shift their effective strength slightly against their list values.
+* The anchors' own list errors are propagated (`bench/anchored_fit.py`), but CCRL ratings are correlated with each other, so the propagated anchor error is approximate.
 * Our TC scaling is approximate, and CCRL's hardware, GUI and adjudication differ from ours.
 * Pool engines that are very different from us (NNUE vs HCE) produce rating-scale non-transitivity.
 * The estimate becomes stale when the list re-anchors.
