@@ -6,3 +6,5 @@ a2651d1c83d7b0c8  durga-v0.1-rc1  git:d29b104  2026-12-12 12:06:45
 09a526f7118f7632  durga-b1-hygiene  git:209446e  2026-12-12 12:34:49
 d2347487364d10c8  durga-b2-singular  git:48a455d  2026-12-12 12:36:48
 915afdc098e876ce  durga-b4-timeman  git:0f22a12  2026-12-12 13:03:43
+dddcf7d954dffd8d  durga-r1-reviewfix  git:51de0a4  2026-12-12 13:15:10
+6c7d74cc0e85d704  durga-r2-reviewfix  git:7a59f23  2026-12-12 13:15:10
