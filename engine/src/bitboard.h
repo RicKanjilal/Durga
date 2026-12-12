@@ -1,6 +1,10 @@
 // bitboard.h - bitboard utilities, attack tables, magic init
 #pragma once
 #include "types.h"
+#if defined(__BMI2__) && !defined(DURGA_NO_PEXT)
+#include <immintrin.h>
+#define DURGA_USE_PEXT 1
+#endif
 
 namespace BB {
 
@@ -82,6 +86,19 @@ inline U64 king_attacks(Square s)             { return KING_ATTACKS[s]; }
 inline U64 knight_attacks(Square s)           { return KNIGHT_ATTACKS[s]; }
 inline U64 pawn_attacks(Color c, Square s)    { return PAWN_ATTACKS[c][s]; }
 
+// Slider attacks: a perfect hash from (square, relevant occupancy) to the
+// attack set. With BMI2 the index is simply PEXT(occ, mask); otherwise magic
+// multiplication. Both index the same tables.
+#ifdef DURGA_USE_PEXT
+inline U64 rook_attacks(Square s, U64 occ) {
+    const Magic& m = ROOK_MAGIC[s];
+    return m.attacks[_pext_u64(occ, m.mask)];
+}
+inline U64 bishop_attacks(Square s, U64 occ) {
+    const Magic& m = BISHOP_MAGIC[s];
+    return m.attacks[_pext_u64(occ, m.mask)];
+}
+#else
 inline U64 rook_attacks(Square s, U64 occ) {
     const Magic& m = ROOK_MAGIC[s];
     return m.attacks[((occ & m.mask) * m.magic) >> m.shift];
@@ -90,6 +107,7 @@ inline U64 bishop_attacks(Square s, U64 occ) {
     const Magic& m = BISHOP_MAGIC[s];
     return m.attacks[((occ & m.mask) * m.magic) >> m.shift];
 }
+#endif
 inline U64 queen_attacks(Square s, U64 occ) {
     return rook_attacks(s, occ) | bishop_attacks(s, occ);
 }

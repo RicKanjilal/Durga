@@ -33,6 +33,8 @@ namespace Search {
 
 std::atomic<bool> stop_flag(false);
 std::function<void(const SearchInfo&)> info_callback;
+int multi_pv = 1;
+int move_overhead_ms = 10;
 
 namespace {
 
@@ -75,6 +77,18 @@ struct Stack {
     Piece moved_piece;
 };
 
+// One legal move at the root, with the result of its latest search. Root moves
+// are kept sorted best-first; root_moves[0] is always the move we would play,
+// including when a search is interrupted mid-iteration.
+struct RootMove {
+    Move move = MOVE_NONE;
+    int  score = -VALUE_INF;        // -VALUE_INF = not (yet) resolved in this iteration
+    int  prev_score = -VALUE_INF;   // score at the end of the previous iteration
+    int  seldepth = 0;
+    Move pv[MAX_PLY];
+    int  pv_len = 0;
+};
+
 // ----------------------------------------------------------------------
 // Thread: ALL per-search mutable state lives here, one instance per thread.
 // Nothing in here is shared between threads, so there are no data races on
@@ -83,7 +97,9 @@ struct Stack {
 // ----------------------------------------------------------------------
 struct Thread {
     Position  pos;                    // this thread's own board to make/unmake on
-    StateInfo root_si;                // root state for pos.set()
+    std::vector<StateInfo> game_states;   // state chain for the game history up to the root
+    std::vector<RootMove>  root_moves;
+    int       pv_idx = 0;             // MultiPV line currently being searched
     int       id = 0;
     bool      is_main = false;
 
@@ -91,13 +107,20 @@ struct Thread {
     Move  countermoves[16][64];       // [moving_piece][to_sq]
     Stack stack[MAX_PLY + 10];
 
-    int64_t nodes = 0;
+    // Written by the owning thread only; read by the main thread for the
+    // node total, hence atomic (relaxed, no contention).
+    std::atomic<int64_t> nodes{0};
     int     seldepth = 0;
+    int     completed_depth = 0;
 
-    // Results of this thread's iterative deepening.
-    Move root_best_move = MOVE_NONE;
-    int  root_best_score = 0;
-    int  completed_depth = 0;
+    void count_node() { nodes.store(nodes.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed); }
+    int64_t node_count() const { return nodes.load(std::memory_order_relaxed); }
+
+    RootMove* find_root_move(Move m) {
+        for (size_t i = pv_idx; i < root_moves.size(); ++i)
+            if (root_moves[i].move == m) return &root_moves[i];
+        return nullptr;
+    }
 
     void clear_tables() {
         std::memset(history, 0, sizeof(history));
@@ -117,6 +140,7 @@ int64_t soft_time_limit_ms;
 int64_t node_limit;
 int     max_depth_limit;
 bool    g_exact_time;     // true for `go movetime` — use the whole budget
+bool    g_infinite;       // `go infinite`: never finish before `stop`
 
 int elapsed_ms() {
     return int(std::chrono::duration<double, std::milli>(
@@ -125,7 +149,7 @@ int elapsed_ms() {
 
 int64_t total_nodes() {
     int64_t n = 0;
-    for (auto& t : g_threads) n += t->nodes;
+    for (auto& t : g_threads) n += t->node_count();
     return n;
 }
 
@@ -135,7 +159,11 @@ int64_t total_nodes() {
 bool time_up(Thread& th) {
     if (stop_flag.load(std::memory_order_relaxed)) return true;
     if (!th.is_main) return false;
-    if ((th.nodes & 2047) != 0) return false;          // only poll occasionally
+    int64_t n = th.node_count();
+    // Single-threaded `go nodes N` is honoured exactly (reproducible matches,
+    // data generation); with helpers the total is polled like the clock.
+    if (node_limit && g_threads.size() == 1 && n >= node_limit) { stop_flag.store(true); return true; }
+    if ((n & 1023) != 0) return false;                 // only poll occasionally
     if (node_limit && total_nodes() >= node_limit) { stop_flag.store(true); return true; }
     if (time_limit_ms && elapsed_ms() >= time_limit_ms) { stop_flag.store(true); return true; }
     return false;
@@ -190,7 +218,7 @@ void update_history(int& h, int bonus) {
 // ---------- Quiescence -------------------------------------
 int qsearch(Position& pos, int alpha, int beta, int ply, Stack* ss, Thread& th) {
     if (time_up(th)) return 0;
-    ++th.nodes;
+    th.count_node();
     if (ply > th.seldepth) th.seldepth = ply;
 
     if (pos.is_draw(ply)) return 0;
@@ -276,7 +304,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
     if (PV) ss->pv[0] = MOVE_NONE;
     if (depth <= 0) return qsearch(pos, alpha, beta, ply, ss, th);
     if (time_up(th)) return 0;
-    ++th.nodes;
+    th.count_node();
     if (ply > th.seldepth) th.seldepth = ply;
 
     bool root = (ply == 0);
@@ -295,6 +323,9 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
     U64 key = pos.zobrist();
     TT::probe(key, tte, hit);
     Move tt_move = (hit && !excluded) ? tte->move : MOVE_NONE;
+    // At the root the move to try first is the head of the current MultiPV
+    // slice (the previous iteration's best among the moves still in play).
+    if (root) tt_move = th.root_moves[th.pv_idx].move;
     int  tt_depth = hit ? tte->depth : 0;
     int  tt_score = hit ? TT::score_from_tt(tte->score, ply) : VALUE_NONE;
     TTBound tt_bound = hit ? tte->bound() : TT_NONE;
@@ -347,7 +378,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         }
     }
 
-    if (PV && depth >= IID_MIN_DEPTH && !tt_move) {
+    if (PV && !root && depth >= IID_MIN_DEPTH && !tt_move) {
         search<PV>(pos, alpha, beta, depth - 2, ply, ss, cut_node, th);
         TT::probe(key, tte, hit);
         if (hit) tt_move = tte->move;
@@ -373,6 +404,10 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         Move m = pick_next(list, scores, i);
         if (m == excluded) continue;
         if (!pos.is_legal(m)) continue;
+        // Root: only moves in the current MultiPV slice (this also applies
+        // `searchmoves` and skips lines already resolved in this iteration).
+        RootMove* rm = root ? th.find_root_move(m) : nullptr;
+        if (root && !rm) continue;
 
         bool is_cap = pos.is_capture_or_promo(m);
         bool is_quiet = !is_cap;
@@ -387,19 +422,24 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         bool gives_check = pos.gives_check(m);
         if (gives_check) extension = CHECK_EXT;
 
-        if (!PV && !in_check && !is_cap && depth <= 8 && !gives_check
+        // Move-loop pruning. Only once some move has already been searched and
+        // did not lose by force: otherwise a node whose every move is pruned
+        // would return -VALUE_INF (and store it in the TT as a bound).
+        bool may_prune = best_value > -VALUE_MATE_IN_MAX;
+
+        if (may_prune && !PV && !in_check && !is_cap && depth <= 8 && !gives_check
             && legal_moves > LMP_TABLE[improving][std::min(depth, 15)]) {
             skip_quiets = true;
         }
 
-        if (!PV && !in_check && !is_cap && depth <= FUTILITY_MAX_DEPTH
+        if (may_prune && !PV && !in_check && !is_cap && depth <= FUTILITY_MAX_DEPTH
             && !gives_check && !is_mate_score(alpha)
             && static_eval + FUTILITY_MARGIN * depth <= alpha) {
             skip_quiets = true;
             continue;
         }
 
-        if (!root && depth <= 8) {
+        if (may_prune && !root && depth <= 8) {
             int see_threshold = is_cap ? (-30 * depth) : (-60 * depth);
             if (!pos.see_ge(m, see_threshold)) continue;
         }
@@ -430,13 +470,32 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
             if (v > alpha && r > 0) {
                 v = -search<false>(pos, -alpha - 1, -alpha, new_depth, ply + 1, ss + 1, !cut_node, th);
             }
-            if (PV && v > alpha && v < beta) {
+            if (PV && v > alpha && (root || v < beta)) {
                 v = -search<PV>(pos, -beta, -alpha, new_depth, ply + 1, ss + 1, false, th);
             }
         }
         pos.unmake_move(m);
 
         if (time_up(th)) return 0;
+
+        if (root) {
+            // The first move and every move that raises alpha get an exact (or
+            // window-bounded) score and a PV; everything else is only known to
+            // be no better than alpha.
+            if (legal_moves == 1 || v > alpha) {
+                rm->score = v;
+                rm->seldepth = th.seldepth;
+                rm->pv[0] = m;
+                int j = 0;
+                while ((ss + 1)->pv[j] != MOVE_NONE && j < MAX_PLY - 2) {
+                    rm->pv[j + 1] = (ss + 1)->pv[j];
+                    ++j;
+                }
+                rm->pv_len = j + 1;
+            } else {
+                rm->score = -VALUE_INF;
+            }
+        }
 
         if (v > best_value) {
             best_value = v;
@@ -487,10 +546,43 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
 
     TTBound bound = (best_value >= beta) ? TT_LOWER
                   : ((PV && best_move) ? TT_EXACT : TT_UPPER);
-    if (!excluded)
+    if (!excluded && !(root && th.pv_idx > 0))
         TT::store(key, best_move, TT::score_to_tt(best_value, ply), static_eval, depth, bound);
 
     return best_value;
+}
+
+// ---------- UCI info for the main thread -------------------
+// Emits one line per MultiPV slot. `bound` applies to the slot currently being
+// searched (aspiration fail-high / fail-low), all other slots are exact.
+void report(Thread& th, int depth, Bound bound) {
+    if (!info_callback) return;
+    int64_t nodes = total_nodes();
+    int64_t ms = elapsed_ms();
+    int hashfull = TT::hashfull();
+    int pv_count = std::min<int>(multi_pv, int(th.root_moves.size()));
+    for (int i = 0; i < pv_count; ++i) {
+        const RootMove& rm = th.root_moves[i];
+        bool updated = rm.score != -VALUE_INF;
+        int score = updated ? rm.score : rm.prev_score;
+        if (score == -VALUE_INF) continue;            // nothing known about this slot yet
+        SearchInfo info;
+        info.depth = updated ? depth : std::max(1, depth - 1);
+        info.seldepth = std::max(rm.seldepth, 1);
+        info.multipv = i + 1;
+        info.score = score;
+        info.bound = (i == th.pv_idx && updated) ? bound : BOUND_EXACT;
+        info.nodes = nodes;
+        info.time_ms = ms;
+        info.hashfull = hashfull;
+        info.pv_len = rm.pv_len;
+        for (int j = 0; j < rm.pv_len; ++j) info.pv[j] = rm.pv[j];
+        info_callback(info);
+    }
+}
+
+bool root_move_better(const RootMove& a, const RootMove& b) {
+    return a.score != b.score ? a.score > b.score : a.prev_score > b.prev_score;
 }
 
 // ---------- Per-thread iterative deepening loop -------------
@@ -504,63 +596,57 @@ void thread_loop(Thread& th) {
         s.move = MOVE_NONE; s.moved_piece = NO_PIECE;
         s.static_eval = VALUE_NONE; s.ply = i; s.move_count = 0;
     }
-    th.nodes = 0;
     th.seldepth = 0;
-    th.root_best_move = MOVE_NONE;
-    th.root_best_score = 0;
     th.completed_depth = 0;
 
-    int prev_score = 0;
+    const int pv_count = std::min<int>(multi_pv, int(th.root_moves.size()));
+    auto stopped = [] { return stop_flag.load(std::memory_order_relaxed); };
 
-    for (int depth = 1; depth <= max_depth_limit; ++depth) {
-        int delta = ASPIRATION_DELTA;
-        int alpha = (depth >= 4) ? std::max(-VALUE_INF, prev_score - delta) : -VALUE_INF;
-        int beta  = (depth >= 4) ? std::min( VALUE_INF, prev_score + delta) :  VALUE_INF;
-        int score;
+    for (int depth = 1; depth <= max_depth_limit && !stopped(); ++depth) {
+        for (RootMove& rm : th.root_moves) rm.prev_score = rm.score;
 
-        while (true) {
-            score = search<true>(th.pos, alpha, beta, depth, 0, ss, false, th);
-            if (time_up(th)) break;
-            if (score <= alpha) {
-                beta = (alpha + beta) / 2;
-                alpha = std::max(-VALUE_INF, alpha - delta);
-                delta += delta / 2 + 5;
-            } else if (score >= beta) {
-                beta = std::min(VALUE_INF, beta + delta);
-                delta += delta / 2 + 5;
-            } else {
-                break;
+        for (th.pv_idx = 0; th.pv_idx < pv_count && !stopped(); ++th.pv_idx) {
+            int prev = th.root_moves[th.pv_idx].prev_score;
+            int delta = ASPIRATION_DELTA;
+            bool windowed = depth >= 4 && prev != -VALUE_INF;
+            int alpha = windowed ? std::max(-VALUE_INF, prev - delta) : -VALUE_INF;
+            int beta  = windowed ? std::min( VALUE_INF, prev + delta) :  VALUE_INF;
+
+            while (true) {
+                int score = search<true>(th.pos, alpha, beta, depth, 0, ss, false, th);
+
+                // Bring the best move of this slice to the front. Stable, so
+                // unresolved moves (-VALUE_INF) keep their previous order; this
+                // is also what makes an interrupted iteration usable.
+                std::stable_sort(th.root_moves.begin() + th.pv_idx, th.root_moves.end(), root_move_better);
+                if (stopped()) break;
+
+                if (score <= alpha) {
+                    if (th.is_main && elapsed_ms() > 1000) report(th, depth, BOUND_UPPER);
+                    beta = (alpha + beta) / 2;
+                    alpha = std::max(-VALUE_INF, alpha - delta);
+                    delta += delta / 2 + 5;
+                } else if (score >= beta) {
+                    if (th.is_main && elapsed_ms() > 1000) report(th, depth, BOUND_LOWER);
+                    beta = std::min(VALUE_INF, beta + delta);
+                    delta += delta / 2 + 5;
+                } else {
+                    break;
+                }
+                if (delta > 1000) { alpha = -VALUE_INF; beta = VALUE_INF; }
             }
-            if (delta > 1000) { alpha = -VALUE_INF; beta = VALUE_INF; }
-        }
 
-        // Abandon this (incomplete) depth if we were stopped, but always keep
-        // at least the depth-1 result so a move is available.
-        if (stop_flag.load(std::memory_order_relaxed) && depth > 1) break;
+            // Keep the resolved lines ordered best-first.
+            std::stable_sort(th.root_moves.begin(), th.root_moves.begin() + th.pv_idx + 1, root_move_better);
 
-        if (ss->pv[0] != MOVE_NONE) {
-            th.root_best_move = ss->pv[0];
-            th.root_best_score = score;
-            prev_score = score;
+            if (th.is_main && !stopped()
+                && (th.pv_idx + 1 == pv_count || elapsed_ms() > 1000))
+                report(th, depth, BOUND_EXACT);
         }
+        th.pv_idx = 0;
+
+        if (stopped()) break;
         th.completed_depth = depth;
-
-        // Only the main thread reports to the GUI.
-        if (th.is_main && info_callback) {
-            SearchInfo info;
-            info.depth = depth;
-            int sd = 0;
-            for (auto& t : g_threads) sd = std::max(sd, t->seldepth);
-            info.seldepth = sd;
-            info.score = score;
-            info.nodes = total_nodes();
-            info.time_ms = elapsed_ms();
-            info.hashfull = TT::hashfull();
-            int j = 0;
-            while (j < MAX_PLY && ss->pv[j] != MOVE_NONE) { info.pv[j] = ss->pv[j]; ++j; }
-            info.pv_len = j;
-            info_callback(info);
-        }
 
         // Main thread owns the soft time cutoff between iterations. For a
         // fixed `movetime` search we use the whole budget (the hard limit in
@@ -569,9 +655,10 @@ void thread_loop(Thread& th) {
             && elapsed_ms() * 2 > soft_time_limit_ms)
             break;
     }
+    th.pv_idx = 0;
 
     // When the main thread is done, tell every helper to stop too.
-    if (th.is_main) stop_flag.store(true);
+    if (th.is_main && !g_infinite) stop_flag.store(true);
 }
 
 } // anonymous namespace
@@ -608,65 +695,133 @@ void set_threads(int n) {
     }
 }
 
+int threads() { return int(g_threads.size()); }
+
 namespace {
-int64_t pick_time_budget(const Limits& limits, Color stm) {
-    if (limits.infinite) return 0;
-    if (limits.movetime) return limits.movetime;
+
+// Clock management. Sets soft_time_limit_ms (checked between iterations) and
+// time_limit_ms (hard, checked inside the search). Both always leave
+// `move_overhead_ms` plus a reserve on the clock, so the engine cannot lose on
+// time by its own choice of budget.
+void set_time_limits(const Limits& limits, Color stm) {
+    time_limit_ms = soft_time_limit_ms = 0;
+    g_exact_time = false;
+    if (limits.infinite) return;
+    if (limits.movetime > 0) {
+        time_limit_ms = soft_time_limit_ms = std::max<int64_t>(1, limits.movetime - move_overhead_ms);
+        g_exact_time = true;
+        return;
+    }
     int64_t our_time = (stm == WHITE) ? limits.wtime : limits.btime;
     int64_t our_inc  = (stm == WHITE) ? limits.winc  : limits.binc;
-    if (our_time <= 0) return 0;
-    int mtg = limits.movestogo ? limits.movestogo : 30;
+    bool has_clock = (stm == WHITE ? limits.wtime : limits.btime) != 0 || our_inc != 0;
+    if (!has_clock) return;
+    if (our_time < 0) our_time = 0;
+    if (our_inc < 0) our_inc = 0;
+
+    int mtg = limits.movestogo > 0 ? limits.movestogo : 30;
     int64_t budget = our_time / (mtg + 2) + our_inc / 2;
-    budget = std::min<int64_t>(budget, our_time - 50);
-    if (budget < 10) budget = 10;
-    return budget;
+    // Never plan to spend more than this on one move, whatever the budget says.
+    int64_t usable = our_time - move_overhead_ms;
+    int64_t cap = (limits.movestogo == 1) ? usable * 4 / 5 : usable / 2;
+    if (cap < 1) cap = 1;
+    soft_time_limit_ms = std::max<int64_t>(1, std::min(budget, cap));
+    time_limit_ms      = std::max<int64_t>(1, std::min(budget * 4, cap));
 }
+
 } // anonymous namespace
 
-Move go(Position& pos, const Limits& limits) {
-    stop_flag.store(false);
+Result go(const RootPosition& root, const Limits& limits) {
     start_time = std::chrono::steady_clock::now();
-    max_depth_limit = limits.depth ? limits.depth : MAX_PLY;
-    node_limit = limits.nodes;
-    int64_t budget = pick_time_budget(limits, pos.side_to_move());
-    soft_time_limit_ms = budget;
-    time_limit_ms = budget * 4;
-    if (limits.infinite || limits.movetime) time_limit_ms = limits.movetime ? limits.movetime : 0;
-    if (limits.movetime) soft_time_limit_ms = limits.movetime;
-    g_exact_time = (limits.movetime != 0);
+    max_depth_limit = limits.depth > 0 ? std::min(limits.depth, MAX_PLY - 1) : MAX_PLY - 1;
+    node_limit = limits.nodes > 0 ? limits.nodes : 0;
 
-    TT::new_search();
     if (g_threads.empty()) set_threads(1);
+    Thread& main = *g_threads[0];
 
-    // Give every thread its own independent copy of the root position, and
-    // decay its history table so old data fades but recent data still helps.
-    std::string root_fen = pos.fen();
+    // Give every thread its own independent copy of the game: the start
+    // position and every move up to the root, so repetitions against the game
+    // history are visible to the search. Also decay history so old data fades
+    // but recent data still helps.
     for (auto& t : g_threads) {
-        t->pos.set(root_fen, &t->root_si);
+        t->game_states.assign(root.moves.size() + 1, StateInfo{});
+        t->pos.set(root.fen, &t->game_states[0]);
+        for (size_t i = 0; i < root.moves.size(); ++i)
+            t->pos.make_move(root.moves[i], t->game_states[i + 1]);
+        t->nodes.store(0, std::memory_order_relaxed);
         for (int c = 0; c < 2; ++c)
             for (int f = 0; f < 64; ++f)
                 for (int s = 0; s < 64; ++s)
                     t->history[c][f][s] /= 2;
     }
 
-    // Launch helper threads (ids 1..n-1); the main thread (id 0) runs here.
-    std::vector<std::thread> pool;
-    for (size_t i = 1; i < g_threads.size(); ++i)
-        pool.emplace_back(thread_loop, std::ref(*g_threads[i]));
+    set_time_limits(limits, main.pos.side_to_move());
+    // `go` with no limit at all is an infinite search, as the protocol says.
+    g_infinite = limits.infinite
+              || (!time_limit_ms && !node_limit && limits.depth <= 0);
 
-    thread_loop(*g_threads[0]);     // main thread; raises stop_flag when finished
-
-    for (auto& th : pool) th.join();
-
-    Move best = g_threads[0]->root_best_move;
-    if (best == MOVE_NONE) {
-        // Safety net: ensure we always return a legal move.
-        MoveList ml;
-        generate<GEN_ALL>(pos, ml);
-        for (int i = 0; i < ml.size(); ++i)
-            if (pos.is_legal(ml[i])) { best = ml[i]; break; }
+    // Root move list (legal moves, optionally restricted by `searchmoves`).
+    std::vector<RootMove> root_moves;
+    {
+        MoveList legal;
+        generate_legal(main.pos, legal);
+        for (int i = 0; i < legal.size(); ++i) {
+            if (!limits.searchmoves.empty()
+                && std::find(limits.searchmoves.begin(), limits.searchmoves.end(), legal[i]) == limits.searchmoves.end())
+                continue;
+            RootMove rm;
+            rm.move = legal[i];
+            rm.pv[0] = legal[i];
+            rm.pv_len = 1;
+            root_moves.push_back(rm);
+        }
     }
-    return best;
+
+    Result res;
+    if (root_moves.empty()) {
+        // Checkmate or stalemate (or an empty searchmoves filter): nothing to search.
+        if (info_callback) {
+            SearchInfo info{};
+            info.depth = 0; info.seldepth = 0; info.multipv = 1;
+            info.score = main.pos.in_check() ? -VALUE_MATE : 0;
+            info.bound = BOUND_EXACT;
+            info.pv_len = 0;
+            info_callback(info);
+        }
+        res.score = main.pos.in_check() ? -VALUE_MATE : 0;
+    } else {
+        TT::new_search();
+        for (auto& t : g_threads) t->root_moves = root_moves;
+
+        // Launch helper threads (ids 1..n-1); the main thread (id 0) runs here.
+        std::vector<std::thread> pool;
+        for (size_t i = 1; i < g_threads.size(); ++i)
+            pool.emplace_back(thread_loop, std::ref(*g_threads[i]));
+
+        thread_loop(main);
+
+        // `go infinite`: the search may have run out of depth (or found a
+        // forced mate) but the GUI has not asked for the move yet.
+        if (g_infinite)
+            while (!stop_flag.load(std::memory_order_relaxed))
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        stop_flag.store(true);
+        for (auto& th : pool) th.join();
+
+        const RootMove& best = main.root_moves[0];
+        res.best = best.move;
+        res.ponder = best.pv_len > 1 ? best.pv[1] : MOVE_NONE;
+        res.score = best.score != -VALUE_INF ? best.score : best.prev_score;
+        res.depth = main.completed_depth;
+    }
+
+    if (root_moves.empty() && g_infinite)
+        while (!stop_flag.load(std::memory_order_relaxed))
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+
+    res.nodes = total_nodes();
+    res.time_ms = elapsed_ms();
+    return res;
 }
 
 } // namespace Search

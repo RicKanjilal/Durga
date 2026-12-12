@@ -1,5 +1,6 @@
 // position.cpp - position implementation
 #include "position.h"
+#include "movegen.h"
 #include <random>
 #include <sstream>
 #include <cstring>
@@ -80,23 +81,37 @@ void Position::move_piece(Square from, Square to) {
     board_[to]   = p;
 }
 
-void Position::set(const std::string& fen, StateInfo* si) {
+bool Position::set(const std::string& fen, StateInfo* si) {
     std::memset(bb_, 0, sizeof(bb_));
     std::memset(occ_, 0, sizeof(occ_));
     std::memset(board_, 0, sizeof(board_));
     std::memset(si, 0, sizeof(StateInfo));
     st_ = si;
+    st_->ep_sq = NO_SQ;
+    stm_ = WHITE;
+    game_ply_ = 0;
 
     std::istringstream iss(fen);
     std::string board_str, stm_str, castle_str, ep_str;
     int halfmove = 0, fullmove = 1;
-    iss >> board_str >> stm_str >> castle_str >> ep_str >> halfmove >> fullmove;
+    iss >> board_str >> stm_str >> castle_str >> ep_str;
+    if (!(iss >> halfmove)) halfmove = 0;
+    if (!(iss >> fullmove)) fullmove = 1;
+    if (halfmove < 0) halfmove = 0;
+    if (halfmove > 10000) halfmove = 10000;
+    if (fullmove < 1) fullmove = 1;
+    if (fullmove > 100000) fullmove = 100000;
 
+    // --- board field: exactly 8 ranks of exactly 8 squares ---
     int rank = 7, file = 0;
     for (char c : board_str) {
-        if (c == '/') { --rank; file = 0; }
-        else if (c >= '1' && c <= '8') { file += c - '0'; }
-        else {
+        if (c == '/') {
+            if (file != 8 || rank == 0) return false;
+            --rank; file = 0;
+        } else if (c >= '1' && c <= '8') {
+            file += c - '0';
+            if (file > 8) return false;
+        } else {
             Piece p = NO_PIECE;
             switch (c) {
                 case 'P': p = W_PAWN; break;
@@ -111,33 +126,58 @@ void Position::set(const std::string& fen, StateInfo* si) {
                 case 'r': p = B_ROOK; break;
                 case 'q': p = B_QUEEN; break;
                 case 'k': p = B_KING; break;
+                default: return false;
             }
-            if (p != NO_PIECE) put_piece(p, make_square(file, rank));
+            if (file > 7) return false;
+            put_piece(p, make_square(file, rank));
             ++file;
         }
     }
+    if (rank != 0 || file != 8) return false;
+    if (BB::popcount(pieces(WHITE, KING)) != 1 || BB::popcount(pieces(BLACK, KING)) != 1) return false;
+    if (bb_[PAWN] & (BB::RANK_1 | BB::RANK_8)) return false;
+    if (BB::popcount(occ_[WHITE]) > 16 || BB::popcount(occ_[BLACK]) > 16) return false;
 
-    stm_ = (stm_str == "w") ? WHITE : BLACK;
+    if (stm_str == "w") stm_ = WHITE;
+    else if (stm_str == "b") stm_ = BLACK;
+    else return false;
 
+    // --- castling: keep only rights that the piece placement supports ---
     st_->castling_rights = 0;
     for (char c : castle_str) {
         switch (c) {
-            case 'K': st_->castling_rights |= WHITE_OO;  break;
-            case 'Q': st_->castling_rights |= WHITE_OOO; break;
-            case 'k': st_->castling_rights |= BLACK_OO;  break;
-            case 'q': st_->castling_rights |= BLACK_OOO; break;
+            case 'K': if (board_[E1] == W_KING && board_[H1] == W_ROOK) st_->castling_rights |= WHITE_OO;  break;
+            case 'Q': if (board_[E1] == W_KING && board_[A1] == W_ROOK) st_->castling_rights |= WHITE_OOO; break;
+            case 'k': if (board_[E8] == B_KING && board_[H8] == B_ROOK) st_->castling_rights |= BLACK_OO;  break;
+            case 'q': if (board_[E8] == B_KING && board_[A8] == B_ROOK) st_->castling_rights |= BLACK_OOO; break;
+            default: break;
         }
     }
 
+    // --- en passant: keep only if a capture is actually pseudo-legal, so the
+    // hash of a FEN-loaded position equals the hash reached by playing moves
+    // (make_move applies the same rule). ---
     st_->ep_sq = NO_SQ;
-    if (ep_str.size() == 2 && ep_str[0] >= 'a' && ep_str[0] <= 'h') {
-        st_->ep_sq = make_square(ep_str[0] - 'a', ep_str[1] - '1');
+    if (ep_str.size() == 2 && ep_str[0] >= 'a' && ep_str[0] <= 'h'
+        && (ep_str[1] == '3' || ep_str[1] == '6')) {
+        Square ep = make_square(ep_str[0] - 'a', ep_str[1] - '1');
+        Color us = stm_, them = ~us;
+        int ep_rank = (us == WHITE) ? 5 : 2;
+        if (rank_of(ep) == ep_rank) {
+            Square pushed = Square(int(ep) + (us == WHITE ? -8 : 8));   // the pawn that just double-pushed
+            Square origin = Square(int(ep) + (us == WHITE ? 8 : -8));   // where it came from
+            if (board_[pushed] == make_piece(them, PAWN)
+                && board_[ep] == NO_PIECE && board_[origin] == NO_PIECE
+                && (BB::pawn_attacks(them, ep) & pieces(us, PAWN)))
+                st_->ep_sq = ep;
+        }
     }
 
     st_->halfmove_clock = halfmove;
     game_ply_ = (fullmove - 1) * 2 + (stm_ == BLACK ? 1 : 0);
     st_->captured = NO_PIECE;
     st_->repetition = 0;
+    st_->plies_from_null = 0;
     st_->previous = nullptr;
 
     // Compute zobrist
@@ -155,6 +195,11 @@ void Position::set(const std::string& fen, StateInfo* si) {
     st_->pawn_zobrist = pz;
 
     update_check_info();
+
+    // The side that just moved must not have left its own king en prise.
+    if (attackers_to(king_sq(~stm_)) & pieces(stm_)) return false;
+    if (BB::popcount(st_->checkers) > 2) return false;
+    return true;
 }
 
 std::string Position::fen() const {
@@ -318,15 +363,15 @@ void Position::make_move(Move m, StateInfo& new_st) {
     stm_ = them;
     update_check_info();
 
-    // Repetition detection
+    // Repetition detection. Walk back two plies at a time, but never across a
+    // null move or an irreversible move.
+    ++st_->plies_from_null;
     st_->repetition = 0;
-    int dist = std::min(st_->halfmove_clock, game_ply_);
+    int dist = std::min(st_->halfmove_clock, st_->plies_from_null);
     if (dist >= 4) {
         StateInfo* p = st_->previous->previous;
         for (int i = 4; i <= dist; i += 2) {
-            if (!p || !p->previous) break;
             p = p->previous->previous;
-            if (!p) break;
             if (p->zobrist == st_->zobrist) {
                 st_->repetition = p->repetition ? -i : i;
                 break;
@@ -381,6 +426,7 @@ void Position::make_null(StateInfo& new_st) {
     st_->ep_sq = NO_SQ;
     st_->captured = NO_PIECE;
     st_->repetition = 0;
+    st_->plies_from_null = 0;
 
     stm_ = ~stm_;
     update_check_info();
@@ -495,9 +541,21 @@ bool Position::insufficient_material() const {
     return false;
 }
 
-bool Position::is_draw(int /*ply*/) const {
-    if (st_->halfmove_clock >= 100) return true;
-    if (st_->repetition) return true;   // 1 repetition = 2 occurrences total - treat as draw
+bool Position::has_legal_move() const {
+    MoveList list;
+    generate<GEN_ALL>(*this, list);
+    for (int i = 0; i < list.size(); ++i)
+        if (is_legal(list[i])) return true;
+    return false;
+}
+
+bool Position::is_draw(int ply) const {
+    // 50-move rule: checkmate delivered by the 100th half-move takes precedence.
+    if (st_->halfmove_clock >= 100 && (!st_->checkers || has_legal_move())) return true;
+    // Repetition: a repeat of a position inside the search tree (distance < ply)
+    // is scored as a draw immediately; a position that occurred before the root
+    // has to repeat twice (true threefold).
+    if (st_->repetition && st_->repetition < ply) return true;
     if (insufficient_material()) return true;
     return false;
 }

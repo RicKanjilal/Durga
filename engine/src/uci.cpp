@@ -1,8 +1,15 @@
-// uci.cpp - UCI protocol main loop
+// uci.cpp - UCI protocol front end for Durga
 //
-// Implements the standard UCI commands needed by any GUI: uci, isready,
-// ucinewgame, position [startpos|fen] [moves ...], go [wtime btime winc binc
-// movetime depth nodes movestogo infinite], stop, quit.
+// Implements docs/UCI_CONTRACT.md: uci, isready, setoption, ucinewgame,
+// position, go (depth / movetime / nodes / infinite / clock / searchmoves),
+// stop, quit, plus the tooling commands bench, perft, d and eval.
+//
+// Threading model: this file's loop runs on the main thread and only ever
+// parses input and prints replies. A search runs on one worker thread
+// (Search::go), which spawns its own Lazy-SMP helpers. The loop therefore stays
+// responsive to `stop`, `isready` and `quit` at all times. Everything that
+// mutates engine state (position, options, hash) first stops and joins a
+// running search, so no state is ever changed underneath it.
 #include "types.h"
 #include "bitboard.h"
 #include "position.h"
@@ -10,16 +17,30 @@
 #include "eval.h"
 #include "tt.h"
 #include "search.h"
+#include "version.h"
+#include <algorithm>
+#include <atomic>
+#include <cctype>
+#include <deque>
 #include <iostream>
+#include <mutex>
 #include <sstream>
 #include <string>
 #include <thread>
-#include <atomic>
+#include <vector>
 
 namespace {
 
-const char* ENGINE_NAME    = "Monstrosity VX++ 1.0";
-const char* ENGINE_AUTHOR  = "Ric Kanjilal";
+const char* START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+
+// ---------------------------------------------------------------- output
+// Every line goes through say(): one lock, one write, one flush, so lines from
+// the search thread and the command loop never interleave.
+std::mutex out_mutex;
+void say(const std::string& line) {
+    std::lock_guard<std::mutex> lock(out_mutex);
+    std::cout << line << '\n' << std::flush;
+}
 
 std::string move_to_uci(Move m) {
     if (m == MOVE_NONE) return "0000";
@@ -36,168 +57,442 @@ std::string move_to_uci(Move m) {
     return s;
 }
 
-// Parse a UCI move string against the current position.
-Move uci_to_move(const Position& pos, const std::string& s) {
+// Parse a UCI move string against a position; MOVE_NONE if it is not legal there.
+Move uci_to_move(const Position& pos, std::string s) {
+    for (char& c : s) c = char(std::tolower(static_cast<unsigned char>(c)));
     MoveList list;
     generate<GEN_ALL>(pos, list);
-    for (int i = 0; i < list.size(); ++i) {
+    for (int i = 0; i < list.size(); ++i)
         if (pos.is_legal(list[i]) && move_to_uci(list[i]) == s)
             return list[i];
-    }
     return MOVE_NONE;
 }
 
-// Persistent state for the search thread / position
-StateInfo state_pool[1024];
-int state_pool_idx = 0;
+std::string lower(std::string s) {
+    for (char& c : s) c = char(std::tolower(static_cast<unsigned char>(c)));
+    return s;
+}
+
+// ---------------------------------------------------------------- state
+// The current position, kept twice: as a Position (for move parsing, d, eval,
+// perft) and as "start FEN + moves" (what the search threads replay).
 Position pos;
+std::deque<StateInfo> states;          // deque: element addresses are stable
+Search::RootPosition root;
+
 std::thread search_thread;
 std::atomic<bool> searching{false};
 
+struct Options {
+    int hash_mb = 64;
+    int threads = 1;
+    int multi_pv = 1;
+    int move_overhead = 10;
+} options;
+
+bool set_root(const std::string& fen) {
+    // Validate into scratch objects first so a bad FEN leaves the position unchanged.
+    Position probe;
+    StateInfo probe_st;
+    if (!probe.set(fen, &probe_st)) return false;
+    states.clear();
+    states.emplace_back();
+    pos.set(fen, &states.back());
+    root.fen = fen;
+    root.moves.clear();
+    return true;
+}
+
+void stop_search() {
+    Search::stop_flag.store(true);
+    if (search_thread.joinable()) search_thread.join();
+    searching.store(false);
+}
+
+bool resize_hash(int mb) {
+    try {
+        TT::resize_mb(mb);
+        return true;
+    } catch (const std::bad_alloc&) {
+        return false;
+    }
+}
+
+// ---------------------------------------------------------------- info lines
+std::string score_to_uci(int score) {
+    std::ostringstream os;
+    if (is_mate_score(score)) {
+        int mate = (score > 0) ? (VALUE_MATE - score + 1) / 2
+                               : -(VALUE_MATE + score) / 2;
+        os << "mate " << mate;
+    } else {
+        os << "cp " << score;
+    }
+    return os.str();
+}
+
 void info_print(const Search::SearchInfo& info) {
     std::ostringstream os;
-    os << "info depth " << info.depth << " seldepth " << info.seldepth;
-    if (is_mate_score(info.score)) {
-        int mate_dist = (info.score > 0)
-            ? (VALUE_MATE - info.score + 1) / 2
-            : -(VALUE_MATE + info.score) / 2;
-        os << " score mate " << mate_dist;
-    } else {
-        os << " score cp " << info.score;
-    }
+    os << "info depth " << info.depth << " seldepth " << info.seldepth
+       << " multipv " << info.multipv
+       << " score " << score_to_uci(info.score);
+    if (info.bound == Search::BOUND_LOWER) os << " lowerbound";
+    if (info.bound == Search::BOUND_UPPER) os << " upperbound";
     os << " nodes " << info.nodes
        << " nps " << (info.time_ms > 0 ? (info.nodes * 1000 / info.time_ms) : info.nodes)
        << " hashfull " << info.hashfull
-       << " time " << info.time_ms
-       << " pv";
-    for (int i = 0; i < info.pv_len; ++i) os << ' ' << move_to_uci(info.pv[i]);
-    std::cout << os.str() << std::endl;
+       << " time " << info.time_ms;
+    if (info.pv_len > 0) {
+        os << " pv";
+        for (int i = 0; i < info.pv_len; ++i) os << ' ' << move_to_uci(info.pv[i]);
+    }
+    say(os.str());
 }
 
-void set_position(std::istringstream& iss) {
-    std::string token;
+// ---------------------------------------------------------------- commands
+void cmd_uci() {
+    std::ostringstream os;
+    os << "id name " << DURGA_NAME << ' ' << DURGA_VERSION << '\n'
+       << "id author " << DURGA_AUTHOR << '\n'
+       << "option name Hash type spin default 64 min 1 max 4096\n"
+       << "option name Threads type spin default 1 min 1 max 256\n"
+       << "option name MultiPV type spin default 1 min 1 max 256\n"
+       << "option name Move Overhead type spin default 10 min 0 max 5000\n"
+       << "option name Clear Hash type button\n"
+       << "uciok";
+    say(os.str());
+}
+
+void cmd_setoption(std::istringstream& iss) {
+    // setoption name <name, may contain spaces> [value <value>]
+    std::string token, name, value;
+    bool in_value = false;
+    iss >> token;                      // "name"
+    while (iss >> token) {
+        if (!in_value && lower(token) == "value") { in_value = true; continue; }
+        std::string& dst = in_value ? value : name;
+        if (!dst.empty()) dst += ' ';
+        dst += token;
+    }
+    name = lower(name);
+
+    auto to_int = [&](int lo, int hi, int fallback) {
+        try {
+            long long v = std::stoll(value);
+            return int(std::max<long long>(lo, std::min<long long>(hi, v)));
+        } catch (...) {
+            return fallback;
+        }
+    };
+
+    if (name == "hash") {
+        stop_search();
+        int mb = to_int(1, 4096, options.hash_mb);
+        if (resize_hash(mb)) {
+            options.hash_mb = mb;
+        } else {
+            say("info string could not allocate " + std::to_string(mb) + " MB of hash, keeping "
+                + std::to_string(options.hash_mb) + " MB");
+            resize_hash(options.hash_mb);
+        }
+    } else if (name == "threads") {
+        stop_search();
+        options.threads = to_int(1, 256, options.threads);
+        Search::set_threads(options.threads);
+    } else if (name == "multipv") {
+        stop_search();
+        options.multi_pv = to_int(1, 256, options.multi_pv);
+        Search::multi_pv = options.multi_pv;
+    } else if (name == "move overhead") {
+        stop_search();
+        options.move_overhead = to_int(0, 5000, options.move_overhead);
+        Search::move_overhead_ms = options.move_overhead;
+    } else if (name == "clear hash") {
+        stop_search();
+        TT::clear();
+        Search::clear();
+    } else {
+        say("info string unknown option '" + name + "'");
+    }
+}
+
+void cmd_position(std::istringstream& iss) {
+    std::string token, fen;
     iss >> token;
-    state_pool_idx = 0;
-    std::string fen;
     if (token == "startpos") {
-        fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-        iss >> token;  // consume "moves" or end
+        fen = START_FEN;
+        iss >> token;                  // "moves" or nothing
     } else if (token == "fen") {
         while (iss >> token && token != "moves") {
             if (!fen.empty()) fen += ' ';
             fen += token;
         }
     } else {
+        say("info string position: expected 'startpos' or 'fen'");
         return;
     }
-    pos.set(fen, &state_pool[state_pool_idx++]);
+    if (!set_root(fen)) {
+        say("info string invalid FEN, position unchanged");
+        return;
+    }
     if (token == "moves") {
         while (iss >> token) {
             Move m = uci_to_move(pos, token);
-            if (m == MOVE_NONE) break;
-            pos.make_move(m, state_pool[state_pool_idx++]);
+            if (m == MOVE_NONE) {
+                say("info string illegal move '" + token + "', ignoring it and the rest of the move list");
+                break;
+            }
+            states.emplace_back();
+            pos.make_move(m, states.back());
+            root.moves.push_back(m);
         }
     }
 }
 
-void wait_search_done() {
-    if (search_thread.joinable()) search_thread.join();
-    searching.store(false);
-}
-
-void start_search(const Search::Limits& limits) {
-    wait_search_done();
-    searching.store(true);
-    search_thread = std::thread([limits]() {
-        Move best = Search::go(pos, limits);
-        std::cout << "bestmove " << move_to_uci(best) << std::endl;
-        searching.store(false);
-    });
-}
-
-void parse_go(std::istringstream& iss) {
-    Search::Limits limits{};
+void cmd_go(std::istringstream& iss) {
+    Search::Limits limits;
     std::string token;
+    bool in_searchmoves = false;
+    bool clock_given = false;
     while (iss >> token) {
-        if      (token == "wtime")     iss >> limits.wtime;
-        else if (token == "btime")     iss >> limits.btime;
-        else if (token == "winc")      iss >> limits.winc;
-        else if (token == "binc")      iss >> limits.binc;
+        if (in_searchmoves) {
+            Move m = uci_to_move(pos, token);
+            if (m != MOVE_NONE) { limits.searchmoves.push_back(m); continue; }
+            in_searchmoves = false;    // not a move: fall through and parse as a keyword
+        }
+        if      (token == "wtime")     { iss >> limits.wtime; clock_given = true; }
+        else if (token == "btime")     { iss >> limits.btime; clock_given = true; }
+        else if (token == "winc")      { iss >> limits.winc;  clock_given = true; }
+        else if (token == "binc")      { iss >> limits.binc;  clock_given = true; }
         else if (token == "movestogo") iss >> limits.movestogo;
         else if (token == "movetime")  iss >> limits.movetime;
         else if (token == "depth")     iss >> limits.depth;
         else if (token == "nodes")     iss >> limits.nodes;
         else if (token == "infinite")  limits.infinite = true;
+        else if (token == "searchmoves") in_searchmoves = true;
+        if (iss.fail()) { iss.clear(); }       // "go depth x": ignore the bad number
     }
-    start_search(limits);
+    // A clock that has already run out (wtime 0, or negative from a laggy GUI)
+    // still has to produce a move at once rather than search forever.
+    if (clock_given && !limits.infinite && limits.movetime <= 0) {
+        bool white = pos.side_to_move() == WHITE;
+        if ((white ? limits.wtime : limits.btime) <= 0 && (white ? limits.winc : limits.binc) <= 0)
+            limits.movetime = 1;
+    }
+
+    // Clear the stop flag here, on the command thread, before the worker
+    // exists: a `stop` that arrives right after this `go` must not be lost.
+    Search::stop_flag.store(false);
+    searching.store(true);
+    Search::RootPosition root_copy = root;
+    search_thread = std::thread([limits, root_copy]() {
+        Search::Result r = Search::go(root_copy, limits);
+        std::string line = "bestmove " + move_to_uci(r.best);
+        if (r.best != MOVE_NONE && r.ponder != MOVE_NONE) line += " ponder " + move_to_uci(r.ponder);
+        say(line);
+        searching.store(false);
+    });
 }
 
-void main_loop() {
-    Search::info_callback = info_print;
-    pos.set("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", &state_pool[state_pool_idx++]);
-
-    std::string line;
-    while (std::getline(std::cin, line)) {
-        std::istringstream iss(line);
-        std::string cmd;
-        iss >> cmd;
-        if (cmd == "uci") {
-            std::cout << "id name " << ENGINE_NAME << "\n";
-            std::cout << "id author " << ENGINE_AUTHOR << "\n";
-            std::cout << "option name Hash type spin default 64 min 1 max 4096\n";
-            std::cout << "option name Threads type spin default 1 min 1 max 256\n";
-            std::cout << "uciok" << std::endl;
-        } else if (cmd == "isready") {
-            std::cout << "readyok" << std::endl;
-        } else if (cmd == "ucinewgame") {
-            wait_search_done();
-            TT::clear();
-            Search::clear();
-        } else if (cmd == "position") {
-            wait_search_done();
-            set_position(iss);
-        } else if (cmd == "go") {
-            parse_go(iss);
-        } else if (cmd == "stop") {
-            Search::stop_flag.store(true);
-            wait_search_done();
-        } else if (cmd == "setoption") {
-            wait_search_done();
-            std::string token, name;
-            int value = 0;
-            while (iss >> token) {
-                if      (token == "name")  iss >> name;
-                else if (token == "value") iss >> value;
-            }
-            if (name == "Hash")    TT::resize_mb(value > 0 ? value : 64);
-            if (name == "Threads") Search::set_threads(value > 0 ? value : 1);
-        } else if (cmd == "quit") {
-            Search::stop_flag.store(true);
-            wait_search_done();
-            return;
-        } else if (cmd == "bench") {
-            // Quick speed test
-            auto t0 = std::chrono::steady_clock::now();
-            const char* positions[] = {
-                "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-                "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
-                "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
-            };
-            for (auto fen : positions) {
-                StateInfo si;
-                pos.set(fen, &si);
-                Search::Limits lim;
-                lim.depth = 10;
-                Search::go(pos, lim);
-            }
-            auto t1 = std::chrono::steady_clock::now();
-            int ms = int(std::chrono::duration<double, std::milli>(t1 - t0).count());
-            std::cout << "bench: " << ms << " ms" << std::endl;
-        }
+U64 perft(Position& p, int depth) {
+    MoveList list;
+    generate<GEN_ALL>(p, list);
+    U64 nodes = 0;
+    for (int i = 0; i < list.size(); ++i) {
+        if (!p.is_legal(list[i])) continue;
+        if (depth <= 1) { ++nodes; continue; }
+        StateInfo st;
+        p.make_move(list[i], st);
+        nodes += perft(p, depth - 1);
+        p.unmake_move(list[i]);
     }
-    // EOF: clean up running search before returning.
-    Search::stop_flag.store(true);
-    wait_search_done();
+    return nodes;
+}
+
+void cmd_perft(std::istringstream& iss) {
+    int depth = 1;
+    iss >> depth;
+    if (depth < 1) depth = 1;
+    auto t0 = std::chrono::steady_clock::now();
+    MoveList list;
+    generate_legal(pos, list);
+    U64 total = 0;
+    for (int i = 0; i < list.size(); ++i) {
+        U64 n = 1;
+        if (depth > 1) {
+            StateInfo st;
+            pos.make_move(list[i], st);
+            n = perft(pos, depth - 1);
+            pos.unmake_move(list[i]);
+        }
+        total += n;
+        say(move_to_uci(list[i]) + ": " + std::to_string(n));
+    }
+    double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+    std::ostringstream os;
+    os << "\nNodes searched: " << total << "\nTime: " << int(ms) << " ms\nNPS: "
+       << (ms > 0 ? U64(total / (ms / 1000.0)) : total);
+    say(os.str());
+}
+
+void cmd_d() {
+    std::ostringstream os;
+    os << pos.ascii() << "Fen: " << pos.fen() << "\nKey: " << std::hex << pos.zobrist() << std::dec
+       << "\nCheckers:";
+    U64 c = pos.checkers();
+    while (c) {
+        Square s = BB::pop_lsb(c);
+        os << ' ' << char('a' + file_of(s)) << char('1' + rank_of(s));
+    }
+    say(os.str());
+}
+
+void cmd_eval() {
+    int stm_score = Eval::evaluate(pos);
+    int white = pos.side_to_move() == WHITE ? stm_score : -stm_score;
+    say("info string eval " + std::to_string(white) + " cp (white point of view), "
+        + std::to_string(stm_score) + " cp (side to move)");
+}
+
+// Fixed positions for `bench`: openings, middlegames, endgames, tactical and
+// quiet positions. The node total at a fixed depth is the engine's functional
+// signature: it changes if and only if search or evaluation behaviour changes.
+const char* BENCH_FENS[] = {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+    "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+    "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
+    "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8",
+    "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+    "r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R1BQ1RK1 w - - 0 8",
+    "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+    "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 0 5",
+    "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6",
+    "r2q1rk1/ppp2ppp/2npbn2/2b1p3/4P3/2PP1N2/PPB2PPP/RNBQ1RK1 w - - 4 9",
+    "2rq1rk1/pp1bppbp/2np1np1/8/3NP3/1BN1BP2/PPPQ2PP/2KR3R b - - 6 11",
+    "r1b2rk1/2q1bppp/p2p1n2/np2p3/3PP3/2P2N1P/PPBN1PP1/R1BQR1K1 b - - 2 13",
+    "3r1rk1/pp3ppp/1qn1bn2/3p4/3P4/P1NBPN2/1P3PPP/R2Q1RK1 w - - 3 14",
+    "r4rk1/pp1n1ppp/2p1pn2/q7/1bPP4/2N1PN2/PPQ2PPP/R1B2RK1 w - - 1 11",
+    "2r2rk1/1bqnbppp/pp1ppn2/8/2P1P3/1PN2NP1/PB2QPBP/2RR2K1 w - - 2 15",
+    "r1bq1rk1/1p3ppp/p1nbpn2/8/2BP4/2N2N2/PP2QPPP/R1B2RK1 w - - 2 11",
+    "r2qr1k1/1b1nbppp/p2p1n2/1pp1p3/4P3/2PP1NNP/PPB2PP1/R1BQR1K1 w - - 1 14",
+    "1r3rk1/2qbbppp/p1nppn2/1p6/3NPP2/1BN1B3/PPP1Q1PP/3R1R1K w - - 4 15",
+    "4rrk1/pp1n3p/3q2pQ/2p1pb2/2PP4/2P3N1/P2B2PP/4RRK1 b - - 7 19",
+    "r3r1k1/2p2ppp/p1p1bn2/8/1q2P3/2NPQN2/PPP3PP/R4RK1 b - - 2 15",
+    "6k1/5pp1/7p/3p4/3P4/1rn1PN1P/5PP1/R5K1 w - - 0 31",
+    "8/5pk1/6p1/3R3p/7P/1r4P1/5PK1/8 w - - 4 41",
+    "8/8/1p1k4/p1p2p2/P1P2P2/1P2K3/8/8 w - - 0 45",
+    "8/3k4/8/3P4/3K4/8/8/8 w - - 0 1",
+    "8/pp3k2/2p1bp2/8/3PP3/5P2/PP2N3/6K1 w - - 0 30",
+    "2r3k1/5ppp/p3p3/1p1pP3/3P4/P1R2P2/1P4PP/6K1 w - - 0 28",
+    "6k1/1p3ppp/p1n5/3p4/3P4/P4N1P/1P3PP1/6K1 b - - 0 27",
+    "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+    "8/8/8/5k2/8/5K2/5Q2/8 w - - 0 1",
+    "5rk1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+    "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 3 7",
+    "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+    "r2q1rk1/pb1nbppp/1p2pn2/2pp2B1/2PP4/2N1PN2/PPQ1BPPP/R4RK1 w - - 0 10",
+    "8/k7/3p4/p2P1p2/P2P1P2/8/8/K7 w - - 0 1",
+};
+
+void cmd_bench(std::istringstream& iss) {
+    int depth = 11;
+    if (!(iss >> depth) || depth < 1) depth = 11;
+
+    // Fixed, isolated configuration: 1 thread, 16 MB, MultiPV 1, fresh tables
+    // before every position. The user's options are restored afterwards.
+    auto saved_callback = Search::info_callback;
+    Search::info_callback = nullptr;
+    Search::set_threads(1);
+    Search::multi_pv = 1;
+    resize_hash(16);
+
+    int64_t total_nodes = 0;
+    auto t0 = std::chrono::steady_clock::now();
+    int idx = 0;
+    for (const char* fen : BENCH_FENS) {
+        ++idx;
+        Position probe;
+        StateInfo st;
+        if (!probe.set(fen, &st)) {
+            say("info string bench position " + std::to_string(idx) + " is invalid: " + fen);
+            continue;
+        }
+        TT::clear();
+        Search::clear();
+        Search::RootPosition rp;
+        rp.fen = fen;
+        Search::Limits lim;
+        lim.depth = depth;
+        Search::stop_flag.store(false);
+        Search::Result r = Search::go(rp, lim);
+        total_nodes += r.nodes;
+        std::ostringstream os;
+        os << "info string bench " << idx << "/" << (sizeof(BENCH_FENS) / sizeof(BENCH_FENS[0]))
+           << " bestmove " << move_to_uci(r.best) << " score " << score_to_uci(r.score)
+           << " nodes " << r.nodes;
+        say(os.str());
+    }
+    double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+
+    Search::info_callback = saved_callback;
+    Search::set_threads(options.threads);
+    Search::multi_pv = options.multi_pv;
+    resize_hash(options.hash_mb);
+    TT::clear();
+    Search::clear();
+
+    std::ostringstream os;
+    os << total_nodes << " nodes " << int64_t(ms > 0 ? total_nodes / (ms / 1000.0) : total_nodes) << " nps";
+    say(os.str());
+}
+
+// Executes one command line. Returns false on `quit`.
+bool execute(const std::string& line) {
+    std::istringstream iss(line);
+    std::string cmd;
+    if (!(iss >> cmd)) return true;
+
+    if (cmd == "uci") {
+        cmd_uci();
+    } else if (cmd == "isready") {
+        say("readyok");
+    } else if (cmd == "stop") {
+        stop_search();
+    } else if (cmd == "quit") {
+        stop_search();
+        return false;
+    } else if (cmd == "ponderhit" || cmd == "debug" || cmd == "register") {
+        // accepted, nothing to do
+    } else if (cmd == "ucinewgame") {
+        stop_search();
+        TT::clear();
+        Search::clear();
+    } else if (cmd == "setoption") {
+        cmd_setoption(iss);
+    } else if (cmd == "position") {
+        stop_search();
+        cmd_position(iss);
+    } else if (cmd == "go") {
+        stop_search();
+        cmd_go(iss);
+    } else if (cmd == "perft") {
+        stop_search();
+        cmd_perft(iss);
+    } else if (cmd == "bench") {
+        stop_search();
+        cmd_bench(iss);
+    } else if (cmd == "d") {
+        stop_search();
+        cmd_d();
+    } else if (cmd == "eval") {
+        stop_search();
+        cmd_eval();
+    } else {
+        say("info string unknown command '" + cmd + "'");
+    }
+    return true;
 }
 
 } // namespace
@@ -208,15 +503,29 @@ int main(int argc, char* argv[]) {
     init_castle_data();
     Eval::init();
     Search::init();
-    TT::resize_mb(64);
+    resize_hash(options.hash_mb);
+    Search::info_callback = info_print;
+    set_root(START_FEN);
 
-    if (argc > 1 && std::string(argv[1]) == "bench") {
-        std::string fake = "bench\nquit\n";
-        std::cin.rdbuf(new std::stringbuf(fake));
-        main_loop();
+    // `durga bench`, `durga "perft 5"` ...: run the arguments as one command and exit.
+    if (argc > 1) {
+        std::string line;
+        for (int i = 1; i < argc; ++i) {
+            if (i > 1) line += ' ';
+            line += argv[i];
+        }
+        execute(line);
+        // A `go ...` given on the command line runs to completion.
+        if (search_thread.joinable()) search_thread.join();
         return 0;
     }
 
-    main_loop();
+    std::string line;
+    while (std::getline(std::cin, line)) {
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (!execute(line)) break;
+    }
+    // EOF is treated as quit.
+    stop_search();
     return 0;
 }

@@ -6,6 +6,7 @@
 // random walk. Total init: a few hundred ms once at engine start.
 #include "bitboard.h"
 #include <random>
+#include <vector>
 #include <cstring>
 #include <sstream>
 
@@ -90,7 +91,7 @@ static U64 idx_to_occ(int idx, U64 mask) {
 }
 
 // Find a magic number for one square via random trial.
-static U64 find_magic(Square s, int bits, bool is_rook, std::mt19937_64& rng) {
+[[maybe_unused]] static U64 find_magic(Square s, int bits, bool is_rook, std::mt19937_64& rng) {
     U64 mask = is_rook ? rook_mask(s) : bishop_mask(s);
     int n = popcount(mask);
     int size = 1 << n;
@@ -124,18 +125,28 @@ static void init_magics(bool is_rook, U64* table) {
         U64 mask = is_rook ? rook_mask(s) : bishop_mask(s);
         int n = popcount(mask);
         int bits = n;  // shift = 64 - bits
-        U64 magic = find_magic(s, bits, is_rook, rng);
         magics[s].mask = mask;
-        magics[s].magic = magic;
         magics[s].shift = 64 - bits;
         magics[s].attacks = ptr;
         int size = 1 << n;
+#ifdef DURGA_USE_PEXT
+        // PEXT indexing: subset number i of the mask *is* the table index.
+        (void)rng;
+        magics[s].magic = 0;
+        for (int i = 0; i < size; ++i) {
+            U64 occ = idx_to_occ(i, mask);
+            ptr[i] = is_rook ? rook_slow(s, occ) : bishop_slow(s, occ);
+        }
+#else
+        U64 magic = find_magic(s, bits, is_rook, rng);
+        magics[s].magic = magic;
         for (int i = 0; i < size; ++i) {
             U64 occ = idx_to_occ(i, mask);
             U64 atk = is_rook ? rook_slow(s, occ) : bishop_slow(s, occ);
             int idx = int((occ * magic) >> (64 - bits));
             ptr[idx] = atk;
         }
+#endif
         ptr += size;
     }
 }

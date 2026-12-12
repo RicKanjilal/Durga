@@ -18,14 +18,20 @@ struct StateInfo {
     U64       blockers[2];      // [color] pieces blocking an attack on own king
     U64       pinners[2];       // [color] enemy sliders pinning a friendly blocker
     Move      move;             // move that produced this state (for debug)
-    int       repetition;       // repetition counter
+    int       repetition;       // 0 = none; +d = same position d plies ago; -d = and that one was itself a repeat
+    int       plies_from_null;  // plies since the last null move / root of the state chain
     StateInfo* previous;
 };
 
 class Position {
 public:
     Position();
-    void set(const std::string& fen, StateInfo* si);
+    // Parses and validates a FEN. Returns false (and leaves *this in an
+    // unspecified but safe-to-overwrite state) when the FEN does not describe
+    // a position the engine can search: wrong board shape, not exactly one
+    // king per side, pawns on the back ranks, side not to move in check.
+    // Inconsistent castling rights / en-passant squares are dropped silently.
+    bool set(const std::string& fen, StateInfo* si);
     std::string fen() const;
 
     // Accessors
@@ -69,8 +75,11 @@ public:
     // Insufficient material draw detection
     bool insufficient_material() const;
 
-    // Repetition / 50-move draw
+    // Repetition / 50-move / insufficient-material draw. `ply` is the distance
+    // from the search root: a single repetition counts when it happened inside
+    // the search tree, a position from the game history must repeat twice.
     bool is_draw(int ply) const;
+    bool has_legal_move() const;
 
     // Non-pawn material on side c (for null-move zugzwang gate)
     int non_pawn_material(Color c) const {
