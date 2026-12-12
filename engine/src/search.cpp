@@ -88,6 +88,7 @@ struct RootMove {
     int  score = -VALUE_INF;        // -VALUE_INF = not (yet) resolved in this iteration
     int  prev_score = -VALUE_INF;   // score at the end of the previous iteration
     Bound bound = BOUND_EXACT;      // what `score` is: exact, or a bound from an aspiration window
+    int64_t nodes = 0;              // nodes spent below this move (this thread, whole search)
     int  seldepth = 0;
     Move pv[MAX_PLY];
     int  pv_len = 0;
@@ -470,6 +471,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         }
 
         int new_depth = depth - 1 + extension;
+        const int64_t nodes_before = root ? th.node_count() : 0;
         StateInfo st;
         pos.make_move(m, st);
         (ss + 1)->pv[0] = MOVE_NONE;
@@ -500,6 +502,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         }
         pos.unmake_move(m);
 
+        if (root) rm->nodes += th.node_count() - nodes_before;
         if (time_up(th)) return 0;
 
         if (root) {
@@ -647,6 +650,10 @@ void thread_loop(Thread& th) {
     std::vector<RootMove> completed;            // MultiPV > 1: state after the last complete depth
     Move last_reported_move = MOVE_NONE;
     int  last_reported_score = VALUE_NONE;
+    // Time management state (main thread).
+    Move stable_move = MOVE_NONE;
+    int  stability = 0;                         // consecutive iterations with the same best move
+    int  prev_iter_score = VALUE_NONE;
 
     for (int depth = 1; depth <= max_depth_limit && !stopped(); ++depth) {
         th.root_depth = depth;
@@ -718,10 +725,26 @@ void thread_loop(Thread& th) {
 
         // Main thread owns the soft time cutoff between iterations. For a
         // fixed `movetime` search we use the whole budget (the hard limit in
-        // time_up stops us); the predictive cutoff is only for game clocks.
-        if (th.is_main && !g_exact_time && soft_time_limit_ms
-            && elapsed_ms() * 2 > soft_time_limit_ms)
-            break;
+        // time_up stops us); this cutoff is only for game clocks.
+        //
+        // The optimum time is scaled by how settled the search looks:
+        //   * the same best move for several iterations  -> less time
+        //   * the score dropping since the last iteration -> more time
+        //   * most nodes spent on the best move           -> less time
+        if (th.is_main && !g_exact_time && soft_time_limit_ms) {
+            const RootMove& best = th.root_moves[0];
+            if (best.move == stable_move) ++stability; else { stable_move = best.move; stability = 0; }
+            double f_stab = 1.40 - 0.10 * std::min(stability, 6);
+            double f_score = 1.0;
+            if (prev_iter_score != VALUE_NONE)
+                f_score = std::max(0.90, std::min(1.50, 1.0 + (prev_iter_score - best.score) / 100.0));
+            prev_iter_score = best.score;
+            int64_t my_nodes = th.node_count();
+            double frac = my_nodes > 0 ? double(best.nodes) / double(my_nodes) : 0.5;
+            double f_nodes = std::max(0.55, std::min(1.40, 1.60 - 1.20 * frac));
+            double factor = depth >= 6 ? f_stab * f_score * f_nodes : 1.0;
+            if (elapsed_ms() >= soft_time_limit_ms * factor) break;
+        }
         if (th.is_main && soft_node_limit && total_nodes() >= soft_node_limit)
             break;
     }
@@ -789,14 +812,18 @@ void set_time_limits(const Limits& limits, Color stm) {
     if (our_time < 0) our_time = 0;
     if (our_inc < 0) our_inc = 0;
 
-    int mtg = limits.movestogo > 0 ? limits.movestogo : 30;
-    int64_t budget = our_time / (mtg + 2) + our_inc / 2;
-    // Never plan to spend more than this on one move, whatever the budget says.
-    int64_t usable = our_time - move_overhead_ms;
+    // Plan for `mtg` more moves: the stated number in a moves-to-go control,
+    // otherwise a fixed horizon (the remaining time shrinks as the game goes
+    // on, so each move gets a constant fraction of what is left).
+    int mtg = limits.movestogo > 0 ? std::min(limits.movestogo, 40) : 22;
+    int64_t usable = std::max<int64_t>(0, our_time - move_overhead_ms);
+    int64_t base = usable / mtg + our_inc * 3 / 4;
+    // Never plan to spend more than this on one move, whatever the base says.
     int64_t cap = (limits.movestogo == 1) ? usable * 4 / 5 : usable / 2;
     if (cap < 1) cap = 1;
-    soft_time_limit_ms = std::max<int64_t>(1, std::min(budget, cap));
-    time_limit_ms      = std::max<int64_t>(1, std::min(budget * 4, cap));
+    // Optimum (scaled between iterations by the stability factors) and hard limit.
+    soft_time_limit_ms = std::max<int64_t>(1, std::min(base * 7 / 10, cap));
+    time_limit_ms      = std::max<int64_t>(1, std::min(base * 7 / 2, cap));
 }
 
 } // anonymous namespace
