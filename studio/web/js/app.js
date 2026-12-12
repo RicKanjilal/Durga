@@ -404,12 +404,18 @@ async function playTurn() {
     ]);
     if (result.cancelled || state.play !== play || state.game !== game || play.thinking !== tip || play.tip !== tip) return;
     play.thinking = null;
+    const viewing = game.current;
     game.goTo(tip);
     const node = game.playUci(result.bestmove);
     if (!node) return setEngineError('The engine returned an illegal move.', true);
     game.promote(node);
     play.tip = node;
-    positionChanged(true);
+    if (viewing === tip) return positionChanged(true);
+    // The person is looking at an earlier move: add the reply without pulling them away.
+    game.goTo(viewing);
+    playTurn(); // the reply may have ended the game
+    renderAll();
+    persist();
   } catch (error) {
     setEngineError(error.message, true);
   }
@@ -449,6 +455,13 @@ function resign() {
   finishGame(state.play.human === 'w' ? '0-1' : '1-0', 'You resigned');
   renderPlay();
   renderStatus();
+}
+
+/** Leave the game and analyse it; the moves stay. */
+function endGame() {
+  stopThinking();
+  state.play = null;
+  setView('analyse');
 }
 
 function renderPlay() {
@@ -1037,6 +1050,7 @@ const actions = {
   'play-start': startPlay,
   'play-takeback': takeBackMove,
   'play-resign': resign,
+  'play-end': endGame,
   'play-analyse': () => setView('review'),
   'engine-switch': toggleAnalysis,
   'engine-toggle': toggleAnalysis,

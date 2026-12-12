@@ -4,7 +4,7 @@ A local chess analysis application. It talks to engines over UCI only.
 
 ## Play against the engine
 
-Open the **Play** tab, pick the engine, the strength and your colour, then press **Start game**. While you play there is no evaluation, arrows or suggested move. **Take back** undoes your last move, and a finished game can be sent straight to **Game review**. Starting a game replaces the one on the board, so save it first if you want to keep it. The strength levels are search limits, not ratings.
+Open the **Play** tab, pick the engine, the strength and your colour, then press **Start game**. While you play there is no evaluation, arrows or suggested move. **Take back** undoes your last move, **End game** returns to analysis with the moves kept, and a finished game can be sent straight to **Game review**. Starting a game replaces the one on the board, so save it first if you want to keep it. The strength levels are search limits, not ratings.
 
 ## Requirements
 

@@ -286,6 +286,25 @@ test('playing Black, the engine moves first', { skip, timeout: 30000 }, async ()
   await searching();
 });
 
+test('a reply does not pull you away from an earlier move; End game keeps the moves', { skip, timeout: 30000 }, async () => {
+  await page.click('#tab-play');
+  await page.evaluate(`document.querySelector('#play-side').value = 'w'`);
+  await page.evaluate(`document.querySelector('#play-level').value = 't1'`);
+  await page.click('#play-start');
+  await yourMove(0);
+  await page.click(sq('e2'));
+  await page.click(sq('e4'));
+  await page.key('Home');
+  await page.waitFor(`document.querySelectorAll('#play-moves button.mv').length === 2`);
+  assert.match(await text('#status'), /^Earlier position/);
+  assert.equal(await page.evaluate(`Boolean(document.querySelector('${sq('e2')} img'))`), true);
+  await page.key('End');
+  await yourMove(2);
+  await page.click('#play-end');
+  await searching();
+  assert.equal(await page.evaluate(`document.querySelectorAll('#moves button.mv').length`), 2);
+});
+
 test('no errors in the browser console', { skip }, () => {
   assert.deepEqual(page.errors, []);
 });
