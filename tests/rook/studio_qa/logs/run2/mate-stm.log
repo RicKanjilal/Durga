@@ -1,0 +1,249 @@
+47083      0 # start mode=mate-stm
+47083     15 > uci
+47083     15 < id name Hostile mate-stm
+47083     16 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+47083     16 < option name Hash type spin default 16 min 1 max 64
+47083     16 < option name Threads type spin default 1 min 1 max 4
+47083     16 < option name MultiPV type spin default 1 min 1 max 5
+47083     16 < uciok
+47083     17 > isready
+47083     17 < readyok
+47083     19 > setoption name MultiPV value 3
+47083     19 > isready
+47083     19 < readyok
+47083    100 > isready
+47083    100 < readyok
+47083    101 > position fen r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+47083    101 # pos ply=0 fen=r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+47083    101 > go infinite
+47083    147 < info depth 1 seldepth 3 multipv 1 score mate 3 nodes 1000 nps 100000 time 50 pv b1c3 c6d4 f1e2 d4e2
+47083    149 < info depth 1 seldepth 3 multipv 2 score mate 3 nodes 1000 nps 100000 time 50 pv b1a3 c6e7 d1e2 b7b6
+47083    152 < info depth 1 seldepth 3 multipv 3 score mate 3 nodes 1000 nps 100000 time 50 pv d1e2 c6e7 b1a3 b7b6
+47083    186 < info depth 2 seldepth 4 multipv 1 score mate 3 nodes 2000 nps 100000 time 100 pv b1c3 c6d4 f1e2 d4e2
+47083    187 < info depth 2 seldepth 4 multipv 2 score mate 3 nodes 2000 nps 100000 time 100 pv b1a3 c6e7 d1e2 b7b6
+47083    188 < info depth 2 seldepth 4 multipv 3 score mate 3 nodes 2000 nps 100000 time 100 pv d1e2 c6e7 b1a3 b7b6
+47083    227 < info depth 3 seldepth 5 multipv 1 score mate 3 nodes 3000 nps 100000 time 150 pv b1c3 c6d4 f1e2 d4e2
+47083    227 < info depth 3 seldepth 5 multipv 2 score mate 3 nodes 3000 nps 100000 time 150 pv b1a3 c6e7 d1e2 b7b6
+47083    229 < info depth 3 seldepth 5 multipv 3 score mate 3 nodes 3000 nps 100000 time 150 pv d1e2 c6e7 b1a3 b7b6
+47083    267 < info depth 4 seldepth 6 multipv 1 score mate 3 nodes 4000 nps 100000 time 200 pv b1c3 c6d4 f1e2 d4e2
+47083    268 < info depth 4 seldepth 6 multipv 2 score mate 3 nodes 4000 nps 100000 time 200 pv b1a3 c6e7 d1e2 b7b6
+47083    268 < info depth 4 seldepth 6 multipv 3 score mate 3 nodes 4000 nps 100000 time 200 pv d1e2 c6e7 b1a3 b7b6
+47083    307 < info depth 5 seldepth 7 multipv 1 score mate 3 nodes 5000 nps 100000 time 250 pv b1c3 c6d4 f1e2 d4e2
+47083    309 < info depth 5 seldepth 7 multipv 2 score mate 3 nodes 5000 nps 100000 time 250 pv b1a3 c6e7 d1e2 b7b6
+47083    309 < info depth 5 seldepth 7 multipv 3 score mate 3 nodes 5000 nps 100000 time 250 pv d1e2 c6e7 b1a3 b7b6
+47083    348 < info depth 6 seldepth 8 multipv 1 score mate 3 nodes 6000 nps 100000 time 300 pv b1c3 c6d4 f1e2 d4e2
+47083    353 < info depth 6 seldepth 8 multipv 2 score mate 3 nodes 6000 nps 100000 time 300 pv b1a3 c6e7 d1e2 b7b6
+47083    353 < info depth 6 seldepth 8 multipv 3 score mate 3 nodes 6000 nps 100000 time 300 pv d1e2 c6e7 b1a3 b7b6
+47083    389 < info depth 7 seldepth 9 multipv 1 score mate 3 nodes 7000 nps 100000 time 350 pv b1c3 c6d4 f1e2 d4e2
+47083    390 < info depth 7 seldepth 9 multipv 2 score mate 3 nodes 7000 nps 100000 time 350 pv b1a3 c6e7 d1e2 b7b6
+47083    390 < info depth 7 seldepth 9 multipv 3 score mate 3 nodes 7000 nps 100000 time 350 pv d1e2 c6e7 b1a3 b7b6
+47083    430 < info depth 8 seldepth 10 multipv 1 score mate 3 nodes 8000 nps 100000 time 400 pv b1c3 c6d4 f1e2 d4e2
+47083    430 < info depth 8 seldepth 10 multipv 2 score mate 3 nodes 8000 nps 100000 time 400 pv b1a3 c6e7 d1e2 b7b6
+47083    430 < info depth 8 seldepth 10 multipv 3 score mate 3 nodes 8000 nps 100000 time 400 pv d1e2 c6e7 b1a3 b7b6
+47083    470 < info depth 9 seldepth 11 multipv 1 score mate 3 nodes 9000 nps 100000 time 450 pv b1c3 c6d4 f1e2 d4e2
+47083    470 < info depth 9 seldepth 11 multipv 2 score mate 3 nodes 9000 nps 100000 time 450 pv b1a3 c6e7 d1e2 b7b6
+47083    471 < info depth 9 seldepth 11 multipv 3 score mate 3 nodes 9000 nps 100000 time 450 pv d1e2 c6e7 b1a3 b7b6
+47083    514 < info depth 10 seldepth 12 multipv 1 score mate 3 nodes 10000 nps 100000 time 500 pv b1c3 c6d4 f1e2 d4e2
+47083    514 < info depth 10 seldepth 12 multipv 2 score mate 3 nodes 10000 nps 100000 time 500 pv b1a3 c6e7 d1e2 b7b6
+47083    514 < info depth 10 seldepth 12 multipv 3 score mate 3 nodes 10000 nps 100000 time 500 pv d1e2 c6e7 b1a3 b7b6
+47083    553 < info depth 11 seldepth 13 multipv 1 score mate 3 nodes 11000 nps 100000 time 550 pv b1c3 c6d4 f1e2 d4e2
+47083    553 < info depth 11 seldepth 13 multipv 2 score mate 3 nodes 11000 nps 100000 time 550 pv b1a3 c6e7 d1e2 b7b6
+47083    553 < info depth 11 seldepth 13 multipv 3 score mate 3 nodes 11000 nps 100000 time 550 pv d1e2 c6e7 b1a3 b7b6
+47083    595 < info depth 12 seldepth 14 multipv 1 score mate 3 nodes 12000 nps 100000 time 600 pv b1c3 c6d4 f1e2 d4e2
+47083    595 < info depth 12 seldepth 14 multipv 2 score mate 3 nodes 12000 nps 100000 time 600 pv b1a3 c6e7 d1e2 b7b6
+47083    596 < info depth 12 seldepth 14 multipv 3 score mate 3 nodes 12000 nps 100000 time 600 pv d1e2 c6e7 b1a3 b7b6
+47083    635 < info depth 13 seldepth 15 multipv 1 score mate 3 nodes 13000 nps 100000 time 650 pv b1c3 c6d4 f1e2 d4e2
+47083    636 < info depth 13 seldepth 15 multipv 2 score mate 3 nodes 13000 nps 100000 time 650 pv b1a3 c6e7 d1e2 b7b6
+47083    636 < info depth 13 seldepth 15 multipv 3 score mate 3 nodes 13000 nps 100000 time 650 pv d1e2 c6e7 b1a3 b7b6
+47083    677 < info depth 14 seldepth 16 multipv 1 score mate 3 nodes 14000 nps 100000 time 700 pv b1c3 c6d4 f1e2 d4e2
+47083    678 < info depth 14 seldepth 16 multipv 2 score mate 3 nodes 14000 nps 100000 time 700 pv b1a3 c6e7 d1e2 b7b6
+47083    679 < info depth 14 seldepth 16 multipv 3 score mate 3 nodes 14000 nps 100000 time 700 pv d1e2 c6e7 b1a3 b7b6
+47083    716 < info depth 15 seldepth 17 multipv 1 score mate 3 nodes 15000 nps 100000 time 750 pv b1c3 c6d4 f1e2 d4e2
+47083    717 < info depth 15 seldepth 17 multipv 2 score mate 3 nodes 15000 nps 100000 time 750 pv b1a3 c6e7 d1e2 b7b6
+47083    717 < info depth 15 seldepth 17 multipv 3 score mate 3 nodes 15000 nps 100000 time 750 pv d1e2 c6e7 b1a3 b7b6
+47083    757 < info depth 16 seldepth 18 multipv 1 score mate 3 nodes 16000 nps 100000 time 800 pv b1c3 c6d4 f1e2 d4e2
+47083    757 < info depth 16 seldepth 18 multipv 2 score mate 3 nodes 16000 nps 100000 time 800 pv b1a3 c6e7 d1e2 b7b6
+47083    758 < info depth 16 seldepth 18 multipv 3 score mate 3 nodes 16000 nps 100000 time 800 pv d1e2 c6e7 b1a3 b7b6
+47083    788 > stop
+47083    789 < bestmove b1c3
+47083    789 > ucinewgame
+47083    789 > isready
+47083    789 < readyok
+47083    869 > isready
+47083    869 < readyok
+47083    870 > position fen 4k3/8/8/8/8/8/4P3/4K3 b - - 0 1
+47083    870 # pos ply=0 fen=4k3/8/8/8/8/8/4P3/4K3 b - - 0 1
+47083    870 > go infinite
+47083    911 < info depth 1 seldepth 3 multipv 1 score mate 3 nodes 1000 nps 100000 time 50 pv e8f8 e1f1 f8f7 f1e1
+47083    911 < info depth 1 seldepth 3 multipv 2 score mate 3 nodes 1000 nps 100000 time 50 pv e8f7 e1f2 f7g8 f2f3
+47083    911 < info depth 1 seldepth 3 multipv 3 score mate 3 nodes 1000 nps 100000 time 50 pv e8e7 e1f2 e7f8 f2f3
+47083    952 < info depth 2 seldepth 4 multipv 1 score mate 3 nodes 2000 nps 100000 time 100 pv e8f8 e1f1 f8f7 f1e1
+47083    952 < info depth 2 seldepth 4 multipv 2 score mate 3 nodes 2000 nps 100000 time 100 pv e8f7 e1f2 f7g8 f2f3
+47083    952 < info depth 2 seldepth 4 multipv 3 score mate 3 nodes 2000 nps 100000 time 100 pv e8e7 e1f2 e7f8 f2f3
+47083    997 < info depth 3 seldepth 5 multipv 1 score mate 3 nodes 3000 nps 100000 time 150 pv e8f8 e1f1 f8f7 f1e1
+47083    997 < info depth 3 seldepth 5 multipv 2 score mate 3 nodes 3000 nps 100000 time 150 pv e8f7 e1f2 f7g8 f2f3
+47083   1001 < info depth 3 seldepth 5 multipv 3 score mate 3 nodes 3000 nps 100000 time 150 pv e8e7 e1f2 e7f8 f2f3
+47083   1038 < info depth 4 seldepth 6 multipv 1 score mate 3 nodes 4000 nps 100000 time 200 pv e8f8 e1f1 f8f7 f1e1
+47083   1039 < info depth 4 seldepth 6 multipv 2 score mate 3 nodes 4000 nps 100000 time 200 pv e8f7 e1f2 f7g8 f2f3
+47083   1041 < info depth 4 seldepth 6 multipv 3 score mate 3 nodes 4000 nps 100000 time 200 pv e8e7 e1f2 e7f8 f2f3
+47083   1078 < info depth 5 seldepth 7 multipv 1 score mate 3 nodes 5000 nps 100000 time 250 pv e8f8 e1f1 f8f7 f1e1
+47083   1078 < info depth 5 seldepth 7 multipv 2 score mate 3 nodes 5000 nps 100000 time 250 pv e8f7 e1f2 f7g8 f2f3
+47083   1079 < info depth 5 seldepth 7 multipv 3 score mate 3 nodes 5000 nps 100000 time 250 pv e8e7 e1f2 e7f8 f2f3
+47083   1121 < info depth 6 seldepth 8 multipv 1 score mate 3 nodes 6000 nps 100000 time 300 pv e8f8 e1f1 f8f7 f1e1
+47083   1121 < info depth 6 seldepth 8 multipv 2 score mate 3 nodes 6000 nps 100000 time 300 pv e8f7 e1f2 f7g8 f2f3
+47083   1121 < info depth 6 seldepth 8 multipv 3 score mate 3 nodes 6000 nps 100000 time 300 pv e8e7 e1f2 e7f8 f2f3
+47083   1164 < info depth 7 seldepth 9 multipv 1 score mate 3 nodes 7000 nps 100000 time 350 pv e8f8 e1f1 f8f7 f1e1
+47083   1165 < info depth 7 seldepth 9 multipv 2 score mate 3 nodes 7000 nps 100000 time 350 pv e8f7 e1f2 f7g8 f2f3
+47083   1166 < info depth 7 seldepth 9 multipv 3 score mate 3 nodes 7000 nps 100000 time 350 pv e8e7 e1f2 e7f8 f2f3
+47083   1205 < info depth 8 seldepth 10 multipv 1 score mate 3 nodes 8000 nps 100000 time 400 pv e8f8 e1f1 f8f7 f1e1
+47083   1205 < info depth 8 seldepth 10 multipv 2 score mate 3 nodes 8000 nps 100000 time 400 pv e8f7 e1f2 f7g8 f2f3
+47083   1205 < info depth 8 seldepth 10 multipv 3 score mate 3 nodes 8000 nps 100000 time 400 pv e8e7 e1f2 e7f8 f2f3
+47083   1246 < info depth 9 seldepth 11 multipv 1 score mate 3 nodes 9000 nps 100000 time 450 pv e8f8 e1f1 f8f7 f1e1
+47083   1249 < info depth 9 seldepth 11 multipv 2 score mate 3 nodes 9000 nps 100000 time 450 pv e8f7 e1f2 f7g8 f2f3
+47083   1250 < info depth 9 seldepth 11 multipv 3 score mate 3 nodes 9000 nps 100000 time 450 pv e8e7 e1f2 e7f8 f2f3
+47083   1286 < info depth 10 seldepth 12 multipv 1 score mate 3 nodes 10000 nps 100000 time 500 pv e8f8 e1f1 f8f7 f1e1
+47083   1286 < info depth 10 seldepth 12 multipv 2 score mate 3 nodes 10000 nps 100000 time 500 pv e8f7 e1f2 f7g8 f2f3
+47083   1287 < info depth 10 seldepth 12 multipv 3 score mate 3 nodes 10000 nps 100000 time 500 pv e8e7 e1f2 e7f8 f2f3
+47083   1327 < info depth 11 seldepth 13 multipv 1 score mate 3 nodes 11000 nps 100000 time 550 pv e8f8 e1f1 f8f7 f1e1
+47083   1329 < info depth 11 seldepth 13 multipv 2 score mate 3 nodes 11000 nps 100000 time 550 pv e8f7 e1f2 f7g8 f2f3
+47083   1330 < info depth 11 seldepth 13 multipv 3 score mate 3 nodes 11000 nps 100000 time 550 pv e8e7 e1f2 e7f8 f2f3
+47083   1368 < info depth 12 seldepth 14 multipv 1 score mate 3 nodes 12000 nps 100000 time 600 pv e8f8 e1f1 f8f7 f1e1
+47083   1368 < info depth 12 seldepth 14 multipv 2 score mate 3 nodes 12000 nps 100000 time 600 pv e8f7 e1f2 f7g8 f2f3
+47083   1368 < info depth 12 seldepth 14 multipv 3 score mate 3 nodes 12000 nps 100000 time 600 pv e8e7 e1f2 e7f8 f2f3
+47083   1409 < info depth 13 seldepth 15 multipv 1 score mate 3 nodes 13000 nps 100000 time 650 pv e8f8 e1f1 f8f7 f1e1
+47083   1410 < info depth 13 seldepth 15 multipv 2 score mate 3 nodes 13000 nps 100000 time 650 pv e8f7 e1f2 f7g8 f2f3
+47083   1410 < info depth 13 seldepth 15 multipv 3 score mate 3 nodes 13000 nps 100000 time 650 pv e8e7 e1f2 e7f8 f2f3
+47083   1449 < info depth 14 seldepth 16 multipv 1 score mate 3 nodes 14000 nps 100000 time 700 pv e8f8 e1f1 f8f7 f1e1
+47083   1450 < info depth 14 seldepth 16 multipv 2 score mate 3 nodes 14000 nps 100000 time 700 pv e8f7 e1f2 f7g8 f2f3
+47083   1450 < info depth 14 seldepth 16 multipv 3 score mate 3 nodes 14000 nps 100000 time 700 pv e8e7 e1f2 e7f8 f2f3
+47083   1489 < info depth 15 seldepth 17 multipv 1 score mate 3 nodes 15000 nps 100000 time 750 pv e8f8 e1f1 f8f7 f1e1
+47083   1490 < info depth 15 seldepth 17 multipv 2 score mate 3 nodes 15000 nps 100000 time 750 pv e8f7 e1f2 f7g8 f2f3
+47083   1490 < info depth 15 seldepth 17 multipv 3 score mate 3 nodes 15000 nps 100000 time 750 pv e8e7 e1f2 e7f8 f2f3
+47083   1530 < info depth 16 seldepth 18 multipv 1 score mate 3 nodes 16000 nps 100000 time 800 pv e8f8 e1f1 f8f7 f1e1
+47083   1530 < info depth 16 seldepth 18 multipv 2 score mate 3 nodes 16000 nps 100000 time 800 pv e8f7 e1f2 f7g8 f2f3
+47083   1530 < info depth 16 seldepth 18 multipv 3 score mate 3 nodes 16000 nps 100000 time 800 pv e8e7 e1f2 e7f8 f2f3
+47083   1570 < info depth 17 seldepth 19 multipv 1 score mate 3 nodes 17000 nps 100000 time 850 pv e8f8 e1f1 f8f7 f1e1
+47083   1570 < info depth 17 seldepth 19 multipv 2 score mate 3 nodes 17000 nps 100000 time 850 pv e8f7 e1f2 f7g8 f2f3
+47083   1570 < info depth 17 seldepth 19 multipv 3 score mate 3 nodes 17000 nps 100000 time 850 pv e8e7 e1f2 e7f8 f2f3
+47083   1611 < info depth 18 seldepth 20 multipv 1 score mate 3 nodes 18000 nps 100000 time 900 pv e8f8 e1f1 f8f7 f1e1
+47083   1612 < info depth 18 seldepth 20 multipv 2 score mate 3 nodes 18000 nps 100000 time 900 pv e8f7 e1f2 f7g8 f2f3
+47083   1612 < info depth 18 seldepth 20 multipv 3 score mate 3 nodes 18000 nps 100000 time 900 pv e8e7 e1f2 e7f8 f2f3
+47083   1650 < info depth 19 seldepth 21 multipv 1 score mate 3 nodes 19000 nps 100000 time 950 pv e8f8 e1f1 f8f7 f1e1
+47083   1650 < info depth 19 seldepth 21 multipv 2 score mate 3 nodes 19000 nps 100000 time 950 pv e8f7 e1f2 f7g8 f2f3
+47083   1651 < info depth 19 seldepth 21 multipv 3 score mate 3 nodes 19000 nps 100000 time 950 pv e8e7 e1f2 e7f8 f2f3
+47083   1691 < info depth 20 seldepth 22 multipv 1 score mate 3 nodes 20000 nps 100000 time 1000 pv e8f8 e1f1 f8f7 f1e1
+47083   1691 < info depth 20 seldepth 22 multipv 2 score mate 3 nodes 20000 nps 100000 time 1000 pv e8f7 e1f2 f7g8 f2f3
+47083   1692 < info depth 20 seldepth 22 multipv 3 score mate 3 nodes 20000 nps 100000 time 1000 pv e8e7 e1f2 e7f8 f2f3
+47083   1731 < info depth 21 seldepth 23 multipv 1 score mate 3 nodes 21000 nps 100000 time 1050 pv e8f8 e1f1 f8f7 f1e1
+47083   1731 < info depth 21 seldepth 23 multipv 2 score mate 3 nodes 21000 nps 100000 time 1050 pv e8f7 e1f2 f7g8 f2f3
+47083   1731 < info depth 21 seldepth 23 multipv 3 score mate 3 nodes 21000 nps 100000 time 1050 pv e8e7 e1f2 e7f8 f2f3
+47083   1772 < info depth 22 seldepth 24 multipv 1 score mate 3 nodes 22000 nps 100000 time 1100 pv e8f8 e1f1 f8f7 f1e1
+47083   1772 < info depth 22 seldepth 24 multipv 2 score mate 3 nodes 22000 nps 100000 time 1100 pv e8f7 e1f2 f7g8 f2f3
+47083   1772 < info depth 22 seldepth 24 multipv 3 score mate 3 nodes 22000 nps 100000 time 1100 pv e8e7 e1f2 e7f8 f2f3
+47083   1812 < info depth 23 seldepth 25 multipv 1 score mate 3 nodes 23000 nps 100000 time 1150 pv e8f8 e1f1 f8f7 f1e1
+47083   1812 < info depth 23 seldepth 25 multipv 2 score mate 3 nodes 23000 nps 100000 time 1150 pv e8f7 e1f2 f7g8 f2f3
+47083   1812 < info depth 23 seldepth 25 multipv 3 score mate 3 nodes 23000 nps 100000 time 1150 pv e8e7 e1f2 e7f8 f2f3
+47083   1851 < info depth 24 seldepth 26 multipv 1 score mate 3 nodes 24000 nps 100000 time 1200 pv e8f8 e1f1 f8f7 f1e1
+47083   1852 < info depth 24 seldepth 26 multipv 2 score mate 3 nodes 24000 nps 100000 time 1200 pv e8f7 e1f2 f7g8 f2f3
+47083   1852 < info depth 24 seldepth 26 multipv 3 score mate 3 nodes 24000 nps 100000 time 1200 pv e8e7 e1f2 e7f8 f2f3
+47083   1855 > stop
+47083   1855 < bestmove e8f8
+47083   1858 > ucinewgame
+47083   1861 > isready
+47083   1861 < readyok
+47083   1938 > isready
+47083   1938 < readyok
+47083   1938 > position fen 4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+47083   1939 # pos ply=0 fen=4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+47083   1939 > go infinite
+47083   1979 < info depth 1 seldepth 3 multipv 1 score mate 3 nodes 1000 nps 100000 time 50 pv e1f2 e8f7 f2f3 f7g6
+47083   1980 < info depth 1 seldepth 3 multipv 2 score mate 3 nodes 1000 nps 100000 time 50 pv e1f1 e8f8 f1g2 f8f7
+47083   1980 < info depth 1 seldepth 3 multipv 3 score mate 3 nodes 1000 nps 100000 time 50 pv e1d1 e8f8 d1e1 f8f7
+47083   2019 < info depth 2 seldepth 4 multipv 1 score mate 3 nodes 2000 nps 100000 time 100 pv e1f2 e8f7 f2f3 f7g6
+47083   2019 < info depth 2 seldepth 4 multipv 2 score mate 3 nodes 2000 nps 100000 time 100 pv e1f1 e8f8 f1g2 f8f7
+47083   2020 < info depth 2 seldepth 4 multipv 3 score mate 3 nodes 2000 nps 100000 time 100 pv e1d1 e8f8 d1e1 f8f7
+47083   2059 < info depth 3 seldepth 5 multipv 1 score mate 3 nodes 3000 nps 100000 time 150 pv e1f2 e8f7 f2f3 f7g6
+47083   2060 < info depth 3 seldepth 5 multipv 2 score mate 3 nodes 3000 nps 100000 time 150 pv e1f1 e8f8 f1g2 f8f7
+47083   2060 < info depth 3 seldepth 5 multipv 3 score mate 3 nodes 3000 nps 100000 time 150 pv e1d1 e8f8 d1e1 f8f7
+47083   2100 < info depth 4 seldepth 6 multipv 1 score mate 3 nodes 4000 nps 100000 time 200 pv e1f2 e8f7 f2f3 f7g6
+47083   2100 < info depth 4 seldepth 6 multipv 2 score mate 3 nodes 4000 nps 100000 time 200 pv e1f1 e8f8 f1g2 f8f7
+47083   2100 < info depth 4 seldepth 6 multipv 3 score mate 3 nodes 4000 nps 100000 time 200 pv e1d1 e8f8 d1e1 f8f7
+47083   2141 < info depth 5 seldepth 7 multipv 1 score mate 3 nodes 5000 nps 100000 time 250 pv e1f2 e8f7 f2f3 f7g6
+47083   2141 < info depth 5 seldepth 7 multipv 2 score mate 3 nodes 5000 nps 100000 time 250 pv e1f1 e8f8 f1g2 f8f7
+47083   2141 < info depth 5 seldepth 7 multipv 3 score mate 3 nodes 5000 nps 100000 time 250 pv e1d1 e8f8 d1e1 f8f7
+47083   2181 < info depth 6 seldepth 8 multipv 1 score mate 3 nodes 6000 nps 100000 time 300 pv e1f2 e8f7 f2f3 f7g6
+47083   2181 < info depth 6 seldepth 8 multipv 2 score mate 3 nodes 6000 nps 100000 time 300 pv e1f1 e8f8 f1g2 f8f7
+47083   2181 < info depth 6 seldepth 8 multipv 3 score mate 3 nodes 6000 nps 100000 time 300 pv e1d1 e8f8 d1e1 f8f7
+47083   2221 < info depth 7 seldepth 9 multipv 1 score mate 3 nodes 7000 nps 100000 time 350 pv e1f2 e8f7 f2f3 f7g6
+47083   2221 < info depth 7 seldepth 9 multipv 2 score mate 3 nodes 7000 nps 100000 time 350 pv e1f1 e8f8 f1g2 f8f7
+47083   2221 < info depth 7 seldepth 9 multipv 3 score mate 3 nodes 7000 nps 100000 time 350 pv e1d1 e8f8 d1e1 f8f7
+47083   2261 < info depth 8 seldepth 10 multipv 1 score mate 3 nodes 8000 nps 100000 time 400 pv e1f2 e8f7 f2f3 f7g6
+47083   2261 < info depth 8 seldepth 10 multipv 2 score mate 3 nodes 8000 nps 100000 time 400 pv e1f1 e8f8 f1g2 f8f7
+47083   2261 < info depth 8 seldepth 10 multipv 3 score mate 3 nodes 8000 nps 100000 time 400 pv e1d1 e8f8 d1e1 f8f7
+47083   2301 < info depth 9 seldepth 11 multipv 1 score mate 3 nodes 9000 nps 100000 time 450 pv e1f2 e8f7 f2f3 f7g6
+47083   2301 < info depth 9 seldepth 11 multipv 2 score mate 3 nodes 9000 nps 100000 time 450 pv e1f1 e8f8 f1g2 f8f7
+47083   2301 < info depth 9 seldepth 11 multipv 3 score mate 3 nodes 9000 nps 100000 time 450 pv e1d1 e8f8 d1e1 f8f7
+47083   2341 < info depth 10 seldepth 12 multipv 1 score mate 3 nodes 10000 nps 100000 time 500 pv e1f2 e8f7 f2f3 f7g6
+47083   2341 < info depth 10 seldepth 12 multipv 2 score mate 3 nodes 10000 nps 100000 time 500 pv e1f1 e8f8 f1g2 f8f7
+47083   2341 < info depth 10 seldepth 12 multipv 3 score mate 3 nodes 10000 nps 100000 time 500 pv e1d1 e8f8 d1e1 f8f7
+47083   2381 < info depth 11 seldepth 13 multipv 1 score mate 3 nodes 11000 nps 100000 time 550 pv e1f2 e8f7 f2f3 f7g6
+47083   2381 < info depth 11 seldepth 13 multipv 2 score mate 3 nodes 11000 nps 100000 time 550 pv e1f1 e8f8 f1g2 f8f7
+47083   2381 < info depth 11 seldepth 13 multipv 3 score mate 3 nodes 11000 nps 100000 time 550 pv e1d1 e8f8 d1e1 f8f7
+47083   2421 < info depth 12 seldepth 14 multipv 1 score mate 3 nodes 12000 nps 100000 time 600 pv e1f2 e8f7 f2f3 f7g6
+47083   2421 < info depth 12 seldepth 14 multipv 2 score mate 3 nodes 12000 nps 100000 time 600 pv e1f1 e8f8 f1g2 f8f7
+47083   2421 < info depth 12 seldepth 14 multipv 3 score mate 3 nodes 12000 nps 100000 time 600 pv e1d1 e8f8 d1e1 f8f7
+47083   2461 < info depth 13 seldepth 15 multipv 1 score mate 3 nodes 13000 nps 100000 time 650 pv e1f2 e8f7 f2f3 f7g6
+47083   2461 < info depth 13 seldepth 15 multipv 2 score mate 3 nodes 13000 nps 100000 time 650 pv e1f1 e8f8 f1g2 f8f7
+47083   2461 < info depth 13 seldepth 15 multipv 3 score mate 3 nodes 13000 nps 100000 time 650 pv e1d1 e8f8 d1e1 f8f7
+47083   2501 < info depth 14 seldepth 16 multipv 1 score mate 3 nodes 14000 nps 100000 time 700 pv e1f2 e8f7 f2f3 f7g6
+47083   2501 < info depth 14 seldepth 16 multipv 2 score mate 3 nodes 14000 nps 100000 time 700 pv e1f1 e8f8 f1g2 f8f7
+47083   2501 < info depth 14 seldepth 16 multipv 3 score mate 3 nodes 14000 nps 100000 time 700 pv e1d1 e8f8 d1e1 f8f7
+47083   2542 < info depth 15 seldepth 17 multipv 1 score mate 3 nodes 15000 nps 100000 time 750 pv e1f2 e8f7 f2f3 f7g6
+47083   2543 < info depth 15 seldepth 17 multipv 2 score mate 3 nodes 15000 nps 100000 time 750 pv e1f1 e8f8 f1g2 f8f7
+47083   2543 < info depth 15 seldepth 17 multipv 3 score mate 3 nodes 15000 nps 100000 time 750 pv e1d1 e8f8 d1e1 f8f7
+47083   2582 < info depth 16 seldepth 18 multipv 1 score mate 3 nodes 16000 nps 100000 time 800 pv e1f2 e8f7 f2f3 f7g6
+47083   2582 < info depth 16 seldepth 18 multipv 2 score mate 3 nodes 16000 nps 100000 time 800 pv e1f1 e8f8 f1g2 f8f7
+47083   2583 < info depth 16 seldepth 18 multipv 3 score mate 3 nodes 16000 nps 100000 time 800 pv e1d1 e8f8 d1e1 f8f7
+47083   2623 < info depth 17 seldepth 19 multipv 1 score mate 3 nodes 17000 nps 100000 time 850 pv e1f2 e8f7 f2f3 f7g6
+47083   2624 < info depth 17 seldepth 19 multipv 2 score mate 3 nodes 17000 nps 100000 time 850 pv e1f1 e8f8 f1g2 f8f7
+47083   2624 < info depth 17 seldepth 19 multipv 3 score mate 3 nodes 17000 nps 100000 time 850 pv e1d1 e8f8 d1e1 f8f7
+47083   2663 < info depth 18 seldepth 20 multipv 1 score mate 3 nodes 18000 nps 100000 time 900 pv e1f2 e8f7 f2f3 f7g6
+47083   2663 < info depth 18 seldepth 20 multipv 2 score mate 3 nodes 18000 nps 100000 time 900 pv e1f1 e8f8 f1g2 f8f7
+47083   2663 < info depth 18 seldepth 20 multipv 3 score mate 3 nodes 18000 nps 100000 time 900 pv e1d1 e8f8 d1e1 f8f7
+47083   2704 < info depth 19 seldepth 21 multipv 1 score mate 3 nodes 19000 nps 100000 time 950 pv e1f2 e8f7 f2f3 f7g6
+47083   2704 < info depth 19 seldepth 21 multipv 2 score mate 3 nodes 19000 nps 100000 time 950 pv e1f1 e8f8 f1g2 f8f7
+47083   2704 < info depth 19 seldepth 21 multipv 3 score mate 3 nodes 19000 nps 100000 time 950 pv e1d1 e8f8 d1e1 f8f7
+47083   2745 < info depth 20 seldepth 22 multipv 1 score mate 3 nodes 20000 nps 100000 time 1000 pv e1f2 e8f7 f2f3 f7g6
+47083   2745 < info depth 20 seldepth 22 multipv 2 score mate 3 nodes 20000 nps 100000 time 1000 pv e1f1 e8f8 f1g2 f8f7
+47083   2745 < info depth 20 seldepth 22 multipv 3 score mate 3 nodes 20000 nps 100000 time 1000 pv e1d1 e8f8 d1e1 f8f7
+47083   2784 < info depth 21 seldepth 23 multipv 1 score mate 3 nodes 21000 nps 100000 time 1050 pv e1f2 e8f7 f2f3 f7g6
+47083   2785 < info depth 21 seldepth 23 multipv 2 score mate 3 nodes 21000 nps 100000 time 1050 pv e1f1 e8f8 f1g2 f8f7
+47083   2785 < info depth 21 seldepth 23 multipv 3 score mate 3 nodes 21000 nps 100000 time 1050 pv e1d1 e8f8 d1e1 f8f7
+47083   2825 < info depth 22 seldepth 24 multipv 1 score mate 3 nodes 22000 nps 100000 time 1100 pv e1f2 e8f7 f2f3 f7g6
+47083   2825 < info depth 22 seldepth 24 multipv 2 score mate 3 nodes 22000 nps 100000 time 1100 pv e1f1 e8f8 f1g2 f8f7
+47083   2825 < info depth 22 seldepth 24 multipv 3 score mate 3 nodes 22000 nps 100000 time 1100 pv e1d1 e8f8 d1e1 f8f7
+47083   2864 < info depth 23 seldepth 25 multipv 1 score mate 3 nodes 23000 nps 100000 time 1150 pv e1f2 e8f7 f2f3 f7g6
+47083   2865 < info depth 23 seldepth 25 multipv 2 score mate 3 nodes 23000 nps 100000 time 1150 pv e1f1 e8f8 f1g2 f8f7
+47083   2865 < info depth 23 seldepth 25 multipv 3 score mate 3 nodes 23000 nps 100000 time 1150 pv e1d1 e8f8 d1e1 f8f7
+47083   2904 < info depth 24 seldepth 26 multipv 1 score mate 3 nodes 24000 nps 100000 time 1200 pv e1f2 e8f7 f2f3 f7g6
+47083   2905 < info depth 24 seldepth 26 multipv 2 score mate 3 nodes 24000 nps 100000 time 1200 pv e1f1 e8f8 f1g2 f8f7
+47083   2905 < info depth 24 seldepth 26 multipv 3 score mate 3 nodes 24000 nps 100000 time 1200 pv e1d1 e8f8 d1e1 f8f7
+47083   2944 < info depth 25 seldepth 27 multipv 1 score mate 3 nodes 25000 nps 100000 time 1250 pv e1f2 e8f7 f2f3 f7g6
+47083   2944 < info depth 25 seldepth 27 multipv 2 score mate 3 nodes 25000 nps 100000 time 1250 pv e1f1 e8f8 f1g2 f8f7
+47083   2945 < info depth 25 seldepth 27 multipv 3 score mate 3 nodes 25000 nps 100000 time 1250 pv e1d1 e8f8 d1e1 f8f7
+47083   2985 < info depth 26 seldepth 28 multipv 1 score mate 3 nodes 26000 nps 100000 time 1300 pv e1f2 e8f7 f2f3 f7g6
+47083   2985 < info depth 26 seldepth 28 multipv 2 score mate 3 nodes 26000 nps 100000 time 1300 pv e1f1 e8f8 f1g2 f8f7
+47083   2985 < info depth 26 seldepth 28 multipv 3 score mate 3 nodes 26000 nps 100000 time 1300 pv e1d1 e8f8 d1e1 f8f7
+47083   3026 < info depth 27 seldepth 29 multipv 1 score mate 3 nodes 27000 nps 100000 time 1350 pv e1f2 e8f7 f2f3 f7g6
+47083   3026 < info depth 27 seldepth 29 multipv 2 score mate 3 nodes 27000 nps 100000 time 1350 pv e1f1 e8f8 f1g2 f8f7
+47083   3026 < info depth 27 seldepth 29 multipv 3 score mate 3 nodes 27000 nps 100000 time 1350 pv e1d1 e8f8 d1e1 f8f7
+47083   3067 < info depth 28 seldepth 30 multipv 1 score mate 3 nodes 28000 nps 100000 time 1400 pv e1f2 e8f7 f2f3 f7g6
+47083   3067 < info depth 28 seldepth 30 multipv 2 score mate 3 nodes 28000 nps 100000 time 1400 pv e1f1 e8f8 f1g2 f8f7
+47083   3067 < info depth 28 seldepth 30 multipv 3 score mate 3 nodes 28000 nps 100000 time 1400 pv e1d1 e8f8 d1e1 f8f7
+47083   3106 < info depth 29 seldepth 31 multipv 1 score mate 3 nodes 29000 nps 100000 time 1450 pv e1f2 e8f7 f2f3 f7g6
+47083   3107 < info depth 29 seldepth 31 multipv 2 score mate 3 nodes 29000 nps 100000 time 1450 pv e1f1 e8f8 f1g2 f8f7
+47083   3107 < info depth 29 seldepth 31 multipv 3 score mate 3 nodes 29000 nps 100000 time 1450 pv e1d1 e8f8 d1e1 f8f7
+47083   3121 > stop
+47083   3121 < bestmove e1f2
+47083   3122 > quit
+47083   3122 # quit

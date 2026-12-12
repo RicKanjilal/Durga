@@ -1,0 +1,129 @@
+36465    534 > setoption name Contempt value 5
+36465    845 > isready
+36465    845 < readyok
+36465    846 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+36465    847 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+36465    847 > go depth 2
+36465    891 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 1000 nps 100000 time 50 pv b1c3 a7a5 g1f3 c7c6
+36465    931 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 2000 nps 100000 time 100 pv b1c3 a7a5 g1f3 c7c6
+36465    932 < bestmove b1c3
+36465    937 > quit
+36465    938 # quit
+38363      0 # start mode=weirdopts
+38363     23 > uci
+38363     23 < id name Hostile weirdopts
+38363     26 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+38363     26 < option name Hash type spin default 16 min 1 max 64
+38363     27 < option name Threads type spin default 1 min 1 max 4
+38363     27 < option name MultiPV type spin default 1 min 1 max 5
+38363     27 < option name Move Overhead type spin default 10 min 0 max 5000
+38363     27 < option name Style Of Play type combo default Solid Line var Solid Line var Wild var min
+38363     27 < option name Book File type string default <empty>
+38363     28 < option name Debug Log File type string default /tmp/x min y
+38363     28 < option name Clear Hash type button
+38363     28 < option name Ponder type check default false
+38363     28 < option name Use NNUE type check default true
+38363     28 < option name Weird type unknowntype default 3
+38363     29 < option name Contempt type spin default 0 min -100 max 100
+38363     29 < option name Skill Level type spin default 20 min 0 max 20
+38363     29 < option name type type check default true
+38363     29 < option name <script>alert(1)</script> type check default false
+38363     30 < uciok
+38363     31 > isready
+38363     31 < readyok
+38363     32 > quit
+38363     32 # quit
+38404      0 # start mode=weirdopts
+38404     20 > uci
+38404     20 < id name Hostile weirdopts
+38404     22 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+38404     22 < option name Hash type spin default 16 min 1 max 64
+38404     22 < option name Threads type spin default 1 min 1 max 4
+38404     22 < option name MultiPV type spin default 1 min 1 max 5
+38404     22 < option name Move Overhead type spin default 10 min 0 max 5000
+38404     22 < option name Style Of Play type combo default Solid Line var Solid Line var Wild var min
+38404     22 < option name Book File type string default <empty>
+38404     22 < option name Debug Log File type string default /tmp/x min y
+38404     22 < option name Clear Hash type button
+38404     23 < option name Ponder type check default false
+38404     23 < option name Use NNUE type check default true
+38404     23 < option name Weird type unknowntype default 3
+38404     23 < option name Contempt type spin default 0 min -100 max 100
+38404     23 < option name Skill Level type spin default 20 min 0 max 20
+38404     23 < option name type type check default true
+38404     23 < option name <script>alert(1)</script> type check default false
+38404     23 < uciok
+38404     24 > isready
+38404     24 < readyok
+38404     24 > quit
+38404     24 # quit
+38450      0 # start mode=weirdopts
+38450     20 > uci
+38450     20 < id name Hostile weirdopts
+38450     22 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+38450     22 < option name Hash type spin default 16 min 1 max 64
+38450     23 < option name Threads type spin default 1 min 1 max 4
+38450     23 < option name MultiPV type spin default 1 min 1 max 5
+38450     23 < option name Move Overhead type spin default 10 min 0 max 5000
+38450     23 < option name Style Of Play type combo default Solid Line var Solid Line var Wild var min
+38450     23 < option name Book File type string default <empty>
+38450     23 < option name Debug Log File type string default /tmp/x min y
+38450     23 < option name Clear Hash type button
+38450     23 < option name Ponder type check default false
+38450     24 < option name Use NNUE type check default true
+38450     24 < option name Weird type unknowntype default 3
+38450     24 < option name Contempt type spin default 0 min -100 max 100
+38450     24 < option name Skill Level type spin default 20 min 0 max 20
+38450     24 < option name type type check default true
+38450     24 < option name <script>alert(1)</script> type check default false
+38450     24 < uciok
+38450     27 > isready
+38450     28 < readyok
+38450     29 > quit
+38450     29 # quit
+38482      0 # start mode=weirdopts
+38482     20 > uci
+38482     21 < id name Hostile weirdopts
+38482     22 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+38482     22 < option name Hash type spin default 16 min 1 max 64
+38482     23 < option name Threads type spin default 1 min 1 max 4
+38482     23 < option name MultiPV type spin default 1 min 1 max 5
+38482     23 < option name Move Overhead type spin default 10 min 0 max 5000
+38482     23 < option name Style Of Play type combo default Solid Line var Solid Line var Wild var min
+38482     23 < option name Book File type string default <empty>
+38482     23 < option name Debug Log File type string default /tmp/x min y
+38482     23 < option name Clear Hash type button
+38482     23 < option name Ponder type check default false
+38482     23 < option name Use NNUE type check default true
+38482     23 < option name Weird type unknowntype default 3
+38482     24 < option name Contempt type spin default 0 min -100 max 100
+38482     24 < option name Skill Level type spin default 20 min 0 max 20
+38482     24 < option name type type check default true
+38482     24 < option name <script>alert(1)</script> type check default false
+38482     24 < uciok
+38482     24 > isready
+38482     25 < readyok
+38482     25 > quit
+38482     25 # quit
+38518      1 # start mode=weirdopts
+38518     20 > uci
+38518     20 < id name Hostile weirdopts
+38518     22 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+38518     23 < option name Hash type spin default 16 min 1 max 64
+38518     23 < option name Threads type spin default 1 min 1 max 4
+38518     23 < option name MultiPV type spin default 1 min 1 max 5
+38518     23 < option name Move Overhead type spin default 10 min 0 max 5000
+38518     23 < option name Style Of Play type combo default Solid Line var Solid Line var Wild var min
+38518     24 < option name Book File type string default <empty>
+38518     24 < option name Debug Log File type string default /tmp/x min y
+38518     24 < option name Clear Hash type button
+38518     24 < option name Ponder type check default false
+38518     24 < option name Use NNUE type check default true
+38518     25 < option name Weird type unknowntype default 3
+38518     25 < option name Contempt type spin default 0 min -100 max 100
+38518     25 < option name Skill Level type spin default 20 min 0 max 20
+38518     25 < option name type type check default true
+38518     25 < option name <script>alert(1)</script> type check default false
+38518     26 < uciok
+38518     26 > quit
+38518     26 # quit

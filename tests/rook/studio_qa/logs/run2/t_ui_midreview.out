@@ -1,0 +1,7 @@
+FAIL open PGN during review: no exception errors=["TypeError: state.reviewProgress is null"] title="Morphy vs Duke Karl, Paris Opera" status="Ready to review 34 positions." dialog=null
+FAIL after reload, the game loaded during review is restored restored title="Long White vs Long Black, QA"
+FAIL load valid FEN during review dialog="FEN | That FEN isn't valid: state.reviewProgress is null | Copy | Cancel | Load" errors=[]
+FAIL New game during review errors=["TypeError: state.reviewProgress is null"] status="Open a game, then start the review." moves="Play a move on the board, or open a PGN."
+INFO ...state 1 s later status="Open a game, then start the review." run=Review game
+console errors ["TypeError: state.reviewProgress is null","TypeError: state.reviewProgress is null"]
+left 0 0

@@ -1,0 +1,160 @@
+47266      0 # start mode=hugecp
+47266     24 > uci
+47266     24 < id name Hostile hugecp
+47266     27 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+47266     27 < option name Hash type spin default 16 min 1 max 64
+47266     27 < option name Threads type spin default 1 min 1 max 4
+47266     27 < option name MultiPV type spin default 1 min 1 max 5
+47266     27 < uciok
+47266     28 > isready
+47266     28 < readyok
+47266     30 > setoption name MultiPV value 3
+47266     31 > isready
+47266     31 < readyok
+47266    121 > isready
+47266    121 < readyok
+47266    123 > position fen 4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+47266    124 # pos ply=0 fen=4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+47266    124 > go infinite
+47266    168 < info depth 1 seldepth 3 multipv 1 score cp 2000000000 nodes 1000 nps 100000 time 50 pv e1f2 e8f7 f2f3 f7g6
+47266    169 < info depth 1 seldepth 3 multipv 2 score cp 2000000000 nodes 1000 nps 100000 time 50 pv e1f1 e8f8 f1g2 f8f7
+47266    170 < info depth 1 seldepth 3 multipv 3 score cp 2000000000 nodes 1000 nps 100000 time 50 pv e1d1 e8f8 d1e1 f8f7
+47266    208 < info depth 2 seldepth 4 multipv 1 score cp -2000000000 nodes 2000 nps 100000 time 100 pv e1f2 e8f7 f2f3 f7g6
+47266    208 < info depth 2 seldepth 4 multipv 2 score cp -2000000000 nodes 2000 nps 100000 time 100 pv e1f1 e8f8 f1g2 f8f7
+47266    209 < info depth 2 seldepth 4 multipv 3 score cp -2000000000 nodes 2000 nps 100000 time 100 pv e1d1 e8f8 d1e1 f8f7
+47266    248 < info depth 3 seldepth 5 multipv 1 score cp 2000000000 nodes 3000 nps 100000 time 150 pv e1f2 e8f7 f2f3 f7g6
+47266    264 < info depth 3 seldepth 5 multipv 2 score cp 2000000000 nodes 3000 nps 100000 time 150 pv e1f1 e8f8 f1g2 f8f7
+47266    270 < info depth 3 seldepth 5 multipv 3 score cp 2000000000 nodes 3000 nps 100000 time 150 pv e1d1 e8f8 d1e1 f8f7
+47266    289 < info depth 4 seldepth 6 multipv 1 score cp -2000000000 nodes 4000 nps 100000 time 200 pv e1f2 e8f7 f2f3 f7g6
+47266    289 < info depth 4 seldepth 6 multipv 2 score cp -2000000000 nodes 4000 nps 100000 time 200 pv e1f1 e8f8 f1g2 f8f7
+47266    290 < info depth 4 seldepth 6 multipv 3 score cp -2000000000 nodes 4000 nps 100000 time 200 pv e1d1 e8f8 d1e1 f8f7
+47266    329 < info depth 5 seldepth 7 multipv 1 score cp 2000000000 nodes 5000 nps 100000 time 250 pv e1f2 e8f7 f2f3 f7g6
+47266    330 < info depth 5 seldepth 7 multipv 2 score cp 2000000000 nodes 5000 nps 100000 time 250 pv e1f1 e8f8 f1g2 f8f7
+47266    330 < info depth 5 seldepth 7 multipv 3 score cp 2000000000 nodes 5000 nps 100000 time 250 pv e1d1 e8f8 d1e1 f8f7
+47266    370 < info depth 6 seldepth 8 multipv 1 score cp -2000000000 nodes 6000 nps 100000 time 300 pv e1f2 e8f7 f2f3 f7g6
+47266    371 < info depth 6 seldepth 8 multipv 2 score cp -2000000000 nodes 6000 nps 100000 time 300 pv e1f1 e8f8 f1g2 f8f7
+47266    371 < info depth 6 seldepth 8 multipv 3 score cp -2000000000 nodes 6000 nps 100000 time 300 pv e1d1 e8f8 d1e1 f8f7
+47266    414 < info depth 7 seldepth 9 multipv 1 score cp 2000000000 nodes 7000 nps 100000 time 350 pv e1f2 e8f7 f2f3 f7g6
+47266    414 < info depth 7 seldepth 9 multipv 2 score cp 2000000000 nodes 7000 nps 100000 time 350 pv e1f1 e8f8 f1g2 f8f7
+47266    416 < info depth 7 seldepth 9 multipv 3 score cp 2000000000 nodes 7000 nps 100000 time 350 pv e1d1 e8f8 d1e1 f8f7
+47266    455 < info depth 8 seldepth 10 multipv 1 score cp -2000000000 nodes 8000 nps 100000 time 400 pv e1f2 e8f7 f2f3 f7g6
+47266    456 < info depth 8 seldepth 10 multipv 2 score cp -2000000000 nodes 8000 nps 100000 time 400 pv e1f1 e8f8 f1g2 f8f7
+47266    456 < info depth 8 seldepth 10 multipv 3 score cp -2000000000 nodes 8000 nps 100000 time 400 pv e1d1 e8f8 d1e1 f8f7
+47266    496 < info depth 9 seldepth 11 multipv 1 score cp 2000000000 nodes 9000 nps 100000 time 450 pv e1f2 e8f7 f2f3 f7g6
+47266    497 < info depth 9 seldepth 11 multipv 2 score cp 2000000000 nodes 9000 nps 100000 time 450 pv e1f1 e8f8 f1g2 f8f7
+47266    498 < info depth 9 seldepth 11 multipv 3 score cp 2000000000 nodes 9000 nps 100000 time 450 pv e1d1 e8f8 d1e1 f8f7
+47266    536 < info depth 10 seldepth 12 multipv 1 score cp -2000000000 nodes 10000 nps 100000 time 500 pv e1f2 e8f7 f2f3 f7g6
+47266    536 < info depth 10 seldepth 12 multipv 2 score cp -2000000000 nodes 10000 nps 100000 time 500 pv e1f1 e8f8 f1g2 f8f7
+47266    536 < info depth 10 seldepth 12 multipv 3 score cp -2000000000 nodes 10000 nps 100000 time 500 pv e1d1 e8f8 d1e1 f8f7
+47266    577 < info depth 11 seldepth 13 multipv 1 score cp 2000000000 nodes 11000 nps 100000 time 550 pv e1f2 e8f7 f2f3 f7g6
+47266    578 < info depth 11 seldepth 13 multipv 2 score cp 2000000000 nodes 11000 nps 100000 time 550 pv e1f1 e8f8 f1g2 f8f7
+47266    578 < info depth 11 seldepth 13 multipv 3 score cp 2000000000 nodes 11000 nps 100000 time 550 pv e1d1 e8f8 d1e1 f8f7
+47266    617 < info depth 12 seldepth 14 multipv 1 score cp -2000000000 nodes 12000 nps 100000 time 600 pv e1f2 e8f7 f2f3 f7g6
+47266    617 < info depth 12 seldepth 14 multipv 2 score cp -2000000000 nodes 12000 nps 100000 time 600 pv e1f1 e8f8 f1g2 f8f7
+47266    618 < info depth 12 seldepth 14 multipv 3 score cp -2000000000 nodes 12000 nps 100000 time 600 pv e1d1 e8f8 d1e1 f8f7
+47266    658 < info depth 13 seldepth 15 multipv 1 score cp 2000000000 nodes 13000 nps 100000 time 650 pv e1f2 e8f7 f2f3 f7g6
+47266    658 < info depth 13 seldepth 15 multipv 2 score cp 2000000000 nodes 13000 nps 100000 time 650 pv e1f1 e8f8 f1g2 f8f7
+47266    659 < info depth 13 seldepth 15 multipv 3 score cp 2000000000 nodes 13000 nps 100000 time 650 pv e1d1 e8f8 d1e1 f8f7
+47266    699 < info depth 14 seldepth 16 multipv 1 score cp -2000000000 nodes 14000 nps 100000 time 700 pv e1f2 e8f7 f2f3 f7g6
+47266    699 < info depth 14 seldepth 16 multipv 2 score cp -2000000000 nodes 14000 nps 100000 time 700 pv e1f1 e8f8 f1g2 f8f7
+47266    699 < info depth 14 seldepth 16 multipv 3 score cp -2000000000 nodes 14000 nps 100000 time 700 pv e1d1 e8f8 d1e1 f8f7
+47266    740 < info depth 15 seldepth 17 multipv 1 score cp 2000000000 nodes 15000 nps 100000 time 750 pv e1f2 e8f7 f2f3 f7g6
+47266    743 < info depth 15 seldepth 17 multipv 2 score cp 2000000000 nodes 15000 nps 100000 time 750 pv e1f1 e8f8 f1g2 f8f7
+47266    744 < info depth 15 seldepth 17 multipv 3 score cp 2000000000 nodes 15000 nps 100000 time 750 pv e1d1 e8f8 d1e1 f8f7
+47266    780 < info depth 16 seldepth 18 multipv 1 score cp -2000000000 nodes 16000 nps 100000 time 800 pv e1f2 e8f7 f2f3 f7g6
+47266    780 < info depth 16 seldepth 18 multipv 2 score cp -2000000000 nodes 16000 nps 100000 time 800 pv e1f1 e8f8 f1g2 f8f7
+47266    781 < info depth 16 seldepth 18 multipv 3 score cp -2000000000 nodes 16000 nps 100000 time 800 pv e1d1 e8f8 d1e1 f8f7
+47266    820 < info depth 17 seldepth 19 multipv 1 score cp 2000000000 nodes 17000 nps 100000 time 850 pv e1f2 e8f7 f2f3 f7g6
+47266    820 < info depth 17 seldepth 19 multipv 2 score cp 2000000000 nodes 17000 nps 100000 time 850 pv e1f1 e8f8 f1g2 f8f7
+47266    821 < info depth 17 seldepth 19 multipv 3 score cp 2000000000 nodes 17000 nps 100000 time 850 pv e1d1 e8f8 d1e1 f8f7
+47266    861 < info depth 18 seldepth 20 multipv 1 score cp -2000000000 nodes 18000 nps 100000 time 900 pv e1f2 e8f7 f2f3 f7g6
+47266    861 < info depth 18 seldepth 20 multipv 2 score cp -2000000000 nodes 18000 nps 100000 time 900 pv e1f1 e8f8 f1g2 f8f7
+47266    862 < info depth 18 seldepth 20 multipv 3 score cp -2000000000 nodes 18000 nps 100000 time 900 pv e1d1 e8f8 d1e1 f8f7
+47266    902 < info depth 19 seldepth 21 multipv 1 score cp 2000000000 nodes 19000 nps 100000 time 950 pv e1f2 e8f7 f2f3 f7g6
+47266    903 < info depth 19 seldepth 21 multipv 2 score cp 2000000000 nodes 19000 nps 100000 time 950 pv e1f1 e8f8 f1g2 f8f7
+47266    904 < info depth 19 seldepth 21 multipv 3 score cp 2000000000 nodes 19000 nps 100000 time 950 pv e1d1 e8f8 d1e1 f8f7
+47266    942 < info depth 20 seldepth 22 multipv 1 score cp -2000000000 nodes 20000 nps 100000 time 1000 pv e1f2 e8f7 f2f3 f7g6
+47266    942 < info depth 20 seldepth 22 multipv 2 score cp -2000000000 nodes 20000 nps 100000 time 1000 pv e1f1 e8f8 f1g2 f8f7
+47266    942 < info depth 20 seldepth 22 multipv 3 score cp -2000000000 nodes 20000 nps 100000 time 1000 pv e1d1 e8f8 d1e1 f8f7
+47266    983 < info depth 21 seldepth 23 multipv 1 score cp 2000000000 nodes 21000 nps 100000 time 1050 pv e1f2 e8f7 f2f3 f7g6
+47266    983 < info depth 21 seldepth 23 multipv 2 score cp 2000000000 nodes 21000 nps 100000 time 1050 pv e1f1 e8f8 f1g2 f8f7
+47266    983 < info depth 21 seldepth 23 multipv 3 score cp 2000000000 nodes 21000 nps 100000 time 1050 pv e1d1 e8f8 d1e1 f8f7
+47266   1026 < info depth 22 seldepth 24 multipv 1 score cp -2000000000 nodes 22000 nps 100000 time 1100 pv e1f2 e8f7 f2f3 f7g6
+47266   1028 < info depth 22 seldepth 24 multipv 2 score cp -2000000000 nodes 22000 nps 100000 time 1100 pv e1f1 e8f8 f1g2 f8f7
+47266   1029 < info depth 22 seldepth 24 multipv 3 score cp -2000000000 nodes 22000 nps 100000 time 1100 pv e1d1 e8f8 d1e1 f8f7
+47266   1065 < info depth 23 seldepth 25 multipv 1 score cp 2000000000 nodes 23000 nps 100000 time 1150 pv e1f2 e8f7 f2f3 f7g6
+47266   1065 < info depth 23 seldepth 25 multipv 2 score cp 2000000000 nodes 23000 nps 100000 time 1150 pv e1f1 e8f8 f1g2 f8f7
+47266   1065 < info depth 23 seldepth 25 multipv 3 score cp 2000000000 nodes 23000 nps 100000 time 1150 pv e1d1 e8f8 d1e1 f8f7
+47266   1106 < info depth 24 seldepth 26 multipv 1 score cp -2000000000 nodes 24000 nps 100000 time 1200 pv e1f2 e8f7 f2f3 f7g6
+47266   1106 < info depth 24 seldepth 26 multipv 2 score cp -2000000000 nodes 24000 nps 100000 time 1200 pv e1f1 e8f8 f1g2 f8f7
+47266   1106 < info depth 24 seldepth 26 multipv 3 score cp -2000000000 nodes 24000 nps 100000 time 1200 pv e1d1 e8f8 d1e1 f8f7
+47266   1147 < info depth 25 seldepth 27 multipv 1 score cp 2000000000 nodes 25000 nps 100000 time 1250 pv e1f2 e8f7 f2f3 f7g6
+47266   1147 < info depth 25 seldepth 27 multipv 2 score cp 2000000000 nodes 25000 nps 100000 time 1250 pv e1f1 e8f8 f1g2 f8f7
+47266   1148 < info depth 25 seldepth 27 multipv 3 score cp 2000000000 nodes 25000 nps 100000 time 1250 pv e1d1 e8f8 d1e1 f8f7
+47266   1187 < info depth 26 seldepth 28 multipv 1 score cp -2000000000 nodes 26000 nps 100000 time 1300 pv e1f2 e8f7 f2f3 f7g6
+47266   1188 < info depth 26 seldepth 28 multipv 2 score cp -2000000000 nodes 26000 nps 100000 time 1300 pv e1f1 e8f8 f1g2 f8f7
+47266   1188 < info depth 26 seldepth 28 multipv 3 score cp -2000000000 nodes 26000 nps 100000 time 1300 pv e1d1 e8f8 d1e1 f8f7
+47266   1227 < info depth 27 seldepth 29 multipv 1 score cp 2000000000 nodes 27000 nps 100000 time 1350 pv e1f2 e8f7 f2f3 f7g6
+47266   1228 < info depth 27 seldepth 29 multipv 2 score cp 2000000000 nodes 27000 nps 100000 time 1350 pv e1f1 e8f8 f1g2 f8f7
+47266   1228 < info depth 27 seldepth 29 multipv 3 score cp 2000000000 nodes 27000 nps 100000 time 1350 pv e1d1 e8f8 d1e1 f8f7
+47266   1267 < info depth 28 seldepth 30 multipv 1 score cp -2000000000 nodes 28000 nps 100000 time 1400 pv e1f2 e8f7 f2f3 f7g6
+47266   1267 < info depth 28 seldepth 30 multipv 2 score cp -2000000000 nodes 28000 nps 100000 time 1400 pv e1f1 e8f8 f1g2 f8f7
+47266   1268 < info depth 28 seldepth 30 multipv 3 score cp -2000000000 nodes 28000 nps 100000 time 1400 pv e1d1 e8f8 d1e1 f8f7
+47266   1308 < info depth 29 seldepth 31 multipv 1 score cp 2000000000 nodes 29000 nps 100000 time 1450 pv e1f2 e8f7 f2f3 f7g6
+47266   1308 < info depth 29 seldepth 31 multipv 2 score cp 2000000000 nodes 29000 nps 100000 time 1450 pv e1f1 e8f8 f1g2 f8f7
+47266   1308 < info depth 29 seldepth 31 multipv 3 score cp 2000000000 nodes 29000 nps 100000 time 1450 pv e1d1 e8f8 d1e1 f8f7
+47266   1349 < info depth 30 seldepth 32 multipv 1 score cp -2000000000 nodes 30000 nps 100000 time 1500 pv e1f2 e8f7 f2f3 f7g6
+47266   1349 < info depth 30 seldepth 32 multipv 2 score cp -2000000000 nodes 30000 nps 100000 time 1500 pv e1f1 e8f8 f1g2 f8f7
+47266   1349 < info depth 30 seldepth 32 multipv 3 score cp -2000000000 nodes 30000 nps 100000 time 1500 pv e1d1 e8f8 d1e1 f8f7
+47266   1390 < info depth 31 seldepth 33 multipv 1 score cp 2000000000 nodes 31000 nps 100000 time 1550 pv e1f2 e8f7 f2f3 f7g6
+47266   1390 < info depth 31 seldepth 33 multipv 2 score cp 2000000000 nodes 31000 nps 100000 time 1550 pv e1f1 e8f8 f1g2 f8f7
+47266   1390 < info depth 31 seldepth 33 multipv 3 score cp 2000000000 nodes 31000 nps 100000 time 1550 pv e1d1 e8f8 d1e1 f8f7
+47266   1429 < info depth 32 seldepth 34 multipv 1 score cp -2000000000 nodes 32000 nps 100000 time 1600 pv e1f2 e8f7 f2f3 f7g6
+47266   1429 < info depth 32 seldepth 34 multipv 2 score cp -2000000000 nodes 32000 nps 100000 time 1600 pv e1f1 e8f8 f1g2 f8f7
+47266   1430 < info depth 32 seldepth 34 multipv 3 score cp -2000000000 nodes 32000 nps 100000 time 1600 pv e1d1 e8f8 d1e1 f8f7
+47266   1469 < info depth 33 seldepth 35 multipv 1 score cp 2000000000 nodes 33000 nps 100000 time 1650 pv e1f2 e8f7 f2f3 f7g6
+47266   1470 < info depth 33 seldepth 35 multipv 2 score cp 2000000000 nodes 33000 nps 100000 time 1650 pv e1f1 e8f8 f1g2 f8f7
+47266   1470 < info depth 33 seldepth 35 multipv 3 score cp 2000000000 nodes 33000 nps 100000 time 1650 pv e1d1 e8f8 d1e1 f8f7
+47266   1510 < info depth 34 seldepth 36 multipv 1 score cp -2000000000 nodes 34000 nps 100000 time 1700 pv e1f2 e8f7 f2f3 f7g6
+47266   1510 < info depth 34 seldepth 36 multipv 2 score cp -2000000000 nodes 34000 nps 100000 time 1700 pv e1f1 e8f8 f1g2 f8f7
+47266   1510 < info depth 34 seldepth 36 multipv 3 score cp -2000000000 nodes 34000 nps 100000 time 1700 pv e1d1 e8f8 d1e1 f8f7
+47266   1551 < info depth 35 seldepth 37 multipv 1 score cp 2000000000 nodes 35000 nps 100000 time 1750 pv e1f2 e8f7 f2f3 f7g6
+47266   1551 < info depth 35 seldepth 37 multipv 2 score cp 2000000000 nodes 35000 nps 100000 time 1750 pv e1f1 e8f8 f1g2 f8f7
+47266   1551 < info depth 35 seldepth 37 multipv 3 score cp 2000000000 nodes 35000 nps 100000 time 1750 pv e1d1 e8f8 d1e1 f8f7
+47266   1590 < info depth 36 seldepth 38 multipv 1 score cp -2000000000 nodes 36000 nps 100000 time 1800 pv e1f2 e8f7 f2f3 f7g6
+47266   1591 < info depth 36 seldepth 38 multipv 2 score cp -2000000000 nodes 36000 nps 100000 time 1800 pv e1f1 e8f8 f1g2 f8f7
+47266   1591 < info depth 36 seldepth 38 multipv 3 score cp -2000000000 nodes 36000 nps 100000 time 1800 pv e1d1 e8f8 d1e1 f8f7
+47266   1630 < info depth 37 seldepth 39 multipv 1 score cp 2000000000 nodes 37000 nps 100000 time 1850 pv e1f2 e8f7 f2f3 f7g6
+47266   1631 < info depth 37 seldepth 39 multipv 2 score cp 2000000000 nodes 37000 nps 100000 time 1850 pv e1f1 e8f8 f1g2 f8f7
+47266   1631 < info depth 37 seldepth 39 multipv 3 score cp 2000000000 nodes 37000 nps 100000 time 1850 pv e1d1 e8f8 d1e1 f8f7
+47266   1672 < info depth 38 seldepth 40 multipv 1 score cp -2000000000 nodes 38000 nps 100000 time 1900 pv e1f2 e8f7 f2f3 f7g6
+47266   1672 < info depth 38 seldepth 40 multipv 2 score cp -2000000000 nodes 38000 nps 100000 time 1900 pv e1f1 e8f8 f1g2 f8f7
+47266   1672 < info depth 38 seldepth 40 multipv 3 score cp -2000000000 nodes 38000 nps 100000 time 1900 pv e1d1 e8f8 d1e1 f8f7
+47266   1714 < info depth 39 seldepth 41 multipv 1 score cp 2000000000 nodes 39000 nps 100000 time 1950 pv e1f2 e8f7 f2f3 f7g6
+47266   1715 < info depth 39 seldepth 41 multipv 2 score cp 2000000000 nodes 39000 nps 100000 time 1950 pv e1f1 e8f8 f1g2 f8f7
+47266   1717 < info depth 39 seldepth 41 multipv 3 score cp 2000000000 nodes 39000 nps 100000 time 1950 pv e1d1 e8f8 d1e1 f8f7
+47266   1755 < info depth 40 seldepth 42 multipv 1 score cp -2000000000 nodes 40000 nps 100000 time 2000 pv e1f2 e8f7 f2f3 f7g6
+47266   1755 < info depth 40 seldepth 42 multipv 2 score cp -2000000000 nodes 40000 nps 100000 time 2000 pv e1f1 e8f8 f1g2 f8f7
+47266   1755 < info depth 40 seldepth 42 multipv 3 score cp -2000000000 nodes 40000 nps 100000 time 2000 pv e1d1 e8f8 d1e1 f8f7
+47266   1796 < info depth 41 seldepth 43 multipv 1 score cp 2000000000 nodes 41000 nps 100000 time 2050 pv e1f2 e8f7 f2f3 f7g6
+47266   1796 < info depth 41 seldepth 43 multipv 2 score cp 2000000000 nodes 41000 nps 100000 time 2050 pv e1f1 e8f8 f1g2 f8f7
+47266   1797 < info depth 41 seldepth 43 multipv 3 score cp 2000000000 nodes 41000 nps 100000 time 2050 pv e1d1 e8f8 d1e1 f8f7
+47266   1837 < info depth 42 seldepth 44 multipv 1 score cp -2000000000 nodes 42000 nps 100000 time 2100 pv e1f2 e8f7 f2f3 f7g6
+47266   1837 < info depth 42 seldepth 44 multipv 2 score cp -2000000000 nodes 42000 nps 100000 time 2100 pv e1f1 e8f8 f1g2 f8f7
+47266   1837 < info depth 42 seldepth 44 multipv 3 score cp -2000000000 nodes 42000 nps 100000 time 2100 pv e1d1 e8f8 d1e1 f8f7
+47266   1878 < info depth 43 seldepth 45 multipv 1 score cp 2000000000 nodes 43000 nps 100000 time 2150 pv e1f2 e8f7 f2f3 f7g6
+47266   1878 < info depth 43 seldepth 45 multipv 2 score cp 2000000000 nodes 43000 nps 100000 time 2150 pv e1f1 e8f8 f1g2 f8f7
+47266   1878 < info depth 43 seldepth 45 multipv 3 score cp 2000000000 nodes 43000 nps 100000 time 2150 pv e1d1 e8f8 d1e1 f8f7
+47266   1919 < info depth 44 seldepth 46 multipv 1 score cp -2000000000 nodes 44000 nps 100000 time 2200 pv e1f2 e8f7 f2f3 f7g6
+47266   1919 < info depth 44 seldepth 46 multipv 2 score cp -2000000000 nodes 44000 nps 100000 time 2200 pv e1f1 e8f8 f1g2 f8f7
+47266   1919 < info depth 44 seldepth 46 multipv 3 score cp -2000000000 nodes 44000 nps 100000 time 2200 pv e1d1 e8f8 d1e1 f8f7
+47266   1959 < info depth 45 seldepth 47 multipv 1 score cp 2000000000 nodes 45000 nps 100000 time 2250 pv e1f2 e8f7 f2f3 f7g6
+47266   1959 < info depth 45 seldepth 47 multipv 2 score cp 2000000000 nodes 45000 nps 100000 time 2250 pv e1f1 e8f8 f1g2 f8f7
+47266   1959 < info depth 45 seldepth 47 multipv 3 score cp 2000000000 nodes 45000 nps 100000 time 2250 pv e1d1 e8f8 d1e1 f8f7
+47266   2000 < info depth 46 seldepth 48 multipv 1 score cp -2000000000 nodes 46000 nps 100000 time 2300 pv e1f2 e8f7 f2f3 f7g6
+47266   2000 < info depth 46 seldepth 48 multipv 2 score cp -2000000000 nodes 46000 nps 100000 time 2300 pv e1f1 e8f8 f1g2 f8f7
+47266   2000 < info depth 46 seldepth 48 multipv 3 score cp -2000000000 nodes 46000 nps 100000 time 2300 pv e1d1 e8f8 d1e1 f8f7
+47266   2009 > stop
+47266   2010 < bestmove e1f2
+47266   2011 > quit
+47266   2011 # quit

@@ -1,0 +1,21 @@
+37940      0 # start mode=stderr
+37940     10 > uci
+37940     13 < id name Hostile stderr
+37940     13 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+37940     13 < option name Hash type spin default 16 min 1 max 64
+37940     13 < option name Threads type spin default 1 min 1 max 4
+37940     13 < option name MultiPV type spin default 1 min 1 max 5
+37940     13 < uciok
+37940     13 > isready
+37940     15 < readyok
+37940     16 > isready
+37940     17 < readyok
+37940     17 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+37940     18 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+37940     19 > go depth 3
+37940     63 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 1000 nps 100000 time 50 pv b1c3 a7a5 g1f3 c7c6
+37940    103 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 2000 nps 100000 time 100 pv b1c3 a7a5 g1f3 c7c6
+37940    143 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 3000 nps 100000 time 150 pv b1c3 a7a5 g1f3 c7c6
+37940    144 < bestmove b1c3
+37940    145 > quit
+37940    146 # quit

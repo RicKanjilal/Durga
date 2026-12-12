@@ -1,0 +1,6 @@
+INFO engine header Durga 0.1 | 1 thread · 16 MB · 3 lines
+PASS real review run 1 5489ms status="Reviewed 15 of 15 positions · Durga 0.1" glyphs=e4 e5 Nf3 Nc6 Bc4?! Nd4 Nxe5?! Qg5 Nxf7?? Qxg2 Rf1?! Qxe4+ Be2 Nf3# | go infinite ; setoption name MultiPV value 1 ; setoption name Threads value 1 ; go nodes 250000 ; setoption name Hash value 16 ; setoption name MultiPV value 3
+PASS real review run 2 5034ms status="Reviewed 15 of 15 positions · Durga 0.1" glyphs=e4 e5 Nf3 Nc6 Bc4?! Nd4 Nxe5?! Qg5 Nxf7?? Qxg2 Rf1?! Qxe4+ Be2 Nf3# | go infinite ; setoption name MultiPV value 1 ; setoption name Threads value 1 ; go nodes 250000 ; setoption name Hash value 16 ; setoption name MultiPV value 3
+PASS review repeatable with node budget (same verdicts twice) e4 e5 Nf3 Nc6 Bc4?! Nd4 Nxe5?! Qg5 Nxf7?? Qxg2 Rf1?! Qxe4+ Be2 Nf3# || e4 e5 Nf3 Nc6 Bc4?! Nd4 Nxe5?! Qg5 Nxf7?? Qxg2 Rf1?! Qxe4+ Be2 Nf3#
+console errors []
+left spy 0 firefox 0

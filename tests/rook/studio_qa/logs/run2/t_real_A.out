@@ -1,0 +1,9 @@
+INFO engine header Durga 0.1 | 1 thread · 16 MB · 3 lines
+PASS real engine mate POV b to move {"score":"#−1","bar":"#1","black":true,"status":"Analysing position · Black to move","line":"#−1 1… Rd1#"}
+PASS real engine mate POV w to move {"score":"#1","bar":"#1","black":false,"status":"Analysing position · White to move","line":"#1 1. Rd8#"}
+INFO real engine mate POV w to move {"score":"0–1","bar":"","black":true,"status":"Checkmate · Black wins"}
+INFO real engine mate POV w to move {"score":"0–1","bar":"","black":true,"status":"Checkmate · Black wins"}
+PASS real engine: rapid nav + Space x50: contract §6.1, stop latency, one process {"gos":23,"violations":[],"stopMax":4,"stopMedian":1,"stops":22,"endsSearching":true} ui toggle=Stop status="Analysing position after 10…Qc8 · White to move" engine procs under spy=1 spy / 1 engine
+PASS UI state matches engine state ui=Stop engineSearching=true
+console errors []
+left spy 0 firefox 0

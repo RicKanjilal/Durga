@@ -1,0 +1,22 @@
+37300      0 # start mode=crashsilent
+37300     21 > uci
+37300     21 < id name Hostile crashsilent
+37300     23 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+37300     23 < option name Hash type spin default 16 min 1 max 64
+37300     23 < option name Threads type spin default 1 min 1 max 4
+37300     23 < option name MultiPV type spin default 1 min 1 max 5
+37300     23 < uciok
+37300     23 > isready
+37300     24 < readyok
+37300     25 > isready
+37300     25 < readyok
+37300     26 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+37300     26 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+37300     26 > go infinite
+37300     72 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 1000 nps 100000 time 50 pv b1c3 a7a5 g1f3 c7c6
+37300    112 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 2000 nps 100000 time 100 pv b1c3 a7a5 g1f3 c7c6
+37300    152 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 3000 nps 100000 time 150 pv b1c3 a7a5 g1f3 c7c6
+37300    191 < info depth 4 seldepth 6 multipv 1 score cp 7 nodes 4000 nps 100000 time 200 pv b1c3 a7a5 g1f3 c7c6
+37300    231 < info depth 5 seldepth 7 multipv 1 score cp 7 nodes 5000 nps 100000 time 250 pv b1c3 a7a5 g1f3 c7c6
+37300    272 < info depth 6 seldepth 8 multipv 1 score cp 7 nodes 6000 nps 100000 time 300 pv b1c3 a7a5 g1f3 c7c6
+37300    312 < info depth 7 seldepth 9 multipv 1 score cp 7 nodes 7000 nps 100000 time 350 pv b1c3 a7a5 g1f3 c7c6

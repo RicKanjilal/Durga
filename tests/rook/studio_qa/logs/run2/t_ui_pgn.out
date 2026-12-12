@@ -1,0 +1,26 @@
+INFO PGN illegal SAN mid-game dialog="Open PGN | Couldn't read this PGN at move 2 (Nxz9). | Cancel | Load the moves up to there" moves="Play a move on the board, or open a PGN."
+INFO   partial load moves="1 e4 e5 2 Nf3"
+INFO PGN illegal but well-formed move dialog="Open PGN | Couldn't read this PGN at move 2 (Ke3). | Cancel | Load the moves up to there" moves="1 e4 e5 2 Nf3"
+INFO   partial load moves="1 e4 e5"
+INFO PGN garbage text dialog="Open PGN | Couldn't read this PGN at move 1 (hello). | Close" moves="1 e4 e5"
+INFO PGN empty game * dialog="Open PGN | No game found in that text. | Close" moves="1 e4 e5"
+INFO PGN unterminated comment dialog="Open PGN | Couldn't read this PGN. A comment is opened with \"{\" but never closed. | Cancel | Load the moves up to there" moves="1 e4 e5"
+INFO   partial load moves="1 e4"
+INFO PGN unbalanced variation dialog="Open PGN | Couldn't read this PGN. Unclosed variation in PGN. | Close" moves="1 e4"
+INFO PGN FEN header invalid dialog="Open PGN | Couldn't read this PGN. White must have exactly one king. | Close" moves="1 e4"
+INFO PGN Chess960 variant dialog="Open PGN | Couldn't read this PGN. Unsupported variant: Chess960. | Close" moves="1 e4"
+INFO PGN castling as 0-0 and e.p. dialog=null moves="1 e4 Nf6 2 e5 d5 3 exd6 e6 4 Nf3 Be7 5 Bc4 O-O 6 O-O"
+INFO PGN null move -- dialog="Open PGN | Couldn't read this PGN at move 1 (--). | Cancel | Load the moves up to there" moves="1 e4 Nf6 2 e5 d5 3 exd6 e6 4 Nf3 Be7 5 Bc4 O-O 6 O-O"
+INFO   partial load moves="1 e4"
+INFO PGN lowercase piece / long algebraic dialog=null moves="1 e4 e5 2 Nf3"
+INFO variations shown in move list Root comment 1 e4 … King pawn 1 … e5 1… c5 2. Nf3 ( 2. c3 d5 ) 2… d6 2 Nf3 ! Nc6 ?! 2… d6 ? 3. d4 3 Bb5 a6 Morphy defence; semicolon \\ backslash 4 Ba4
+PASS Save PGN produced text file=Alpha_x_-Beta_q.pgn
+PASS 1000-game paste -> picker {"title":"1000 games","items":1000} in 3413ms
+INFO pick game 500 title="W499 vs B499, QA"
+PASS drag and drop a .pgn file {"over":true,"after":false,"title":"Morphy vs Duke Karl, Paris Opera"}
+INFO drop of plain text (not a file) is ignored by Studio defaultPrevented=false
+INFO drop of >5 MB file Open PGN | That file is larger than 5 MB. | Close
+FAIL markup in PGN headers/comments rendered as text {"imgs":38,"scripts":0,"title":"<img src=x onerror=alert(1)> vs </script><b>x</b>"}
+errors during PGN tests []
+console errors []
+left 0 0

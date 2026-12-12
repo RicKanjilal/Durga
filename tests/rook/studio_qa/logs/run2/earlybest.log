@@ -1,0 +1,29 @@
+37955      0 # start mode=earlybest
+37955     10 > uci
+37955     10 < id name Hostile earlybest
+37955     11 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+37955     11 < option name Hash type spin default 16 min 1 max 64
+37955     11 < option name Threads type spin default 1 min 1 max 4
+37955     11 < option name MultiPV type spin default 1 min 1 max 5
+37955     11 < uciok
+37955     11 > isready
+37955     11 < readyok
+37955     12 > isready
+37955     12 < readyok
+37955     12 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+37955     13 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+37955     13 > go infinite
+37955     56 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 1000 nps 100000 time 50 pv b1c3 a7a5 g1f3 c7c6
+37955     96 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 2000 nps 100000 time 100 pv b1c3 a7a5 g1f3 c7c6
+37955    137 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 3000 nps 100000 time 150 pv b1c3 a7a5 g1f3 c7c6
+37955    138 < bestmove b1c3
+37955    641 > isready
+37955    642 < readyok
+37955    642 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+37955    643 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+37955    643 > go depth 2
+37955    684 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 1000 nps 100000 time 50 pv b1c3 a7a5 g1f3 c7c6
+37955    724 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 2000 nps 100000 time 100 pv b1c3 a7a5 g1f3 c7c6
+37955    724 < bestmove b1c3
+37955    725 > quit
+37955    725 # quit

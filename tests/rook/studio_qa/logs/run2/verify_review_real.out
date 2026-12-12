@@ -1,0 +1,8 @@
+  accuracy W/B: {'w': 75, 'b': 93} UI summary: ['75%', '93%']
+blunder1: 14 moves, 14 searches used 14; UI moves 14; label mismatches: 0
+  saved PGN: parse errors []; moves 14; headers {'Event': 'Miniature', 'Site': '?', 'Date': '????.??.??', 'Round': '?', 'White': 'Blunderer', 'Black': 'Punisher', 'Result': '0-1'}; annotation mismatches 0
+  graph: 15 points vs 15 evals; mismatches []
+  accuracy W/B: {'w': 75, 'b': 93} UI summary: ['75%', '93%']
+blunder2: 14 moves, 14 searches used 14; UI moves 14; label mismatches: 0
+  saved PGN: parse errors []; moves 14; headers {'Event': 'Miniature', 'Site': '?', 'Date': '????.??.??', 'Round': '?', 'White': 'Blunderer', 'Black': 'Punisher', 'Result': '0-1'}; annotation mismatches 0
+  graph: 15 points vs 15 evals; mismatches []

@@ -1,0 +1,27 @@
+PASS ok engine black to move: score −0.07 {"score":"−0.07","line":"−0.07 1… Kf8 2. Kf1 Kf7 3. Ke1","bar":"0.1","black":true,"h":"49.3557%"}
+PASS ok engine white to move: score +0.07 {"score":"+0.07","line":"+0.07 1. Kf2 Kf7 2. Kf3 Kg6","bar":"0.1","black":false,"h":"50.6443%"}
+PASS flipped board keeps White POV score +0.07
+PASS checkmate (white mated): status/score, engine not started {"status":"Checkmate · Black wins","score":"0–1","bar":"","barH":"0%","lines":0,"gos":0,"toggleDisabled":true}
+PASS checkmate (black mated): status/score, engine not started {"status":"Checkmate · White wins","score":"1–0","bar":"","barH":"100%","lines":0,"gos":0,"toggleDisabled":true}
+PASS stalemate: status/score, engine not started {"status":"Stalemate · draw","score":"0.00","bar":"0.0","barH":"50%","lines":0,"gos":0,"toggleDisabled":true}
+PASS insufficient material: status/score, engine not started {"status":"Insufficient material · draw","score":"–","bar":"","barH":"50%","lines":0,"gos":0,"toggleDisabled":true}
+INFO Space right after loading a FEN via the dialog focused=fen dialog after Space=null
+PASS Space x50: UI state agrees with engine state ui toggle=Stop status="Analysing position · White to move" engineSearching=true procs=1 violations=0 go=1 stop=1
+PASS Space x51 (odd): ends paused, engine idle toggle=Resume status=Analysis paused · press Space to resume
+PASS MultiPV 5 / Threads / Hash while running: setoption only while idle, 5 lines shown lines=5 header=2 threads · 64 MB · 5 lines sent: stop ; setoption name MultiPV value 5 ; setoption name Threads value 2 ; setoption name Hash value 64 ; isready ; isready
+PASS mate-stm engine: b to move shows #−3 {"score":"#−3","bar":"#3","black":true,"h":"0%","line":"#−3 1… Kf8 2. Kf1 Kf7 3. Ke1"}
+PASS mate-stm engine: w to move shows #3 {"score":"#3","bar":"#3","black":false,"h":"100%","line":"#3 1. Kf2 Kf7 2. Kf3 Kg6"}
+PASS mated-stm engine: b to move shows #2 {"score":"#2","bar":"#2","black":false,"h":"100%"}
+PASS mated-stm engine: w to move shows #−2 {"score":"#−2","bar":"#2","black":true,"h":"0%"}
+PASS engine switch left one process 1
+INFO huge cp (±2e9) displayed sanely {"score":"−20000000.00","bar":"20000000","h":"2.45526%","line":"−20000000.00 1. Kf2 Kf7 2. Kf3 Kg6"}
+INFO multipv lines out of order displayed in multipv order ["+0.07 1. Kf2 Kf7 2. Kf3 Kg6","+0.06 1. Kf1 Kf8 2. Kg2 Kf7","+0.05 1. Kd1 Kf8 2. Ke1 Kf7"]
+INFO illegal PV: no arrows, score still shown {"score":"–","lines":["–","–","–"],"arrows":0}
+PASS crash shows "Engine stopped unexpectedly." + Restart + Details {"status":"Engine stopped unexpectedly.","restart":true,"details":"engine exited (code 139)\nhostile: simulated segfault in search"}
+INFO restart after crash brings engine back (then it crashes again) {"status":"Analysing position · White to move","procs":1}
+INFO deaf engine analysing before stop Analysing position · White to move
+PASS no bestmove after stop -> "The engine stopped responding and was closed." The engine stopped responding and was closed. after ~5083ms procs=0
+PASS no uciok -> "The engine did not respond at start-up." with Restart {"status":"The engine did not respond at start-up.","restart":true,"details":"engine did not answer \"uciok\" within 5000 ms"}
+FAIL flood engine (~6-7k info/s): UI responsive, stop works key+eval roundtrip 60ms, toggle=Stop
+console errors []
+left 0 0

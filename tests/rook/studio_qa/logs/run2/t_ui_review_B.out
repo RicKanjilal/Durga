@@ -1,0 +1,9 @@
+[lightlock] waiting; held by: juno:sanitizers-r2 (pid 51437, since 13:15:44)
+PASS navigate during review: review continues Reviewing position 18 of 131
+PASS cancel keeps partial results, engine idle, no live analysis in review tab status="Reviewed 17 of 131 positions · Hostile ok" blank=["49.23076923076923","350.7692307692308"] engineSearching=false
+PASS load another game mid-review: review stops, new game shown status="Ready to review 15 positions." moves=14 engine cmds after load: stop ; ucinewgame ; isready ; setoption name MultiPV value 3 ; setoption name Threads value 1 ; isready
+INFO switch to Analyse tab during review status="Reviewing position 11 of 15" score=– lines=["–","–","–"] toggle=Resume
+INFO ...back to Review tab run=Review game status=Reviewed 15 of 15 positions · Hostile ok
+PASS no contract violations during review flows 0
+console errors ["TypeError: state.reviewProgress is null"]
+left 0 0

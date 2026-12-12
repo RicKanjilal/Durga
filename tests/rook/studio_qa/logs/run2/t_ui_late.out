@@ -1,0 +1,7 @@
+[lightlock] waiting; held by: juno:sanitizers-r1 (pid 42711, since 13:11:27)
+PASS UI shows stale "#1" (late legal line) at the new position 0 of 70 snapshots; e.g. null; durations: transient until the next depth line
+FAIL Space after mouse click on #next focused=next; toggle Stop -> Stop; current move e4 -> e4; dialog=null
+FAIL Space after mouse click on #flip focused=flip; toggle Stop -> Stop; current move e4 -> e4; dialog=null
+FAIL Space after mouse click on #fen focused=fen; toggle Stop -> Stop; current move e4 -> e4; dialog=null
+console errors []
+left 0 0

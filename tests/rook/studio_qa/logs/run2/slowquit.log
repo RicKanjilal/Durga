@@ -1,0 +1,12 @@
+37870      0 # start mode=slowquit
+37870     11 > uci
+37870     11 < id name Hostile slowquit
+37870     12 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+37870     12 < option name Hash type spin default 16 min 1 max 64
+37870     12 < option name Threads type spin default 1 min 1 max 4
+37870     12 < option name MultiPV type spin default 1 min 1 max 5
+37870     12 < uciok
+37870     13 > isready
+37870     13 < readyok
+37870     30 > quit
+37870     30 # ignoring quit

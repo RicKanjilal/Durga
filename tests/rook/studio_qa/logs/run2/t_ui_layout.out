@@ -1,0 +1,26 @@
+PASS A toggles arrows 3 -> 0 -> 3
+PASS T toggles theme light -> dark
+PASS F flips board and eval bar 
+PASS ? shows shortcut sheet, Esc closes Keyboard shortcuts | ← → | Previous / next move | Home End, 
+PASS Ctrl+O opens PGN dialog 
+PASS Ctrl+S saves Morphy-Duke_Karl.pgn
+PASS shortcuts ignored while typing in FEN field input now ends with "ftna"
+PASS arrow keys step after dialog closed e5 -> Nf3
+PASS layout dark analyse 1440x900 {"viewport":[1440,900],"scrollX":0,"scrollY":0,"offscreen":[],"unlabelled":0,"statusTop":866,"panelBottom":854,"statusVisible":true}
+PASS layout dark analyse 1280x800 {"viewport":[1280,800],"scrollX":0,"scrollY":0,"offscreen":[],"unlabelled":0,"statusTop":766,"panelBottom":754,"statusVisible":true}
+PASS layout dark analyse 1024x768 {"viewport":[1024,768],"scrollX":0,"scrollY":0,"offscreen":[],"unlabelled":0,"statusTop":734,"panelBottom":722,"statusVisible":true}
+PASS layout dark analyse 390x844 {"viewport":[390,844],"scrollX":0,"scrollY":275,"offscreen":[],"unlabelled":0,"statusTop":1092,"panelBottom":1080,"statusVisible":false}
+PASS layout dark review 1440x900 {"viewport":[1440,900],"scrollX":0,"scrollY":0,"offscreen":[],"unlabelled":0,"statusTop":866,"panelBottom":854,"statusVisible":true}
+PASS layout dark review 1280x800 {"viewport":[1280,800],"scrollX":0,"scrollY":0,"offscreen":[],"unlabelled":0,"statusTop":766,"panelBottom":754,"statusVisible":true}
+PASS layout dark review 1024x768 {"viewport":[1024,768],"scrollX":0,"scrollY":0,"offscreen":[],"unlabelled":0,"statusTop":734,"panelBottom":722,"statusVisible":true}
+PASS layout dark review 390x844 {"viewport":[390,844],"scrollX":0,"scrollY":634,"offscreen":[],"unlabelled":0,"statusTop":1452,"panelBottom":1440,"statusVisible":false}
+PASS layout light analyse 1440x900 {"viewport":[1440,900],"scrollX":0,"scrollY":0,"offscreen":[],"unlabelled":0,"statusTop":866,"panelBottom":854,"statusVisible":true}
+PASS layout light analyse 1280x800 {"viewport":[1280,800],"scrollX":0,"scrollY":0,"offscreen":[],"unlabelled":0,"statusTop":766,"panelBottom":754,"statusVisible":true}
+PASS layout light analyse 1024x768 {"viewport":[1024,768],"scrollX":0,"scrollY":0,"offscreen":[],"unlabelled":0,"statusTop":734,"panelBottom":722,"statusVisible":true}
+PASS layout light analyse 390x844 {"viewport":[390,844],"scrollX":0,"scrollY":275,"offscreen":[],"unlabelled":0,"statusTop":1092,"panelBottom":1080,"statusVisible":false}
+PASS layout light review 1440x900 {"viewport":[1440,900],"scrollX":0,"scrollY":0,"offscreen":[],"unlabelled":0,"statusTop":866,"panelBottom":854,"statusVisible":true}
+PASS layout light review 1280x800 {"viewport":[1280,800],"scrollX":0,"scrollY":0,"offscreen":[],"unlabelled":0,"statusTop":766,"panelBottom":754,"statusVisible":true}
+PASS layout light review 1024x768 {"viewport":[1024,768],"scrollX":0,"scrollY":0,"offscreen":[],"unlabelled":0,"statusTop":734,"panelBottom":722,"statusVisible":true}
+PASS layout light review 390x844 {"viewport":[390,844],"scrollX":0,"scrollY":634,"offscreen":[],"unlabelled":0,"statusTop":1452,"panelBottom":1440,"statusVisible":false}
+console errors []
+left 0 0

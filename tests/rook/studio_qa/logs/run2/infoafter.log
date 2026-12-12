@@ -1,0 +1,48 @@
+37640      0 # start mode=infoafter
+37640     11 > uci
+37640     12 < id name Hostile infoafter
+37640     13 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+37640     13 < option name Hash type spin default 16 min 1 max 64
+37640     13 < option name Threads type spin default 1 min 1 max 4
+37640     13 < option name MultiPV type spin default 1 min 1 max 5
+37640     13 < uciok
+37640     13 > isready
+37640     13 < readyok
+37640     15 > isready
+37640     15 < readyok
+37640     15 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+37640     16 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+37640     16 > go movetime 300
+37640     58 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 1000 nps 100000 time 50 pv b1c3 a7a5 g1f3 c7c6
+37640     98 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 2000 nps 100000 time 100 pv b1c3 a7a5 g1f3 c7c6
+37640    138 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 3000 nps 100000 time 150 pv b1c3 a7a5 g1f3 c7c6
+37640    178 < info depth 4 seldepth 6 multipv 1 score cp 7 nodes 4000 nps 100000 time 200 pv b1c3 a7a5 g1f3 c7c6
+37640    218 < info depth 5 seldepth 7 multipv 1 score cp 7 nodes 5000 nps 100000 time 250 pv b1c3 a7a5 g1f3 c7c6
+37640    259 < info depth 6 seldepth 8 multipv 1 score cp 7 nodes 6000 nps 100000 time 300 pv b1c3 a7a5 g1f3 c7c6
+37640    300 < info depth 7 seldepth 9 multipv 1 score cp 7 nodes 7000 nps 100000 time 350 pv b1c3 a7a5 g1f3 c7c6
+37640    319 < bestmove b1c3
+37640    320 < info depth 30 multipv 1 score cp 99999 nodes 1 pv a2a3
+37640    322 > isready
+37640    322 < readyok
+37640    322 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4
+37640    323 # pos ply=1 fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+37640    323 > go infinite
+37640    364 < info depth 1 seldepth 3 multipv 1 score cp 17 nodes 1000 nps 100000 time 50 pv a7a5 d1e2 c7c6 g1f3
+37640    380 < info depth 31 multipv 1 score mate 1 nodes 1 pv a2a3
+37640    405 < info depth 2 seldepth 4 multipv 1 score cp 17 nodes 2000 nps 100000 time 100 pv a7a5 d1e2 c7c6 g1f3
+37640    444 < info depth 3 seldepth 5 multipv 1 score cp 17 nodes 3000 nps 100000 time 150 pv a7a5 d1e2 c7c6 g1f3
+37640    485 < info depth 4 seldepth 6 multipv 1 score cp 17 nodes 4000 nps 100000 time 200 pv a7a5 d1e2 c7c6 g1f3
+37640    525 < info depth 5 seldepth 7 multipv 1 score cp 17 nodes 5000 nps 100000 time 250 pv a7a5 d1e2 c7c6 g1f3
+37640    564 < info depth 6 seldepth 8 multipv 1 score cp 17 nodes 6000 nps 100000 time 300 pv a7a5 d1e2 c7c6 g1f3
+37640    605 < info depth 7 seldepth 9 multipv 1 score cp 17 nodes 7000 nps 100000 time 350 pv a7a5 d1e2 c7c6 g1f3
+37640    646 < info depth 8 seldepth 10 multipv 1 score cp 17 nodes 8000 nps 100000 time 400 pv a7a5 d1e2 c7c6 g1f3
+37640    686 < info depth 9 seldepth 11 multipv 1 score cp 17 nodes 9000 nps 100000 time 450 pv a7a5 d1e2 c7c6 g1f3
+37640    726 < info depth 10 seldepth 12 multipv 1 score cp 17 nodes 10000 nps 100000 time 500 pv a7a5 d1e2 c7c6 g1f3
+37640    766 < info depth 11 seldepth 13 multipv 1 score cp 17 nodes 11000 nps 100000 time 550 pv a7a5 d1e2 c7c6 g1f3
+37640    805 < info depth 12 seldepth 14 multipv 1 score cp 17 nodes 12000 nps 100000 time 600 pv a7a5 d1e2 c7c6 g1f3
+37640    846 < info depth 13 seldepth 15 multipv 1 score cp 17 nodes 13000 nps 100000 time 650 pv a7a5 d1e2 c7c6 g1f3
+37640    887 < info depth 14 seldepth 16 multipv 1 score cp 17 nodes 14000 nps 100000 time 700 pv a7a5 d1e2 c7c6 g1f3
+37640    921 > stop
+37640    921 < bestmove a7a5
+37640    922 > quit
+37640    922 # quit

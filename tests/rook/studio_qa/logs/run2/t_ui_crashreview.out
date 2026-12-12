@@ -1,0 +1,4 @@
+PASS engine crash during review status="Engine stopped unexpectedly." restart=true run="Review game" partial moves=33
+INFO restart after crash in review tab status="Ready to review 34 positions." procs=1
+console errors []
+left 0 0

@@ -1,0 +1,46 @@
+GET /                                                -> HTTP/1.1 200 OK 6832B
+GET /index.html                                      -> HTTP/1.1 200 OK 6832B
+GET /js/app.js                                       -> HTTP/1.1 200 OK 35049B
+GET /design/tokens.css                               -> HTTP/1.1 200 OK 2196B
+GET /../server/session.js                            -> HTTP/1.1 404 Not Found 314B
+GET /%2e%2e/server/session.js                        -> HTTP/1.1 404 Not Found 314B
+GET /..%2f..%2fengine/src/uci.cpp                    -> HTTP/1.1 404 Not Found 314B
+GET /%2e%2e%2f%2e%2e%2fengine%2fsrc%2fuci.cpp        -> HTTP/1.1 404 Not Found 314B
+GET /design/../studio/server/main.js                 -> HTTP/1.1 404 Not Found 314B
+GET /design/%2e%2e/studio/package.json               -> HTTP/1.1 404 Not Found 314B
+GET /design/..%2f..%2fdocs%2fUCI_CONTRACT.md         -> HTTP/1.1 404 Not Found 314B
+GET //etc/passwd                                     -> HTTP/1.1 404 Not Found 314B
+GET /%2fetc%2fpasswd                                 -> HTTP/1.1 404 Not Found 314B
+GET /js/chess/../../../server/ws.js                  -> HTTP/1.1 404 Not Found 314B
+GET /%00.js                                          -> HTTP/1.1 404 Not Found 314B
+GET /%E0%A4%A                                        -> HTTP/1.1 404 Not Found 314B
+GET /design/review/bidi.mjs                          -> HTTP/1.1 404 Not Found 314B
+GET /design/review/../../.git/config                 -> HTTP/1.1 404 Not Found 314B
+GET /design/DESIGN.md                                -> HTTP/1.1 404 Not Found 314B
+GET /..\..\server\main.js                            -> HTTP/1.1 404 Not Found 314B
+GET /js/app.js?x=../../server/main.js                -> HTTP/1.1 200 OK 35049B
+GET /design/                                         -> HTTP/1.1 404 Not Found 314B
+GET /design/../../package.json                       -> HTTP/1.1 404 Not Found 314B
+Host "evil.com"                     -> HTTP/1.1 403 Forbidden 314B
+Host "evil.com:8474"                -> HTTP/1.1 403 Forbidden 314B
+Host "localhost:8474"               -> HTTP/1.1 200 OK 6832B
+Host "[::1]:8474"                   -> HTTP/1.1 403 Forbidden 314B
+Host "127.0.0.1:8474.evil.com"      -> HTTP/1.1 403 Forbidden 314B
+Host "127.0.0.1"                    -> HTTP/1.1 403 Forbidden 314B
+Host ""                             -> HTTP/1.1 403 Forbidden 314B
+POST -> HTTP/1.1 405 Method Not Allowed
+WS origin=http://127.0.0.1:8474              host=ok        path=/ws      -> HTTP/1.1 101 Switching Protocols
+WS origin=http://localhost:8474              host=ok        path=/ws      -> HTTP/1.1 101 Switching Protocols
+WS origin=http://evil.com                    host=ok        path=/ws      -> HTTP/1.1 403 Forbidden
+WS origin=null                               host=ok        path=/ws      -> HTTP/1.1 403 Forbidden
+WS origin=http://127.0.0.1:8474.evil.com     host=ok        path=/ws      -> HTTP/1.1 403 Forbidden
+WS origin=https://127.0.0.1:8474             host=ok        path=/ws      -> HTTP/1.1 403 Forbidden
+WS origin=null                               host=ok        path=/ws      -> HTTP/1.1 101 Switching Protocols
+WS origin=http://127.0.0.1:8474              host=evil.com  path=/ws      -> HTTP/1.1 403 Forbidden
+WS origin=http://127.0.0.1:8474              host=ok        path=/ws?x=1  -> HTTP/1.1 403 Forbidden
+WS origin=http://127.0.0.1:8474              host=ok        path=/other   -> HTTP/1.1 403 Forbidden
+garbage request -> "HTTP/1.1 400 Bad Request\r\nConnection: cl"
+5th (browser-like) WS while 4 idle sessions are open -> HTTP/1.1 503 Too many sessions
+after idle sessions closed -> HTTP/1.1 101 Switching Protocols
+listen address check: LISTEN 0      511        127.0.0.1:8474      0.0.0.0:*
+left 1

@@ -1,0 +1,19 @@
+37979      0 # start mode=noinfo
+37979     13 > uci
+37979     13 < id name Hostile noinfo
+37979     14 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+37979     14 < option name Hash type spin default 16 min 1 max 64
+37979     14 < option name Threads type spin default 1 min 1 max 4
+37979     14 < option name MultiPV type spin default 1 min 1 max 5
+37979     14 < uciok
+37979     14 > isready
+37979     15 < readyok
+37979     16 > isready
+37979     16 < readyok
+37979     16 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+37979     16 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+37979     16 > go infinite
+37979    167 > stop
+37979    167 < bestmove b1c3
+37979    168 > quit
+37979    168 # quit

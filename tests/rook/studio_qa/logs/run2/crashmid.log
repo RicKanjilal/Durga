@@ -1,0 +1,150 @@
+47464      0 # start mode=crashmid
+47464     12 > uci
+47464     12 < id name Hostile crashmid
+47464     13 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+47464     13 < option name Hash type spin default 16 min 1 max 64
+47464     14 < option name Threads type spin default 1 min 1 max 4
+47464     14 < option name MultiPV type spin default 1 min 1 max 5
+47464     14 < uciok
+47464     14 > isready
+47464     14 < readyok
+47464     16 > setoption name MultiPV value 3
+47464     16 > isready
+47464     16 < readyok
+47464     97 > isready
+47464     97 < readyok
+47464     98 > position fen 4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+47464     99 # pos ply=0 fen=4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+47464     99 > go infinite
+47464    141 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 1000 nps 100000 time 50 pv e1f2 e8f7 f2f3 f7g6
+47464    142 < info depth 1 seldepth 3 multipv 2 score cp 6 nodes 1000 nps 100000 time 50 pv e1f1 e8f8 f1g2 f8f7
+47464    143 < info depth 1 seldepth 3 multipv 3 score cp 5 nodes 1000 nps 100000 time 50 pv e1d1 e8f8 d1e1 f8f7
+47464    181 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 2000 nps 100000 time 100 pv e1f2 e8f7 f2f3 f7g6
+47464    181 < info depth 2 seldepth 4 multipv 2 score cp 6 nodes 2000 nps 100000 time 100 pv e1f1 e8f8 f1g2 f8f7
+47464    182 < info depth 2 seldepth 4 multipv 3 score cp 5 nodes 2000 nps 100000 time 100 pv e1d1 e8f8 d1e1 f8f7
+47464    221 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 3000 nps 100000 time 150 pv e1f2 e8f7 f2f3 f7g6
+47464    222 < info depth 3 seldepth 5 multipv 2 score cp 6 nodes 3000 nps 100000 time 150 pv e1f1 e8f8 f1g2 f8f7
+47464    223 < info depth 3 seldepth 5 multipv 3 score cp 5 nodes 3000 nps 100000 time 150 pv e1d1 e8f8 d1e1 f8f7
+47464    260 < info depth 4 seldepth 6 multipv 1 score cp 7 nodes 4000 nps 100000 time 200 pv e1f2 e8f7 f2f3 f7g6
+47464    261 < info depth 4 seldepth 6 multipv 2 score cp 6 nodes 4000 nps 100000 time 200 pv e1f1 e8f8 f1g2 f8f7
+47464    261 < info depth 4 seldepth 6 multipv 3 score cp 5 nodes 4000 nps 100000 time 200 pv e1d1 e8f8 d1e1 f8f7
+47464    301 < info depth 5 seldepth 7 multipv 1 score cp 7 nodes 5000 nps 100000 time 250 pv e1f2 e8f7 f2f3 f7g6
+47464    301 < info depth 5 seldepth 7 multipv 2 score cp 6 nodes 5000 nps 100000 time 250 pv e1f1 e8f8 f1g2 f8f7
+47464    302 < info depth 5 seldepth 7 multipv 3 score cp 5 nodes 5000 nps 100000 time 250 pv e1d1 e8f8 d1e1 f8f7
+47464    341 < info depth 6 seldepth 8 multipv 1 score cp 7 nodes 6000 nps 100000 time 300 pv e1f2 e8f7 f2f3 f7g6
+47464    341 < info depth 6 seldepth 8 multipv 2 score cp 6 nodes 6000 nps 100000 time 300 pv e1f1 e8f8 f1g2 f8f7
+47464    342 < info depth 6 seldepth 8 multipv 3 score cp 5 nodes 6000 nps 100000 time 300 pv e1d1 e8f8 d1e1 f8f7
+47464    381 < info depth 7 seldepth 9 multipv 1 score cp 7 nodes 7000 nps 100000 time 350 pv e1f2 e8f7 f2f3 f7g6
+47464    381 < info depth 7 seldepth 9 multipv 2 score cp 6 nodes 7000 nps 100000 time 350 pv e1f1 e8f8 f1g2 f8f7
+47464    382 < info depth 7 seldepth 9 multipv 3 score cp 5 nodes 7000 nps 100000 time 350 pv e1d1 e8f8 d1e1 f8f7
+47464    421 < info depth 8 seldepth 10 multipv 1 score cp 7 nodes 8000 nps 100000 time 400 pv e1f2 e8f7 f2f3 f7g6
+47464    421 < info depth 8 seldepth 10 multipv 2 score cp 6 nodes 8000 nps 100000 time 400 pv e1f1 e8f8 f1g2 f8f7
+47464    422 < info depth 8 seldepth 10 multipv 3 score cp 5 nodes 8000 nps 100000 time 400 pv e1d1 e8f8 d1e1 f8f7
+47464    461 < info depth 9 seldepth 11 multipv 1 score cp 7 nodes 9000 nps 100000 time 450 pv e1f2 e8f7 f2f3 f7g6
+47464    462 < info depth 9 seldepth 11 multipv 2 score cp 6 nodes 9000 nps 100000 time 450 pv e1f1 e8f8 f1g2 f8f7
+47464    462 < info depth 9 seldepth 11 multipv 3 score cp 5 nodes 9000 nps 100000 time 450 pv e1d1 e8f8 d1e1 f8f7
+47540      0 # start mode=crashmid
+47540     19 > uci
+47540     19 < id name Hostile crashmid
+47540     21 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+47540     21 < option name Hash type spin default 16 min 1 max 64
+47540     21 < option name Threads type spin default 1 min 1 max 4
+47540     21 < option name MultiPV type spin default 1 min 1 max 5
+47540     21 < uciok
+47540     21 > isready
+47540     22 < readyok
+47540     23 > setoption name MultiPV value 3
+47540     23 > isready
+47540     23 < readyok
+47540    108 > isready
+47540    108 < readyok
+47540    109 > position fen 4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+47540    109 # pos ply=0 fen=4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+47540    109 > go infinite
+47540    154 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 1000 nps 100000 time 50 pv e1f2 e8f7 f2f3 f7g6
+47540    155 < info depth 1 seldepth 3 multipv 2 score cp 6 nodes 1000 nps 100000 time 50 pv e1f1 e8f8 f1g2 f8f7
+47540    156 < info depth 1 seldepth 3 multipv 3 score cp 5 nodes 1000 nps 100000 time 50 pv e1d1 e8f8 d1e1 f8f7
+47540    194 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 2000 nps 100000 time 100 pv e1f2 e8f7 f2f3 f7g6
+47540    195 < info depth 2 seldepth 4 multipv 2 score cp 6 nodes 2000 nps 100000 time 100 pv e1f1 e8f8 f1g2 f8f7
+47540    195 < info depth 2 seldepth 4 multipv 3 score cp 5 nodes 2000 nps 100000 time 100 pv e1d1 e8f8 d1e1 f8f7
+47540    234 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 3000 nps 100000 time 150 pv e1f2 e8f7 f2f3 f7g6
+47540    236 < info depth 3 seldepth 5 multipv 2 score cp 6 nodes 3000 nps 100000 time 150 pv e1f1 e8f8 f1g2 f8f7
+47540    236 < info depth 3 seldepth 5 multipv 3 score cp 5 nodes 3000 nps 100000 time 150 pv e1d1 e8f8 d1e1 f8f7
+47540    275 < info depth 4 seldepth 6 multipv 1 score cp 7 nodes 4000 nps 100000 time 200 pv e1f2 e8f7 f2f3 f7g6
+47540    275 < info depth 4 seldepth 6 multipv 2 score cp 6 nodes 4000 nps 100000 time 200 pv e1f1 e8f8 f1g2 f8f7
+47540    275 < info depth 4 seldepth 6 multipv 3 score cp 5 nodes 4000 nps 100000 time 200 pv e1d1 e8f8 d1e1 f8f7
+47540    314 < info depth 5 seldepth 7 multipv 1 score cp 7 nodes 5000 nps 100000 time 250 pv e1f2 e8f7 f2f3 f7g6
+47540    315 < info depth 5 seldepth 7 multipv 2 score cp 6 nodes 5000 nps 100000 time 250 pv e1f1 e8f8 f1g2 f8f7
+47540    315 < info depth 5 seldepth 7 multipv 3 score cp 5 nodes 5000 nps 100000 time 250 pv e1d1 e8f8 d1e1 f8f7
+47540    355 < info depth 6 seldepth 8 multipv 1 score cp 7 nodes 6000 nps 100000 time 300 pv e1f2 e8f7 f2f3 f7g6
+47540    356 < info depth 6 seldepth 8 multipv 2 score cp 6 nodes 6000 nps 100000 time 300 pv e1f1 e8f8 f1g2 f8f7
+47540    356 < info depth 6 seldepth 8 multipv 3 score cp 5 nodes 6000 nps 100000 time 300 pv e1d1 e8f8 d1e1 f8f7
+47540    396 < info depth 7 seldepth 9 multipv 1 score cp 7 nodes 7000 nps 100000 time 350 pv e1f2 e8f7 f2f3 f7g6
+47540    396 < info depth 7 seldepth 9 multipv 2 score cp 6 nodes 7000 nps 100000 time 350 pv e1f1 e8f8 f1g2 f8f7
+47540    396 < info depth 7 seldepth 9 multipv 3 score cp 5 nodes 7000 nps 100000 time 350 pv e1d1 e8f8 d1e1 f8f7
+47540    435 < info depth 8 seldepth 10 multipv 1 score cp 7 nodes 8000 nps 100000 time 400 pv e1f2 e8f7 f2f3 f7g6
+47540    436 < info depth 8 seldepth 10 multipv 2 score cp 6 nodes 8000 nps 100000 time 400 pv e1f1 e8f8 f1g2 f8f7
+47540    436 < info depth 8 seldepth 10 multipv 3 score cp 5 nodes 8000 nps 100000 time 400 pv e1d1 e8f8 d1e1 f8f7
+47540    476 < info depth 9 seldepth 11 multipv 1 score cp 7 nodes 9000 nps 100000 time 450 pv e1f2 e8f7 f2f3 f7g6
+47540    476 < info depth 9 seldepth 11 multipv 2 score cp 6 nodes 9000 nps 100000 time 450 pv e1f1 e8f8 f1g2 f8f7
+47540    476 < info depth 9 seldepth 11 multipv 3 score cp 5 nodes 9000 nps 100000 time 450 pv e1d1 e8f8 d1e1 f8f7
+84369      0 # start mode=crashmid
+84369     16 > uci
+84369     16 < id name Hostile crashmid
+84369     17 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+84369     17 < option name Hash type spin default 16 min 1 max 64
+84369     17 < option name Threads type spin default 1 min 1 max 4
+84369     17 < option name MultiPV type spin default 1 min 1 max 5
+84369     17 < uciok
+84369     19 > isready
+84369     19 < readyok
+84369     33 > setoption name MultiPV value 3
+84369     33 > isready
+84369     33 < readyok
+84369    117 > isready
+84369    117 < readyok
+84369    120 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+84369    121 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+84369    121 > go infinite
+84369    165 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 50000 nps 1000000 time 50 pv b1c3 a7a5 g1f3 c7c6
+84369    169 < info depth 1 seldepth 3 multipv 2 score cp 6 nodes 50000 nps 1000000 time 50 pv b1a3 a7a6 g1h3 b7b5
+84369    170 < info depth 1 seldepth 3 multipv 3 score cp 5 nodes 50000 nps 1000000 time 50 pv g1h3 a7a6 b1a3 b7b5
+84369    204 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 100000 nps 1000000 time 100 pv b1c3 a7a5 g1f3 c7c6
+84369    208 < info depth 2 seldepth 4 multipv 2 score cp 6 nodes 100000 nps 1000000 time 100 pv b1a3 a7a6 g1h3 b7b5
+84369    209 < info depth 2 seldepth 4 multipv 3 score cp 5 nodes 100000 nps 1000000 time 100 pv g1h3 a7a6 b1a3 b7b5
+84369    244 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 150000 nps 1000000 time 150 pv b1c3 a7a5 g1f3 c7c6
+84369    245 < info depth 3 seldepth 5 multipv 2 score cp 6 nodes 150000 nps 1000000 time 150 pv b1a3 a7a6 g1h3 b7b5
+84369    245 < info depth 3 seldepth 5 multipv 3 score cp 5 nodes 150000 nps 1000000 time 150 pv g1h3 a7a6 b1a3 b7b5
+84369    284 < info depth 4 seldepth 6 multipv 1 score cp 7 nodes 200000 nps 1000000 time 200 pv b1c3 a7a5 g1f3 c7c6
+84369    285 < info depth 4 seldepth 6 multipv 2 score cp 6 nodes 200000 nps 1000000 time 200 pv b1a3 a7a6 g1h3 b7b5
+84369    286 < info depth 4 seldepth 6 multipv 3 score cp 5 nodes 200000 nps 1000000 time 200 pv g1h3 a7a6 b1a3 b7b5
+84369    324 < info depth 5 seldepth 7 multipv 1 score cp 7 nodes 250000 nps 1000000 time 250 pv b1c3 a7a5 g1f3 c7c6
+84369    325 < info depth 5 seldepth 7 multipv 2 score cp 6 nodes 250000 nps 1000000 time 250 pv b1a3 a7a6 g1h3 b7b5
+84369    326 < info depth 5 seldepth 7 multipv 3 score cp 5 nodes 250000 nps 1000000 time 250 pv g1h3 a7a6 b1a3 b7b5
+84369    365 < info depth 6 seldepth 8 multipv 1 score cp 7 nodes 300000 nps 1000000 time 300 pv b1c3 a7a5 g1f3 c7c6
+84369    367 < info depth 6 seldepth 8 multipv 2 score cp 6 nodes 300000 nps 1000000 time 300 pv b1a3 a7a6 g1h3 b7b5
+84369    368 < info depth 6 seldepth 8 multipv 3 score cp 5 nodes 300000 nps 1000000 time 300 pv g1h3 a7a6 b1a3 b7b5
+84369    406 < info depth 7 seldepth 9 multipv 1 score cp 7 nodes 350000 nps 1000000 time 350 pv b1c3 a7a5 g1f3 c7c6
+84369    406 < info depth 7 seldepth 9 multipv 2 score cp 6 nodes 350000 nps 1000000 time 350 pv b1a3 a7a6 g1h3 b7b5
+84369    406 < info depth 7 seldepth 9 multipv 3 score cp 5 nodes 350000 nps 1000000 time 350 pv g1h3 a7a6 b1a3 b7b5
+84369    446 < info depth 8 seldepth 10 multipv 1 score cp 7 nodes 400000 nps 1000000 time 400 pv b1c3 a7a5 g1f3 c7c6
+84369    446 < info depth 8 seldepth 10 multipv 2 score cp 6 nodes 400000 nps 1000000 time 400 pv b1a3 a7a6 g1h3 b7b5
+84369    446 < info depth 8 seldepth 10 multipv 3 score cp 5 nodes 400000 nps 1000000 time 400 pv g1h3 a7a6 b1a3 b7b5
+84369    488 < info depth 9 seldepth 11 multipv 1 score cp 7 nodes 450000 nps 1000000 time 450 pv b1c3 a7a5 g1f3 c7c6
+84369    488 < info depth 9 seldepth 11 multipv 2 score cp 6 nodes 450000 nps 1000000 time 450 pv b1a3 a7a6 g1h3 b7b5
+84369    489 < info depth 9 seldepth 11 multipv 3 score cp 5 nodes 450000 nps 1000000 time 450 pv g1h3 a7a6 b1a3 b7b5
+84545      0 # start mode=crashmid
+84545     13 > uci
+84545     13 < id name Hostile crashmid
+84545     14 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+84545     14 < option name Hash type spin default 16 min 1 max 64
+84545     14 < option name Threads type spin default 1 min 1 max 4
+84545     14 < option name MultiPV type spin default 1 min 1 max 5
+84545     14 < uciok
+84545     15 > isready
+84545     15 < readyok
+84545     17 > setoption name MultiPV value 3
+84545     17 > isready
+84545     17 < readyok
+84545    228 > quit
+84545    228 # quit

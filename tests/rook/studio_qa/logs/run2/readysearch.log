@@ -1,0 +1,37 @@
+38134      0 # start mode=readysearch
+38134     20 > uci
+38134     20 < id name Hostile readysearch
+38134     22 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+38134     23 < option name Hash type spin default 16 min 1 max 64
+38134     23 < option name Threads type spin default 1 min 1 max 4
+38134     23 < option name MultiPV type spin default 1 min 1 max 5
+38134     23 < uciok
+38134     24 > isready
+38134     25 < readyok
+38134     28 > isready
+38134     29 < readyok
+38134     29 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+38134     30 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+38134     30 > go infinite
+38134     79 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 1000 nps 100000 time 50 pv b1c3 a7a5 g1f3 c7c6
+38134    120 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 2000 nps 100000 time 100 pv b1c3 a7a5 g1f3 c7c6
+38134    161 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 3000 nps 100000 time 150 pv b1c3 a7a5 g1f3 c7c6
+38134    201 < info depth 4 seldepth 6 multipv 1 score cp 7 nodes 4000 nps 100000 time 200 pv b1c3 a7a5 g1f3 c7c6
+38134    242 < info depth 5 seldepth 7 multipv 1 score cp 7 nodes 5000 nps 100000 time 250 pv b1c3 a7a5 g1f3 c7c6
+38134    283 < info depth 6 seldepth 8 multipv 1 score cp 7 nodes 6000 nps 100000 time 300 pv b1c3 a7a5 g1f3 c7c6
+38134    323 < info depth 7 seldepth 9 multipv 1 score cp 7 nodes 7000 nps 100000 time 350 pv b1c3 a7a5 g1f3 c7c6
+38134    326 > stop
+38134    327 < bestmove b1c3
+38134    328 > setoption name Hash value 32
+38134    328 > isready
+38134    328 < readyok
+38134    828 > isready
+38134    828 < readyok
+38134    828 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+38134    829 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+38134    829 > go depth 2
+38134    870 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 1000 nps 100000 time 50 pv b1c3 a7a5 g1f3 c7c6
+38134    911 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 2000 nps 100000 time 100 pv b1c3 a7a5 g1f3 c7c6
+38134    911 < bestmove b1c3
+38134    913 > quit
+38134    913 # quit

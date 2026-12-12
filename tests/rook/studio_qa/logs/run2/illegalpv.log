@@ -1,0 +1,142 @@
+47404      0 # start mode=illegalpv
+47404     18 > uci
+47404     18 < id name Hostile illegalpv
+47404     20 < id author Rook <b>bold</b><img src=x onerror=alert(1)>
+47404     21 < option name Hash type spin default 16 min 1 max 64
+47404     21 < option name Threads type spin default 1 min 1 max 4
+47404     21 < option name MultiPV type spin default 1 min 1 max 5
+47404     21 < uciok
+47404     24 > isready
+47404     24 < readyok
+47404     27 > setoption name MultiPV value 3
+47404     28 > isready
+47404     28 < readyok
+47404    108 > isready
+47404    108 < readyok
+47404    109 > position fen 4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+47404    109 # pos ply=0 fen=4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+47404    109 > go infinite
+47404    153 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 1000 nps 100000 time 50 pv e2e5 z9z9 a1a1
+47404    154 < info depth 1 seldepth 3 multipv 2 score cp 6 nodes 1000 nps 100000 time 50 pv e2e5 z9z9 a1a1
+47404    155 < info depth 1 seldepth 3 multipv 3 score cp 5 nodes 1000 nps 100000 time 50 pv e2e5 z9z9 a1a1
+47404    193 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 2000 nps 100000 time 100 pv e2e5 z9z9 a1a1
+47404    194 < info depth 2 seldepth 4 multipv 2 score cp 6 nodes 2000 nps 100000 time 100 pv e2e5 z9z9 a1a1
+47404    195 < info depth 2 seldepth 4 multipv 3 score cp 5 nodes 2000 nps 100000 time 100 pv e2e5 z9z9 a1a1
+47404    233 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 3000 nps 100000 time 150 pv e2e5 z9z9 a1a1
+47404    234 < info depth 3 seldepth 5 multipv 2 score cp 6 nodes 3000 nps 100000 time 150 pv e2e5 z9z9 a1a1
+47404    235 < info depth 3 seldepth 5 multipv 3 score cp 5 nodes 3000 nps 100000 time 150 pv e2e5 z9z9 a1a1
+47404    274 < info depth 4 seldepth 6 multipv 1 score cp 7 nodes 4000 nps 100000 time 200 pv e2e5 z9z9 a1a1
+47404    274 < info depth 4 seldepth 6 multipv 2 score cp 6 nodes 4000 nps 100000 time 200 pv e2e5 z9z9 a1a1
+47404    274 < info depth 4 seldepth 6 multipv 3 score cp 5 nodes 4000 nps 100000 time 200 pv e2e5 z9z9 a1a1
+47404    313 < info depth 5 seldepth 7 multipv 1 score cp 7 nodes 5000 nps 100000 time 250 pv e2e5 z9z9 a1a1
+47404    314 < info depth 5 seldepth 7 multipv 2 score cp 6 nodes 5000 nps 100000 time 250 pv e2e5 z9z9 a1a1
+47404    314 < info depth 5 seldepth 7 multipv 3 score cp 5 nodes 5000 nps 100000 time 250 pv e2e5 z9z9 a1a1
+47404    354 < info depth 6 seldepth 8 multipv 1 score cp 7 nodes 6000 nps 100000 time 300 pv e2e5 z9z9 a1a1
+47404    354 < info depth 6 seldepth 8 multipv 2 score cp 6 nodes 6000 nps 100000 time 300 pv e2e5 z9z9 a1a1
+47404    355 < info depth 6 seldepth 8 multipv 3 score cp 5 nodes 6000 nps 100000 time 300 pv e2e5 z9z9 a1a1
+47404    393 < info depth 7 seldepth 9 multipv 1 score cp 7 nodes 7000 nps 100000 time 350 pv e2e5 z9z9 a1a1
+47404    394 < info depth 7 seldepth 9 multipv 2 score cp 6 nodes 7000 nps 100000 time 350 pv e2e5 z9z9 a1a1
+47404    394 < info depth 7 seldepth 9 multipv 3 score cp 5 nodes 7000 nps 100000 time 350 pv e2e5 z9z9 a1a1
+47404    433 < info depth 8 seldepth 10 multipv 1 score cp 7 nodes 8000 nps 100000 time 400 pv e2e5 z9z9 a1a1
+47404    434 < info depth 8 seldepth 10 multipv 2 score cp 6 nodes 8000 nps 100000 time 400 pv e2e5 z9z9 a1a1
+47404    434 < info depth 8 seldepth 10 multipv 3 score cp 5 nodes 8000 nps 100000 time 400 pv e2e5 z9z9 a1a1
+47404    474 < info depth 9 seldepth 11 multipv 1 score cp 7 nodes 9000 nps 100000 time 450 pv e2e5 z9z9 a1a1
+47404    474 < info depth 9 seldepth 11 multipv 2 score cp 6 nodes 9000 nps 100000 time 450 pv e2e5 z9z9 a1a1
+47404    474 < info depth 9 seldepth 11 multipv 3 score cp 5 nodes 9000 nps 100000 time 450 pv e2e5 z9z9 a1a1
+47404    514 < info depth 10 seldepth 12 multipv 1 score cp 7 nodes 10000 nps 100000 time 500 pv e2e5 z9z9 a1a1
+47404    514 < info depth 10 seldepth 12 multipv 2 score cp 6 nodes 10000 nps 100000 time 500 pv e2e5 z9z9 a1a1
+47404    514 < info depth 10 seldepth 12 multipv 3 score cp 5 nodes 10000 nps 100000 time 500 pv e2e5 z9z9 a1a1
+47404    554 < info depth 11 seldepth 13 multipv 1 score cp 7 nodes 11000 nps 100000 time 550 pv e2e5 z9z9 a1a1
+47404    554 < info depth 11 seldepth 13 multipv 2 score cp 6 nodes 11000 nps 100000 time 550 pv e2e5 z9z9 a1a1
+47404    554 < info depth 11 seldepth 13 multipv 3 score cp 5 nodes 11000 nps 100000 time 550 pv e2e5 z9z9 a1a1
+47404    593 < info depth 12 seldepth 14 multipv 1 score cp 7 nodes 12000 nps 100000 time 600 pv e2e5 z9z9 a1a1
+47404    594 < info depth 12 seldepth 14 multipv 2 score cp 6 nodes 12000 nps 100000 time 600 pv e2e5 z9z9 a1a1
+47404    594 < info depth 12 seldepth 14 multipv 3 score cp 5 nodes 12000 nps 100000 time 600 pv e2e5 z9z9 a1a1
+47404    634 < info depth 13 seldepth 15 multipv 1 score cp 7 nodes 13000 nps 100000 time 650 pv e2e5 z9z9 a1a1
+47404    634 < info depth 13 seldepth 15 multipv 2 score cp 6 nodes 13000 nps 100000 time 650 pv e2e5 z9z9 a1a1
+47404    634 < info depth 13 seldepth 15 multipv 3 score cp 5 nodes 13000 nps 100000 time 650 pv e2e5 z9z9 a1a1
+47404    674 < info depth 14 seldepth 16 multipv 1 score cp 7 nodes 14000 nps 100000 time 700 pv e2e5 z9z9 a1a1
+47404    674 < info depth 14 seldepth 16 multipv 2 score cp 6 nodes 14000 nps 100000 time 700 pv e2e5 z9z9 a1a1
+47404    674 < info depth 14 seldepth 16 multipv 3 score cp 5 nodes 14000 nps 100000 time 700 pv e2e5 z9z9 a1a1
+47404    716 < info depth 15 seldepth 17 multipv 1 score cp 7 nodes 15000 nps 100000 time 750 pv e2e5 z9z9 a1a1
+47404    716 < info depth 15 seldepth 17 multipv 2 score cp 6 nodes 15000 nps 100000 time 750 pv e2e5 z9z9 a1a1
+47404    716 < info depth 15 seldepth 17 multipv 3 score cp 5 nodes 15000 nps 100000 time 750 pv e2e5 z9z9 a1a1
+47404    757 < info depth 16 seldepth 18 multipv 1 score cp 7 nodes 16000 nps 100000 time 800 pv e2e5 z9z9 a1a1
+47404    757 < info depth 16 seldepth 18 multipv 2 score cp 6 nodes 16000 nps 100000 time 800 pv e2e5 z9z9 a1a1
+47404    757 < info depth 16 seldepth 18 multipv 3 score cp 5 nodes 16000 nps 100000 time 800 pv e2e5 z9z9 a1a1
+47404    797 < info depth 17 seldepth 19 multipv 1 score cp 7 nodes 17000 nps 100000 time 850 pv e2e5 z9z9 a1a1
+47404    799 < info depth 17 seldepth 19 multipv 2 score cp 6 nodes 17000 nps 100000 time 850 pv e2e5 z9z9 a1a1
+47404    800 < info depth 17 seldepth 19 multipv 3 score cp 5 nodes 17000 nps 100000 time 850 pv e2e5 z9z9 a1a1
+47404    837 < info depth 18 seldepth 20 multipv 1 score cp 7 nodes 18000 nps 100000 time 900 pv e2e5 z9z9 a1a1
+47404    837 < info depth 18 seldepth 20 multipv 2 score cp 6 nodes 18000 nps 100000 time 900 pv e2e5 z9z9 a1a1
+47404    838 < info depth 18 seldepth 20 multipv 3 score cp 5 nodes 18000 nps 100000 time 900 pv e2e5 z9z9 a1a1
+47404    877 < info depth 19 seldepth 21 multipv 1 score cp 7 nodes 19000 nps 100000 time 950 pv e2e5 z9z9 a1a1
+47404    877 < info depth 19 seldepth 21 multipv 2 score cp 6 nodes 19000 nps 100000 time 950 pv e2e5 z9z9 a1a1
+47404    877 < info depth 19 seldepth 21 multipv 3 score cp 5 nodes 19000 nps 100000 time 950 pv e2e5 z9z9 a1a1
+47404    918 < info depth 20 seldepth 22 multipv 1 score cp 7 nodes 20000 nps 100000 time 1000 pv e2e5 z9z9 a1a1
+47404    918 < info depth 20 seldepth 22 multipv 2 score cp 6 nodes 20000 nps 100000 time 1000 pv e2e5 z9z9 a1a1
+47404    918 < info depth 20 seldepth 22 multipv 3 score cp 5 nodes 20000 nps 100000 time 1000 pv e2e5 z9z9 a1a1
+47404    959 < info depth 21 seldepth 23 multipv 1 score cp 7 nodes 21000 nps 100000 time 1050 pv e2e5 z9z9 a1a1
+47404    959 < info depth 21 seldepth 23 multipv 2 score cp 6 nodes 21000 nps 100000 time 1050 pv e2e5 z9z9 a1a1
+47404    959 < info depth 21 seldepth 23 multipv 3 score cp 5 nodes 21000 nps 100000 time 1050 pv e2e5 z9z9 a1a1
+47404    998 < info depth 22 seldepth 24 multipv 1 score cp 7 nodes 22000 nps 100000 time 1100 pv e2e5 z9z9 a1a1
+47404    999 < info depth 22 seldepth 24 multipv 2 score cp 6 nodes 22000 nps 100000 time 1100 pv e2e5 z9z9 a1a1
+47404    999 < info depth 22 seldepth 24 multipv 3 score cp 5 nodes 22000 nps 100000 time 1100 pv e2e5 z9z9 a1a1
+47404   1038 < info depth 23 seldepth 25 multipv 1 score cp 7 nodes 23000 nps 100000 time 1150 pv e2e5 z9z9 a1a1
+47404   1038 < info depth 23 seldepth 25 multipv 2 score cp 6 nodes 23000 nps 100000 time 1150 pv e2e5 z9z9 a1a1
+47404   1039 < info depth 23 seldepth 25 multipv 3 score cp 5 nodes 23000 nps 100000 time 1150 pv e2e5 z9z9 a1a1
+47404   1078 < info depth 24 seldepth 26 multipv 1 score cp 7 nodes 24000 nps 100000 time 1200 pv e2e5 z9z9 a1a1
+47404   1078 < info depth 24 seldepth 26 multipv 2 score cp 6 nodes 24000 nps 100000 time 1200 pv e2e5 z9z9 a1a1
+47404   1078 < info depth 24 seldepth 26 multipv 3 score cp 5 nodes 24000 nps 100000 time 1200 pv e2e5 z9z9 a1a1
+47404   1119 < info depth 25 seldepth 27 multipv 1 score cp 7 nodes 25000 nps 100000 time 1250 pv e2e5 z9z9 a1a1
+47404   1119 < info depth 25 seldepth 27 multipv 2 score cp 6 nodes 25000 nps 100000 time 1250 pv e2e5 z9z9 a1a1
+47404   1119 < info depth 25 seldepth 27 multipv 3 score cp 5 nodes 25000 nps 100000 time 1250 pv e2e5 z9z9 a1a1
+47404   1160 < info depth 26 seldepth 28 multipv 1 score cp 7 nodes 26000 nps 100000 time 1300 pv e2e5 z9z9 a1a1
+47404   1160 < info depth 26 seldepth 28 multipv 2 score cp 6 nodes 26000 nps 100000 time 1300 pv e2e5 z9z9 a1a1
+47404   1160 < info depth 26 seldepth 28 multipv 3 score cp 5 nodes 26000 nps 100000 time 1300 pv e2e5 z9z9 a1a1
+47404   1201 < info depth 27 seldepth 29 multipv 1 score cp 7 nodes 27000 nps 100000 time 1350 pv e2e5 z9z9 a1a1
+47404   1201 < info depth 27 seldepth 29 multipv 2 score cp 6 nodes 27000 nps 100000 time 1350 pv e2e5 z9z9 a1a1
+47404   1201 < info depth 27 seldepth 29 multipv 3 score cp 5 nodes 27000 nps 100000 time 1350 pv e2e5 z9z9 a1a1
+47404   1240 < info depth 28 seldepth 30 multipv 1 score cp 7 nodes 28000 nps 100000 time 1400 pv e2e5 z9z9 a1a1
+47404   1240 < info depth 28 seldepth 30 multipv 2 score cp 6 nodes 28000 nps 100000 time 1400 pv e2e5 z9z9 a1a1
+47404   1240 < info depth 28 seldepth 30 multipv 3 score cp 5 nodes 28000 nps 100000 time 1400 pv e2e5 z9z9 a1a1
+47404   1280 < info depth 29 seldepth 31 multipv 1 score cp 7 nodes 29000 nps 100000 time 1450 pv e2e5 z9z9 a1a1
+47404   1281 < info depth 29 seldepth 31 multipv 2 score cp 6 nodes 29000 nps 100000 time 1450 pv e2e5 z9z9 a1a1
+47404   1284 < info depth 29 seldepth 31 multipv 3 score cp 5 nodes 29000 nps 100000 time 1450 pv e2e5 z9z9 a1a1
+47404   1321 < info depth 30 seldepth 32 multipv 1 score cp 7 nodes 30000 nps 100000 time 1500 pv e2e5 z9z9 a1a1
+47404   1321 < info depth 30 seldepth 32 multipv 2 score cp 6 nodes 30000 nps 100000 time 1500 pv e2e5 z9z9 a1a1
+47404   1321 < info depth 30 seldepth 32 multipv 3 score cp 5 nodes 30000 nps 100000 time 1500 pv e2e5 z9z9 a1a1
+47404   1360 < info depth 31 seldepth 33 multipv 1 score cp 7 nodes 31000 nps 100000 time 1550 pv e2e5 z9z9 a1a1
+47404   1361 < info depth 31 seldepth 33 multipv 2 score cp 6 nodes 31000 nps 100000 time 1550 pv e2e5 z9z9 a1a1
+47404   1361 < info depth 31 seldepth 33 multipv 3 score cp 5 nodes 31000 nps 100000 time 1550 pv e2e5 z9z9 a1a1
+47404   1400 < info depth 32 seldepth 34 multipv 1 score cp 7 nodes 32000 nps 100000 time 1600 pv e2e5 z9z9 a1a1
+47404   1400 < info depth 32 seldepth 34 multipv 2 score cp 6 nodes 32000 nps 100000 time 1600 pv e2e5 z9z9 a1a1
+47404   1400 < info depth 32 seldepth 34 multipv 3 score cp 5 nodes 32000 nps 100000 time 1600 pv e2e5 z9z9 a1a1
+47404   1441 < info depth 33 seldepth 35 multipv 1 score cp 7 nodes 33000 nps 100000 time 1650 pv e2e5 z9z9 a1a1
+47404   1441 < info depth 33 seldepth 35 multipv 2 score cp 6 nodes 33000 nps 100000 time 1650 pv e2e5 z9z9 a1a1
+47404   1441 < info depth 33 seldepth 35 multipv 3 score cp 5 nodes 33000 nps 100000 time 1650 pv e2e5 z9z9 a1a1
+47404   1482 < info depth 34 seldepth 36 multipv 1 score cp 7 nodes 34000 nps 100000 time 1700 pv e2e5 z9z9 a1a1
+47404   1482 < info depth 34 seldepth 36 multipv 2 score cp 6 nodes 34000 nps 100000 time 1700 pv e2e5 z9z9 a1a1
+47404   1482 < info depth 34 seldepth 36 multipv 3 score cp 5 nodes 34000 nps 100000 time 1700 pv e2e5 z9z9 a1a1
+47404   1521 < info depth 35 seldepth 37 multipv 1 score cp 7 nodes 35000 nps 100000 time 1750 pv e2e5 z9z9 a1a1
+47404   1521 < info depth 35 seldepth 37 multipv 2 score cp 6 nodes 35000 nps 100000 time 1750 pv e2e5 z9z9 a1a1
+47404   1522 < info depth 35 seldepth 37 multipv 3 score cp 5 nodes 35000 nps 100000 time 1750 pv e2e5 z9z9 a1a1
+47404   1561 < info depth 36 seldepth 38 multipv 1 score cp 7 nodes 36000 nps 100000 time 1800 pv e2e5 z9z9 a1a1
+47404   1561 < info depth 36 seldepth 38 multipv 2 score cp 6 nodes 36000 nps 100000 time 1800 pv e2e5 z9z9 a1a1
+47404   1561 < info depth 36 seldepth 38 multipv 3 score cp 5 nodes 36000 nps 100000 time 1800 pv e2e5 z9z9 a1a1
+47404   1602 < info depth 37 seldepth 39 multipv 1 score cp 7 nodes 37000 nps 100000 time 1850 pv e2e5 z9z9 a1a1
+47404   1602 < info depth 37 seldepth 39 multipv 2 score cp 6 nodes 37000 nps 100000 time 1850 pv e2e5 z9z9 a1a1
+47404   1602 < info depth 37 seldepth 39 multipv 3 score cp 5 nodes 37000 nps 100000 time 1850 pv e2e5 z9z9 a1a1
+47404   1641 < info depth 38 seldepth 40 multipv 1 score cp 7 nodes 38000 nps 100000 time 1900 pv e2e5 z9z9 a1a1
+47404   1642 < info depth 38 seldepth 40 multipv 2 score cp 6 nodes 38000 nps 100000 time 1900 pv e2e5 z9z9 a1a1
+47404   1642 < info depth 38 seldepth 40 multipv 3 score cp 5 nodes 38000 nps 100000 time 1900 pv e2e5 z9z9 a1a1
+47404   1681 < info depth 39 seldepth 41 multipv 1 score cp 7 nodes 39000 nps 100000 time 1950 pv e2e5 z9z9 a1a1
+47404   1681 < info depth 39 seldepth 41 multipv 2 score cp 6 nodes 39000 nps 100000 time 1950 pv e2e5 z9z9 a1a1
+47404   1682 < info depth 39 seldepth 41 multipv 3 score cp 5 nodes 39000 nps 100000 time 1950 pv e2e5 z9z9 a1a1
+47404   1721 < info depth 40 seldepth 42 multipv 1 score cp 7 nodes 40000 nps 100000 time 2000 pv e2e5 z9z9 a1a1
+47404   1721 < info depth 40 seldepth 42 multipv 2 score cp 6 nodes 40000 nps 100000 time 2000 pv e2e5 z9z9 a1a1
+47404   1721 < info depth 40 seldepth 42 multipv 3 score cp 5 nodes 40000 nps 100000 time 2000 pv e2e5 z9z9 a1a1
+47404   1742 > stop
+47404   1742 < bestmove e2e5
+47404   1743 > quit
+47404   1743 # quit

@@ -1,0 +1,711 @@
+{
+ "morphy": {
+  "ms": 7602,
+  "status": "Reviewed 34 of 34 positions · Hostile ok",
+  "moves": [
+   {
+    "text": "e4",
+    "glyph": null
+   },
+   {
+    "text": "e5",
+    "glyph": null
+   },
+   {
+    "text": "Nf3?!",
+    "glyph": "g-inacc"
+   },
+   {
+    "text": "d6?!",
+    "glyph": "g-inacc"
+   },
+   {
+    "text": "d4?!",
+    "glyph": "g-inacc"
+   },
+   {
+    "text": "Bg4?",
+    "glyph": "g-mistake"
+   },
+   {
+    "text": "dxe5?",
+    "glyph": "g-mistake"
+   },
+   {
+    "text": "Bxf3?",
+    "glyph": "g-mistake"
+   },
+   {
+    "text": "Qxf3??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "dxe5??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Bc4??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Nf6??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Qb3??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Qe7??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Nc3??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "c6??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Bg5??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "b5??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Nxb5??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "cxb5??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Bxb5+??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Nbd7??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "O-O-O??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Rd8??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Rxd7??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Rxd7??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Rd1??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Qe6??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Bxd7+??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Nxd7",
+    "glyph": null
+   },
+   {
+    "text": "Qb8+??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Nxb8",
+    "glyph": null
+   },
+   {
+    "text": "Rd8#",
+    "glyph": null
+   }
+  ],
+  "summary": [
+   "Summary",
+   "White",
+   "Black",
+   "Accuracy (est.)",
+   "38%",
+   "43%",
+   "?! Inaccuracy",
+   "2",
+   "1",
+   "? Mistake",
+   "1",
+   "2",
+   "?? Blunder",
+   "12",
+   "10"
+  ],
+  "graph": "M0 112L0 55.27835227045365L12.121212121212121 57.75209803119914L24.242424242424242 53.21863795893199L36.36363636363637 59.808745679909485L48.484848484848484 51.16644005538795L60.60606060606061 61.855122745664L72.72727272727273 49.12723929478203L84.84848484848484 63.88581090579179L96.96969696969697 47.106377419877404L109.09090909090908 65.89555873325529L121.21212121212122 45.10900231141069L133.33333333333331 67.87933455031853L145.45454545454547 43.140017424529816L157.57575757575756 69.83237444956765L169.6969696969697 41.20403653920195L181.8181818181818 71.75022456844832L193.93939393939394 39.30534463772983L206.06060606060606 73.62877691033498L218.18181818181816 37.447865506166295L230.3030303030303 75.4642982281519L242.42424242424244 35.635136429599584L254.54545454545453 77.25345171439486L266.66666666666663 33.87029012515224L278.7878787878788 78.99331146325707L290.90909090909093 32.156043841360784L303.030303030303 80.68136987685807L315.1515151515151 30.494695357158363L327.2727272727273 82.31553837045097L339.3939393939394 28.888125444828404L351.5151515151515 83.8941418851353L363.6363636363636 27.33780622375042L375.75757575757575 85.41590783741592L387.8787878787879 25.84481472804262L400 0L400 112Z",
+  "dots": [
+   [
+    36.36363636363637,
+    59.808745679909485,
+    "var(--inacc)"
+   ],
+   [
+    48.484848484848484,
+    51.16644005538795,
+    "var(--inacc)"
+   ],
+   [
+    60.60606060606061,
+    61.855122745664,
+    "var(--inacc)"
+   ],
+   [
+    72.72727272727273,
+    49.12723929478203,
+    "var(--mistake)"
+   ],
+   [
+    84.84848484848484,
+    63.88581090579179,
+    "var(--mistake)"
+   ],
+   [
+    96.96969696969697,
+    47.106377419877404,
+    "var(--mistake)"
+   ],
+   [
+    109.09090909090908,
+    65.89555873325529,
+    "var(--blunder)"
+   ],
+   [
+    121.21212121212122,
+    45.10900231141069,
+    "var(--blunder)"
+   ],
+   [
+    133.33333333333331,
+    67.87933455031853,
+    "var(--blunder)"
+   ],
+   [
+    145.45454545454547,
+    43.140017424529816,
+    "var(--blunder)"
+   ],
+   [
+    157.57575757575756,
+    69.83237444956765,
+    "var(--blunder)"
+   ],
+   [
+    169.6969696969697,
+    41.20403653920195,
+    "var(--blunder)"
+   ],
+   [
+    181.8181818181818,
+    71.75022456844832,
+    "var(--blunder)"
+   ],
+   [
+    193.93939393939394,
+    39.30534463772983,
+    "var(--blunder)"
+   ],
+   [
+    206.06060606060606,
+    73.62877691033498,
+    "var(--blunder)"
+   ],
+   [
+    218.18181818181816,
+    37.447865506166295,
+    "var(--blunder)"
+   ],
+   [
+    230.3030303030303,
+    75.4642982281519,
+    "var(--blunder)"
+   ],
+   [
+    242.42424242424244,
+    35.635136429599584,
+    "var(--blunder)"
+   ],
+   [
+    254.54545454545453,
+    77.25345171439486,
+    "var(--blunder)"
+   ],
+   [
+    266.66666666666663,
+    33.87029012515224,
+    "var(--blunder)"
+   ],
+   [
+    278.7878787878788,
+    78.99331146325707,
+    "var(--blunder)"
+   ],
+   [
+    290.90909090909093,
+    32.156043841360784,
+    "var(--blunder)"
+   ],
+   [
+    303.030303030303,
+    80.68136987685807,
+    "var(--blunder)"
+   ],
+   [
+    315.1515151515151,
+    30.494695357158363,
+    "var(--blunder)"
+   ],
+   [
+    327.2727272727273,
+    82.31553837045097,
+    "var(--blunder)"
+   ],
+   [
+    339.3939393939394,
+    28.888125444828404,
+    "var(--blunder)"
+   ],
+   [
+    351.5151515151515,
+    83.8941418851353,
+    "var(--blunder)"
+   ],
+   [
+    375.75757575757575,
+    85.41590783741592,
+    "var(--blunder)"
+   ]
+  ],
+  "blank": null,
+  "compare": "28 critical moments",
+  "runText": "Review game",
+  "saved": {
+   "text": "[Event \"Paris Opera\"]\n[Site \"Paris\"]\n[Date \"1858.??.??\"]\n[Round \"?\"]\n[White \"Morphy\"]\n[Black \"Duke Karl\"]\n[Result \"1-0\"]\n\n1. e4 {[%eval -0.17]} 1... e5 {[%eval 0.27]} 2. Nf3 $6 {[%eval -0.37]} 2... d6\n$6 {[%eval 0.47]} 3. d4 $6 {[%eval -0.57]} 3... Bg4 $2 {[%eval 0.67]} 4. dxe5\n$2 {[%eval -0.77]} 4... Bxf3 $2 {[%eval 0.87]} 5. Qxf3 $4 {[%eval -0.97]} 5...\ndxe5 $4 {[%eval 1.07]} 6. Bc4 $4 {[%eval -1.17]} 6... Nf6 $4 {[%eval 1.27]} 7.\nQb3 $4 {[%eval -1.37]} 7... Qe7 $4 {[%eval 1.47]} 8. Nc3 $4 {[%eval -1.57]}\n8... c6 $4 {[%eval 1.67]} 9. Bg5 $4 {[%eval -1.77]} 9... b5 $4 {[%eval 1.87]}\n10. Nxb5 $4 {[%eval -1.97]} 10... cxb5 $4 {[%eval 2.07]} 11. Bxb5+ $4\n{[%eval -2.17]} 11... Nbd7 $4 {[%eval 2.27]} 12. O-O-O $4 {[%eval -2.37]} 12...\nRd8 $4 {[%eval 2.47]} 13. Rxd7 $4 {[%eval -2.57]} 13... Rxd7 $4 {[%eval 2.67]}\n14. Rd1 $4 {[%eval -2.77]} 14... Qe6 $4 {[%eval 2.87]} 15. Bxd7+ $4\n{[%eval -2.97]} 15... Nxd7 {[%eval 3.07]} 16. Qb8+ $4 {[%eval -3.17]} 16...\nNxb8 {[%eval 3.27]} 17. Rd8# 1-0\n",
+   "name": "Morphy-Duke_Karl.pgn"
+  },
+  "log": "50110   1426 < info depth 32 seldepth 34 multipv 1 score cp 7 nodes 1600000 nps 1000000 time 1600 pv b1c3 a7a5 g1f3 c7c6\n50110   1427 < info depth 32 seldepth 34 multipv 2 score cp 6 nodes 1600000 nps 1000000 time 1600 pv b1a3 a7a6 g1h3 b7b5\n50110   1428 < info depth 32 seldepth 34 multipv 3 score cp 5 nodes 1600000 nps 1000000 time 1600 pv g1h3 a7a6 b1a3 b7b5\n50110   1466 < info depth 33 seldepth 35 multipv 1 score cp 7 nodes 1650000 nps 1000000 time 1650 pv b1c3 a7a5 g1f3 c7c6\n50110   1466 < info depth 33 seldepth 35 multipv 2 score cp 6 nodes 1650000 nps 1000000 time 1650 pv b1a3 a7a6 g1h3 b7b5\n50110   1467 < info depth 33 seldepth 35 multipv 3 score cp 5 nodes 1650000 nps 1000000 time 1650 pv g1h3 a7a6 b1a3 b7b5\n50110   1506 < info depth 34 seldepth 36 multipv 1 score cp 7 nodes 1700000 nps 1000000 time 1700 pv b1c3 a7a5 g1f3 c7c6\n50110   1507 < info depth 34 seldepth 36 multipv 2 score cp 6 nodes 1700000 nps 1000000 time 1700 pv b1a3 a7a6 g1h3 b7b5\n50110   1508 < info depth 34 seldepth 36 multipv 3 score cp 5 nodes 1700000 nps 1000000 time 1700 pv g1h3 a7a6 b1a3 b7b5\n50110   1546 < info depth 35 seldepth 37 multipv 1 score cp 7 nodes 1750000 nps 1000000 time 1750 pv b1c3 a7a5 g1f3 c7c6\n50110   1547 < info depth 35 seldepth 37 multipv 2 score cp 6 nodes 1750000 nps 1000000 time 1750 pv b1a3 a7a6 g1h3 b7b5\n50110   1547 < info depth 35 seldepth 37 multipv 3 score cp 5 nodes 1750000 nps 1000000 time 1750 pv g1h3 a7a6 b1a3 b7b5\n50110   1587 < info depth 36 seldepth 38 multipv 1 score cp 7 nodes 1800000 nps 1000000 time 1800 pv b1c3 a7a5 g1f3 c7c6\n50110   1588 < info depth 36 seldepth 38 multipv 2 score cp 6 nodes 1800000 nps 1000000 time 1800 pv b1a3 a7a6 g1h3 b7b5\n50110   1588 < info depth 36 seldepth 38 multipv 3 score cp 5 nodes 1800000 nps 1000000 time 1800 pv g1h3 a7a6 b1a3 b7b5\n50110   1627 < info depth 37 seldepth 39 multipv 1 score cp 7 nodes 1850000 nps 1000000 time 1850 pv b1c3 a7a5 g1f3 c7c6\n50110   1628 < info depth 37 seldepth 39 multipv 2 score cp 6 nodes 1850000 nps 1000000 time 1850 pv b1a3 a7a6 g1h3 b7b5\n50110   1628 < info depth 37 seldepth 39 multipv 3 score cp 5 nodes 1850000 nps 1000000 time 1850 pv g1h3 a7a6 b1a3 b7b5\n50110   1668 < info depth 38 seldepth 40 multipv 1 score cp 7 nodes 1900000 nps 1000000 time 1900 pv b1c3 a7a5 g1f3 c7c6\n50110   1668 < info depth 38 seldepth 40 multipv 2 score cp 6 nodes 1900000 nps 1000000 time 1900 pv b1a3 a7a6 g1h3 b7b5\n50110   1668 < info depth 38 seldepth 40 multipv 3 score cp 5 nodes 1900000 nps 1000000 time 1900 pv g1h3 a7a6 b1a3 b7b5\n50110   1709 < info depth 39 seldepth 41 multipv 1 score cp 7 nodes 1950000 nps 1000000 time 1950 pv b1c3 a7a5 g1f3 c7c6\n50110   1709 < info depth 39 seldepth 41 multipv 2 score cp 6 nodes 1950000 nps 1000000 time 1950 pv b1a3 a7a6 g1h3 b7b5\n50110   1709 < info depth 39 seldepth 41 multipv 3 score cp 5 nodes 1950000 nps 1000000 time 1950 pv g1h3 a7a6 b1a3 b7b5\n50110   1749 < info depth 40 seldepth 42 multipv 1 score cp 7 nodes 2000000 nps 1000000 time 2000 pv b1c3 a7a5 g1f3 c7c6\n50110   1749 < info depth 40 seldepth 42 multipv 2 score cp 6 nodes 2000000 nps 1000000 time 2000 pv b1a3 a7a6 g1h3 b7b5\n50110   1750 < info depth 40 seldepth 42 multipv 3 score cp 5 nodes 2000000 nps 1000000 time 2000 pv g1h3 a7a6 b1a3 b7b5\n50110   1769 > stop\n50110   1774 < bestmove b1c3\n50110   1777 > ucinewgame\n50110   1777 > isready\n50110   1777 < readyok\n50110   1863 > isready\n50110   1863 < readyok\n50110   1863 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\n50110   1865 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\n50110   1865 > go infinite\n50110   1906 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 50000 nps 1000000 time 50 pv b1c3 a7a5 g1f3 c7c6\n50110   1908 < info depth 1 seldepth 3 multipv 2 score cp 6 nodes 50000 nps 1000000 time 50 pv b1a3 a7a6 g1h3 b7b5\n50110   1909 < info depth 1 seldepth 3 multipv 3 score cp 5 nodes 50000 nps 1000000 time 50 pv g1h3 a7a6 b1a3 b7b5\n50110   1948 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 100000 nps 1000000 time 100 pv b1c3 a7a5 g1f3 c7c6\n50110   1949 < info depth 2 seldepth 4 multipv 2 score cp 6 nodes 100000 nps 1000000 time 100 pv b1a3 a7a6 g1h3 b7b5\n50110   1949 < info depth 2 seldepth 4 multipv 3 score cp 5 nodes 100000 nps 1000000 time 100 pv g1h3 a7a6 b1a3 b7b5\n50110   1989 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 150000 nps 1000000 time 150 pv b1c3 a7a5 g1f3 c7c6\n50110   1989 < info depth 3 seldepth 5 multipv 2 score cp 6 nodes 150000 nps 1000000 time 150 pv b1a3 a7a6 g1h3 b7b5\n50110   1989 < info depth 3 seldepth 5 multipv 3 score cp 5 nodes 150000 nps 1000000 time 150 pv g1h3 a7a6 b1a3 b7b5\n50110   2029 < info depth 4 seldepth 6 multipv 1 score cp 7 nodes 200000 nps 1000000 time 200 pv b1c3 a7a5 g1f3 c7c6\n50110   2029 < info depth 4 seldepth 6 multipv 2 score cp 6 nodes 200000 nps 1000000 time 200 pv b1a3 a7a6 g1h3 b7b5\n50110   2029 < info depth 4 seldepth 6 multipv 3 score cp 5 nodes 200000 nps 1000000 time 200 pv g1h3 a7a6 b1a3 b7b5\n50110   2070 < info depth 5 seldepth 7 multipv 1 score cp 7 nodes 250000 nps 1000000 time 250 pv b1c3 a7a5 g1f3 c7c6\n50110   2070 < info depth 5 seldepth 7 multipv 2 score cp 6 nodes 250000 nps 1000000 time 250 pv b1a3 a7a6 g1h3 b7b5\n50110   2070 < info depth 5 seldepth 7 multipv 3 score cp 5 nodes 250000 nps 1000000 time 250 pv g1h3 a7a6 b1a3 b7b5\n50110   2110 < info depth 6 seldepth 8 multipv 1 score cp 7 nodes 300000 nps 1000000 time 300 pv b1c3 a7a5 g1f3 c7c6\n50110   2110 < info depth 6 seldepth 8 multipv 2 score cp 6 nodes 300000 nps 1000000 time 300 pv b1a3 a7a6 g1h3 b7b5\n50110   2110 < info depth 6 seldepth 8 multipv 3 score cp 5 nodes 300000 nps 1000000 time 300 pv g1h3 a7a6 b1a3 b7b5\n50110   2151 < info depth 7 seldepth 9 multipv 1 score cp 7 nodes 350000 nps 1000000 time 350 pv b1c3 a7a5 g1f3 c7c6\n50110   2151 < info depth 7 seldepth 9 multipv 2 score cp 6 nodes 350000 nps 1000000 time 350 pv b1a3 a7a6 g1h3 b7b5\n50110   2151 < info depth 7 seldepth 9 multipv 3 score cp 5 nodes 350000 nps 1000000 time 350 pv g1h3 a7a6 b1a3 b7b5\n50110   2176 > stop\n50110   2176 < bestmove b1c3\n50110   2431 > setoption name MultiPV value 1\n50110   2432 > setoption name Threads value 1\n50110   2432 > isready\n50110   2432 < readyok\n50110   2433 > ucinewgame\n50110   2433 > isready\n50110   2433 < readyok\n50110   2448 > isready\n50110   2448 < readyok\n50110   2449 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\n50110   2449 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\n50110   2449 > go nodes 250000\n50110   2490 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 50000 nps 1000000 time 50 pv b1c3 a7a5 g1f3 c7c6\n50110   2529 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 100000 nps 1000000 time 100 pv b1c3 a7a5 g1f3 c7c6\n50110   2572 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 150000 nps 1000000 time 150 pv b1c3 a7a5 g1f3 c7c6\n50110   2611 < info depth 4 seldepth 6 multipv 1 score cp 7 nodes 200000 nps 1000000 time 200 pv b1c3 a7a5 g1f3 c7c6\n50110   2652 < info depth 5 seldepth 7 multipv 1 score cp 7 nodes 250000 nps 1000000 time 250 pv b1c3 a7a5 g1f3 c7c6\n50110   2652 < bestmove b1c3\n50110   2669 > isready\n50110   2669 < readyok\n50110   2670 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4\n50110   2671 # pos ply=1 fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1\n50110   2671 > go nodes 250000\n50110   2712 < info depth 1 seldepth 3 multipv 1 score cp 17 nodes 50000 nps 1000000 time 50 pv a7a5 d1e2 c7c6 g1f3\n50110   2752 < info depth 2 seldepth 4 multipv 1 score cp 17 nodes 100000 nps 1000000 time 100 pv a7a5 d1e2 c7c6 g1f3\n50110   2791 < info depth 3 seldepth 5 multipv 1 score cp 17 nodes 150000 nps 1000000 time 150 pv a7a5 d1e2 c7c6 g1f3\n50110   2831 < info depth 4 seldepth 6 multipv 1 score cp 17 nodes 200000 nps 1000000 time 200 pv a7a5 d1e2 c7c6 g1f3\n50110   2872 < info depth 5 seldepth 7 multipv 1 score cp 17 nodes 250000 nps 1000000 time 250 pv a7a5 d1e2 c7c6 g1f3\n50110   2872 < bestmove a7a5\n50110   2890 > isready\n50110   2890 < readyok\n50110   2890 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5\n50110   2891 # pos ply=2 fen=rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2\n50110   2891 > go nodes 250000\n50110   2932 < info depth 1 seldepth 3 multipv 1 score cp 27 nodes 50000 nps 1000000 time 50 pv d1e2 b7b5 g1f3 d7d6\n50110   2973 < info depth 2 seldepth 4 multipv 1 score cp 27 nodes 100000 nps 1000000 time 100 pv d1e2 b7b5 g1f3 d7d6\n50110   3012 < info depth 3 seldepth 5 multipv 1 score cp 27 nodes 150000 nps 1000000 time 150 pv d1e2 b7b5 g1f3 d7d6\n50110   3054 < info depth 4 seldepth 6 multipv 1 score cp 27 nodes 200000 nps 1000000 time 200 pv d1e2 b7b5 g1f3 d7d6\n50110   3094 < info depth 5 seldepth 7 multipv 1 score cp 27 nodes 250000 nps 1000000 time 250 pv d1e2 b7b5 g1f3 d7d6\n50110   3094 < bestmove d1e2\n50110   3110 > isready\n50110   3110 < readyok\n50110   3111 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3\n50110   3111 # pos ply=3 fen=rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2\n50110   3111 > go nodes 250000\n50110   3152 < info depth 1 seldepth 3 multipv 1 score cp 37 nodes 50000 nps 1000000 time 50 pv b7b5 f1e2 d7d6 a2a3\n50110   3193 < info depth 2 seldepth 4 multipv 1 score cp 37 nodes 100000 nps 1000000 time 100 pv b7b5 f1e2 d7d6 a2a3\n50110   3233 < info depth 3 seldepth 5 multipv 1 score cp 37 nodes 150000 nps 1000000 time 150 pv b7b5 f1e2 d7d6 a2a3\n50110   3274 < info depth 4 seldepth 6 multipv 1 score cp 37 nodes 200000 nps 1000000 time 200 pv b7b5 f1e2 d7d6 a2a3\n50110   3315 < info depth 5 seldepth 7 multipv 1 score cp 37 nodes 250000 nps 1000000 time 250 pv b7b5 f1e2 d7d6 a2a3\n50110   3315 < bestmove b7b5\n50110   3326 > isready\n50110   3326 < readyok\n50110   3327 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6\n50110   3327 # pos ply=4 fen=rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3\n50110   3327 > go nodes 250000\n50110   3369 < info depth 1 seldepth 3 multipv 1 score cp 47 nodes 50000 nps 1000000 time 50 pv f1e2 c7c6 a2a3 f7f5\n50110   3407 < info depth 2 seldepth 4 multipv 1 score cp 47 nodes 100000 nps 1000000 time 100 pv f1e2 c7c6 a2a3 f7f5\n50110   3448 < info depth 3 seldepth 5 multipv 1 score cp 47 nodes 150000 nps 1000000 time 150 pv f1e2 c7c6 a2a3 f7f5\n50110   3490 < info depth 4 seldepth 6 multipv 1 score cp 47 nodes 200000 nps 1000000 time 200 pv f1e2 c7c6 a2a3 f7f5\n50110   3530 < info depth 5 seldepth 7 multipv 1 score cp 47 nodes 250000 nps 1000000 time 250 pv f1e2 c7c6 a2a3 f7f5\n50110   3530 < bestmove f1e2\n50110   3549 > isready\n50110   3549 < readyok\n50110   3549 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4\n50110   3549 # pos ply=5 fen=rnbqkbnr/ppp2ppp/3p4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq d3 0 3\n50110   3549 > go nodes 250000\n50110   3590 < info depth 1 seldepth 3 multipv 1 score cp 57 nodes 50000 nps 1000000 time 50 pv b7b5 c1g5 f7f6 e1d2\n50110   3630 < info depth 2 seldepth 4 multipv 1 score cp 57 nodes 100000 nps 1000000 time 100 pv b7b5 c1g5 f7f6 e1d2\n50110   3674 < info depth 3 seldepth 5 multipv 1 score cp 57 nodes 150000 nps 1000000 time 150 pv b7b5 c1g5 f7f6 e1d2\n50110   3714 < info depth 4 seldepth 6 multipv 1 score cp 57 nodes 200000 nps 1000000 time 200 pv b7b5 c1g5 f7f6 e1d2\n50110   3755 < info depth 5 seldepth 7 multipv 1 score cp 57 nodes 250000 nps 1000000 time 250 pv b7b5 c1g5 f7f6 e1d2\n50110   3755 < bestmove b7b5\n50110   3768 > isready\n50110   3770 < readyok\n50110   3771 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4\n50110   3773 # pos ply=6 fen=rn1qkbnr/ppp2ppp/3p4/4p3/3PP1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4\n50110   3773 > go nodes 250000\n50110   3814 < info depth 1 seldepth 3 multipv 1 score cp 67 nodes 50000 nps 1000000 time 50 pv c1g5 e5d4 e1e2 a7a6\n50110   3855 < info depth 2 seldepth 4 multipv 1 score cp 67 nodes 100000 nps 1000000 time 100 pv c1g5 e5d4 e1e2 a7a6\n50110   3894 < info depth 3 seldepth 5 multipv 1 score cp 67 nodes 150000 nps 1000000 time 150 pv c1g5 e5d4 e1e2 a7a6\n50110   3937 < info depth 4 seldepth 6 multipv 1 score cp 67 nodes 200000 nps 1000000 time 200 pv c1g5 e5d4 e1e2 a7a6\n50110   3976 < info depth 5 seldepth 7 multipv 1 score cp 67 nodes 250000 nps 1000000 time 250 pv c1g5 e5d4 e1e2 a7a6\n50110   3977 < bestmove c1g5\n50110   3992 > isready\n50110   3992 < readyok\n50110   3992 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5\n50110   3993 # pos ply=7 fen=rn1qkbnr/ppp2ppp/3p4/4P3/4P1b1/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4\n50110   3993 > go nodes 250000\n50110   4037 < info depth 1 seldepth 3 multipv 1 score cp 77 nodes 50000 nps 1000000 time 50 pv d6d5 d1d2 a7a6 a2a3\n50110   4077 < info depth 2 seldepth 4 multipv 1 score cp 77 nodes 100000 nps 1000000 time 100 pv d6d5 d1d2 a7a6 a2a3\n50110   4116 < info depth 3 seldepth 5 multipv 1 score cp 77 nodes 150000 nps 1000000 time 150 pv d6d5 d1d2 a7a6 a2a3\n50110   4157 < info depth 4 seldepth 6 multipv 1 score cp 77 nodes 200000 nps 1000000 time 200 pv d6d5 d1d2 a7a6 a2a3\n50110   4198 < info depth 5 seldepth 7 multipv 1 score cp 77 nodes 250000 nps 1000000 time 250 pv d6d5 d1d2 a7a6 a2a3\n50110   4198 < bestmove d6d5\n50110   4214 > isready\n50110   4214 < readyok\n50110   4214 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3\n50110   4215 # pos ply=8 fen=rn1qkbnr/ppp2ppp/3p4/4P3/4P3/5b2/PPP2PPP/RNBQKB1R w KQkq - 0 5\n50110   4215 > go nodes 250000\n50110   4256 < info depth 1 seldepth 3 multipv 1 score cp 87 nodes 50000 nps 1000000 time 50 pv d1d2 a7a5 b2b3 c7c6\n50110   4295 < info depth 2 seldepth 4 multipv 1 score cp 87 nodes 100000 nps 1000000 time 100 pv d1d2 a7a5 b2b3 c7c6\n50110   4336 < info depth 3 seldepth 5 multipv 1 score cp 87 nodes 150000 nps 1000000 time 150 pv d1d2 a7a5 b2b3 c7c6\n50110   4377 < info depth 4 seldepth 6 multipv 1 score cp 87 nodes 200000 nps 1000000 time 200 pv d1d2 a7a5 b2b3 c7c6\n50110   4417 < info depth 5 seldepth 7 multipv 1 score cp 87 nodes 250000 nps 1000000 time 250 pv d1d2 a7a5 b2b3 c7c6\n50110   4417 < bestmove d1d2\n50110   4448 > isready\n50110   4448 < readyok\n50110   4449 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3\n50110   4450 # pos ply=9 fen=rn1qkbnr/ppp2ppp/3p4/4P3/4P3/5Q2/PPP2PPP/RNB1KB1R b KQkq - 0 5\n50110   4451 > go nodes 250000\n50110   4492 < info depth 1 seldepth 3 multipv 1 score cp 97 nodes 50000 nps 1000000 time 50 pv f7f5 e1d2 g7g5 c2c3\n50110   4531 < info depth 2 seldepth 4 multipv 1 score cp 97 nodes 100000 nps 1000000 time 100 pv f7f5 e1d2 g7g5 c2c3\n50110   4572 < info depth 3 seldepth 5 multipv 1 score cp 97 nodes 150000 nps 1000000 time 150 pv f7f5 e1d2 g7g5 c2c3\n50110   4613 < info depth 4 seldepth 6 multipv 1 score cp 97 nodes 200000 nps 1000000 time 200 pv f7f5 e1d2 g7g5 c2c3\n50110   4654 < info depth 5 seldepth 7 multipv 1 score cp 97 nodes 250000 nps 1000000 time 250 pv f7f5 e1d2 g7g5 c2c3\n50110   4654 < bestmove f7f5\n50110   4671 > isready\n50110   4672 < readyok\n50110   4673 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5\n50110   4676 # pos ply=10 fen=rn1qkbnr/ppp2ppp/8/4p3/4P3/5Q2/PPP2PPP/RNB1KB1R w KQkq - 0 6\n50110   4679 > go nodes 250000\n50110   4720 < info depth 1 seldepth 3 multipv 1 score cp 107 nodes 50000 nps 1000000 time 50 pv f1d3 h7h5 e1g1 b8a6\n50110   4761 < info depth 2 seldepth 4 multipv 1 score cp 107 nodes 100000 nps 1000000 time 100 pv f1d3 h7h5 e1g1 b8a6\n50110   4805 < info depth 3 seldepth 5 multipv 1 score cp 107 nodes 150000 nps 1000000 time 150 pv f1d3 h7h5 e1g1 b8a6\n50110   4843 < info depth 4 seldepth 6 multipv 1 score cp 107 nodes 200000 nps 1000000 time 200 pv f1d3 h7h5 e1g1 b8a6\n50110   4887 < info depth 5 seldepth 7 multipv 1 score cp 107 nodes 250000 nps 1000000 time 250 pv f1d3 h7h5 e1g1 b8a6\n50110   4887 < bestmove f1d3\n50110   4940 > isready\n50110   4940 < readyok\n50110   4941 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4\n50110   4942 # pos ply=11 fen=rn1qkbnr/ppp2ppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R b KQkq - 1 6\n50110   4942 > go nodes 250000\n50110   4984 < info depth 1 seldepth 3 multipv 1 score cp 117 nodes 50000 nps 1000000 time 50 pv h7h5 h1f1 b8a6 b2b4\n50110   5024 < info depth 2 seldepth 4 multipv 1 score cp 117 nodes 100000 nps 1000000 time 100 pv h7h5 h1f1 b8a6 b2b4\n50110   5064 < info depth 3 seldepth 5 multipv 1 score cp 117 nodes 150000 nps 1000000 time 150 pv h7h5 h1f1 b8a6 b2b4\n50110   5104 < info depth 4 seldepth 6 multipv 1 score cp 117 nodes 200000 nps 1000000 time 200 pv h7h5 h1f1 b8a6 b2b4\n50110   5144 < info depth 5 seldepth 7 multipv 1 score cp 117 nodes 250000 nps 1000000 time 250 pv h7h5 h1f1 b8a6 b2b4\n50110   5144 < bestmove h7h5\n50110   5179 > isready\n50110   5179 < readyok\n50110   5180 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6\n50110   5181 # pos ply=12 fen=rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7\n50110   5181 > go nodes 250000\n50110   5222 < info depth 1 seldepth 3 multipv 1 score cp 127 nodes 50000 nps 1000000 time 50 pv h1f1 g7g5 c2c3 b8d7\n50110   5261 < info depth 2 seldepth 4 multipv 1 score cp 127 nodes 100000 nps 1000000 time 100 pv h1f1 g7g5 c2c3 b8d7\n50110   5302 < info depth 3 seldepth 5 multipv 1 score cp 127 nodes 150000 nps 1000000 time 150 pv h1f1 g7g5 c2c3 b8d7\n50110   5343 < info depth 4 seldepth 6 multipv 1 score cp 127 nodes 200000 nps 1000000 time 200 pv h1f1 g7g5 c2c3 b8d7\n50110   5384 < info depth 5 seldepth 7 multipv 1 score cp 127 nodes 250000 nps 1000000 time 250 pv h1f1 g7g5 c2c3 b8d7\n50110   5384 < bestmove h1f1\n50110   5399 > isready\n50110   5399 < readyok\n50110   5400 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3\n50110   5405 # pos ply=13 fen=rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R b KQkq - 3 7\n50110   5405 > go nodes 250000\n50110   5447 < info depth 1 seldepth 3 multipv 1 score cp 137 nodes 50000 nps 1000000 time 50 pv g7g5 c2c3 b8d7 f2f4\n50110   5487 < info depth 2 seldepth 4 multipv 1 score cp 137 nodes 100000 nps 1000000 time 100 pv g7g5 c2c3 b8d7 f2f4\n50110   5528 < info depth 3 seldepth 5 multipv 1 score cp 137 nodes 150000 nps 1000000 time 150 pv g7g5 c2c3 b8d7 f2f4\n50110   5569 < info depth 4 seldepth 6 multipv 1 score cp 137 nodes 200000 nps 1000000 time 200 pv g7g5 c2c3 b8d7 f2f4\n50110   5610 < info depth 5 seldepth 7 multipv 1 score cp 137 nodes 250000 nps 1000000 time 250 pv g7g5 c2c3 b8d7 f2f4\n50110   5610 < bestmove g7g5\n50110   5625 > isready\n50110   5626 < readyok\n50110   5626 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7\n50110   5627 # pos ply=14 fen=rn2kb1r/ppp1qppp/5n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R w KQkq - 4 8\n50110   5627 > go nodes 250000\n50110   5668 < info depth 1 seldepth 3 multipv 1 score cp 147 nodes 50000 nps 1000000 time 50 pv h1f1 e7d6 g2g3 f6g4\n50110   5709 < info depth 2 seldepth 4 multipv 1 score cp 147 nodes 100000 nps 1000000 time 100 pv h1f1 e7d6 g2g3 f6g4\n50110   5750 < info depth 3 seldepth 5 multipv 1 score cp 147 nodes 150000 nps 1000000 time 150 pv h1f1 e7d6 g2g3 f6g4\n50110   5789 < info depth 4 seldepth 6 multipv 1 score cp 147 nodes 200000 nps 1000000 time 200 pv h1f1 e7d6 g2g3 f6g4\n50110   5830 < info depth 5 seldepth 7 multipv 1 score cp 147 nodes 250000 nps 1000000 time 250 pv h1f1 e7d6 g2g3 f6g4\n50110   5830 < bestmove h1f1\n50110   5851 > isready\n50110   5852 < readyok\n50110   5853 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3\n50110   5854 # pos ply=15 fen=rn2kb1r/ppp1qppp/5n2/4p3/2B1P3/1QN5/PPP2PPP/R1B1K2R b KQkq - 5 8\n50110   5854 > go nodes 250000\n50110   5895 < info depth 1 seldepth 3 multipv 1 score cp 157 nodes 50000 nps 1000000 time 50 pv e7d6 g2g4 f6g4 b3b4\n50110   5936 < info depth 2 seldepth 4 multipv 1 score cp 157 nodes 100000 nps 1000000 time 100 pv e7d6 g2g4 f6g4 b3b4\n50110   5976 < info depth 3 seldepth 5 multipv 1 score cp 157 nodes 150000 nps 1000000 time 150 pv e7d6 g2g4 f6g4 b3b4\n50110   6016 < info depth 4 seldepth 6 multipv 1 score cp 157 nodes 200000 nps 1000000 time 200 pv e7d6 g2g4 f6g4 b3b4\n50110   6057 < info depth 5 seldepth 7 multipv 1 score cp 157 nodes 250000 nps 1000000 time 250 pv e7d6 g2g4 f6g4 b3b4\n50110   6057 < bestmove e7d6\n50110   6072 > isready\n50110   6072 < readyok\n50110   6072 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6\n50110   6073 # pos ply=16 fen=rn2kb1r/pp2qppp/2p2n2/4p3/2B1P3/1QN5/PPP2PPP/R1B1K2R w KQkq - 0 9\n50110   6073 > go nodes 250000\n50110   6113 < info depth 1 seldepth 3 multipv 1 score cp 167 nodes 50000 nps 1000000 time 50 pv f2f4 e7c5 b3b6 f6d7\n50110   6154 < info depth 2 seldepth 4 multipv 1 score cp 167 nodes 100000 nps 1000000 time 100 pv f2f4 e7c5 b3b6 f6d7\n50110   6194 < info depth 3 seldepth 5 multipv 1 score cp 167 nodes 150000 nps 1000000 time 150 pv f2f4 e7c5 b3b6 f6d7\n50110   6235 < info depth 4 seldepth 6 multipv 1 score cp 167 nodes 200000 nps 1000000 time 200 pv f2f4 e7c5 b3b6 f6d7\n50110   6275 < info depth 5 seldepth 7 multipv 1 score cp 167 nodes 250000 nps 1000000 time 250 pv f2f4 e7c5 b3b6 f6d7\n50110   6275 < bestmove f2f4\n50110   6289 > isready\n50110   6289 < readyok\n50110   6290 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5\n50110   6291 # pos ply=17 fen=rn2kb1r/pp2qppp/2p2n2/4p1B1/2B1P3/1QN5/PPP2PPP/R3K2R b KQkq - 1 9\n50110   6291 > go nodes 250000\n50110   6333 < info depth 1 seldepth 3 multipv 1 score cp 177 nodes 50000 nps 1000000 time 50 pv e7b4 h2h4 a7a5 b3b4\n50110   6373 < info depth 2 seldepth 4 multipv 1 score cp 177 nodes 100000 nps 1000000 time 100 pv e7b4 h2h4 a7a5 b3b4\n50110   6413 < info depth 3 seldepth 5 multipv 1 score cp 177 nodes 150000 nps 1000000 time 150 pv e7b4 h2h4 a7a5 b3b4\n50110   6453 < info depth 4 seldepth 6 multipv 1 score cp 177 nodes 200000 nps 1000000 time 200 pv e7b4 h2h4 a7a5 b3b4\n50110   6492 < info depth 5 seldepth 7 multipv 1 score cp 177 nodes 250000 nps 1000000 time 250 pv e7b4 h2h4 a7a5 b3b4\n50110   6493 < bestmove e7b4\n50110   6512 > isready\n50110   6512 < readyok\n50110   6513 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5\n50110   6514 # pos ply=18 fen=rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq b6 0 10\n50110   6514 > go nodes 250000\n50110   6555 < info depth 1 seldepth 3 multipv 1 score cp 187 nodes 50000 nps 1000000 time 50 pv h2h4 e7a3 b3b5 h7h6\n50110   6594 < info depth 2 seldepth 4 multipv 1 score cp 187 nodes 100000 nps 1000000 time 100 pv h2h4 e7a3 b3b5 h7h6\n50110   6636 < info depth 3 seldepth 5 multipv 1 score cp 187 nodes 150000 nps 1000000 time 150 pv h2h4 e7a3 b3b5 h7h6\n50110   6677 < info depth 4 seldepth 6 multipv 1 score cp 187 nodes 200000 nps 1000000 time 200 pv h2h4 e7a3 b3b5 h7h6\n50110   6718 < info depth 5 seldepth 7 multipv 1 score cp 187 nodes 250000 nps 1000000 time 250 pv h2h4 e7a3 b3b5 h7h6\n50110   6718 < bestmove h2h4\n50110   6737 > isready\n50110   6737 < readyok\n50110   6738 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5\n50110   6739 # pos ply=19 fen=rn2kb1r/p3qppp/2p2n2/1N2p1B1/2B1P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 10\n50110   6740 > go nodes 250000\n50110   6781 < info depth 1 seldepth 3 multipv 1 score cp 197 nodes 50000 nps 1000000 time 50 pv g7g6 b3c3 b8d7 c3e3\n50110   6822 < info depth 2 seldepth 4 multipv 1 score cp 197 nodes 100000 nps 1000000 time 100 pv g7g6 b3c3 b8d7 c3e3\n50110   6868 < info depth 3 seldepth 5 multipv 1 score cp 197 nodes 150000 nps 1000000 time 150 pv g7g6 b3c3 b8d7 c3e3\n50110   6908 < info depth 4 seldepth 6 multipv 1 score cp 197 nodes 200000 nps 1000000 time 200 pv g7g6 b3c3 b8d7 c3e3\n50110   6950 < info depth 5 seldepth 7 multipv 1 score cp 197 nodes 250000 nps 1000000 time 250 pv g7g6 b3c3 b8d7 c3e3\n50110   6951 < bestmove g7g6\n50110   6967 > isready\n50110   6968 < readyok\n50110   6968 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5\n50110   6971 # pos ply=20 fen=rn2kb1r/p3qppp/5n2/1p2p1B1/2B1P3/1Q6/PPP2PPP/R3K2R w KQkq - 0 11\n50110   6971 > go nodes 250000\n50110   7012 < info depth 1 seldepth 3 multipv 1 score cp 207 nodes 50000 nps 1000000 time 50 pv b3c3 h7h5 c3e3 b8a6\n50110   7052 < info depth 2 seldepth 4 multipv 1 score cp 207 nodes 100000 nps 1000000 time 100 pv b3c3 h7h5 c3e3 b8a6\n50110   7091 < info depth 3 seldepth 5 multipv 1 score cp 207 nodes 150000 nps 1000000 time 150 pv b3c3 h7h5 c3e3 b8a6\n50110   7133 < info depth 4 seldepth 6 multipv 1 score cp 207 nodes 200000 nps 1000000 time 200 pv b3c3 h7h5 c3e3 b8a6\n50110   7174 < info depth 5 seldepth 7 multipv 1 score cp 207 nodes 250000 nps 1000000 time 250 pv b3c3 h7h5 c3e3 b8a6\n50110   7174 < bestmove b3c3\n50110   7190 > isready\n50110   7190 < readyok\n50110   7191 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5\n50110   7192 # pos ply=21 fen=rn2kb1r/p3qppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 11\n50110   7192 > go nodes 250000\n50110   7233 < info depth 1 seldepth 3 multipv 1 score cp 217 nodes 50000 nps 1000000 time 50 pv e7d7 b3g3 f6h5 g3a3\n50110   7274 < info depth 2 seldepth 4 multipv 1 score cp 217 nodes 100000 nps 1000000 time 100 pv e7d7 b3g3 f6h5 g3a3\n50110   7315 < info depth 3 seldepth 5 multipv 1 score cp 217 nodes 150000 nps 1000000 time 150 pv e7d7 b3g3 f6h5 g3a3\n50110   7357 < info depth 4 seldepth 6 multipv 1 score cp 217 nodes 200000 nps 1000000 time 200 pv e7d7 b3g3 f6h5 g3a3\n50110   7398 < info depth 5 seldepth 7 multipv 1 score cp 217 nodes 250000 nps 1000000 time 250 pv e7d7 b3g3 f6h5 g3a3\n50110   7398 < bestmove e7d7\n50110   7462 > isready\n50110   7462 < readyok\n50110   7463 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7\n50110   7464 # pos ply=22 fen=r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 1 12\n50110   7464 > go nodes 250000\n50110   7505 < info depth 1 seldepth 3 multipv 1 score cp 227 nodes 50000 nps 1000000 time 50 pv b3d3 f6h5 d3f3 h5f6\n50110   7546 < info depth 2 seldepth 4 multipv 1 score cp 227 nodes 100000 nps 1000000 time 100 pv b3d3 f6h5 d3f3 h5f6\n50110   7586 < info depth 3 seldepth 5 multipv 1 score cp 227 nodes 150000 nps 1000000 time 150 pv b3d3 f6h5 d3f3 h5f6\n50110   7625 < info depth 4 seldepth 6 multipv 1 score cp 227 nodes 200000 nps 1000000 time 200 pv b3d3 f6h5 d3f3 h5f6\n50110   7666 < info depth 5 seldepth 7 multipv 1 score cp 227 nodes 250000 nps 1000000 time 250 pv b3d3 f6h5 d3f3 h5f6\n50110   7666 < bestmove b3d3\n50110   7746 > isready\n50110   7746 < readyok\n50110   7747 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1\n50110   7749 # pos ply=23 fen=r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R b kq - 2 12\n50110   7750 > go nodes 250000\n50110   7791 < info depth 1 seldepth 3 multipv 1 score cp 237 nodes 50000 nps 1000000 time 50 pv f6h5 b3c3 a7a6 c3f3\n50110   7832 < info depth 2 seldepth 4 multipv 1 score cp 237 nodes 100000 nps 1000000 time 100 pv f6h5 b3c3 a7a6 c3f3\n50110   7873 < info depth 3 seldepth 5 multipv 1 score cp 237 nodes 150000 nps 1000000 time 150 pv f6h5 b3c3 a7a6 c3f3\n50110   7912 < info depth 4 seldepth 6 multipv 1 score cp 237 nodes 200000 nps 1000000 time 200 pv f6h5 b3c3 a7a6 c3f3\n50110   7953 < info depth 5 seldepth 7 multipv 1 score cp 237 nodes 250000 nps 1000000 time 250 pv f6h5 b3c3 a7a6 c3f3\n50110   7953 < bestmove f6h5\n50110   7966 > isready\n50110   7966 < readyok\n50110   7966 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8\n50110   7967 # pos ply=24 fen=3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13\n50110   7967 > go nodes 250000\n50110   8008 < info depth 1 seldepth 3 multipv 1 score cp 247 nodes 50000 nps 1000000 time 50 pv b3c3 a7a5 c3f3 e7b4\n50110   8049 < info depth 2 seldepth 4 multipv 1 score cp 247 nodes 100000 nps 1000000 time 100 pv b3c3 a7a5 c3f3 e7b4\n50110   8089 < info depth 3 seldepth 5 multipv 1 score cp 247 nodes 150000 nps 1000000 time 150 pv b3c3 a7a5 c3f3 e7b4\n50110   8132 < info depth 4 seldepth 6 multipv 1 score cp 247 nodes 200000 nps 1000000 time 200 pv b3c3 a7a5 c3f3 e7b4\n50110   8170 < info depth 5 seldepth 7 multipv 1 score cp 247 nodes 250000 nps 1000000 time 250 pv b3c3 a7a5 c3f3 e7b4\n50110   8170 < bestmove b3c3\n50110   8190 > isready\n50110   8190 < readyok\n50110   8190 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7\n50110   8191 # pos ply=25 fen=3rkb1r/p2Rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2K4R b k - 0 13\n50110   8191 > go nodes 250000\n50110   8233 < info depth 1 seldepth 3 multipv 1 score cp 257 nodes 50000 nps 1000000 time 50 pv f6e4 b3e6 e4c3 g5e3\n50110   8273 < info depth 2 seldepth 4 multipv 1 score cp 257 nodes 100000 nps 1000000 time 100 pv f6e4 b3e6 e4c3 g5e3\n50110   8313 < info depth 3 seldepth 5 multipv 1 score cp 257 nodes 150000 nps 1000000 time 150 pv f6e4 b3e6 e4c3 g5e3\n50110   8353 < info depth 4 seldepth 6 multipv 1 score cp 257 nodes 200000 nps 1000000 time 200 pv f6e4 b3e6 e4c3 g5e3\n50110   8393 < info depth 5 seldepth 7 multipv 1 score cp 257 nodes 250000 nps 1000000 time 250 pv f6e4 b3e6 e4c3 g5e3\n50110   8393 < bestmove f6e4\n50110   8407 > isready\n50110   8407 < readyok\n50110   8407 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7\n50110   8408 # pos ply=26 fen=4kb1r/p2rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2K4R w k - 0 14\n50110   8409 > go nodes 250000\n50110   8450 < info depth 1 seldepth 3 multipv 1 score cp 267 nodes 50000 nps 1000000 time 50 pv b3f7 e7f7 g5f4 e5f4\n50110   8491 < info depth 2 seldepth 4 multipv 1 score cp 267 nodes 100000 nps 1000000 time 100 pv b3f7 e7f7 g5f4 e5f4\n50110   8531 < info depth 3 seldepth 5 multipv 1 score cp 267 nodes 150000 nps 1000000 time 150 pv b3f7 e7f7 g5f4 e5f4\n50110   8570 < info depth 4 seldepth 6 multipv 1 score cp 267 nodes 200000 nps 1000000 time 200 pv b3f7 e7f7 g5f4 e5f4\n50110   8611 < info depth 5 seldepth 7 multipv 1 score cp 267 nodes 250000 nps 1000000 time 250 pv b3f7 e7f7 g5f4 e5f4\n50110   8611 < bestmove b3f7\n50110   8627 > isready\n50110   8627 < readyok\n50110   8628 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1\n50110   8632 # pos ply=27 fen=4kb1r/p2rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 b k - 1 14\n50110   8633 > go nodes 250000\n50110   8674 < info depth 1 seldepth 3 multipv 1 score cp 277 nodes 50000 nps 1000000 time 50 pv e7d6 b3c4 d6e6 c4d5\n50110   8714 < info depth 2 seldepth 4 multipv 1 score cp 277 nodes 100000 nps 1000000 time 100 pv e7d6 b3c4 d6e6 c4d5\n50110   8754 < info depth 3 seldepth 5 multipv 1 score cp 277 nodes 150000 nps 1000000 time 150 pv e7d6 b3c4 d6e6 c4d5\n50110   8794 < info depth 4 seldepth 6 multipv 1 score cp 277 nodes 200000 nps 1000000 time 200 pv e7d6 b3c4 d6e6 c4d5\n50110   8834 < info depth 5 seldepth 7 multipv 1 score cp 277 nodes 250000 nps 1000000 time 250 pv e7d6 b3c4 d6e6 c4d5\n50110   8834 < bestmove e7d6\n50110   8850 > isready\n50110   8850 < readyok\n50110   8851 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6\n50110   8852 # pos ply=28 fen=4kb1r/p2r1ppp/4qn2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 2 15\n50110   8852 > go nodes 250000\n50110   8893 < info depth 1 seldepth 3 multipv 1 score cp 287 nodes 50000 nps 1000000 time 50 pv b3b4 e6c6 b4c3 g7g6\n50110   8934 < info depth 2 seldepth 4 multipv 1 score cp 287 nodes 100000 nps 1000000 time 100 pv b3b4 e6c6 b4c3 g7g6\n50110   8973 < info depth 3 seldepth 5 multipv 1 score cp 287 nodes 150000 nps 1000000 time 150 pv b3b4 e6c6 b4c3 g7g6\n50110   9014 < info depth 4 seldepth 6 multipv 1 score cp 287 nodes 200000 nps 1000000 time 200 pv b3b4 e6c6 b4c3 g7g6\n50110   9054 < info depth 5 seldepth 7 multipv 1 score cp 287 nodes 250000 nps 1000000 time 250 pv b3b4 e6c6 b4c3 g7g6\n50110   9055 < bestmove b3b4\n50110   9070 > isready\n50110   9070 < readyok\n50110   9070 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7\n50110   9071 # pos ply=29 fen=4kb1r/p2B1ppp/4qn2/4p1B1/4P3/1Q6/PPP2PPP/2KR4 b k - 0 15\n50110   9071 > go nodes 250000\n50110   9112 < info depth 1 seldepth 3 multipv 1 score cp 297 nodes 50000 nps 1000000 time 50 pv f6d7 b3b5 e6d6 b5d7\n50110   9151 < info depth 2 seldepth 4 multipv 1 score cp 297 nodes 100000 nps 1000000 time 100 pv f6d7 b3b5 e6d6 b5d7\n50110   9192 < info depth 3 seldepth 5 multipv 1 score cp 297 nodes 150000 nps 1000000 time 150 pv f6d7 b3b5 e6d6 b5d7\n50110   9233 < info depth 4 seldepth 6 multipv 1 score cp 297 nodes 200000 nps 1000000 time 200 pv f6d7 b3b5 e6d6 b5d7\n50110   9272 < info depth 5 seldepth 7 multipv 1 score cp 297 nodes 250000 nps 1000000 time 250 pv f6d7 b3b5 e6d6 b5d7\n50110   9273 < bestmove f6d7\n50110   9287 > isready\n50110   9288 < readyok\n50110   9288 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7\n50110   9289 # pos ply=30 fen=4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16\n50110   9289 > go nodes 250000\n50110   9330 < info depth 1 seldepth 3 multipv 1 score cp 307 nodes 50000 nps 1000000 time 50 pv b3b5 e6d6 b5d7 e8d7\n50110   9370 < info depth 2 seldepth 4 multipv 1 score cp 307 nodes 100000 nps 1000000 time 100 pv b3b5 e6d6 b5d7 e8d7\n50110   9411 < info depth 3 seldepth 5 multipv 1 score cp 307 nodes 150000 nps 1000000 time 150 pv b3b5 e6d6 b5d7 e8d7\n50110   9450 < info depth 4 seldepth 6 multipv 1 score cp 307 nodes 200000 nps 1000000 time 200 pv b3b5 e6d6 b5d7 e8d7\n50110   9491 < info depth 5 seldepth 7 multipv 1 score cp 307 nodes 250000 nps 1000000 time 250 pv b3b5 e6d6 b5d7 e8d7\n50110   9491 < bestmove b3b5\n50110   9511 > isready\n50110   9511 < readyok\n50110   9512 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7 b3b8\n50110   9514 # pos ply=31 fen=1Q2kb1r/p2n1ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 b k - 1 16\n50110   9514 > go nodes 250000\n50110   9555 < info depth 1 seldepth 3 multipv 1 score cp 317 nodes 50000 nps 1000000 time 50 pv d7b8 g5d2 f8c5 c2c3\n50110   9594 < info depth 2 seldepth 4 multipv 1 score cp 317 nodes 100000 nps 1000000 time 100 pv d7b8 g5d2 f8c5 c2c3\n50110   9635 < info depth 3 seldepth 5 multipv 1 score cp 317 nodes 150000 nps 1000000 time 150 pv d7b8 g5d2 f8c5 c2c3\n50110   9675 < info depth 4 seldepth 6 multipv 1 score cp 317 nodes 200000 nps 1000000 time 200 pv d7b8 g5d2 f8c5 c2c3\n50110   9715 < info depth 5 seldepth 7 multipv 1 score cp 317 nodes 250000 nps 1000000 time 250 pv d7b8 g5d2 f8c5 c2c3\n50110   9715 < bestmove d7b8\n50110   9736 > isready\n50110   9737 < readyok\n50110   9737 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7 b3b8 d7b8\n50110   9738 # pos ply=32 fen=1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 17\n50110   9738 > go nodes 250000\n50110   9779 < info depth 1 seldepth 3 multipv 1 score cp 327 nodes 50000 nps 1000000 time 50 pv g5d2 f8c5 c2c3 b8c6\n50110   9820 < info depth 2 seldepth 4 multipv 1 score cp 327 nodes 100000 nps 1000000 time 100 pv g5d2 f8c5 c2c3 b8c6\n50110   9860 < info depth 3 seldepth 5 multipv 1 score cp 327 nodes 150000 nps 1000000 time 150 pv g5d2 f8c5 c2c3 b8c6\n50110   9900 < info depth 4 seldepth 6 multipv 1 score cp 327 nodes 200000 nps 1000000 time 200 pv g5d2 f8c5 c2c3 b8c6\n50110   9941 < info depth 5 seldepth 7 multipv 1 score cp 327 nodes 250000 nps 1000000 time 250 pv g5d2 f8c5 c2c3 b8c6\n50110   9941 < bestmove g5d2\n50110   9977 > setoption name MultiPV value 3\n50110   9978 > setoption name Threads value 1\n50110   9978 > isready\n50110   9978 < readyok\n"
+ },
+ "walkN": [
+  {
+   "cur": "Nf3?!",
+   "title": "2.Nf3 is an inaccuracy",
+   "badge": "?!",
+   "arrows": 1
+  },
+  {
+   "cur": "d6?!",
+   "title": "2…d6 is an inaccuracy",
+   "badge": "?!",
+   "arrows": 1
+  },
+  {
+   "cur": "d4?!",
+   "title": "3.d4 is an inaccuracy",
+   "badge": "?!",
+   "arrows": 1
+  },
+  {
+   "cur": "Bg4?",
+   "title": "3…Bg4 is a mistake",
+   "badge": "?",
+   "arrows": 1
+  },
+  {
+   "cur": "dxe5?",
+   "title": "4.dxe5 is a mistake",
+   "badge": "?",
+   "arrows": 1
+  },
+  {
+   "cur": "Bxf3?",
+   "title": "4…Bxf3 is a mistake",
+   "badge": "?",
+   "arrows": 1
+  },
+  {
+   "cur": "Qxf3??",
+   "title": "5.Qxf3 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "dxe5??",
+   "title": "5…dxe5 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "Bc4??",
+   "title": "6.Bc4 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "Nf6??",
+   "title": "6…Nf6 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "Qb3??",
+   "title": "7.Qb3 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "Qe7??",
+   "title": "7…Qe7 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "Nc3??",
+   "title": "8.Nc3 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "c6??",
+   "title": "8…c6 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "Bg5??",
+   "title": "9.Bg5 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "b5??",
+   "title": "9…b5 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "Nxb5??",
+   "title": "10.Nxb5 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "cxb5??",
+   "title": "10…cxb5 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "Bxb5+??",
+   "title": "11.Bxb5+ is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "Nbd7??",
+   "title": "11…Nbd7 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "O-O-O??",
+   "title": "12.O-O-O is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "Rd8??",
+   "title": "12…Rd8 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  },
+  {
+   "cur": "Rxd7??",
+   "title": "13.Rxd7 is a blunder",
+   "badge": "??",
+   "arrows": 1
+  }
+ ],
+ "walkP": [
+  "Rxd7??",
+  "Rd8??",
+  "O-O-O??",
+  "Nbd7??",
+  "Bxb5+??",
+  "cxb5??",
+  "Nxb5??",
+  "b5??",
+  "Bg5??",
+  "c6??",
+  "Nc3??",
+  "Qe7??",
+  "Qb3??",
+  "Nf6??",
+  "Bc4??",
+  "dxe5??",
+  "Qxf3??",
+  "Bxf3?",
+  "dxe5?",
+  "Bg4?",
+  "d4?!",
+  "d6?!",
+  "Nf3?!"
+ ],
+ "endState": {
+  "score": "1–0",
+  "status": "Reviewed 34 of 34 positions · Hostile ok",
+  "bar": "",
+  "barH": "100%",
+  "barBlack": false,
+  "lines": [],
+  "toggle": "Resume",
+  "toggleDisabled": true,
+  "cur": "Rd8#",
+  "restart": false,
+  "details": "",
+  "dialog": null
+ },
+ "blunder": {
+  "ms": 3379,
+  "status": "Reviewed 15 of 15 positions · Hostile ok",
+  "moves": [
+   {
+    "text": "e4",
+    "glyph": null
+   },
+   {
+    "text": "e5",
+    "glyph": null
+   },
+   {
+    "text": "Nf3?!",
+    "glyph": "g-inacc"
+   },
+   {
+    "text": "Nc6?!",
+    "glyph": "g-inacc"
+   },
+   {
+    "text": "Bc4?!",
+    "glyph": "g-inacc"
+   },
+   {
+    "text": "Nd4?",
+    "glyph": "g-mistake"
+   },
+   {
+    "text": "Nxe5?",
+    "glyph": "g-mistake"
+   },
+   {
+    "text": "Qg5?",
+    "glyph": "g-mistake"
+   },
+   {
+    "text": "Nxf7??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Qxg2??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Rf1??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Qxe4+??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Be2??",
+    "glyph": "g-blunder"
+   },
+   {
+    "text": "Nf3#",
+    "glyph": null
+   }
+  ],
+  "summary": [
+   "Summary",
+   "White",
+   "Black",
+   "Accuracy (est.)",
+   "58%",
+   "63%",
+   "?! Inaccuracy",
+   "2",
+   "1",
+   "? Mistake",
+   "1",
+   "2",
+   "?? Blunder",
+   "3",
+   "2"
+  ],
+  "graph": "M0 112L0 55.27835227045365L28.57142857142857 57.75209803119914L57.14285714285714 53.21863795893199L85.71428571428571 59.808745679909485L114.28571428571428 51.16644005538795L142.85714285714286 61.855122745664L171.42857142857142 49.12723929478203L200 63.88581090579179L228.57142857142856 47.106377419877404L257.14285714285717 65.89555873325529L285.7142857142857 45.10900231141069L314.2857142857143 67.87933455031853L342.85714285714283 43.140017424529816L371.42857142857144 69.83237444956765L400 112L400 112Z",
+  "dots": [
+   [
+    85.71428571428571,
+    59.808745679909485,
+    "var(--inacc)"
+   ],
+   [
+    114.28571428571428,
+    51.16644005538795,
+    "var(--inacc)"
+   ],
+   [
+    142.85714285714286,
+    61.855122745664,
+    "var(--inacc)"
+   ],
+   [
+    171.42857142857142,
+    49.12723929478203,
+    "var(--mistake)"
+   ],
+   [
+    200,
+    63.88581090579179,
+    "var(--mistake)"
+   ],
+   [
+    228.57142857142856,
+    47.106377419877404,
+    "var(--mistake)"
+   ],
+   [
+    257.14285714285717,
+    65.89555873325529,
+    "var(--blunder)"
+   ],
+   [
+    285.7142857142857,
+    45.10900231141069,
+    "var(--blunder)"
+   ],
+   [
+    314.2857142857143,
+    67.87933455031853,
+    "var(--blunder)"
+   ],
+   [
+    342.85714285714283,
+    43.140017424529816,
+    "var(--blunder)"
+   ],
+   [
+    371.42857142857144,
+    69.83237444956765,
+    "var(--blunder)"
+   ]
+  ],
+  "blank": null,
+  "compare": "11 critical moments",
+  "runText": "Review game",
+  "saved": {
+   "text": "[Event \"Miniature\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Blunderer\"]\n[Black \"Punisher\"]\n[Result \"0-1\"]\n\n1. e4 {[%eval -0.17]} 1... e5 {[%eval 0.27]} 2. Nf3 $6 {[%eval -0.37]} 2... Nc6\n$6 {[%eval 0.47]} 3. Bc4 $6 {[%eval -0.57]} 3... Nd4 $2 {[%eval 0.67]} 4. Nxe5\n$2 {[%eval -0.77]} 4... Qg5 $2 {[%eval 0.87]} 5. Nxf7 $4 {[%eval -0.97]} 5...\nQxg2 $4 {[%eval 1.07]} 6. Rf1 $4 {[%eval -1.17]} 6... Qxe4+ $4 {[%eval 1.27]}\n7. Be2 $4 {[%eval -1.37]} 7... Nf3# 0-1\n",
+   "name": "Blunderer-Punisher.pgn"
+  },
+  "log": "50110  19126 > ucinewgame\n50110  19126 > isready\n50110  19126 < readyok\n50110  19680 > setoption name MultiPV value 1\n50110  19680 > setoption name Threads value 1\n50110  19680 > isready\n50110  19680 < readyok\n50110  19680 > ucinewgame\n50110  19680 > isready\n50110  19680 < readyok\n50110  19697 > isready\n50110  19697 < readyok\n50110  19697 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\n50110  19697 # pos ply=0 fen=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\n50110  19697 > go nodes 250000\n50110  19738 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 50000 nps 1000000 time 50 pv b1c3 a7a5 g1f3 c7c6\n50110  19778 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 100000 nps 1000000 time 100 pv b1c3 a7a5 g1f3 c7c6\n50110  19818 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 150000 nps 1000000 time 150 pv b1c3 a7a5 g1f3 c7c6\n50110  19859 < info depth 4 seldepth 6 multipv 1 score cp 7 nodes 200000 nps 1000000 time 200 pv b1c3 a7a5 g1f3 c7c6\n50110  19900 < info depth 5 seldepth 7 multipv 1 score cp 7 nodes 250000 nps 1000000 time 250 pv b1c3 a7a5 g1f3 c7c6\n50110  19900 < bestmove b1c3\n50110  19910 > isready\n50110  19910 < readyok\n50110  19910 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4\n50110  19911 # pos ply=1 fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1\n50110  19911 > go nodes 250000\n50110  19951 < info depth 1 seldepth 3 multipv 1 score cp 17 nodes 50000 nps 1000000 time 50 pv a7a5 d1e2 c7c6 g1f3\n50110  19992 < info depth 2 seldepth 4 multipv 1 score cp 17 nodes 100000 nps 1000000 time 100 pv a7a5 d1e2 c7c6 g1f3\n50110  20033 < info depth 3 seldepth 5 multipv 1 score cp 17 nodes 150000 nps 1000000 time 150 pv a7a5 d1e2 c7c6 g1f3\n50110  20073 < info depth 4 seldepth 6 multipv 1 score cp 17 nodes 200000 nps 1000000 time 200 pv a7a5 d1e2 c7c6 g1f3\n50110  20115 < info depth 5 seldepth 7 multipv 1 score cp 17 nodes 250000 nps 1000000 time 250 pv a7a5 d1e2 c7c6 g1f3\n50110  20115 < bestmove a7a5\n50110  20133 > isready\n50110  20133 < readyok\n50110  20134 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5\n50110  20136 # pos ply=2 fen=rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2\n50110  20137 > go nodes 250000\n50110  20177 < info depth 1 seldepth 3 multipv 1 score cp 27 nodes 50000 nps 1000000 time 50 pv d1e2 b7b5 g1f3 d7d6\n50110  20218 < info depth 2 seldepth 4 multipv 1 score cp 27 nodes 100000 nps 1000000 time 100 pv d1e2 b7b5 g1f3 d7d6\n50110  20259 < info depth 3 seldepth 5 multipv 1 score cp 27 nodes 150000 nps 1000000 time 150 pv d1e2 b7b5 g1f3 d7d6\n50110  20300 < info depth 4 seldepth 6 multipv 1 score cp 27 nodes 200000 nps 1000000 time 200 pv d1e2 b7b5 g1f3 d7d6\n50110  20339 < info depth 5 seldepth 7 multipv 1 score cp 27 nodes 250000 nps 1000000 time 250 pv d1e2 b7b5 g1f3 d7d6\n50110  20339 < bestmove d1e2\n50110  20349 > isready\n50110  20349 < readyok\n50110  20349 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3\n50110  20349 # pos ply=3 fen=rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2\n50110  20349 > go nodes 250000\n50110  20390 < info depth 1 seldepth 3 multipv 1 score cp 37 nodes 50000 nps 1000000 time 50 pv b7b5 f1e2 d7d6 a2a3\n50110  20431 < info depth 2 seldepth 4 multipv 1 score cp 37 nodes 100000 nps 1000000 time 100 pv b7b5 f1e2 d7d6 a2a3\n50110  20470 < info depth 3 seldepth 5 multipv 1 score cp 37 nodes 150000 nps 1000000 time 150 pv b7b5 f1e2 d7d6 a2a3\n50110  20511 < info depth 4 seldepth 6 multipv 1 score cp 37 nodes 200000 nps 1000000 time 200 pv b7b5 f1e2 d7d6 a2a3\n50110  20551 < info depth 5 seldepth 7 multipv 1 score cp 37 nodes 250000 nps 1000000 time 250 pv b7b5 f1e2 d7d6 a2a3\n50110  20552 < bestmove b7b5\n50110  20563 > isready\n50110  20563 < readyok\n50110  20563 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 b8c6\n50110  20563 # pos ply=4 fen=r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3\n50110  20563 > go nodes 250000\n50110  20604 < info depth 1 seldepth 3 multipv 1 score cp 47 nodes 50000 nps 1000000 time 50 pv f1e2 a7a6 a2a3 b7b6\n50110  20645 < info depth 2 seldepth 4 multipv 1 score cp 47 nodes 100000 nps 1000000 time 100 pv f1e2 a7a6 a2a3 b7b6\n50110  20684 < info depth 3 seldepth 5 multipv 1 score cp 47 nodes 150000 nps 1000000 time 150 pv f1e2 a7a6 a2a3 b7b6\n50110  20725 < info depth 4 seldepth 6 multipv 1 score cp 47 nodes 200000 nps 1000000 time 200 pv f1e2 a7a6 a2a3 b7b6\n50110  20764 < info depth 5 seldepth 7 multipv 1 score cp 47 nodes 250000 nps 1000000 time 250 pv f1e2 a7a6 a2a3 b7b6\n50110  20765 < bestmove f1e2\n50110  20778 > isready\n50110  20778 < readyok\n50110  20779 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 b8c6 f1c4\n50110  20779 # pos ply=5 fen=r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3\n50110  20779 > go nodes 250000\n50110  20821 < info depth 1 seldepth 3 multipv 1 score cp 57 nodes 50000 nps 1000000 time 50 pv a7a6 h1g1 b7b6 a2a4\n50110  20861 < info depth 2 seldepth 4 multipv 1 score cp 57 nodes 100000 nps 1000000 time 100 pv a7a6 h1g1 b7b6 a2a4\n50110  20906 < info depth 3 seldepth 5 multipv 1 score cp 57 nodes 150000 nps 1000000 time 150 pv a7a6 h1g1 b7b6 a2a4\n50110  20944 < info depth 4 seldepth 6 multipv 1 score cp 57 nodes 200000 nps 1000000 time 200 pv a7a6 h1g1 b7b6 a2a4\n50110  20983 < info depth 5 seldepth 7 multipv 1 score cp 57 nodes 250000 nps 1000000 time 250 pv a7a6 h1g1 b7b6 a2a4\n50110  20983 < bestmove a7a6\n50110  20995 > isready\n50110  20996 < readyok\n50110  20996 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 b8c6 f1c4 c6d4\n50110  20996 # pos ply=6 fen=r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4\n50110  20996 > go nodes 250000\n50110  21038 < info depth 1 seldepth 3 multipv 1 score cp 67 nodes 50000 nps 1000000 time 50 pv h1f1 d4c6 b2b3 d7d6\n50110  21078 < info depth 2 seldepth 4 multipv 1 score cp 67 nodes 100000 nps 1000000 time 100 pv h1f1 d4c6 b2b3 d7d6\n50110  21119 < info depth 3 seldepth 5 multipv 1 score cp 67 nodes 150000 nps 1000000 time 150 pv h1f1 d4c6 b2b3 d7d6\n50110  21160 < info depth 4 seldepth 6 multipv 1 score cp 67 nodes 200000 nps 1000000 time 200 pv h1f1 d4c6 b2b3 d7d6\n50110  21200 < info depth 5 seldepth 7 multipv 1 score cp 67 nodes 250000 nps 1000000 time 250 pv h1f1 d4c6 b2b3 d7d6\n50110  21200 < bestmove h1f1\n50110  21219 > isready\n50110  21219 < readyok\n50110  21220 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5\n50110  21221 # pos ply=7 fen=r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4\n50110  21221 > go nodes 250000\n50110  21262 < info depth 1 seldepth 3 multipv 1 score cp 77 nodes 50000 nps 1000000 time 50 pv d4c6 e1g1 b7b5 a2a4\n50110  21301 < info depth 2 seldepth 4 multipv 1 score cp 77 nodes 100000 nps 1000000 time 100 pv d4c6 e1g1 b7b5 a2a4\n50110  21342 < info depth 3 seldepth 5 multipv 1 score cp 77 nodes 150000 nps 1000000 time 150 pv d4c6 e1g1 b7b5 a2a4\n50110  21381 < info depth 4 seldepth 6 multipv 1 score cp 77 nodes 200000 nps 1000000 time 200 pv d4c6 e1g1 b7b5 a2a4\n50110  21422 < info depth 5 seldepth 7 multipv 1 score cp 77 nodes 250000 nps 1000000 time 250 pv d4c6 e1g1 b7b5 a2a4\n50110  21422 < bestmove d4c6\n50110  21430 > isready\n50110  21430 < readyok\n50110  21430 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5\n50110  21431 # pos ply=8 fen=r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5\n50110  21431 > go nodes 250000\n50110  21472 < info depth 1 seldepth 3 multipv 1 score cp 87 nodes 50000 nps 1000000 time 50 pv h1g1 g5f5 a2a4 f5f4\n50110  21513 < info depth 2 seldepth 4 multipv 1 score cp 87 nodes 100000 nps 1000000 time 100 pv h1g1 g5f5 a2a4 f5f4\n50110  21554 < info depth 3 seldepth 5 multipv 1 score cp 87 nodes 150000 nps 1000000 time 150 pv h1g1 g5f5 a2a4 f5f4\n50110  21594 < info depth 4 seldepth 6 multipv 1 score cp 87 nodes 200000 nps 1000000 time 200 pv h1g1 g5f5 a2a4 f5f4\n50110  21635 < info depth 5 seldepth 7 multipv 1 score cp 87 nodes 250000 nps 1000000 time 250 pv h1g1 g5f5 a2a4 f5f4\n50110  21635 < bestmove h1g1\n50110  21648 > isready\n50110  21648 < readyok\n50110  21648 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5 e5f7\n50110  21648 # pos ply=9 fen=r1b1kbnr/pppp1Npp/8/6q1/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5\n50110  21648 > go nodes 250000\n50110  21689 < info depth 1 seldepth 3 multipv 1 score cp 97 nodes 50000 nps 1000000 time 50 pv g5f5 a2a3 f5c5 c2c3\n50110  21732 < info depth 2 seldepth 4 multipv 1 score cp 97 nodes 100000 nps 1000000 time 100 pv g5f5 a2a3 f5c5 c2c3\n50110  21770 < info depth 3 seldepth 5 multipv 1 score cp 97 nodes 150000 nps 1000000 time 150 pv g5f5 a2a3 f5c5 c2c3\n50110  21810 < info depth 4 seldepth 6 multipv 1 score cp 97 nodes 200000 nps 1000000 time 200 pv g5f5 a2a3 f5c5 c2c3\n50110  21850 < info depth 5 seldepth 7 multipv 1 score cp 97 nodes 250000 nps 1000000 time 250 pv g5f5 a2a3 f5c5 c2c3\n50110  21850 < bestmove g5f5\n50110  21864 > isready\n50110  21864 < readyok\n50110  21864 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5 e5f7 g5g2\n50110  21865 # pos ply=10 fen=r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQK2R w KQkq - 0 6\n50110  21865 > go nodes 250000\n50110  21906 < info depth 1 seldepth 3 multipv 1 score cp 107 nodes 50000 nps 1000000 time 50 pv b2b3 g2f1 e1f1 c7c5\n50110  21946 < info depth 2 seldepth 4 multipv 1 score cp 107 nodes 100000 nps 1000000 time 100 pv b2b3 g2f1 e1f1 c7c5\n50110  21985 < info depth 3 seldepth 5 multipv 1 score cp 107 nodes 150000 nps 1000000 time 150 pv b2b3 g2f1 e1f1 c7c5\n50110  22026 < info depth 4 seldepth 6 multipv 1 score cp 107 nodes 200000 nps 1000000 time 200 pv b2b3 g2f1 e1f1 c7c5\n50110  22065 < info depth 5 seldepth 7 multipv 1 score cp 107 nodes 250000 nps 1000000 time 250 pv b2b3 g2f1 e1f1 c7c5\n50110  22065 < bestmove b2b3\n50110  22077 > isready\n50110  22077 < readyok\n50110  22077 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5 e5f7 g5g2 h1f1\n50110  22078 # pos ply=11 fen=r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQKR2 b Qkq - 1 6\n50110  22078 > go nodes 250000\n50110  22119 < info depth 1 seldepth 3 multipv 1 score cp 117 nodes 50000 nps 1000000 time 50 pv g2f1 e1f1 c7c5 c2c3\n50110  22160 < info depth 2 seldepth 4 multipv 1 score cp 117 nodes 100000 nps 1000000 time 100 pv g2f1 e1f1 c7c5 c2c3\n50110  22201 < info depth 3 seldepth 5 multipv 1 score cp 117 nodes 150000 nps 1000000 time 150 pv g2f1 e1f1 c7c5 c2c3\n50110  22242 < info depth 4 seldepth 6 multipv 1 score cp 117 nodes 200000 nps 1000000 time 200 pv g2f1 e1f1 c7c5 c2c3\n50110  22283 < info depth 5 seldepth 7 multipv 1 score cp 117 nodes 250000 nps 1000000 time 250 pv g2f1 e1f1 c7c5 c2c3\n50110  22283 < bestmove g2f1\n50110  22295 > isready\n50110  22295 < readyok\n50110  22295 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5 e5f7 g5g2 h1f1 g2e4\n50110  22296 # pos ply=12 fen=r1b1kbnr/pppp1Npp/8/8/2Bnq3/8/PPPP1P1P/RNBQKR2 w Qkq - 0 7\n50110  22296 > go nodes 250000\n50110  22337 < info depth 1 seldepth 3 multipv 1 score cp 127 nodes 50000 nps 1000000 time 50 pv d1e2 a7a6 f2f4 b7b5\n50110  22377 < info depth 2 seldepth 4 multipv 1 score cp 127 nodes 100000 nps 1000000 time 100 pv d1e2 a7a6 f2f4 b7b5\n50110  22417 < info depth 3 seldepth 5 multipv 1 score cp 127 nodes 150000 nps 1000000 time 150 pv d1e2 a7a6 f2f4 b7b5\n50110  22457 < info depth 4 seldepth 6 multipv 1 score cp 127 nodes 200000 nps 1000000 time 200 pv d1e2 a7a6 f2f4 b7b5\n50110  22498 < info depth 5 seldepth 7 multipv 1 score cp 127 nodes 250000 nps 1000000 time 250 pv d1e2 a7a6 f2f4 b7b5\n50110  22498 < bestmove d1e2\n50110  22516 > isready\n50110  22517 < readyok\n50110  22518 > position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5 e5f7 g5g2 h1f1 g2e4 c4e2\n50110  22521 # pos ply=13 fen=r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7\n50110  22521 > go nodes 250000\n50110  22562 < info depth 1 seldepth 3 multipv 1 score cp 137 nodes 50000 nps 1000000 time 50 pv e4e7 h2h4 d7d5 f7g5\n50110  22602 < info depth 2 seldepth 4 multipv 1 score cp 137 nodes 100000 nps 1000000 time 100 pv e4e7 h2h4 d7d5 f7g5\n50110  22641 < info depth 3 seldepth 5 multipv 1 score cp 137 nodes 150000 nps 1000000 time 150 pv e4e7 h2h4 d7d5 f7g5\n50110  22682 < info depth 4 seldepth 6 multipv 1 score cp 137 nodes 200000 nps 1000000 time 200 pv e4e7 h2h4 d7d5 f7g5\n50110  22723 < info depth 5 seldepth 7 multipv 1 score cp 137 nodes 250000 nps 1000000 time 250 pv e4e7 h2h4 d7d5 f7g5\n50110  22723 < bestmove e4e7\n50110  22737 > setoption name MultiPV value 3\n50110  22737 > setoption name Threads value 1\n50110  22737 > isready\n50110  22738 < readyok\n"
+ },
+ "fen-black": {
+  "ms": 877,
+  "status": "Reviewed 3 of 3 positions · Hostile ok",
+  "moves": [
+   {
+    "text": "Nd4",
+    "glyph": null
+   },
+   {
+    "text": "Qxf7#",
+    "glyph": null
+   }
+  ],
+  "summary": [
+   "Summary",
+   "White",
+   "Black",
+   "Accuracy (est.)",
+   "100%",
+   "91%",
+   "?! Inaccuracy",
+   "0",
+   "0",
+   "? Mistake",
+   "0",
+   "0",
+   "?? Blunder",
+   "0",
+   "0"
+  ],
+  "graph": "M0 112L0 56.72164772954634L200 54.24790196880086L400 0L400 112Z",
+  "dots": [],
+  "blank": null,
+  "compare": "0 critical moments",
+  "runText": "Review game",
+  "saved": {
+   "text": "[Event \"From FEN\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"W\"]\n[Black \"B\"]\n[Result \"1-0\"]\n[SetUp \"1\"]\n[FEN \"r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3\"]\n\n3... Nd4 {[%eval 0.17]} 4. Qxf7# 1-0\n",
+   "name": "W-B.pgn"
+  },
+  "log": "50110  23578 > ucinewgame\n50110  23579 > isready\n50110  23579 < readyok\n50110  24139 > setoption name MultiPV value 1\n50110  24139 > setoption name Threads value 1\n50110  24139 > isready\n50110  24139 < readyok\n50110  24139 > ucinewgame\n50110  24140 > isready\n50110  24140 < readyok\n50110  24145 > isready\n50110  24145 < readyok\n50110  24145 > position fen r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3\n50110  24145 # pos ply=0 fen=r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3\n50110  24145 > go nodes 250000\n50110  24186 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 50000 nps 1000000 time 50 pv c6e7 b1a3 b7b6 e1d1\n50110  24227 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 100000 nps 1000000 time 100 pv c6e7 b1a3 b7b6 e1d1\n50110  24267 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 150000 nps 1000000 time 150 pv c6e7 b1a3 b7b6 e1d1\n50110  24306 < info depth 4 seldepth 6 multipv 1 score cp 7 nodes 200000 nps 1000000 time 200 pv c6e7 b1a3 b7b6 e1d1\n50110  24347 < info depth 5 seldepth 7 multipv 1 score cp 7 nodes 250000 nps 1000000 time 250 pv c6e7 b1a3 b7b6 e1d1\n50110  24347 < bestmove c6e7\n50110  24359 > isready\n50110  24360 < readyok\n50110  24360 > position fen r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3 moves c6d4\n50110  24360 # pos ply=1 fen=r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 4 4\n50110  24360 > go nodes 250000\n50110  24401 < info depth 1 seldepth 3 multipv 1 score cp 17 nodes 50000 nps 1000000 time 50 pv b1a3 d4f3 g1f3 c7c6\n50110  24442 < info depth 2 seldepth 4 multipv 1 score cp 17 nodes 100000 nps 1000000 time 100 pv b1a3 d4f3 g1f3 c7c6\n50110  24483 < info depth 3 seldepth 5 multipv 1 score cp 17 nodes 150000 nps 1000000 time 150 pv b1a3 d4f3 g1f3 c7c6\n50110  24524 < info depth 4 seldepth 6 multipv 1 score cp 17 nodes 200000 nps 1000000 time 200 pv b1a3 d4f3 g1f3 c7c6\n50110  24563 < info depth 5 seldepth 7 multipv 1 score cp 17 nodes 250000 nps 1000000 time 250 pv b1a3 d4f3 g1f3 c7c6\n50110  24564 < bestmove b1a3\n50110  24580 > setoption name MultiPV value 3\n50110  24580 > setoption name Threads value 1\n50110  24580 > isready\n50110  24580 < readyok\n"
+ },
+ "stalemate": {
+  "ms": 326,
+  "status": "Reviewed 2 of 2 positions · Hostile ok",
+  "moves": [
+   {
+    "text": "Qb6",
+    "glyph": null
+   }
+  ],
+  "summary": [
+   "Summary",
+   "White",
+   "Black",
+   "Accuracy (est.)",
+   "97%",
+   "–",
+   "?! Inaccuracy",
+   "0",
+   "0",
+   "? Mistake",
+   "0",
+   "0",
+   "?? Blunder",
+   "0",
+   "0"
+  ],
+  "graph": "M0 112L0 55.27835227045365L400 56L400 112Z",
+  "dots": [],
+  "blank": null,
+  "compare": "0 critical moments",
+  "runText": "Review game",
+  "saved": {
+   "text": "[Event \"Stalemate end\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"W\"]\n[Black \"B\"]\n[Result \"1/2-1/2\"]\n[SetUp \"1\"]\n[FEN \"k7/8/8/1Q6/8/8/8/7K w - - 0 1\"]\n\n1. Qb6 {[%eval 0.00]} 1/2-1/2\n",
+   "name": "W-B.pgn"
+  },
+  "log": "50110  25549 > ucinewgame\n50110  25550 > isready\n50110  25550 < readyok\n50110  26092 > setoption name MultiPV value 1\n50110  26092 > setoption name Threads value 1\n50110  26092 > isready\n50110  26092 < readyok\n50110  26092 > ucinewgame\n50110  26093 > isready\n50110  26093 < readyok\n50110  26097 > isready\n50110  26097 < readyok\n50110  26098 > position fen k7/8/8/1Q6/8/8/8/7K w - - 0 1\n50110  26098 # pos ply=0 fen=k7/8/8/1Q6/8/8/8/7K w - - 0 1\n50110  26098 > go nodes 250000\n50110  26139 < info depth 1 seldepth 3 multipv 1 score cp 7 nodes 50000 nps 1000000 time 50 pv h1h2 a8a7 h2g1 a7a8\n50110  26180 < info depth 2 seldepth 4 multipv 1 score cp 7 nodes 100000 nps 1000000 time 100 pv h1h2 a8a7 h2g1 a7a8\n50110  26221 < info depth 3 seldepth 5 multipv 1 score cp 7 nodes 150000 nps 1000000 time 150 pv h1h2 a8a7 h2g1 a7a8\n50110  26260 < info depth 4 seldepth 6 multipv 1 score cp 7 nodes 200000 nps 1000000 time 200 pv h1h2 a8a7 h2g1 a7a8\n50110  26301 < info depth 5 seldepth 7 multipv 1 score cp 7 nodes 250000 nps 1000000 time 250 pv h1h2 a8a7 h2g1 a7a8\n50110  26301 < bestmove h1h2\n50110  26312 > setoption name MultiPV value 3\n50110  26313 > setoption name Threads value 1\n50110  26313 > isready\n50110  26313 < readyok\n"
+ },
+ "errors": []
+}
