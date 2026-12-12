@@ -22,6 +22,7 @@ Permanent record of every recorded engine match on the project machine
 | 3 | 2026-12-12 12:05 | vxpp-scout | vxpp (Monstrosity VX++ 1.0, 754eff7bb31f) | stash-30 (Stash v30.0) | 4+0.04 | 1T/16MB | 40 | 2-7-31 | 13.8% | -319 [-465, -229] | d14.9 / 1.19M · d14.4 / 1.88M | – | – | `bench/results/20261212-120516_vxpp-scout` |
 | 4 | 2026-12-12 12:05 | vxpp-scout | vxpp (Monstrosity VX++ 1.0, 754eff7bb31f) | weiss-2.0 (Weiss 2.0) | 4+0.04 | 1T/16MB | 40 | 2-0-38 | 5.0% | -512 [−∞, -353] | d14.9 / 1.19M · d15.5 / 1.65M | – | – | `bench/results/20261212-120516_vxpp-scout` |
 | 5 | 2026-12-12 12:05 | vxpp-scout | vxpp (Monstrosity VX++ 1.0, 754eff7bb31f) | ethereal-12.75 (Ethereal 12.75 (POPCNT)) | 4+0.04 | 1T/16MB | 40 | 0-0-40 | 0.0% | −∞ [−∞, −∞] | d14.9 / 1.19M · d14.7 / 1.40M | – | – | `bench/results/20261212-120516_vxpp-scout` |
+| 6 | 2026-12-12 12:59 | g1-rc2-vs-vxpp | durga-v0.1-rc2 (Durga 0.1, 296518300f8a) | vxpp (Monstrosity VX++ 1.0) | 8+0.08 | 1T/16MB | 400 | 117-181-102 | 51.9% | +13 [-11, +37] | d17.2 / 1.16M · d17.2 / 1.16M | – | – | `bench/results/20261212-125927_g1-rc2-vs-vxpp` |
 
 Elo diff is from the point of view of the engine under test. CI = 95%, pentanomial (paired openings) unless noted in result.json.
 Notes for each run (purpose, conclusions) live in the run's `result.json` → `note`.
