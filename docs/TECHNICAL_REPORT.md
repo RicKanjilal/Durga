@@ -137,6 +137,20 @@ both. The project therefore reports where Durga stands on the ledger and what bl
 | Durga 0.1-rc2 vs VX++ (8+0.08, 1T, 16 MB, 400 games) | 117-181-102, 51.9 %, **+13.0 [−10.6, +36.7]** — about equal, probably slightly ahead; **fails the G1 pass mark** (lower bound > −10) by 0.6. Verified from the PGN by Rook | `g1-rc2-vs-vxpp` |
 | Builds A1–B4, R1, R2 | no completed match; a B2-vs-VX++ run was stopped at 31 of 200 games and is void | `bench/voided.jsonl` |
 
+**State of the two products at the end of session 1 (2026-12-12).** None of this is a strength claim.
+
+* **Engine.** `main` is at review fix R2 (`7a59f23`). The per-step table of what is committed, which checks ran
+  on each step and what was measured in games is `docs/engine/AUDIT.md` §8. Only 0.1-rc2 has a completed match.
+  The 4-thread, TSan and conformance runs on R1/R2 are outstanding, so `engine/build/durga` stays at B4.
+  Nothing is tagged.
+* **NNUE.** Data generation, inference and the trainer are committed and cross-checked on toy data. No data has
+  been generated and no network exists.
+* **Studio.** `0c251e7`: analysis, game review and play against the engine (Play tab, added after the session
+  stop at the user's request). 55 unit and 22 browser tests pass in headless Firefox. Rook's adversarial tests
+  found B1–B3 (one critical, two major) and P1 (major); all four are fixed and retested
+  (`tests/rook/studio_qa/REPORT.md`, `REPORT_PLAY.md`). Open minors: B4–B10 and P2–P5. Only Firefox was tested.
+* **UCI contract.** Version 1.3 (tooling-command clause). Conformance was last run on 0.1-rc2.
+
 ## 10. Open risks
 
 * Lock-queue contention between development SPRTs, the baseline/tracking gauntlets and NNUE data generation.

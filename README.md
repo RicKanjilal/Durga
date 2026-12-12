@@ -83,6 +83,7 @@ generation) or `tools/lightlock` (builds, tests) — see [`docs/ARCHITECTURE.md`
 ## Documents
 
 * [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md) — audit of the original engine, defects, bottlenecks, plan, results to date
+* [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) — what each build contains, what has been measured, known issues (nothing is tagged yet)
 * [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — products, module ownership, working rules
 * [`docs/UCI_CONTRACT.md`](docs/UCI_CONTRACT.md) — the engine ⇄ application interface
 * [`docs/STRENGTH_ROADMAP.md`](docs/STRENGTH_ROADMAP.md) — gates G0–G6 towards 3500, each defined by ledger evidence

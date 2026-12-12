@@ -4,9 +4,11 @@ Owner: Wemmbu. This is the only interface between the engine and the application
 Juno implements the engine side; Pax implements the client side; Rook tests both.
 Standard UCI semantics apply wherever this document is silent.
 
-**Contract version 1.2 (2026-12-12).** Changes go through Wemmbu and are announced in the group chat.
-Sign-off (each party confirms in chat that they build to this version, not to assumptions):
-engine side — Juno: **OK** (1.2 wording is Juno's amendment; implemented in 0.1-rc2) · client side — Pax: _pending_ · verification — Rook: _pending_
+**Contract version 1.3 (2026-12-12).** Changes go through Wemmbu and are announced in the group chat.
+Sign-off (each party confirms that they build to this version, not to assumptions):
+engine side — Juno: **OK** (1.2 wording is Juno's amendment; implemented in 0.1-rc2) · client side — Pax: **OK** for 1.2 (confirmed in chat; Studio built to it) · verification — Rook: conformance suite passes on 0.1-rc2, 64/64 required and 9/9 recommended (`tests/rook/uci_conformance.py`).
+
+1.3 adds one clause to §1 about tooling commands (bench, perft, verify, datagen). It changes nothing for Studio, which never sends them. The engine implements it from review fix R1 (`3293c5c`); Rook approved that change by code review (`docs/audit/review-r1-r2.md`), and the conformance suite has not yet been rerun on a build that contains it.
 
 ## 1. Process model
 
@@ -14,6 +16,7 @@ engine side — Juno: **OK** (1.2 wording is Juno's amendment; implemented in 0.
 * stderr is for diagnostics only; the client must not parse it.
 * The engine must stay responsive to `stop`, `isready` and `quit` **while searching** (search on a worker thread).
 * `quit` must terminate the process within 1 s in every state. EOF on stdin is treated as `quit`.
+* Tooling commands (`bench`, `perft`, `verify`, `datagen`) are not part of the Studio interface. From 1.3: `stop` and `quit` end a running tooling command at once. At EOF a running tooling command is allowed to finish before the process exits, so `echo bench | durga` works. `isready` is answered immediately while one runs, so `readyok` does not mean the command has finished; scripts wait for its own last line. Known limit, accepted by Rook: a state-changing command sent while a tooling command runs waits for it, and a `quit` behind that command waits too.
 * Unknown commands and malformed input are ignored (optionally `info string`), never a crash.
 
 ## 2. Required commands (engine side)
