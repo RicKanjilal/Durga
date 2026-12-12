@@ -50,6 +50,10 @@ Open the printed address (default <http://127.0.0.1:8321>). Add other engines wi
 `--engine "Name=/path/to/engine"` or `studio/engines.json`. Usage, shortcuts and review thresholds:
 [`studio/README.md`](studio/README.md), [`design/DESIGN.md`](design/DESIGN.md).
 
+To play a game against the engine, open the **Play** tab, pick the engine, the strength and your
+colour, and press **Start game**. The strength levels are search limits (depth or seconds per move),
+not ratings.
+
 ## Reproduce the baseline and the benchmarks
 
 ```sh
