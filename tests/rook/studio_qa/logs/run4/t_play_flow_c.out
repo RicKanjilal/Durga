@@ -1,0 +1,16 @@
+PASS New game while thinking: fresh game, ucinewgame, no stray move moves=[] sent=stop | ucinewgame | isready
+PASS switch engine while it thinks: new engine replies to the same position moves=e2e4,a7a5,d2d4,c7c6 ok2 position=position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 a7a5 d2d4 status="Your move · you are White"
+PASS switch engine: exactly one engine process hostile procs=1
+PASS switch engine: opponent header updated {"Event":"Durga Studio game","Site":"?","Date":"2026.12.12","Round":"?","White":"You","Black":"ok2","Result":"*"}
+PASS switch engine: MultiPV 1 on the new engine before its game search uci | isready | setoption name MultiPV value 1 | isready | isready | position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 a7a5 d2d4 | go movetime 3000
+PASS switch engine: no go infinite on new engine 
+PASS switch on user turn then continue: ok replies moves=6 procs=1
+PASS load PGN while thinking: game replaced, no stray engine move White=Morphy moves=33 status="Pick a side and a strength, then start." view=view-play
+INFO board after PGN load in Play tab start="Start game" takebackHidden=true drag accepted=false
+PASS settings Apply mid-search: engine resumes and still plays the move moves=e2e4,a7a5 status="Your move · you are White"
+PASS settings Apply (Lines=3) mid-game: game search still MultiPV 1 MultiPV at each go=["1"] sent=stop | setoption name MultiPV value 1 | isready | isready | position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 moves e2e4 | go movetime 1000
+console errors []
+PASS no console errors 
+PASS fake engines: no position/go/setoption/ucinewgame during a search, no bad moves 
+left 0 0
+SUMMARY pass=12 fail=0

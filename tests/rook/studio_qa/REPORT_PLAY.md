@@ -26,3 +26,11 @@ No crash, hang, illegal or stray move, data loss or console error in any Play ru
 Colour and orientation (White/Black/Random ×8). `movetime` honoured with real Durga (1000 → 990–991 ms; 3 s → 2990 ms), depth levels send `go depth N`. MultiPV 1 is set before game searches (when the user hasn't touched Settings, see P1). `ucinewgame` is sent per game, and the full move list goes with every search. Never `go infinite`, never position/go/setoption mid-search. Illegal drags, the engine's pieces, moving during the engine's turn, at earlier positions or after the end are all refused. Promotion incl. underpromotion works. **Game end in played games** by checkmate (both sides), stalemate (both), insufficient material (both), **50-move rule (both sides' 100th half-move)**, **threefold (completed by user and by engine)**: correct text, and no further `go`. No hints while playing. Browse-while-thinking: the reply is added without moving the view, and 40 rapid ←/→ gives exactly one reply. Take back/Resign/End game/New game/PGN load during a search: no stray reply. **Engine switch mid-game** works with a single process. Spam (20× New, 20× Take back, 30 mixed) stays consistent. PGN: 4 saved games parse cleanly in python-chess with correct Result and SetUp/FEN. Failing engines: crash → message + Restart resumes, an illegal reply is rejected, a hang at 1 s/move is closed after 11.4 s. 0 console errors.
 
 Not tested: Play layout at narrow widths, Play against r2-reviewfix, keyboard-only moves in Play.
+
+## Retest of P1 at 0c251e7 (2026-12-12 14:3x)
+Diff: one line in `applyOptions`. The forced `{MultiPV:1}` is now spread last, so neither the Settings values nor the `overrides` (Threads, or the Settings dialog's options) can beat it in Play. Outside Play, `single` is `{}`, so analysis Lines still apply (Pax's new e2e test checks that 3 lines come back).
+Rerun of `t_play_flow.mjs` a–d on a `git archive 0c251e7` snapshot (port 8472, lightlock, `node --experimental-websocket`), logs in `logs/run4/`:
+- a 11/0, b 9/0, d 7/0 (same as run3)
+- c 12/0 (was 11/1): `setoption name MultiPV value 1` → `go movetime 1000`
+
+**P1 FIXED.** Play mode has no open critical or major issues. P2–P5 stay open as minors.

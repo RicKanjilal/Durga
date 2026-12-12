@@ -1,0 +1,10 @@
+PASS spam New game x20: clean new game moves=[] status="Your move · you are White" procs=1
+PASS spam Take back x20 while thinking: back to start, no stray move moves=[] status="Your move · you are White"
+PASS spam New/Take back as Black x20: one engine move, your turn moves=[b1c3] status="Your move · you are Black" procs=1
+PASS mixed spam x30: consistent state moves=[] status="Your move · you are White" procs=1
+PASS game continues normally after spam 
+console errors []
+PASS no console errors 
+PASS fake engines: no position/go/setoption/ucinewgame during a search, no bad moves 
+left 0 0
+SUMMARY pass=7 fail=0
