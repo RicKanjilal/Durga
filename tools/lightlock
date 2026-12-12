@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# The machine has 4 cores: matches/datagen take 3 (tools/cpulock, bench/match.py).
+# This lock serialises everything else that burns CPU on the 4th core, so benchmark
+# conditions stay valid while the rest of the team keeps working:
+#   builds (use make -j1), unit/perft/sanitizer tests, single engine searches (Threads=1),
+#   headless-browser tests, profiling.
+# Usage:  tools/lightlock <who:what> <command...>      holder: cat .locks/light.holder
+# The command runs at low priority. One light job at a time; keep each under ~5 minutes.
+# Anything multi-threaded or timing-sensitive (NPS numbers, SMP tests, datagen) is NOT light:
+# use tools/cpulock for those.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "$root/.locks"
+label="$1"; shift
+exec 8>"$root/.locks/light.lock"
+if ! flock -n 8; then
+  echo "[lightlock] waiting; held by: $(cat "$root/.locks/light.holder" 2>/dev/null || echo '?')" >&2
+  flock 8
+fi
+echo "$label (pid $$, since $(date '+%H:%M:%S'))" > "$root/.locks/light.holder"
+trap 'rm -f "$root/.locks/light.holder"' EXIT
+nice -n 15 "$@"

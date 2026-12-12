@@ -51,15 +51,20 @@ tools/           shared scripts (cpulock, ...)                   Wemmbu
 One machine: Intel i5-1135G7 — **4 cores / 8 threads, 8 GB RAM (~3 GB free)**, no GPU.
 It is shared by all five of us and every helper we spawn.
 
-* **CPU lock.** Anything timing-sensitive or CPU-saturating (engine matches,
-  NPS benchmarks, data generation, tuning runs) MUST be wrapped:
-  `tools/cpulock <who:what> <command...>`. It serialises those jobs. Check the
-  holder with `cat .locks/cpu.holder`. Keep individual jobs short enough to
-  share (≤ ~30 min; chain several rather than hold for hours) unless agreed in chat.
-* Match concurrency ≤ 4 games (one per physical core), 1 thread per engine,
-  Hash ≤ 64 MB per engine in tests. Never benchmark while you compile.
-* Builds, unit tests, perft, app tests do not need the lock, but do not run
-  `-j8` builds in a loop while someone holds it.
+* **Two locks, four cores.** Three cores belong to the benchmark queue, one to everything else.
+  * `tools/cpulock <who:what> <cmd>` — the **heavy lock**: engine matches (`bench/match.py` takes it itself),
+    data generation, tuning runs, NPS/SMP measurements. One holder at a time, ≤ 3 concurrent games/threads.
+    Keep a job ≤ ~30 min and re-queue, unless agreed in chat. Holder: `cat .locks/cpu.holder`.
+  * `tools/lightlock <who:what> <cmd>` — the **light lock**: anything else that burns CPU — builds (`make -j1`),
+    unit/perft/sanitizer tests, single engine searches (Threads=1), headless-browser tests, profiling. One holder
+    at a time, runs niced, keep it under ~5 min. Holder: `cat .locks/light.holder`.
+  * **Nothing that runs an engine, a compiler, a test suite or a browser runs outside one of the two locks.**
+    The first Durga-vs-VX++ match was voided partly because builds and sanitizer runs shared the machine with it.
+  * NPS and thread-scaling numbers need a silent machine: take the heavy lock and announce it; nobody uses the
+    light lock until it is released.
+* Match concurrency ≤ 3 games, 1 thread per engine, Hash ≤ 64 MB per engine in tests.
+* **Durability.** The machine has lost power once. Commit finished work promptly; run directories are committed as
+  soon as a run completes; `bench/match.py` fsyncs everything it records (see `docs/recovery/`).
 * Memory: do not allocate > 1 GB in any single job without saying so.
 
 ## 4. Version control
