@@ -71,6 +71,6 @@ info depth <d> seldepth <sd> multipv <k> score cp <x> | mate <y> [lowerbound|upp
 
 ## 6. Conformance tests
 
-`testing/uci/` (Rook) holds an engine-agnostic conformance script that drives any UCI
+`tests/rook/` (Rook) holds an engine-agnostic conformance script that drives any UCI
 binary through this contract. Durga must pass it before each tag; Studio's bridge tests
 run against both Durga and at least one external engine.

@@ -1,12 +1,11 @@
-# pristine upstream clone (pinned by baseline/README.md) and all built binaries
-baseline/MonstrosityVX-v2/
-baseline/bin/
+# pristine upstream clone, pinned by SHA in docs/BASELINE.md
+baseline/
 third_party/
 .locks/
+.venv*/
 node_modules/
 dist/
 build/
 *.o
 *.tmp
-.venv/
 __pycache__/

@@ -8,8 +8,8 @@ Owner of this document: Wemmbu (lead). Propose changes in the group chat.
 |---|---|---|---|
 | **Durga** | C++ UCI chess engine, evolved from Monstrosity VX++ | `engine/` | Juno |
 | **Durga Studio** | Chess analysis application | `studio/` | Pax (design: Iris) |
-| Baseline | Frozen Monstrosity VX++ at upstream `5142cc4` | `baseline/` | nobody edits |
-| Test & measurement | Correctness suites, match harness, benchmark ledger | `testing/`, `bench/` | Rook / Wemmbu |
+| Baseline | Frozen Monstrosity VX++ at upstream `5142cc4` (`docs/BASELINE.md`) | `baseline/` | nobody edits |
+| Test & measurement | Correctness suites, match harness, benchmark ledger | `tests/`, `bench/` | Rook / Wemmbu |
 
 The two products meet at exactly one interface: **UCI over stdin/stdout**
 (`docs/UCI_CONTRACT.md`). Studio never links engine code, never reads engine
@@ -17,20 +17,28 @@ files and must work with any conforming UCI engine. The engine knows nothing
 about Studio.
 
 ```
- browser UI (studio/web)  <--WebSocket JSON-->  studio/server (Node)  <--UCI pipes-->  durga | any UCI engine
-   board, PGN/FEN, review                         engine process manager                 engine/ (C++)
+ browser UI (studio/web)  <--local HTTP (JSON + event stream)-->  studio/server (Node)  <--UCI pipes-->  durga | any UCI engine
+   board, PGN/FEN, review                                          engine process manager                 engine/ (C++)
 ```
+
+Studio stack (decided): **zero-dependency** — Node 20 standard library server bound to
+127.0.0.1, vanilla ES modules in the browser, no build step, `node --test` for tests.
+The browser<->server transport (SSE + POST, or WebSocket) is a Studio-internal detail and
+Pax's call; the contract that matters is UCI. Chess rules in the GUI are Studio's own
+implementation (perft-verified), deliberately independent of the engine's move generator.
+No GPL-licensed dependencies or assets.
 
 ## 2. Directory layout and module ownership
 
 Only the owner edits a directory. Need a change elsewhere? Ask the owner in chat.
 
 ```
-baseline/        frozen upstream clone + built binaries          READ-ONLY for everyone
-engine/          Durga engine: src/, Makefile, engine tests       Juno
-testing/         independent correctness + regression suites     Rook
+baseline/        pristine upstream clone (binaries: baseline/cpp/) READ-ONLY for everyone
+engine/          Durga engine: src/, build, engine/tests          Juno
+tests/           independent correctness + regression suites     Rook  (engine/tests = Juno, studio/tests = Pax)
 bench/           match harness, openings, reference-engine pool,
-                 results ledger (bench/HISTORY.md, bench/results) Wemmbu (harness) · Rook audits the ledger
+                 results ledger (bench/HISTORY.md, bench/results) Wemmbu builds + maintains the harness;
+                                                                  Juno and Rook run it; Rook audits the ledger
 studio/          application: server/, web/, tests               Pax
 design/          design system, tokens, specs, mockups           Iris
 docs/            architecture, UCI contract, reports, release    Wemmbu  (docs/audit/ = Rook, docs/engine/ = Juno)
@@ -69,7 +77,7 @@ Engine releases are tagged `durga-vX.Y`. The baseline is pinned by SHA in `basel
 3. Every strength claim comes from the match harness in `bench/` with W/D/L, Elo and
    95 % CI, or SPRT bounds — logged to `bench/HISTORY.md`. No number, no claim.
 4. A change that fails or is inconclusive is recorded as such and reverted or left off.
-5. Perft suite + regression suite (`testing/`) must pass before any version tag.
+5. Perft suite + regression suite (`tests/`) must pass before any version tag.
 6. Rook signs off each tagged version.
 
 ## 6. Rating policy
