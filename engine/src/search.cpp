@@ -227,14 +227,14 @@ int qsearch(Position& pos, int alpha, int beta, int ply, Stack* ss, Thread& th) 
 
     bool in_check = pos.in_check();
 
-    TTEntry* tte; bool hit;
-    TT::probe(pos.zobrist(), tte, hit);
-    Move tt_move = hit ? tte->move : MOVE_NONE;
-    int  tt_score = hit ? TT::score_from_tt(tte->score, ply) : VALUE_NONE;
-    if (hit && tte->bound() != TT_NONE) {
-        if (tte->bound() == TT_EXACT) return tt_score;
-        if (tte->bound() == TT_LOWER && tt_score >= beta) return tt_score;
-        if (tte->bound() == TT_UPPER && tt_score <= alpha) return tt_score;
+    TTData tt;
+    bool hit = TT::probe(pos.zobrist(), tt);
+    Move tt_move = hit ? tt.move : MOVE_NONE;
+    int  tt_score = hit ? TT::score_from_tt(tt.score, ply) : VALUE_NONE;
+    if (hit) {
+        if (tt.bound == TT_EXACT) return tt_score;
+        if (tt.bound == TT_LOWER && tt_score >= beta) return tt_score;
+        if (tt.bound == TT_UPPER && tt_score <= alpha) return tt_score;
     }
 
     int stand_pat;
@@ -243,7 +243,7 @@ int qsearch(Position& pos, int alpha, int beta, int ply, Stack* ss, Thread& th) 
         stand_pat = -VALUE_INF;
         best_value = -VALUE_INF;
     } else {
-        stand_pat = (hit && tte->static_eval != VALUE_NONE) ? tte->static_eval : Eval::evaluate(pos);
+        stand_pat = (hit && tt.static_eval != VALUE_NONE) ? tt.static_eval : Eval::evaluate(pos);
         if (stand_pat >= beta) return stand_pat;
         if (stand_pat > alpha) alpha = stand_pat;
         best_value = stand_pat;
@@ -321,17 +321,17 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
 
     const int alpha_orig = alpha;
 
-    TTEntry* tte; bool hit;
     Move excluded = ss->excluded;
     U64 key = pos.zobrist();
-    TT::probe(key, tte, hit);
-    Move tt_move = (hit && !excluded) ? tte->move : MOVE_NONE;
+    TTData tt;
+    bool hit = TT::probe(key, tt);
+    Move tt_move = (hit && !excluded) ? tt.move : MOVE_NONE;
     // At the root the move to try first is the head of the current MultiPV
     // slice (the previous iteration's best among the moves still in play).
     if (root) tt_move = th.root_moves[th.pv_idx].move;
-    int  tt_depth = hit ? tte->depth : 0;
-    int  tt_score = hit ? TT::score_from_tt(tte->score, ply) : VALUE_NONE;
-    TTBound tt_bound = hit ? tte->bound() : TT_NONE;
+    int  tt_depth = hit ? tt.depth : 0;
+    int  tt_score = hit ? TT::score_from_tt(tt.score, ply) : VALUE_NONE;
+    TTBound tt_bound = hit ? tt.bound : TT_NONE;
 
     if (!PV && !excluded && hit && tt_depth >= depth) {
         if (tt_bound == TT_EXACT) return tt_score;
@@ -341,7 +341,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
 
     int static_eval;
     if (in_check) static_eval = VALUE_NONE;
-    else if (hit && tte->static_eval != VALUE_NONE) static_eval = tte->static_eval;
+    else if (hit && tt.static_eval != VALUE_NONE) static_eval = tt.static_eval;
     else static_eval = Eval::evaluate(pos);
     ss->static_eval = static_eval;
 
@@ -383,8 +383,8 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
 
     if (PV && !root && depth >= IID_MIN_DEPTH && !tt_move) {
         search<PV>(pos, alpha, beta, depth - 2, ply, ss, cut_node, th);
-        TT::probe(key, tte, hit);
-        if (hit) tt_move = tte->move;
+        TTData iid;
+        if (TT::probe(key, iid)) tt_move = iid.move;
     }
 
     MoveList list;

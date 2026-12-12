@@ -1,6 +1,7 @@
 // position.cpp - position implementation
 #include "position.h"
 #include "movegen.h"
+#include "tt.h"
 #include <random>
 #include <sstream>
 #include <cstring>
@@ -359,6 +360,7 @@ void Position::make_move(Move m, StateInfo& new_st) {
 
     st_->zobrist = z;
     st_->pawn_zobrist = pz;
+    TT::prefetch(z);
 
     stm_ = them;
     update_check_info();
