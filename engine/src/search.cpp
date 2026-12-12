@@ -184,10 +184,13 @@ int stat_bonus(int depth) {
 
 // Continuation history: the move (pc, to) in the context of the moves made
 // 1, 2 and 4 plies earlier.
+// A stack slot without a real move (below the root, or a null move) points at
+// the shared sentinel table, which must stay all-zero: it is read like any
+// other table, and near the root several of the three slots alias it.
 void update_continuation(Stack* ss, Piece pc, Square to, int bonus) {
-    History::update((*(ss - 1)->cont)[pc][to], bonus);
-    History::update((*(ss - 2)->cont)[pc][to], bonus);
-    History::update((*(ss - 4)->cont)[pc][to], bonus);
+    for (int i : {1, 2, 4})
+        if ((ss - i)->moved_piece != NO_PIECE)
+            History::update((*(ss - i)->cont)[pc][to], bonus);
 }
 
 int quiet_history(const Thread& th, const Position& pos, const Stack* ss, Move m) {
@@ -662,7 +665,10 @@ void thread_loop(Thread& th) {
 
     for (int depth = 1; depth <= max_depth_limit && !stopped(); ++depth) {
         th.root_depth = depth;
-        for (RootMove& rm : th.root_moves) rm.prev_score = rm.score;
+        // Every root move starts the iteration unresolved. Without the reset a
+        // move that was best for a while in the previous iteration would keep
+        // that old score and could sort ahead of a best move that fails low now.
+        for (RootMove& rm : th.root_moves) { rm.prev_score = rm.score; rm.score = -VALUE_INF; }
 
         for (th.pv_idx = 0; th.pv_idx < pv_count && !stopped(); ++th.pv_idx) {
             int prev = th.root_moves[th.pv_idx].prev_score;
