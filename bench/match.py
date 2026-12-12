@@ -60,11 +60,23 @@ def resolve(spec, table):
 
 
 def uci_id(cmd):
+    """Ask the engine for its `id name`. Waits for uciok before quitting (some engines drop buffered input)."""
     try:
-        out = subprocess.run([cmd], input="uci\nquit\n", capture_output=True, text=True, timeout=10,
-                             cwd=os.path.dirname(cmd)).stdout
-        m = re.search(r"^id name (.*)$", out, re.M)
-        return m.group(1).strip() if m else "?"
+        p = subprocess.Popen([cmd], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                             text=True, errors="replace", cwd=os.path.dirname(cmd))
+        name, deadline = "?", time.time() + 10
+        p.stdin.write("uci\n"); p.stdin.flush()
+        for line in p.stdout:
+            if line.startswith("id name "):
+                name = line[8:].strip()
+            if line.startswith("uciok") or time.time() > deadline:
+                break
+        try:
+            p.stdin.write("quit\n"); p.stdin.flush()
+            p.wait(timeout=3)
+        except Exception:  # noqa
+            p.kill()
+        return name
     except Exception as ex:  # noqa
         return f"? ({ex.__class__.__name__})"
 
@@ -204,10 +216,10 @@ def analyse(pgn_path, hero, opponents):
             term[t][loser] += 1
         for side, depth, secs, nodes, nps in per_move_stats(body):
             name = white if side == "w" else black
-            e = eng.setdefault(name, {"moves": 0, "depth": 0, "secs": 0.0, "nps_sum": 0, "nps_n": 0})
+            e = eng.setdefault(name, {"moves": 0, "depth": 0, "secs": 0.0, "nps": []})
             e["moves"] += 1; e["depth"] += depth; e["secs"] += secs
-            if nps and secs >= 0.02:
-                e["nps_sum"] += nps; e["nps_n"] += 1
+            if nps and secs >= 0.02 and nps < 500_000_000:   # some engines report garbage nps on instant moves
+                e["nps"].append(nps)
         if hero not in (white, black):
             continue
         opp = black if white == hero else white
@@ -234,11 +246,20 @@ def analyse(pgn_path, hero, opponents):
         tot["pairs"] += pairs
     engines = {n: {"moves": e["moves"], "avg_depth": round(e["depth"] / e["moves"], 2) if e["moves"] else None,
                    "avg_move_s": round(e["secs"] / e["moves"], 4) if e["moves"] else None,
-                   "avg_nps": int(e["nps_sum"] / e["nps_n"]) if e["nps_n"] else None} for n, e in eng.items()}
+                   "median_nps": sorted(e["nps"])[len(e["nps"]) // 2] if e["nps"] else None} for n, e in eng.items()}
     return {"per_opponent": out, "abnormal_terminations": term, "engine_stats": engines, "games_parsed": len(games)}
 
 
 # ---------------------------------------------------------------- history
+
+def speed(r, name):
+    e = r["results"]["engine_stats"].get(name)
+    if not e:
+        return "?"
+    nps = e.get("median_nps", e.get("avg_nps"))
+    nps = f"{nps / 1e6:.2f}M" if nps and nps < 5e8 else "?"
+    return f"d{e['avg_depth']:.1f} / {nps}"
+
 
 def regenerate_history():
     ledger = os.path.join(BENCH, "ledger.jsonl")
@@ -246,19 +267,20 @@ def regenerate_history():
     head_path = os.path.join(BENCH, "HISTORY.head.md")
     head = open(head_path).read() if os.path.exists(head_path) else "# Durga benchmark history\n"
     lines = [head.rstrip(), "", "## Match ledger (auto-generated from `bench/ledger.jsonl` — do not edit by hand)", "",
-             "| # | Date | Label | Engine under test | Opponent | TC / limit | Thr/Hash | Games | W-D-L | Score | Elo diff (95% CI) | SPRT | Issues | Run dir |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+             "| # | Date | Label | Engine under test | Opponent | TC / limit | Thr/Hash | Games | W-D-L | Score | Elo diff (95% CI) | Depth / nps (test · opp) | SPRT | Issues | Run dir |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     i = 0
     for r in rows:
         for opp, o in r["results"]["per_opponent"].items():
             i += 1
-            elo = "n/a" if o.get("elo") is None and "elo_lo" not in o else f"{o.get('elo', '±inf')} [{o['elo_lo']}, {o['elo_hi']}]"
+            f = lambda v: "−∞" if v is None or v <= -3000 else "+∞" if v >= 3000 else f"{v:+.0f}"
+            elo = "n/a" if "elo_lo" not in o else f"{f(o.get('elo'))} [{f(o['elo_lo'])}, {f(o['elo_hi'])}]"
             issues = "; ".join(f"{t}: " + ", ".join(f"{n}×{c}" for n, c in d.items()) for t, d in r["results"]["abnormal_terminations"].items()) or "–"
             sprt = r.get("sprt_result") or "–"
             status = "" if r.get("valid", True) else " ⚠ INVALID"
             lines.append(f"| {i} | {r['date']} | {r['label']}{status} | {r['hero']['name']} ({r['hero']['id']}, {r['hero']['sha']}) | "
                          f"{opp} ({r['opponents'][opp]['id']}) | {r['limit']} | {r['threads']}T/{r['hash']}MB | {o['games']} | "
-                         f"{o['wins']}-{o['draws']}-{o['losses']} | {100 * o.get('score', 0):.1f}% | {elo} | {sprt} | {issues} | `{r['dir']}` |")
+                         f"{o['wins']}-{o['draws']}-{o['losses']} | {100 * o.get('score', 0):.1f}% | {elo} | {speed(r, r['hero']['name'])} · {speed(r, opp)} | {sprt} | {issues} | `{r['dir']}` |")
     lines += ["", "Elo diff is from the point of view of the engine under test. CI = 95%, pentanomial (paired openings) unless noted in result.json.",
               "Notes for each run (purpose, conclusions) live in the run's `result.json` → `note`.", ""]
     with open(os.path.join(BENCH, "HISTORY.md"), "w") as f:
@@ -415,7 +437,7 @@ def main():
     if sprt_result:
         print("SPRT:", sprt_result)
     for n, e in res["engine_stats"].items():
-        print(f"  {n}: avg depth {e['avg_depth']}, avg {e['avg_move_s']} s/move, avg nps {e['avg_nps']}")
+        print(f"  {n}: avg depth {e['avg_depth']}, avg {e['avg_move_s']} s/move, median nps {e.get('median_nps', e.get('avg_nps'))}")
     if res["abnormal_terminations"]:
         print("  !! abnormal terminations (loser):", json.dumps(res["abnormal_terminations"]))
     print(f"results: {rel_dir}/result.json" + ("" if a.no_ledger else "  (ledger + HISTORY.md updated)"))
