@@ -1,0 +1,582 @@
+// position.cpp - position implementation
+#include "position.h"
+#include <random>
+#include <sstream>
+#include <cstring>
+#include <cassert>
+
+U64 Position::z_psq[16][64];
+U64 Position::z_castle[16];
+U64 Position::z_ep[8];
+U64 Position::z_stm;
+
+U64 CASTLE_PATH[16];
+U64 CASTLE_ATTACK[16];
+int CASTLE_RIGHT_MASK[64];
+
+void Position::init_zobrist() {
+    std::mt19937_64 rng(0xC0DE51DE5ULL);
+    for (int p = 0; p < 16; ++p)
+        for (int s = 0; s < 64; ++s)
+            z_psq[p][s] = rng();
+    for (int c = 0; c < 16; ++c) z_castle[c] = rng();
+    for (int f = 0; f < 8; ++f)  z_ep[f] = rng();
+    z_stm = rng();
+}
+
+void init_castle_data() {
+    // Initialize the right-mask: any move involving these squares removes the corresponding rights.
+    for (int i = 0; i < 64; ++i) CASTLE_RIGHT_MASK[i] = ANY_CASTLE;
+    CASTLE_RIGHT_MASK[E1] = ~(WHITE_OO | WHITE_OOO) & ANY_CASTLE;
+    CASTLE_RIGHT_MASK[H1] = ~WHITE_OO  & ANY_CASTLE;
+    CASTLE_RIGHT_MASK[A1] = ~WHITE_OOO & ANY_CASTLE;
+    CASTLE_RIGHT_MASK[E8] = ~(BLACK_OO | BLACK_OOO) & ANY_CASTLE;
+    CASTLE_RIGHT_MASK[H8] = ~BLACK_OO  & ANY_CASTLE;
+    CASTLE_RIGHT_MASK[A8] = ~BLACK_OOO & ANY_CASTLE;
+
+    // Empty-path squares between king and rook (excluding king square)
+    CASTLE_PATH[WHITE_OO]  = BB::sq_bb(F1) | BB::sq_bb(G1);
+    CASTLE_PATH[WHITE_OOO] = BB::sq_bb(B1) | BB::sq_bb(C1) | BB::sq_bb(D1);
+    CASTLE_PATH[BLACK_OO]  = BB::sq_bb(F8) | BB::sq_bb(G8);
+    CASTLE_PATH[BLACK_OOO] = BB::sq_bb(B8) | BB::sq_bb(C8) | BB::sq_bb(D8);
+
+    // Squares king passes through (must not be attacked); includes start and end
+    CASTLE_ATTACK[WHITE_OO]  = BB::sq_bb(E1) | BB::sq_bb(F1) | BB::sq_bb(G1);
+    CASTLE_ATTACK[WHITE_OOO] = BB::sq_bb(E1) | BB::sq_bb(D1) | BB::sq_bb(C1);
+    CASTLE_ATTACK[BLACK_OO]  = BB::sq_bb(E8) | BB::sq_bb(F8) | BB::sq_bb(G8);
+    CASTLE_ATTACK[BLACK_OOO] = BB::sq_bb(E8) | BB::sq_bb(D8) | BB::sq_bb(C8);
+}
+
+Position::Position() : stm_(WHITE), game_ply_(0), st_(nullptr) {
+    std::memset(bb_, 0, sizeof(bb_));
+    std::memset(occ_, 0, sizeof(occ_));
+    std::memset(board_, 0, sizeof(board_));
+}
+
+void Position::put_piece(Piece p, Square s) {
+    board_[s] = p;
+    U64 b = BB::sq_bb(s);
+    bb_[type_of(p)] |= b;
+    occ_[color_of(p)] |= b;
+    occ_[2] |= b;
+}
+
+void Position::remove_piece(Square s) {
+    Piece p = board_[s];
+    U64 b = BB::sq_bb(s);
+    bb_[type_of(p)] ^= b;
+    occ_[color_of(p)] ^= b;
+    occ_[2] ^= b;
+    board_[s] = NO_PIECE;
+}
+
+void Position::move_piece(Square from, Square to) {
+    Piece p = board_[from];
+    U64 mask = BB::sq_bb(from) | BB::sq_bb(to);
+    bb_[type_of(p)] ^= mask;
+    occ_[color_of(p)] ^= mask;
+    occ_[2] ^= mask;
+    board_[from] = NO_PIECE;
+    board_[to]   = p;
+}
+
+void Position::set(const std::string& fen, StateInfo* si) {
+    std::memset(bb_, 0, sizeof(bb_));
+    std::memset(occ_, 0, sizeof(occ_));
+    std::memset(board_, 0, sizeof(board_));
+    std::memset(si, 0, sizeof(StateInfo));
+    st_ = si;
+
+    std::istringstream iss(fen);
+    std::string board_str, stm_str, castle_str, ep_str;
+    int halfmove = 0, fullmove = 1;
+    iss >> board_str >> stm_str >> castle_str >> ep_str >> halfmove >> fullmove;
+
+    int rank = 7, file = 0;
+    for (char c : board_str) {
+        if (c == '/') { --rank; file = 0; }
+        else if (c >= '1' && c <= '8') { file += c - '0'; }
+        else {
+            Piece p = NO_PIECE;
+            switch (c) {
+                case 'P': p = W_PAWN; break;
+                case 'N': p = W_KNIGHT; break;
+                case 'B': p = W_BISHOP; break;
+                case 'R': p = W_ROOK; break;
+                case 'Q': p = W_QUEEN; break;
+                case 'K': p = W_KING; break;
+                case 'p': p = B_PAWN; break;
+                case 'n': p = B_KNIGHT; break;
+                case 'b': p = B_BISHOP; break;
+                case 'r': p = B_ROOK; break;
+                case 'q': p = B_QUEEN; break;
+                case 'k': p = B_KING; break;
+            }
+            if (p != NO_PIECE) put_piece(p, make_square(file, rank));
+            ++file;
+        }
+    }
+
+    stm_ = (stm_str == "w") ? WHITE : BLACK;
+
+    st_->castling_rights = 0;
+    for (char c : castle_str) {
+        switch (c) {
+            case 'K': st_->castling_rights |= WHITE_OO;  break;
+            case 'Q': st_->castling_rights |= WHITE_OOO; break;
+            case 'k': st_->castling_rights |= BLACK_OO;  break;
+            case 'q': st_->castling_rights |= BLACK_OOO; break;
+        }
+    }
+
+    st_->ep_sq = NO_SQ;
+    if (ep_str.size() == 2 && ep_str[0] >= 'a' && ep_str[0] <= 'h') {
+        st_->ep_sq = make_square(ep_str[0] - 'a', ep_str[1] - '1');
+    }
+
+    st_->halfmove_clock = halfmove;
+    game_ply_ = (fullmove - 1) * 2 + (stm_ == BLACK ? 1 : 0);
+    st_->captured = NO_PIECE;
+    st_->repetition = 0;
+    st_->previous = nullptr;
+
+    // Compute zobrist
+    U64 z = 0, pz = 0;
+    for (int s = 0; s < 64; ++s) {
+        if (board_[s] != NO_PIECE) {
+            z ^= z_psq[board_[s]][s];
+            if (type_of(board_[s]) == PAWN) pz ^= z_psq[board_[s]][s];
+        }
+    }
+    z ^= z_castle[st_->castling_rights];
+    if (st_->ep_sq != NO_SQ) z ^= z_ep[file_of(st_->ep_sq)];
+    if (stm_ == BLACK) z ^= z_stm;
+    st_->zobrist = z;
+    st_->pawn_zobrist = pz;
+
+    update_check_info();
+}
+
+std::string Position::fen() const {
+    std::ostringstream os;
+    for (int r = 7; r >= 0; --r) {
+        int empty = 0;
+        for (int f = 0; f < 8; ++f) {
+            Piece p = board_[make_square(f, r)];
+            if (p == NO_PIECE) ++empty;
+            else {
+                if (empty) { os << empty; empty = 0; }
+                static const char* PCHARS = " PNBRQK  pnbrqk";
+                os << PCHARS[p];
+            }
+        }
+        if (empty) os << empty;
+        if (r) os << '/';
+    }
+    os << ' ' << (stm_ == WHITE ? 'w' : 'b') << ' ';
+    int cr = st_->castling_rights;
+    if (cr == 0) os << '-';
+    else {
+        if (cr & WHITE_OO)  os << 'K';
+        if (cr & WHITE_OOO) os << 'Q';
+        if (cr & BLACK_OO)  os << 'k';
+        if (cr & BLACK_OOO) os << 'q';
+    }
+    os << ' ';
+    if (st_->ep_sq == NO_SQ) os << '-';
+    else { os << char('a' + file_of(st_->ep_sq)) << char('1' + rank_of(st_->ep_sq)); }
+    os << ' ' << st_->halfmove_clock << ' ' << (game_ply_ / 2 + 1);
+    return os.str();
+}
+
+// All pieces of any color that attack square s, given occupancy occ.
+U64 Position::attackers_to(Square s, U64 occ) const {
+    return (BB::pawn_attacks(BLACK, s) & pieces(WHITE, PAWN))
+         | (BB::pawn_attacks(WHITE, s) & pieces(BLACK, PAWN))
+         | (BB::knight_attacks(s) & pieces(KNIGHT))
+         | (BB::bishop_attacks(s, occ) & (pieces(BISHOP) | pieces(QUEEN)))
+         | (BB::rook_attacks(s, occ)   & (pieces(ROOK)   | pieces(QUEEN)))
+         | (BB::king_attacks(s) & pieces(KING));
+}
+
+void Position::update_check_info() {
+    Square ksq[2] = { king_sq(WHITE), king_sq(BLACK) };
+    st_->checkers = attackers_to(ksq[stm_]) & pieces(~stm_);
+
+    // Pinners/blockers for each color
+    for (int c = 0; c < 2; ++c) {
+        Color us = Color(c), them = ~us;
+        Square king = ksq[us];
+        U64 blockers = 0, pinners = 0;
+        // Enemy sliders that "see" the king through possibly one of our pieces
+        U64 sliders = ((BB::rook_attacks(king, 0)   & (pieces(them, ROOK)   | pieces(them, QUEEN)))
+                     | (BB::bishop_attacks(king, 0) & (pieces(them, BISHOP) | pieces(them, QUEEN))));
+        while (sliders) {
+            Square sq = BB::pop_lsb(sliders);
+            U64 between = BB::BETWEEN_BB[king][sq] & pieces();
+            if (BB::popcount(between) == 1) {
+                blockers |= between;
+                if (between & pieces(us)) pinners |= BB::sq_bb(sq);
+            }
+        }
+        st_->blockers[us] = blockers;
+        st_->pinners[us]  = pinners;
+    }
+}
+
+void Position::make_move(Move m, StateInfo& new_st) {
+    new_st = *st_;
+    new_st.previous = st_;
+    new_st.move = m;
+    st_ = &new_st;
+    ++game_ply_;
+    ++st_->halfmove_clock;
+
+    Square from = from_sq(m), to = to_sq(m);
+    int flag = move_flag(m);
+    Color us = stm_, them = ~us;
+    Piece moving = board_[from];
+    PieceType pt = type_of(moving);
+    Piece captured = NO_PIECE;
+    U64 z = st_->previous->zobrist;
+    U64 pz = st_->previous->pawn_zobrist;
+
+    // Clear old ep from zobrist
+    if (st_->previous->ep_sq != NO_SQ) z ^= z_ep[file_of(st_->previous->ep_sq)];
+    st_->ep_sq = NO_SQ;
+    z ^= z_stm;
+    // Clear old castling, will XOR new at end
+    z ^= z_castle[st_->castling_rights];
+
+    if (flag == 3) {  // castling
+        // Move king and rook
+        Square rook_from, rook_to;
+        if (to == G1) { rook_from = H1; rook_to = F1; }
+        else if (to == C1) { rook_from = A1; rook_to = D1; }
+        else if (to == G8) { rook_from = H8; rook_to = F8; }
+        else { rook_from = A8; rook_to = D8; }
+        move_piece(from, to);
+        move_piece(rook_from, rook_to);
+        z ^= z_psq[moving][from] ^ z_psq[moving][to];
+        Piece rook = make_piece(us, ROOK);
+        z ^= z_psq[rook][rook_from] ^ z_psq[rook][rook_to];
+        st_->captured = NO_PIECE;
+    } else {
+        // Determine captured (en passant: captured pawn is on a different square)
+        if (flag == 2) {  // en passant
+            Square cap_sq = make_square(file_of(to), rank_of(from));
+            captured = board_[cap_sq];
+            remove_piece(cap_sq);
+            z  ^= z_psq[captured][cap_sq];
+            pz ^= z_psq[captured][cap_sq];
+        } else if (board_[to] != NO_PIECE) {
+            captured = board_[to];
+            remove_piece(to);
+            z ^= z_psq[captured][to];
+            if (type_of(captured) == PAWN) pz ^= z_psq[captured][to];
+            st_->halfmove_clock = 0;
+        }
+
+        // Move the piece
+        if (flag == 1) {  // promotion
+            remove_piece(from);
+            z ^= z_psq[moving][from];
+            pz ^= z_psq[moving][from];  // pawn leaves
+            Piece promoted = make_piece(us, promo_type(m));
+            put_piece(promoted, to);
+            z ^= z_psq[promoted][to];
+        } else {
+            move_piece(from, to);
+            z ^= z_psq[moving][from] ^ z_psq[moving][to];
+            if (pt == PAWN) pz ^= z_psq[moving][from] ^ z_psq[moving][to];
+        }
+
+        // Reset clock on pawn move
+        if (pt == PAWN) {
+            st_->halfmove_clock = 0;
+            // Double push -> set ep square
+            if (std::abs(int(to) - int(from)) == 16) {
+                Square epsq = Square((from + to) / 2);
+                // Only set ep if an enemy pawn could actually capture
+                if (BB::pawn_attacks(us, epsq) & pieces(them, PAWN)) {
+                    st_->ep_sq = epsq;
+                    z ^= z_ep[file_of(epsq)];
+                }
+            }
+        }
+        st_->captured = captured;
+    }
+
+    // Update castling rights
+    int new_cr = st_->castling_rights & CASTLE_RIGHT_MASK[from] & CASTLE_RIGHT_MASK[to];
+    st_->castling_rights = new_cr;
+    z ^= z_castle[new_cr];
+
+    st_->zobrist = z;
+    st_->pawn_zobrist = pz;
+
+    stm_ = them;
+    update_check_info();
+
+    // Repetition detection
+    st_->repetition = 0;
+    int dist = std::min(st_->halfmove_clock, game_ply_);
+    if (dist >= 4) {
+        StateInfo* p = st_->previous->previous;
+        for (int i = 4; i <= dist; i += 2) {
+            if (!p || !p->previous) break;
+            p = p->previous->previous;
+            if (!p) break;
+            if (p->zobrist == st_->zobrist) {
+                st_->repetition = p->repetition ? -i : i;
+                break;
+            }
+        }
+    }
+}
+
+void Position::unmake_move(Move m) {
+    stm_ = ~stm_;
+    Square from = from_sq(m), to = to_sq(m);
+    int flag = move_flag(m);
+    Color us = stm_;
+
+    if (flag == 3) {  // castling
+        Square rook_from, rook_to;
+        if (to == G1) { rook_from = H1; rook_to = F1; }
+        else if (to == C1) { rook_from = A1; rook_to = D1; }
+        else if (to == G8) { rook_from = H8; rook_to = F8; }
+        else { rook_from = A8; rook_to = D8; }
+        move_piece(to, from);
+        move_piece(rook_to, rook_from);
+    } else if (flag == 1) {  // promotion
+        remove_piece(to);
+        put_piece(make_piece(us, PAWN), from);
+        if (st_->captured != NO_PIECE) put_piece(st_->captured, to);
+    } else if (flag == 2) {  // en passant
+        move_piece(to, from);
+        Square cap_sq = make_square(file_of(to), rank_of(from));
+        put_piece(st_->captured, cap_sq);
+    } else {
+        move_piece(to, from);
+        if (st_->captured != NO_PIECE) put_piece(st_->captured, to);
+    }
+
+    st_ = st_->previous;
+    --game_ply_;
+}
+
+void Position::make_null(StateInfo& new_st) {
+    new_st = *st_;
+    new_st.previous = st_;
+    new_st.move = MOVE_NULL;
+    st_ = &new_st;
+    ++game_ply_;
+    ++st_->halfmove_clock;
+
+    U64 z = st_->previous->zobrist;
+    if (st_->previous->ep_sq != NO_SQ) z ^= z_ep[file_of(st_->previous->ep_sq)];
+    z ^= z_stm;
+    st_->zobrist = z;
+    st_->ep_sq = NO_SQ;
+    st_->captured = NO_PIECE;
+    st_->repetition = 0;
+
+    stm_ = ~stm_;
+    update_check_info();
+}
+
+void Position::unmake_null() {
+    st_ = st_->previous;
+    --game_ply_;
+    stm_ = ~stm_;
+}
+
+bool Position::is_legal(Move m) const {
+    Color us = stm_, them = ~us;
+    Square from = from_sq(m), to = to_sq(m);
+    int flag = move_flag(m);
+    Square ksq = king_sq(us);
+
+    if (flag == 3) {
+        // Castling: verify squares king passes through aren't attacked.
+        // (Empty-path and not-in-check were already gated by movegen.)
+        int right = (us == WHITE) ? (to == G1 ? WHITE_OO : WHITE_OOO)
+                                  : (to == G8 ? BLACK_OO : BLACK_OOO);
+        U64 path = CASTLE_ATTACK[right];
+        while (path) {
+            Square s = BB::pop_lsb(path);
+            if (attackers_to(s) & pieces(them)) return false;
+        }
+        return true;
+    }
+
+    if (flag == 2) {  // en passant: needs full check (the captured pawn vacates a square)
+        Square cap_sq = make_square(file_of(to), rank_of(from));
+        U64 occ = (pieces() ^ BB::sq_bb(from) ^ BB::sq_bb(cap_sq)) | BB::sq_bb(to);
+        return !(BB::rook_attacks(ksq, occ)   & (pieces(them, ROOK)   | pieces(them, QUEEN)))
+            && !(BB::bishop_attacks(ksq, occ) & (pieces(them, BISHOP) | pieces(them, QUEEN)));
+    }
+
+    if (type_of(board_[from]) == KING) {
+        // King move: dest must not be attacked, ignoring the moving king itself
+        U64 occ = pieces() ^ BB::sq_bb(from);
+        return !(attackers_to(to, occ) & pieces(them));
+    }
+
+    // Non-king move: handle check first
+    U64 checkers = st_->checkers;
+    if (checkers) {
+        // Double check -> only king moves are legal
+        if (BB::popcount(checkers) >= 2) return false;
+        // Single check: must capture checker or block (if slider)
+        Square csq = BB::lsb(checkers);
+        U64 target = BB::sq_bb(csq) | BB::BETWEEN_BB[ksq][csq];
+        if (!(target & BB::sq_bb(to))) return false;
+    }
+
+    // Pin check
+    if (!(st_->blockers[us] & BB::sq_bb(from))) return true;
+    return BB::LINE_BB[from][ksq] & BB::sq_bb(to);
+}
+
+bool Position::is_capture(Move m) const {
+    return is_ep(m) || (board_[to_sq(m)] != NO_PIECE);
+}
+bool Position::is_capture_or_promo(Move m) const {
+    return is_capture(m) || is_promo(m);
+}
+
+bool Position::gives_check(Move m) const {
+    // Cheaper than make/unmake. Used for ordering and extensions.
+    Color us = stm_, them = ~us;
+    Square ksq = king_sq(them);
+    Square from = from_sq(m), to = to_sq(m);
+    PieceType pt = type_of(board_[from]);
+    if (is_promo(m)) pt = promo_type(m);
+
+    // Direct check
+    U64 to_bb = BB::sq_bb(to);
+    if (pt == PAWN   && (BB::pawn_attacks(us, to) & BB::sq_bb(ksq))) return true;
+    if (pt == KNIGHT && (BB::knight_attacks(to) & BB::sq_bb(ksq))) return true;
+    if (pt == BISHOP || pt == QUEEN) {
+        U64 occ = (pieces() ^ BB::sq_bb(from)) | to_bb;
+        if (BB::bishop_attacks(to, occ) & BB::sq_bb(ksq)) return true;
+    }
+    if (pt == ROOK || pt == QUEEN) {
+        U64 occ = (pieces() ^ BB::sq_bb(from)) | to_bb;
+        if (BB::rook_attacks(to, occ) & BB::sq_bb(ksq)) return true;
+    }
+
+    // Discovered check: from-square blocks an attack on enemy king
+    if ((st_->blockers[them] & BB::sq_bb(from)) && !(BB::LINE_BB[from][ksq] & to_bb))
+        return true;
+
+    return false;
+}
+
+bool Position::insufficient_material() const {
+    // KvK, KBvK, KNvK, KBvKB (same color bishops). Anything with pawn/rook/queen = sufficient.
+    if (bb_[PAWN] || bb_[ROOK] || bb_[QUEEN]) return false;
+    int wn = piece_count(WHITE, KNIGHT), bn = piece_count(BLACK, KNIGHT);
+    int wb = piece_count(WHITE, BISHOP), bb = piece_count(BLACK, BISHOP);
+    int w_minor = wn + wb, b_minor = bn + bb;
+    if (w_minor == 0 && b_minor == 0) return true;       // KvK
+    if (w_minor == 1 && b_minor == 0) return true;       // KBvK or KNvK
+    if (w_minor == 0 && b_minor == 1) return true;
+    if (w_minor == 1 && b_minor == 1 && wb == 1 && bb == 1) {
+        // Same-color bishops
+        U64 wb_bb = pieces(WHITE, BISHOP);
+        U64 bb_bb = pieces(BLACK, BISHOP);
+        bool w_light = (BB::lsb(wb_bb) + rank_of(BB::lsb(wb_bb))) & 1;
+        bool b_light = (BB::lsb(bb_bb) + rank_of(BB::lsb(bb_bb))) & 1;
+        return w_light == b_light;
+    }
+    return false;
+}
+
+bool Position::is_draw(int /*ply*/) const {
+    if (st_->halfmove_clock >= 100) return true;
+    if (st_->repetition) return true;   // 1 repetition = 2 occurrences total - treat as draw
+    if (insufficient_material()) return true;
+    return false;
+}
+
+// SEE: returns true iff the side to move can stand pat with at least `threshold` cp
+// after the capture sequence on to_sq. Used to prune bad captures.
+bool Position::see_ge(Move m, int threshold) const {
+    if (is_castle(m)) return 0 >= threshold;
+    if (is_promo(m))  return true;  // approximate: promotions are good
+    if (is_ep(m))     return 0 >= threshold;  // approximate
+
+    Square from = from_sq(m), to = to_sq(m);
+    static const int SEE_VAL[7] = {0, 100, 320, 330, 500, 900, 10000};
+
+    int swap = SEE_VAL[type_of(board_[to])] - threshold;
+    if (swap < 0) return false;
+    swap = SEE_VAL[type_of(board_[from])] - swap;
+    if (swap <= 0) return true;
+
+    U64 occ = pieces() ^ BB::sq_bb(from) ^ BB::sq_bb(to);
+    U64 attackers = attackers_to(to, occ) & occ;
+    Color stm = ~color_of(board_[from]);
+    int res = 1;
+
+    while (true) {
+        U64 our = attackers & pieces(stm);
+        if (!our) break;
+
+        // Pick least valuable attacker
+        Square attacker_sq;
+        PieceType pt;
+        bool found = false;
+        for (pt = PAWN; pt <= KING; pt = PieceType(pt + 1)) {
+            U64 b = our & pieces(stm, pt);
+            if (b) { attacker_sq = BB::lsb(b); found = true; break; }
+        }
+        if (!found) break;
+
+        occ ^= BB::sq_bb(attacker_sq);
+        // Update attackers (x-ray reveals)
+        if (pt == PAWN || pt == BISHOP || pt == QUEEN)
+            attackers |= BB::bishop_attacks(to, occ) & (pieces(BISHOP) | pieces(QUEEN));
+        if (pt == ROOK || pt == QUEEN)
+            attackers |= BB::rook_attacks(to, occ) & (pieces(ROOK) | pieces(QUEEN));
+        attackers &= occ;
+
+        res ^= 1;
+        swap = SEE_VAL[pt] - swap;
+        if (swap < res) break;
+        stm = ~stm;
+    }
+    return res != 0;
+}
+
+int Position::see(Move m) const {
+    // Bisection search over thresholds
+    int lo = -10000, hi = 10000;
+    while (lo < hi) {
+        int mid = (lo + hi + 1) / 2;
+        if (see_ge(m, mid)) lo = mid;
+        else hi = mid - 1;
+    }
+    return lo;
+}
+
+std::string Position::ascii() const {
+    std::ostringstream os;
+    static const char* PCHARS = ".PNBRQK..pnbrqk.";
+    for (int r = 7; r >= 0; --r) {
+        os << (r + 1) << "  ";
+        for (int f = 0; f < 8; ++f) {
+            Piece p = board_[make_square(f, r)];
+            os << PCHARS[p] << ' ';
+        }
+        os << "\n";
+    }
+    os << "   a b c d e f g h\n";
+    os << "stm=" << (stm_ == WHITE ? 'w' : 'b') << " ep=" << int(st_->ep_sq)
+       << " cr=" << st_->castling_rights << " hm=" << st_->halfmove_clock
+       << " zob=" << std::hex << st_->zobrist << std::dec << "\n";
+    return os.str();
+}

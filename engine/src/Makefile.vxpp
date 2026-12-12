@@ -1,0 +1,32 @@
+# Makefile for Monstrosity VX++ chess engine
+#
+# Usage:
+#   make            - build optimized engine (./monstrosity)
+#   make debug      - build with debug symbols and -O0
+#   make perft      - build the perft correctness test
+#   make clean      - remove build artifacts
+
+CXX      := g++
+CXXSTD   := -std=c++17
+WARN     := -Wall -Wextra -Wno-unused-parameter -Wno-sign-compare
+RELEASE  := -O3 -DNDEBUG -march=native -flto
+DEBUG    := -O0 -g -fsanitize=undefined,address
+
+SRCS     := bitboard.cpp position.cpp movegen.cpp eval.cpp tt.cpp search.cpp uci.cpp
+HEADERS  := types.h bitboard.h position.h movegen.h eval.h tt.h search.h
+
+all: monstrosity
+
+monstrosity: $(SRCS) $(HEADERS)
+	$(CXX) $(CXXSTD) $(WARN) $(RELEASE) -pthread -o $@ $(SRCS)
+
+debug: $(SRCS) $(HEADERS)
+	$(CXX) $(CXXSTD) $(WARN) $(DEBUG) -pthread -o monstrosity_dbg $(SRCS)
+
+perft: bitboard.cpp position.cpp movegen.cpp perft.cpp $(HEADERS)
+	$(CXX) $(CXXSTD) $(WARN) $(RELEASE) -o perft_test bitboard.cpp position.cpp movegen.cpp perft.cpp
+
+clean:
+	rm -f monstrosity monstrosity_dbg perft_test
+
+.PHONY: all debug perft clean
