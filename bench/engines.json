@@ -1,14 +1,91 @@
 {
-  "_comment": "Engine aliases for bench/match.py. cmd is relative to the workspace root. How each third-party binary was obtained: third_party/engines/MANIFEST.md. list_rating is filled ONLY from a cited rating list (docs/RATING_METHODOLOGY.md); null = not yet verified.",
+  "_comment": "Engine aliases for bench/match.py. cmd is relative to the workspace root. How each third-party binary was obtained: third_party/engines/MANIFEST.md. list_rating is filled ONLY from a cited rating list (docs/RATING_METHODOLOGY.md); null = not yet verified. list_rating format when verified: {\"value\": 2663, \"plus\": 17, \"minus\": 17, \"list\": \"CCRL Blitz 1CPU\", \"date\": \"2026-12-05\", \"url\": \"...\"}.",
   "engines": {
-    "vxpp":           { "cmd": "baseline/cpp/monstrosity", "list_rating": null },
-    "durga":          { "cmd": "engine/build/durga", "list_rating": null },
-    "blunder":        { "cmd": "third_party/engines/blunder-8.5.5/blunder", "no_threads": true, "options": { "UseBook": "false" }, "list_rating": null },
-    "stash-25":       { "cmd": "third_party/engines/stash-25.0/stash", "list_rating": null },
-    "stash-30":       { "cmd": "third_party/engines/stash-30.0/stash", "list_rating": null },
-    "stash-36":       { "cmd": "third_party/engines/stash-36.0/stash", "list_rating": null },
-    "weiss-2.0":      { "cmd": "third_party/engines/weiss-2.0/weiss", "options": { "OnlineSyzygy": "false", "NoobBook": "false" }, "list_rating": null },
-    "ethereal-12.75": { "cmd": "third_party/engines/ethereal-12.75/ethereal", "list_rating": null },
-    "stockfish":      { "cmd": "third_party/engines/stockfish/stockfish", "list_rating": null }
+    "vxpp": {
+      "cmd": "baseline/cpp/monstrosity",
+      "list_rating": null
+    },
+    "durga": {
+      "cmd": "engine/build/durga",
+      "list_rating": null
+    },
+    "stash-19": {
+      "cmd": "third_party/engines/stash-19.0/stash",
+      "no_threads": true,
+      "list_rating": null
+    },
+    "blunder": {
+      "cmd": "third_party/engines/blunder-8.5.5/blunder",
+      "no_threads": true,
+      "options": {
+        "UseBook": "false"
+      },
+      "list_rating": null
+    },
+    "stash-21": {
+      "cmd": "third_party/engines/stash-21.0/stash",
+      "no_threads": true,
+      "list_rating": null
+    },
+    "weiss-0.10": {
+      "cmd": "third_party/engines/weiss-0.10/weiss",
+      "no_threads": true,
+      "list_rating": null
+    },
+    "stash-23": {
+      "cmd": "third_party/engines/stash-23.0/stash",
+      "list_rating": null
+    },
+    "weiss-1.0": {
+      "cmd": "third_party/engines/weiss-1.0/weiss",
+      "options": {
+        "NoobBook": "false"
+      },
+      "list_rating": null
+    },
+    "stash-25": {
+      "cmd": "third_party/engines/stash-25.0/stash",
+      "list_rating": null
+    },
+    "stash-27": {
+      "cmd": "third_party/engines/stash-27.0/stash",
+      "list_rating": null
+    },
+    "weiss-1.2": {
+      "cmd": "third_party/engines/weiss-1.2/weiss",
+      "options": {
+        "OnlineSyzygy": "false",
+        "NoobBook": "false"
+      },
+      "list_rating": null
+    },
+    "stash-30": {
+      "cmd": "third_party/engines/stash-30.0/stash",
+      "list_rating": null
+    },
+    "stash-33": {
+      "cmd": "third_party/engines/stash-33.0/stash",
+      "list_rating": null
+    },
+    "weiss-2.0": {
+      "cmd": "third_party/engines/weiss-2.0/weiss",
+      "options": {
+        "OnlineSyzygy": "false",
+        "NoobBook": "false"
+      },
+      "list_rating": null
+    },
+    "ethereal-12.75": {
+      "cmd": "third_party/engines/ethereal-12.75/ethereal",
+      "list_rating": null
+    },
+    "stash-36": {
+      "cmd": "third_party/engines/stash-36.0/stash",
+      "list_rating": null
+    },
+    "stockfish": {
+      "cmd": "third_party/engines/stockfish/stockfish",
+      "list_rating": null
+    }
   }
 }
