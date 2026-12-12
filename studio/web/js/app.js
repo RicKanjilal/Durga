@@ -735,9 +735,9 @@ function renderStatus() {
     dot = 'dot';
     text = `Reviewing position ${Math.min(done + 1, total)} of ${total}`;
   } else if (state.view === 'review') {
-    text = state.review
-      ? `Reviewed ${state.review.evaluations.length} of ${state.review.total} positions · ${state.review.engine ?? ''}`
-      : 'Open a game, then start the review.';
+    const moves = state.game.mainLine().length;
+    if (state.review) text = `Reviewed ${state.review.evaluations.length} of ${state.review.total} positions · ${state.review.engine ?? ''}`;
+    else text = moves ? `Ready to review ${moves + 1} positions.` : 'Open a game, then start the review.';
   } else if (over) {
     text = over.result === '1/2-1/2' ? `${over.reason} · draw` : `${over.reason} · ${over.result === '1-0' ? 'White' : 'Black'} wins`;
   } else if (!state.engine) {

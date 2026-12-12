@@ -121,6 +121,7 @@ test('review finds a blunder and saves annotations', { skip, timeout: 60000 }, a
   await page.evaluate(`document.querySelector('.dialog textarea').value = '[White "A"]\\n[Black "B"]\\n\\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0'`);
   await clickButton('Load');
   await page.click('#tab-review');
+  assert.equal(await text('#status'), 'Ready to review 8 positions.');
   await page.evaluate(`document.querySelector('#strength').value = '250000'`);
   await page.click('#review-run');
   await page.waitFor(`document.querySelector('#status').textContent.startsWith('Reviewed 8 of 8')`, 40000);
