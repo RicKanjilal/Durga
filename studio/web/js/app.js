@@ -20,17 +20,26 @@ const load = () => {
     return {};
   }
 };
+// Saved data may be damaged or from another version: keep only what has the right shape.
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const saved = load();
-
+const pick = (value, valid, fallback) => (valid(value) ? value : fallback);
+const oneOf = (...list) => (v) => list.includes(v);
+const isBoolean = (v) => typeof v === 'boolean';
+const isString = (v) => typeof v === 'string';
 const prefs = {
-  theme: saved.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'),
-  board: saved.board ?? 'slate',
-  arrows: saved.arrows ?? true,
-  flipped: saved.flipped ?? false,
-  engineId: saved.engineId ?? null,
-  engineOptions: saved.engineOptions ?? {}, // engine id -> {Name: value}
-  stopMode: saved.stopMode ?? 'never',
-  stopValue: saved.stopValue ?? 10,
+  theme: pick(saved.theme, oneOf('light', 'dark'), matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'),
+  board: pick(saved.board, isString, 'slate'),
+  arrows: pick(saved.arrows, isBoolean, true),
+  flipped: pick(saved.flipped, isBoolean, false),
+  engineId: pick(saved.engineId, isString, null),
+  // engine id -> {Name: value}
+  engineOptions: Object.fromEntries(Object.entries(pick(saved.engineOptions, isObject, {}))
+    .filter(([, options]) => isObject(options))
+    .map(([id, options]) => [id, Object.fromEntries(Object.entries(options)
+      .filter(([, v]) => ['string', 'number', 'boolean'].includes(typeof v)))])),
+  stopMode: pick(saved.stopMode, oneOf('never', 'time', 'depth'), 'never'),
+  stopValue: pick(saved.stopValue, (v) => Number.isFinite(v) && v > 0, 10),
 };
 
 const state = {
@@ -107,11 +116,15 @@ function persist() {
 }
 
 function restoreGame() {
-  if (!saved.pgn) return;
-  const { games } = parsePgnDatabase(saved.pgn);
-  if (!games.length) return;
-  state.game = games[0];
-  for (const uci of saved.ply ?? []) if (!state.game.playUci(uci)) break;
+  if (typeof saved.pgn !== 'string') return;
+  try {
+    const { games } = parsePgnDatabase(saved.pgn);
+    if (!games.length) return;
+    state.game = games[0];
+    for (const uci of Array.isArray(saved.ply) ? saved.ply : []) if (!state.game.playUci(uci)) break;
+  } catch {
+    state.game = new Game(); // damaged autosave: start clean
+  }
 }
 
 // ---------------------------------------------------------------- engine
@@ -249,7 +262,12 @@ function step(action) {
 }
 
 function setGame(game) {
-  if (state.reviewRun) state.reviewRun.cancelled = true;
+  if (state.reviewRun) {
+    state.reviewRun.cancelled = true;
+    state.reviewRun = null;
+    client.cancel();
+    restoreEngineOptions();
+  }
   state.game = game;
   state.review = null;
   state.reviewProgress = null;
@@ -308,6 +326,11 @@ function savePgn() {
 
 // ---------------------------------------------------------------- review
 
+/** Undo the one-line, one-thread settings a review runs with. */
+function restoreEngineOptions() {
+  if (state.engine) applyOptions(optionValue('threads') === undefined ? {} : { Threads: optionValue('threads') });
+}
+
 async function runReview() {
   if (!state.engine) return;
   if (state.reviewRun) {
@@ -348,7 +371,7 @@ async function runReview() {
   }
   if (state.reviewRun !== run) return;
   state.reviewRun = null;
-  if (state.engine) applyOptions(optionValue('threads') === undefined ? {} : { Threads: optionValue('threads') });
+  restoreEngineOptions();
   if (failure) setEngineError(failure.message, true);
   refresh();
   renderAll();
@@ -703,7 +726,7 @@ function renderReview() {
   $('#strength').disabled = running;
   const progress = $('#review-progress');
   progress.hidden = !running;
-  if (running) {
+  if (running && state.reviewProgress) {
     progress.firstElementChild.style.width = `${(100 * state.reviewProgress.done) / state.reviewProgress.total}%`;
   }
   $('#review-summary').hidden = !state.review;
@@ -730,7 +753,7 @@ function renderStatus() {
   if (state.engineError) {
     dot = 'dot err';
     text = state.engineError.text;
-  } else if (state.reviewRun) {
+  } else if (state.reviewRun && state.reviewProgress) {
     const { done, total } = state.reviewProgress;
     dot = 'dot';
     text = `Reviewing position ${Math.min(done + 1, total)} of ${total}`;

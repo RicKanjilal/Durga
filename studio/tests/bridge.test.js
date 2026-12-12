@@ -223,6 +223,19 @@ test('end to end over WebSocket', { timeout: 15000 }, async () => {
   await studio.close();
 });
 
+test('two windows selecting one engine at the same moment: only one gets it', { timeout: 15000 }, async () => {
+  const registry = createRegistry({ extra: [{ name: 'Fake', path: FAKE, args: ['ok'] }], config: null, defaults: false });
+  const studio = createStudioServer(registry);
+  const port = await studio.listen(0);
+  const windows = [await client(port), await client(port)];
+  for (const ws of windows) await ws.until((m) => m.type === 'engines');
+  for (const ws of windows) ws.send({ type: 'select', engine: 'fake' });
+  const outcomes = await Promise.all(windows.map((ws) => ws.until((m) => m.type === 'engine' || m.type === 'engineExit')));
+  assert.deepEqual(outcomes.map((m) => m.type).sort(), ['engine', 'engineExit']);
+  for (const ws of windows) ws.close();
+  await studio.close();
+});
+
 test('foreign Origin and Host are refused', async () => {
   const studio = createStudioServer(createRegistry({ config: null, defaults: false }));
   const port = await studio.listen(0);

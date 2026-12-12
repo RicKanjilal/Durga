@@ -139,15 +139,24 @@ export class Session {
     if (!entry) throw new Error('unknown engine');
     await this._release();
     // One process per configured engine: the newest window takes it over.
-    await this.registry.owners.get(id)?.surrender();
+    // Claim it before waiting, so that two selects cannot both start one.
+    const previous = this.registry.owners.get(id);
+    this.registry.owners.set(id, this);
+    this._takeover = previous?.surrender();
+    await this._takeover;
+    if (this.closed || this.registry.owners.get(id) !== this) {
+      if (this.registry.owners.get(id) === this) this.registry.owners.delete(id);
+      else if (!this.closed) this._send({ type: 'engineExit', code: 'moved' });
+      return;
+    }
 
     const engine = new UciEngine(entry);
-    this.registry.owners.set(id, this);
     this.engine = engine;
     this.engineId = id;
     try {
       await engine.start();
     } catch (error) {
+      if (this.engine !== engine) return; // taken over while starting
       await this._release();
       throw error;
     }
@@ -171,6 +180,7 @@ export class Session {
 
   /** Another window selected the same engine. */
   async surrender() {
+    await this._takeover; // whoever we are displacing must be gone first
     if (!this.engine) return;
     this._send({ type: 'engineExit', code: 'moved' });
     await this._release();

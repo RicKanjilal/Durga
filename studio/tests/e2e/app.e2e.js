@@ -228,6 +228,26 @@ test('saved PGN holds the game and its variations', { skip }, async () => {
   assert.match(await page.evaluate(`window.savedBlob.text()`), /1\. e4 e5 \(1\.\.\. c5\) 2\. Nf3 \*/);
 });
 
+test('replacing the game during a review ends the review', { skip, timeout: 30000 }, async () => {
+  await page.click('#open');
+  await page.evaluate(`document.querySelector('.dialog textarea').value = '1. d4 d5 2. c4 e6 3. Nc3 Nf6 *'`);
+  await clickButton('Load');
+  await page.click('#tab-review');
+  await page.evaluate(`document.querySelector('#strength').value = '4000000'`);
+  await page.click('#review-run');
+  await page.waitFor(`document.querySelector('#status').textContent.startsWith('Reviewing')`);
+  await page.click('#new');
+  await page.waitFor(`document.querySelector('#status').textContent === 'Open a game, then start the review.'`);
+  assert.equal(await text('#review-run'), 'Review game');
+  await page.click('#tab-analyse');
+});
+
+test('damaged saved data is discarded, not fatal', { skip }, async () => {
+  await page.evaluate(`localStorage.setItem('durga-studio', JSON.stringify({ pgn: '1. e4 *', ply: 5, engineOptions: 'x', stopMode: 7 }))`);
+  await page.goto(url);
+  await searching();
+});
+
 test('no errors in the browser console', { skip }, () => {
   assert.deepEqual(page.errors, []);
 });
