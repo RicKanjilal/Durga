@@ -45,10 +45,12 @@ export class EngineClient {
         return;
       case 'engineExit':
         this._settle({ cancelled: true });
-        return this.handlers.onExit(message.message);
-      case 'error':
-        if (current) return this._settle(null, new Error(message.message));
-        if (message.id === undefined) return this.handlers.onError(message.message);
+        return this.handlers.onExit(message);
+      case 'error': {
+        const error = Object.assign(new Error(message.message), { code: message.code, detail: message.detail });
+        if (current) return this._settle(null, error);
+        if (message.id === undefined) return this.handlers.onError(error);
+      }
     }
   }
 

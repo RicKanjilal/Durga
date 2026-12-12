@@ -102,9 +102,6 @@ export class Position {
 
   static fromFEN(fen) {
     const parts = String(fen).trim().split(/\s+/);
-    if (parts.length < 4 && parts.length !== 2 && parts.length !== 1) {
-      throw new FenError('FEN needs a placement, side to move, castling and en-passant field');
-    }
     const [placement, turn = 'w', castlingField = '-', epField = '-', half = '0', full = '1'] = parts;
     if (parts.length > 6) throw new FenError('FEN has too many fields');
 
@@ -163,7 +160,7 @@ export class Position {
       }
     }
 
-    if (!/^\d+$/.test(half) || !/^\d+$/.test(full)) throw new FenError('Move counters must be numbers');
+    if (!/^\d{1,6}$/.test(half) || !/^\d{1,6}$/.test(full)) throw new FenError('Move counters must be small numbers');
     const pos = new Position(board, turn, castling, ep, Number(half), Math.max(1, Number(full)));
     const other = turn === 'w' ? 'b' : 'w';
     if (attacked(board, pos.kingSquare(other), turn)) {
@@ -360,7 +357,7 @@ export class Position {
 
   /** Legal move matching a SAN string (lenient about suffixes), or null. */
   parseSan(text) {
-    const s = String(text).replace(/[+#!?]+$/g, '').replace(/0/g, 'O').replace(/e\.p\.$/, '');
+    const s = String(text).replace(/\s*e\.p\./, '').replace(/[+#!?]+$/g, '').replace(/0/g, 'O');
     const legal = this.legalMoves();
     if (s === 'O-O' || s === 'O-O-O') {
       const flag = s === 'O-O' ? 'castleK' : 'castleQ';

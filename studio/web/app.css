@@ -34,6 +34,7 @@ img.ic{filter:none}
 .review-start .input{width:auto;flex:1;min-width:140px}
 .judged{padding:0 var(--s3) var(--s2);color:var(--text-3);font-size:var(--fs-sm)}
 .judged summary{cursor:pointer}
+.judged pre{white-space:pre-wrap;word-break:break-word;max-height:140px;overflow:auto;font:var(--fs-xs) var(--font-mono);user-select:text}
 .compare .note{grid-column:1/-1;color:var(--text-3)}
 #review-summary .summary{padding-bottom:var(--s2)}
 

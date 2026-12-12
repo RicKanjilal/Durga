@@ -9,7 +9,8 @@
 //   {type:"engines", engines:[{id,name}], default}
 //   {type:"engine", id, name, author, options:[...]}
 //   {type:"info", id, line} | {type:"bestmove", id, bestmove, ponder}
-//   {type:"engineExit", message} | {type:"error", message, id?}
+//   {type:"engineExit", code, detail} | {type:"error", message, code?, detail?, id?}
+// code is "startup" | "unresponsive" | "crashed" | "moved".
 
 import { UciEngine } from './uci-engine.js';
 import { Position } from '../web/js/chess/position.js';
@@ -69,7 +70,8 @@ export class Session {
   }
 
   _fail(error, id) {
-    this._send({ type: 'error', message: error.message, ...(id === undefined ? {} : { id }) });
+    const { message, code, detail } = error;
+    this._send({ type: 'error', message, code, detail, id });
   }
 
   _receive(text) {
@@ -87,6 +89,8 @@ export class Session {
 
   async _apply(message) {
     if (this.closed) return;
+    // A dead engine has already been reported; later requests add nothing.
+    if (message?.type !== 'select' && this.engine && !this.engine.alive) return;
     switch (message?.type) {
       case 'select':
         return this._select(message.engine);
@@ -105,7 +109,7 @@ export class Session {
           .then((result) => {
             if (!result.cancelled) this._send({ type: 'bestmove', id, ...result });
           })
-          .catch((error) => this._fail(error, id));
+          .catch((error) => engine.alive && this._fail(error, id));
         return;
       }
       default:
@@ -121,16 +125,22 @@ export class Session {
   async _select(id) {
     const entry = this.registry.get(id);
     if (!entry) throw new Error('unknown engine');
-    const previous = this.engine;
-    this.engine = null;
-    await previous?.quit();
+    await this._release();
+    // One process per configured engine: the newest window takes it over.
+    await this.registry.owners.get(id)?.surrender();
 
     const engine = new UciEngine(entry);
-    await engine.start();
-    if (this.closed) return engine.quit();
-    engine.on('exit', (message) => this._send({ type: 'engineExit', message }));
+    this.registry.owners.set(id, this);
     this.engine = engine;
     this.engineId = id;
+    try {
+      await engine.start();
+    } catch (error) {
+      await this._release();
+      throw error;
+    }
+    if (this.closed || this.engine !== engine) return engine.quit();
+    engine.on('exit', ({ code, detail }) => this._send({ type: 'engineExit', code, detail }));
     this._send({
       type: 'engine',
       id,
@@ -140,9 +150,23 @@ export class Session {
     });
   }
 
+  async _release() {
+    const { engine, engineId } = this;
+    this.engine = null;
+    if (this.registry.owners.get(engineId) === this) this.registry.owners.delete(engineId);
+    await engine?.quit();
+  }
+
+  /** Another window selected the same engine. */
+  async surrender() {
+    if (!this.engine) return;
+    this._send({ type: 'engineExit', code: 'moved' });
+    await this._release();
+  }
+
   async dispose() {
     if (this.closed) return;
     this.closed = true;
-    await this.engine?.quit();
+    await this._release();
   }
 }

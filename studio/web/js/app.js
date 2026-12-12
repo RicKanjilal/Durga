@@ -39,7 +39,7 @@ const state = {
   engines: [],
   engine: null, // {id, name, options}
   selecting: null, // id of an engine that is starting
-  engineError: null, // {text, restart}
+  engineError: null, // {text, restart, detail}
   analysisOn: true,
   search: 'idle', // idle | searching | paused | done
   lines: [], // index = multipv - 1
@@ -48,6 +48,13 @@ const state = {
   review: null,
   reviewRun: null, // {cancelled}
   reviewProgress: null,
+};
+
+const ENGINE_FAILURES = {
+  startup: 'The engine did not respond at start-up.',
+  unresponsive: 'The engine stopped responding and was closed.',
+  crashed: 'Engine stopped unexpectedly.',
+  moved: 'This engine is now in use in another window.',
 };
 
 const client = new EngineClient({
@@ -67,14 +74,14 @@ const client = new EngineClient({
     renderEngineHeader();
     refresh();
   },
-  onError(text) {
+  onError(error) {
     state.selecting = null;
-    setEngineError(text, !state.engine);
+    setEngineError(ENGINE_FAILURES[error.code] ?? error.message, !state.engine, error.detail);
   },
-  onExit() {
+  onExit({ code, detail }) {
     state.engine = null;
     state.reviewRun && (state.reviewRun.cancelled = true);
-    setEngineError('Engine stopped unexpectedly.', true);
+    setEngineError(ENGINE_FAILURES[code] ?? ENGINE_FAILURES.crashed, true, detail);
   },
   onDisconnect() {
     state.engine = null;
@@ -113,8 +120,8 @@ function selectEngine(id) {
   client.select(id);
 }
 
-function setEngineError(text, restart = false) {
-  state.engineError = { text, restart };
+function setEngineError(text, restart = false, detail = '') {
+  state.engineError = { text, restart, detail };
   state.search = 'idle';
   clearAnalysis();
   renderAll();
@@ -153,7 +160,7 @@ let debounce = 0;
 function refresh() {
   clearTimeout(debounce);
   if (state.reviewRun) return;
-  const over = state.game.status();
+  const over = gameOver();
   const wanted = state.engine && state.analysisOn && state.view === 'analyse' && !over;
   if (!wanted) {
     if (state.search === 'searching') client.cancel();
@@ -366,6 +373,12 @@ function renderPlayers() {
   };
   $('#player-top').replaceChildren(...strip(prefs.flipped ? 'w' : 'b'));
   $('#player-bottom').replaceChildren(...strip(prefs.flipped ? 'b' : 'w'));
+}
+
+const FINAL = new Set(['Checkmate', 'Stalemate', 'Insufficient material']);
+/** The rules result when there is nothing left to analyse. */
+function gameOver(status = state.game.status()) {
+  return status && FINAL.has(status.reason) ? status : null;
 }
 
 /** White-view score of the position on the board, if known. */
@@ -685,7 +698,8 @@ function renderReview() {
 
 function renderStatus() {
   const node = state.game.current;
-  const over = state.game.status();
+  const status = state.game.status();
+  const over = gameOver(status);
   let dot = 'dot off';
   let text;
   if (state.engineError) {
@@ -714,9 +728,14 @@ function renderStatus() {
   } else if (state.search === 'done') {
     text = `Done · depth ${state.info.depth ?? '–'}`;
   } else text = 'Ready';
+  // Repetition and the fifty-move rule are claims: analysis carries on.
+  if (status && !over && !state.engineError && state.view === 'analyse') text = `${status.reason} · draw · ${text}`;
   $('#status-dot').className = dot;
   if ($('#status').textContent !== text) $('#status').textContent = text;
   $('#restart').hidden = !state.engineError?.restart;
+  const detail = state.engineError?.detail ?? '';
+  $('#details').hidden = !detail;
+  if ($('#details pre').textContent !== detail) $('#details pre').textContent = detail;
 }
 
 // ---------------------------------------------------------------- controls

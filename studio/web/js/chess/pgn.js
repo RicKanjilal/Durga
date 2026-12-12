@@ -12,19 +12,24 @@ const SUFFIX_NAG = { '!': 1, '?': 2, '!!': 3, '??': 4, '!?': 5, '?!': 6 };
 function tokenize(text) {
   const tokens = [];
   const re =
-    /\s+|\{([^}]*)\}?|;([^\n]*)|^%[^\n]*|\[\s*([A-Za-z0-9_]+)\s+"((?:\\.|[^"\\])*)"\s*\]|(\()|(\))|\$(\d+)|(1-0|0-1|1\/2-1\/2|\*)|\d+\s*\.+|\.+|([^\s{}()\[\];$.]+)|(.)/gmy;
+    /\s+|\{([^}]*)\}|;([^\n]*)|^%[^\n]*|\[\s*([A-Za-z0-9_]+)\s+"((?:\\.|[^"\\])*)"\s*\]|(\()|(\))|\$(\d+)|(1 ?[-–] ?0(?![-\w])|0 ?[-–] ?1(?![-\w\/])|1\/2(?: ?[-–] ?1\/2)?|\*)|\d+\s*\.+|\.+|e\.p\.|([^\s{}()\[\];$.]+?(?=e\.p\.)|[^\s{}()\[\];$.]+)|(\{)[^}]*$|(.)/gmy;
   let m;
   while ((m = re.exec(text))) {
-    const [, brace, semi, tag, value, open, close, nag, result, word, bad] = m;
+    const [, brace, semi, tag, value, open, close, nag, result, word, unclosed, bad] = m;
     if (brace !== undefined) tokens.push({ type: 'comment', text: brace.replace(/\s+/g, ' ').trim() });
     else if (semi !== undefined) tokens.push({ type: 'comment', text: semi.trim() });
-    else if (tag !== undefined) tokens.push({ type: 'tag', tag, value: value.replace(/\\(.)/g, '$1') });
+    else if (tag !== undefined) tokens.push({ type: 'tag', tag, value: value.replace(/\\(["\\])/g, '$1') });
     else if (open) tokens.push({ type: 'open' });
     else if (close) tokens.push({ type: 'close' });
     else if (nag !== undefined) tokens.push({ type: 'nag', nag: Number(nag) });
-    else if (result) tokens.push({ type: 'result', result });
+    else if (result) {
+      // Accept en dashes, spaces and a bare "1/2"; store the standard form.
+      const plain = result.replace(/ /g, '').replace('\u2013', '-');
+      tokens.push({ type: 'result', result: plain === '1/2' ? '1/2-1/2' : plain });
+    }
     else if (word) tokens.push({ type: 'move', text: word });
-    else if (bad) throw new PgnError(`Unexpected character "${bad}" in PGN`);
+    else if (unclosed) tokens.push({ type: 'error', message: 'A comment is opened with "{" but never closed' });
+    else if (bad) tokens.push({ type: 'error', message: `Unexpected character "${bad}" in PGN` });
   }
   return tokens;
 }
@@ -73,6 +78,14 @@ function buildGame({ tags, body }) {
 
   for (const token of body) {
     switch (token.type) {
+      case 'error': {
+        const error = new PgnError(token.message);
+        if (!stack.length && game.root.children.length) {
+          game.toStart();
+          error.partial = game;
+        }
+        throw error;
+      }
       case 'move': {
         const suffix = /[!?]+$/.exec(token.text)?.[0];
         const san = suffix ? token.text.slice(0, -suffix.length) : token.text;
@@ -215,16 +228,27 @@ export function toPgn(game, annotate = (node) => node) {
   lineTokens(game.root, tokens, annotate);
   tokens.push(headers.Result || '*');
 
+  // Wrap at 80 columns. Parentheses stick to their neighbour and comments may
+  // break between words, but never inside a [%...] command.
+  const words = [];
+  let prefix = '';
+  for (const token of tokens) {
+    if (token === '(') prefix += token;
+    else if (token === ')') words[words.length - 1] += token;
+    else {
+      const parts = token.startsWith('{') ? token.match(/\[%[^\]]*\]\}?|\{?\[%[^\]]*\]\}?|\S+/g) : [token];
+      parts[0] = prefix + parts[0];
+      prefix = '';
+      words.push(...parts);
+    }
+  }
   const lines = [];
   let line = '';
-  let glue = false;
-  for (const token of tokens) {
-    const space = line && !glue && token !== ')';
-    if (space && line.length + 1 + token.length > 79) {
+  for (const word of words) {
+    if (line && line.length + 1 + word.length > 79) {
       lines.push(line);
-      line = token;
-    } else line += (space ? ' ' : '') + token;
-    glue = token === '(';
+      line = word;
+    } else line += (line ? ' ' : '') + word;
   }
   lines.push(line);
   return `${tagLines.join('\n')}\n\n${lines.join('\n')}\n`;

@@ -22,8 +22,9 @@ let url;
 
 before(async () => {
   if (skip) return;
+  const crasher = { name: 'Crasher', path: path.join(here, '../fake-engine.js'), args: ['crash'] };
   studio = createStudioServer(
-    createRegistry({ extra: [{ name: 'Test engine', path: ENGINE }], config: null, defaults: false }),
+    createRegistry({ extra: [{ name: 'Test engine', path: ENGINE }, crasher], config: null, defaults: false }),
   );
   url = `http://127.0.0.1:${await studio.listen(0)}/`;
   page = await launch();
@@ -148,6 +149,21 @@ test('layout: no scroll on desktop, no horizontal overflow on a phone', { skip }
     if (width > 820) assert.ok(size.h <= height, `${width}x${height}: page scrolls to ${size.h}`);
     await page.screenshot(path.join(SHOTS, `${name}.png`));
   }
+});
+
+test('a crashing engine is reported with its diagnostics and can be swapped out', { skip }, async () => {
+  const choose = async (id) => {
+    await page.click('#settings');
+    await page.evaluate(`document.querySelector('#set-engine').value = '${id}'`);
+    await clickButton('Apply');
+  };
+  await choose('crasher');
+  await page.waitFor(`document.querySelector('#status').textContent === 'Engine stopped unexpectedly.'`);
+  assert.equal(await page.evaluate(`document.querySelector('#restart').hidden`), false);
+  assert.match(await text('#details pre'), /segmentation fault/);
+  await choose('test-engine');
+  await searching();
+  assert.equal(await page.evaluate(`document.querySelector('#details').hidden`), true);
 });
 
 test('no errors in the browser console', { skip }, () => {

@@ -2,7 +2,9 @@
 // Scriptable UCI engine for bridge tests. argv[2] selects a misbehaviour.
 import { createInterface } from 'node:readline';
 
-const mode = process.argv[2] ?? 'ok';
+const mode = process.argv[2];
+// "node --test tests/" also runs this file; without a mode there is nothing to do.
+if (!mode) process.exit(0);
 const out = (line) => process.stdout.write(`${line}\n`);
 let timer = null;
 let lastPosition = '';
@@ -19,6 +21,7 @@ createInterface({ input: process.stdin }).on('line', (line) => {
   const [command] = line.split(' ');
   if (command === 'uci') {
     if (mode === 'mute') return;
+    if (mode === 'crash') process.stderr.write('fake: segmentation fault\n');
     out('id name Fake 1.0');
     out('id author Tests');
     out('option name Hash type spin default 16 min 1 max 128');

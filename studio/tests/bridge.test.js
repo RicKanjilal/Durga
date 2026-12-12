@@ -1,5 +1,5 @@
 // Run with --experimental-websocket (see package.json) for the client global.
-import { test } from 'node:test';
+import { test as nodeTest, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
 import { chmodSync, existsSync } from 'node:fs';
@@ -13,7 +13,18 @@ import { START_FEN } from '../web/js/chess/position.js';
 
 const FAKE = fileURLToPath(new URL('./fake-engine.js', import.meta.url));
 chmodSync(FAKE, 0o755);
-const fake = (mode) => new UciEngine({ path: FAKE, args: mode ? [mode] : [] });
+const spawned = [];
+const fake = (mode = 'ok') => {
+  const engine = new UciEngine({ path: FAKE, args: [mode] });
+  spawned.push(engine);
+  return engine;
+};
+// Every test has a hard limit, and no engine outlives the file.
+const test = (name, options, fn) =>
+  typeof options === 'function'
+    ? nodeTest(name, { timeout: 20000 }, options)
+    : nodeTest(name, { timeout: 20000, ...options }, fn);
+after(() => spawned.forEach((engine) => engine._kill()));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 test('info lines are parsed, including mate and bounds', () => {
@@ -106,7 +117,9 @@ test('crash during search is reported', async () => {
   await engine.start();
   const exit = new Promise((resolve) => engine.once('exit', resolve));
   await assert.rejects(engine.analyse({ fen: START_FEN }), /engine exited/);
-  assert.match(await exit, /code 1/);
+  const error = await exit;
+  assert.equal(error.code, 'crashed');
+  assert.match(error.detail, /code 1[\s\S]*segmentation fault/);
   await assert.rejects(engine.analyse({ fen: START_FEN }), /not running/);
 });
 
@@ -114,7 +127,7 @@ test('an engine that ignores stop is killed', { timeout: 15000 }, async () => {
   const engine = fake('deaf');
   await engine.start();
   const search = engine.analyse({ fen: START_FEN });
-  const failed = assert.rejects(search, /engine exited/);
+  const failed = assert.rejects(search, { code: 'unresponsive' });
   await sleep(20);
   await engine.stop();
   await failed;
@@ -122,7 +135,7 @@ test('an engine that ignores stop is killed', { timeout: 15000 }, async () => {
 });
 
 test('an engine that never says uciok times out', { timeout: 15000 }, async () => {
-  await assert.rejects(fake('mute').start(), /uciok/);
+  await assert.rejects(fake('mute').start(), { code: 'startup', message: /uciok/ });
 });
 
 test('a missing binary fails cleanly', async () => {
@@ -167,7 +180,7 @@ async function client(port) {
 }
 
 test('end to end over WebSocket', { timeout: 15000 }, async () => {
-  const registry = createRegistry({ extra: [{ name: 'Fake', path: FAKE }], config: null, defaults: false });
+  const registry = createRegistry({ extra: [{ name: 'Fake', path: FAKE, args: ['ok'] }], config: null, defaults: false });
   const studio = createStudioServer(registry);
   const port = await studio.listen(0);
   const ws = await client(port);
@@ -190,6 +203,12 @@ test('end to end over WebSocket', { timeout: 15000 }, async () => {
   ws.send({ type: 'stop' });
   assert.equal((await ws.until((m) => m.type === 'bestmove')).id, 3);
 
+  // One process per engine: a second window takes it over.
+  const other = await client(port);
+  other.send({ type: 'select', engine: 'fake' });
+  assert.equal((await ws.until((m) => m.type === 'engineExit')).code, 'moved');
+  await other.until((m) => m.type === 'engine');
+  other.close();
   ws.close();
   await studio.close();
 });

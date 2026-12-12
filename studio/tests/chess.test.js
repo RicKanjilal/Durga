@@ -151,3 +151,31 @@ test('PGN errors are reported, and do not abort other games', () => {
   assert.equal(errors[0].index, 1);
   assert.throws(() => parsePgn(''), PgnError);
 });
+
+test('PGN edge cases: escapes, e.p., wrapping, unclosed comments', () => {
+  const tagged = parsePgn('[Event "C:\\Games\\x"]\n\n1. e4 *');
+  assert.equal(tagged.headers.Event, 'C:\\Games\\x');
+  for (const ep of ['exd6 e.p.', 'exd6e.p.']) {
+    const game = parsePgn(`1. e4 a6 2. e5 d5 3. ${ep} cxd6 *`);
+    assert.deepEqual(game.mainLine().slice(4).map((n) => n.san), ['exd6', 'cxd6']);
+  }
+  const long = parsePgn(`1. e4 {${'word '.repeat(60)}[%eval 0.25]} e5 (1... c5 (1... e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 Be7 5. e5 Nfd7)) *`);
+  assert.ok(toPgn(long).split('\n').every((line) => line.length <= 80));
+  assert.equal(toPgn(parsePgn(toPgn(long))), toPgn(long));
+  const { games, errors } = parsePgnDatabase('1. e4 e5 {never closed 2. Nf3 *');
+  assert.equal(games.length, 0);
+  assert.match(errors[0].message, /never closed/);
+  assert.equal(errors[0].partial.mainLine().length, 2);
+  assert.throws(() => Position.fromFEN('4k3/8/8/8/8/8/8/4K3 w - - 1234567890123 1'), FenError);
+  assert.equal(Position.fromFEN('4k3/8/8/8/8/8/8/4K3 w -').turn, 'w');
+});
+
+test('PGN result spellings', () => {
+  for (const [written, result] of [['1\u20130', '1-0'], ['0 - 1', '0-1'], ['1/2', '1/2-1/2'], ['1/2-1/2', '1/2-1/2']]) {
+    const game = parsePgn(`1. e4 e5 ${written}`);
+    assert.equal(game.headers.Result, result, written);
+    assert.equal(game.mainLine().length, 2);
+  }
+  const castled = parsePgn('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. 0-0 Nf6 *');
+  assert.equal(castled.mainLine()[6].san, 'O-O');
+});

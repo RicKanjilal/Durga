@@ -62,6 +62,7 @@ export function createRegistry({ extra = [], config = path.join(studioDir, 'engi
   }
 
   return {
+    owners: new Map(), // engine id -> the session currently running it
     problems,
     get: (id) => entries.get(id) ?? null,
     list: () => [...entries.values()].map(({ id, name }) => ({ id, name })),

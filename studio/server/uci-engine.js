@@ -7,13 +7,21 @@ import { EventEmitter } from 'node:events';
 import path from 'node:path';
 
 const HANDSHAKE_TIMEOUT = 5000;
-const READY_TIMEOUT = 30000; // large Hash allocations are slow
+const READY_TIMEOUT = 10000; // contract §6: Hash allocation may be slow
 const STOP_TIMEOUT = 5000;
+const QUIT_TIMEOUT = 1000;
+const STDERR_LINES = 10;
 // Some engines (VX++ among them) lose a "stop" that arrives before their search
 // thread is up, then hang. Hold it until the first scored line, or this long.
 const START_GRACE = 150;
 
-export class EngineError extends Error {}
+/** code: "startup" | "unresponsive" | "crashed" for process failures. */
+export class EngineError extends Error {
+  constructor(message, code) {
+    super(message);
+    this.code = code;
+  }
+}
 
 const INFO_NUMBERS = new Set(['depth', 'seldepth', 'multipv', 'nodes', 'nps', 'hashfull', 'time']);
 
@@ -58,7 +66,7 @@ export function parseOption(line) {
   return option;
 }
 
-/** Emits "exit" (message) when the process dies unexpectedly. */
+/** Emits "exit" (EngineError) when the process dies unexpectedly. */
 export class UciEngine extends EventEmitter {
   constructor({ path: binary, args = [] }) {
     super();
@@ -74,15 +82,29 @@ export class UciEngine extends EventEmitter {
     this._search = null;
     this._generation = 0;
     this._quitting = false;
+    this._starting = false;
+    this._failure = null; // why we killed it
+    this._stderr = [];
+  }
+
+  /** Last diagnostic lines, for the crash report. */
+  get stderrTail() {
+    return this._stderr.join('\n');
   }
 
   async start() {
     const proc = spawn(this.binary, this.args, {
       cwd: path.dirname(this.binary),
-      stdio: ['pipe', 'pipe', 'ignore'],
+      stdio: ['pipe', 'pipe', 'pipe'],
     });
     this._proc = proc;
     this.alive = true;
+    this._starting = true;
+    proc.stderr.setEncoding('utf8');
+    proc.stderr.on('data', (chunk) => {
+      const lines = chunk.split('\n').filter((l) => l.trim()).map((l) => l.slice(0, 300));
+      this._stderr = [...this._stderr, ...lines].slice(-STDERR_LINES);
+    });
 
     let pending = '';
     proc.stdout.setEncoding('utf8');
@@ -113,8 +135,11 @@ export class UciEngine extends EventEmitter {
       await this._ask('isready', 'readyok', READY_TIMEOUT);
     } catch (error) {
       this._kill();
+      error.code = 'startup';
+      error.detail = [error.message, this.stderrTail].filter(Boolean).join('\n');
       throw error;
     } finally {
+      this._starting = false;
       this._listeners.delete(collect);
     }
   }
@@ -135,10 +160,11 @@ export class UciEngine extends EventEmitter {
         else resolve();
       };
       const onLine = (line) => line.trim() === reply && finish();
-      const onDead = (message) => finish(new EngineError(message));
+      const onDead = (error) => finish(new EngineError(error.message, error.code));
       const timer = setTimeout(() => {
-        finish(new EngineError(`engine did not answer "${reply}" within ${timeout} ms`));
-        this._kill();
+        const message = `engine did not answer "${reply}" within ${timeout} ms`;
+        finish(new EngineError(message, 'unresponsive'));
+        this._kill(message);
       }, timeout);
       this._listeners.add(onLine);
       this.on('dead', onDead);
@@ -153,13 +179,18 @@ export class UciEngine extends EventEmitter {
   _died(message) {
     if (!this.alive) return;
     this.alive = false;
-    this._search?.fail(new EngineError(message));
+    const error = this._failure
+      ? new EngineError(`${this._failure}; ${message}`, 'unresponsive')
+      : new EngineError(message, 'crashed');
+    error.detail = [error.message, this.stderrTail].filter(Boolean).join('\n');
+    this._search?.fail(error);
     this._search = null;
-    this.emit('dead', message);
-    if (!this._quitting) this.emit('exit', message);
+    this.emit('dead', error);
+    if (!this._quitting && !this._starting) this.emit('exit', error);
   }
 
-  _kill() {
+  _kill(reason) {
+    this._failure ??= reason ?? null;
     this._proc?.kill('SIGKILL');
   }
 
@@ -176,7 +207,7 @@ export class UciEngine extends EventEmitter {
     await search.started;
     if (this._search !== search) return; // finished by itself meanwhile
     this._send('stop');
-    const timer = setTimeout(() => this._kill(), STOP_TIMEOUT);
+    const timer = setTimeout(() => this._kill(`no "bestmove" within ${STOP_TIMEOUT} ms of "stop"`), STOP_TIMEOUT);
     try {
       await search.done.catch(() => {});
     } finally {
@@ -298,7 +329,7 @@ export class UciEngine extends EventEmitter {
     } catch {
       return;
     }
-    const timer = setTimeout(() => this._kill(), 1500);
+    const timer = setTimeout(() => this._kill(), QUIT_TIMEOUT);
     await exited;
     clearTimeout(timer);
   }
