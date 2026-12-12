@@ -42,12 +42,14 @@ Fonts: Manrope (UI), JetBrains Mono (eval chips). Both are installed here; keep 
 - Lines setting is disabled, with a tooltip, if the engine has no `MultiPV` option. Clamp all options to the engine's advertised min/max. Settings renders any other option the engine reports under a collapsed **Advanced** section (spin → number, check → switch, combo → select, string → text, button → button), per `docs/UCI_CONTRACT.md`.
 - "Stop analysis" = never / after N seconds / at depth N; show the matching number field when chosen.
 
-**Eval bar:** White's share = `wp(cp)` (section 5). Label sits on the leading side's end, unsigned (`2.6`, `#5`).
+**Eval bar:** White's share = `wp(cp)` (section 5). Label sits on the leading side's end, unsigned (`2.6`, `#5`); from 10 pawns up drop the decimal (`10`) so it fits the bar.
 
 **Move list:** current move highlighted and kept in view. Playing a different move from the middle of a game creates a variation (indented row below); it must **never overwrite the loaded game**.
 
 ## 5. Game review
 Flow: load PGN → "Review game" button with strength choice **Quick 0.5 s / Standard 1.5 s / Deep 5 s per position** → progress `Reviewing move 12 of 33` with Cancel (keeps partial results) → summary. MultiPV 1. Live analysis is paused while reviewing.
+
+Once a review finishes, the setup row (time per position, run button) collapses to a small **Review again** button so the results get the height. Positions not yet reviewed are blank on the graph, not dark. If the panel cannot fit, it scrolls inside itself; it never overlaps the status line.
 
 Panel, top to bottom: eval graph, summary table, comparison card (Played vs Best, each with score and line), move list with glyphs.
 
@@ -93,7 +95,7 @@ Dialogs: **FEN** (current FEN prefilled, Copy, Load). **PGN** (paste area plus f
 Shortcuts are ignored while typing in a field.
 
 ## 8. Accessibility
-Every icon button has `aria-label` and a tooltip naming its shortcut. Visible focus ring. Board squares are keyboard reachable (arrows move focus, Enter selects) and labelled (`e4, white pawn`). Labels never rely on colour alone (glyphs carry the meaning). Theme and board choice persist; first run follows `prefers-color-scheme`.
+Every icon button has `aria-label` and a tooltip naming its shortcut. Visible focus ring. Board squares are keyboard reachable: **Tab** into the board, then arrows move focus and Enter selects. A mouse or touch press must **not** give the board keyboard focus, so `←` `→` keep stepping through moves after a move made with the pointer and labelled (`e4, white pawn`). Labels never rely on colour alone (glyphs carry the meaning). Theme and board choice persist; first run follows `prefers-color-scheme`.
 
 ## 9. Design acceptance checklist (used for my review)
 - [ ] 1440×900 and 1280×800: no page scroll, no clipped controls

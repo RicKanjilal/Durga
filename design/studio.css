@@ -135,6 +135,8 @@ textarea.input{height:140px;padding:var(--s2) var(--s3);font:var(--fs-sm)/1.5 va
 }
 @media (max-width:560px){
   .topbar{height:auto;flex-wrap:wrap;padding:var(--s2)}
+  .topbar .actions{order:2;width:100%;margin-left:0;flex-wrap:nowrap;justify-content:space-between}
+  .topbar .actions .btn:not(.icon){flex:1 1 auto;padding:0 var(--s1)}
   .topbar .tabs{order:3;width:100%}
   .topbar .tab{flex:1}
 }
