@@ -3,6 +3,7 @@
 import { createInterface } from 'node:readline';
 import { Position } from '../../studio/web/js/chess/position.js';
 
+const MODE = process.env.STUB_MODE ?? 'ok'; // ok | mute (no uciok) | crash (exit on go) | deaf (ignores stop)
 const VALUE = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
 const out = line => process.stdout.write(line + '\n');
 let pos = Position.start(), multipv = 1, timer = null, best = '0000';
@@ -27,7 +28,7 @@ function stop() { if (!timer) return; clearTimeout(timer); timer = null; out(`be
 
 createInterface({ input: process.stdin }).on('line', line => {
   const t = line.trim().split(/\s+/);
-  if (t[0] === 'uci') { out('id name Review stub'); out('id author design review'); out('option name Hash type spin default 16 min 1 max 128'); out('option name Threads type spin default 1 min 1 max 8'); out('option name MultiPV type spin default 1 min 1 max 8'); out('uciok'); }
+  if (t[0] === 'uci') { if (MODE === 'mute') return; out('id name Review stub'); out('id author design review'); out('option name Hash type spin default 16 min 1 max 128'); out('option name Threads type spin default 1 min 1 max 8'); out('option name MultiPV type spin default 1 min 1 max 8'); out('uciok'); }
   else if (t[0] === 'isready') out('readyok');
   else if (line.startsWith('setoption name MultiPV')) multipv = Number(t.at(-1));
   else if (t[0] === 'position') {
@@ -35,11 +36,12 @@ createInterface({ input: process.stdin }).on('line', line => {
     pos = t[1] === 'startpos' ? Position.start() : Position.fromFEN(t.slice(2, moves < 0 ? t.length : moves).join(' '));
     if (moves >= 0) for (const u of t.slice(moves + 1)) pos = apply(pos, pos.parseUci(u));
   } else if (t[0] === 'go') {
+    if (MODE === 'crash') { process.stderr.write('stub: simulated segmentation fault\n'); process.exit(139); }
     const all = lines();
     best = all[0]?.pv[0] ?? '0000';
     all.slice(0, multipv).forEach((l, i) => out(`info depth 2 seldepth 2 multipv ${i + 1} score ${l.mate ? 'mate ' + l.mate : 'cp ' + l.cp} nodes 1234 nps 100000 time 12 pv ${l.pv.join(' ')}`));
     const limited = /movetime|depth|nodes/.test(line);
     timer = setTimeout(limited ? stop : () => {}, limited ? 30 : 3600000);
-  } else if (t[0] === 'stop') stop();
+  } else if (t[0] === 'stop') { if (MODE !== 'deaf') stop(); }
   else if (t[0] === 'quit') process.exit(0);
 });

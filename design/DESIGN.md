@@ -81,7 +81,9 @@ Panel, top to bottom: eval graph, summary table, comparison card (Played vs Best
 | Limit reached | `Done · depth 24` (grey) | |
 | Game over | `Checkmate · White wins` / `Stalemate · draw` | Do not start the engine |
 | Engine missing | `Engine not found at <path>. Choose one in Settings.` (red) | Board stays fully usable |
-| Engine crashed | `Engine stopped unexpectedly. Restart` (red, button) | No silent restart loop |
+| Engine crashed | `Engine stopped unexpectedly. Restart` (red, button) | No silent restart loop. Last stderr lines under a collapsed **Details** (contract §6.7) |
+| No `uciok` / `readyok` in time | `The engine did not respond at start-up.` (red, Restart) | Protocol detail goes under **Details**, not in the status line |
+| No `bestmove` after stop | `The engine stopped responding and was closed.` (red, Restart) | |
 | Bad FEN | Inline in dialog: `That FEN isn't valid: <reason>` | Dialog stays open, board unchanged |
 | Bad PGN | `Couldn't read this PGN at move 14 (Nxz9).` | Offer to load the moves up to there |
 | Empty move list | `Play a move on the board, or open a PGN.` | |
