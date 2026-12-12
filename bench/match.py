@@ -281,6 +281,17 @@ def regenerate_history():
             lines.append(f"| {i} | {r['date']} | {r['label']}{status} | {r['hero']['name']} ({r['hero']['id']}, {r['hero']['sha']}) | "
                          f"{opp} ({r['opponents'][opp]['id']}) | {r['limit']} | {r['threads']}T/{r['hash']}MB | {o['games']} | "
                          f"{o['wins']}-{o['draws']}-{o['losses']} | {100 * o.get('score', 0):.1f}% | {elo} | {speed(r, r['hero']['name'])} · {speed(r, opp)} | {sprt} | {issues} | `{r['dir']}` |")
+    adir = os.path.join(BENCH, "anchored")
+    ests = [json.load(open(os.path.join(adir, f))) for f in sorted(os.listdir(adir)) if f.endswith(".json")] if os.path.isdir(adir) else []
+    if ests:
+        lines += ["", "## List-anchored estimates (kind B, `bench/anchored_fit.py`; estimates under OUR conditions, never list ratings)", "",
+                  "| Name | Engine | Estimate | 95% CI (incl. anchor error) | 95% CI (score only) | Games | Opponents (list rating: score) | Conditions | Meets §5 minimums | Runs |",
+                  "|---|---|---|---|---|---|---|---|---|---|"]
+        for e in ests:
+            pool = "; ".join(f"{k} ({v['list_rating']['value']}): {100 * v['score']:.1f}%" for k, v in e["pool"].items())
+            ok = "yes" if all(e["meets_methodology_s5"].values()) else "NO — not quotable"
+            lines.append(f"| {e['name']} | {e['hero']} ({e['hero_id']}, {e['hero_sha']}) | **{e['estimate']}** | {e['ci95_with_anchor_error']} | {e['ci95_score_only']} | "
+                         f"{e['games']} | {pool} | {e['limit']}, {e['threads']}T/{e['hash']}MB, {e['book']} | {ok} | {', '.join(e['labels'])} |")
     lines += ["", "Elo diff is from the point of view of the engine under test. CI = 95%, pentanomial (paired openings) unless noted in result.json.",
               "Notes for each run (purpose, conclusions) live in the run's `result.json` → `note`.", ""]
     with open(os.path.join(BENCH, "HISTORY.md"), "w") as f:
