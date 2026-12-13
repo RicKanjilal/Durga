@@ -1,0 +1,4 @@
+Results of s2mid-a vs k2-b (5000 nodes, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 36.97 +/- 17.78, nElo: 45.14 +/- 21.53
+Games: 1000, Wins: 426, Losses: 320, Draws: 254, Points: 553.0 (55.30 %)
+Ptnml(0-2): [42, 79, 196, 97, 86], WL/DD Ratio: 4.03

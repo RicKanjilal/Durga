@@ -28,6 +28,12 @@ struct Options {
     int64_t  max_games = 0;     // stop after this many games; 0 = off
     U64      seed = 1;
     int      random_plies = 8;  // random opening plies (one extra for every other game)
+    std::string book;           // EPD file of opening positions (one FEN per line); empty = start position.
+                                // With a book the default is 2 random plies after the book position.
+    bool     random_plies_set = false;
+    // Relabel mode: instead of playing games, read the records of `relabel_in`,
+    // search each position with the node budget and write it to `out` with the new score.
+    std::string relabel_in;
     // Called before every search instead of clearing Search::stop_flag directly;
     // returns false when the run has been asked to end early (the unfinished
     // game is dropped, everything written so far is kept). Null = never.
@@ -36,5 +42,6 @@ struct Options {
 
 // Runs until a limit is hit. Returns the number of positions written.
 int64_t run(const Options& opt);
+int64_t relabel(const Options& opt);
 
 } // namespace Datagen

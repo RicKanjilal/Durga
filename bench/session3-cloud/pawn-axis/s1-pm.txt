@@ -1,0 +1,4 @@
+Results of pm vs c1 (5000 nodes, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: -18.78 +/- 18.17, nElo: -22.33 +/- 21.53
+Games: 1000, Wins: 365, Losses: 419, Draws: 216, Points: 473.0 (47.30 %)
+Ptnml(0-2): [81, 84, 199, 80, 56], WL/DD Ratio: 6.65

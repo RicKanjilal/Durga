@@ -13,7 +13,7 @@ Permanent record of every recorded engine match on the project machine
 * Failed and inconclusive experiments stay in the ledger. Rows are never deleted; a run later found to be
   flawed is marked INVALID with the reason in its `result.json`.
 * **Rows whose note starts with "Cloud container" were not played on the project machine.** They come from a
-  4-vCPU cloud container (session 2, 2026-12-12, `docs/SESSION2_CLOUD.md`); their dates are that machine's clock
+  4-vCPU cloud container (sessions 2 and 3, 2026-12-12, `docs/SESSION2_CLOUD.md`, `docs/SESSION3_CLOUD.md`); their dates are that machine's clock
   (UTC). Elo differences inside such a row are valid for its conditions; depth and nps are not comparable with
   the laptop rows.
 
@@ -33,6 +33,12 @@ Permanent record of every recorded engine match on the project machine
 | 10 | 2026-12-12 11:53 | c1-gauntlet-stc | c1 (Durga 0.1, edf7f60ac7f0) | stash-33 (Stash v33.0) | 4+0.04 | 1T/16MB | 100 | 24-39-37 | 43.5% | -45 [-98, +6] | d18.9 / 2.27M · d16.9 / 2.81M | – | – | `bench/results/20261212-115326_c1-gauntlet-stc` |
 | 11 | 2026-12-12 11:53 | c1-gauntlet-stc | c1 (Durga 0.1, edf7f60ac7f0) | weiss-2.0 (Weiss 2.0) | 4+0.04 | 1T/16MB | 100 | 21-35-44 | 38.5% | -81 [-148, -20] | d18.9 / 2.27M · d16.9 / 3.05M | – | – | `bench/results/20261212-115326_c1-gauntlet-stc` |
 | 12 | 2026-12-12 12:42 | c1-vs-r2 | c1 (Durga 0.1, edf7f60ac7f0) | r2 (Durga 0.1) | 4+0.04 | 1T/16MB | 200 | 148-36-16 | 83.0% | +276 [+229, +333] | d17.6 / 2.10M · d16.6 / 2.18M | – | – | `bench/results/20261212-124228_c1-vs-r2` |
+| 13 | 2026-12-12 17:05 | pawn-axis-eval | x1 (Durga 0.1, b9c34bcc13f1) | c1 (Durga 0.1) | 3+0.03 | 1T/16MB | 800 | 204-359-237 | 47.9% | -14 [-31, +2] | d18.0 / 2.04M · d18.2 / 2.17M | inconclusive (LLR -1.73 in (-2.94, 2.94)) [0, 10] | – | `bench/results/20261212-170539_pawn-axis-eval` |
+| 14 | 2026-12-12 21:04 | d1-vs-c1 | d1 (Durga 0.1, 4ebd756d1014) | c1 (Durga 0.1) | 3+0.03 | 1T/16MB | 429 | 148-210-71 | 59.0% | +63 [+40, +87] | d17.3 / 2.24M · d18.7 / 2.42M | H1 accepted (LLR 2.96 ≥ 2.94) [0, 10] | – | `bench/results/20261212-210421_d1-vs-c1` |
+| 15 | 2026-12-12 21:26 | d1-gauntlet-stc | d1 (Durga 0.1, 4ebd756d1014) | stash-30 (Stash v30.0) | 4+0.04 | 1T/16MB | 100 | 51-31-18 | 66.5% | +119 [+68, +176] | d17.6 / 2.16M · d15.0 / 2.84M | – | – | `bench/results/20261212-212631_d1-gauntlet-stc` |
+| 16 | 2026-12-12 21:26 | d1-gauntlet-stc | d1 (Durga 0.1, 4ebd756d1014) | stash-33 (Stash v33.0) | 4+0.04 | 1T/16MB | 100 | 24-49-27 | 48.5% | -10 [-59, +37] | d17.6 / 2.16M · d17.0 / 2.74M | – | – | `bench/results/20261212-212631_d1-gauntlet-stc` |
+| 17 | 2026-12-12 21:26 | d1-gauntlet-stc | d1 (Durga 0.1, 4ebd756d1014) | stash-36 (Stash v36.0) | 4+0.04 | 1T/16MB | 100 | 11-36-53 | 29.0% | -156 [-208, -109] | d17.6 / 2.16M · d18.4 / 2.64M | – | – | `bench/results/20261212-212631_d1-gauntlet-stc` |
+| 18 | 2026-12-12 21:26 | d1-gauntlet-stc | d1 (Durga 0.1, 4ebd756d1014) | weiss-2.0 (Weiss 2.0) | 4+0.04 | 1T/16MB | 100 | 19-48-33 | 43.0% | -49 [-104, +3] | d17.6 / 2.16M · d17.2 / 3.09M | – | – | `bench/results/20261212-212631_d1-gauntlet-stc` |
 
 Elo diff is from the point of view of the engine under test. CI = 95%, pentanomial (paired openings) unless noted in result.json.
 Notes for each run (purpose, conclusions) live in the run's `result.json` → `note`.

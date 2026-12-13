@@ -1,0 +1,4 @@
+Results of k0t-a vs k0t-b (5000 nodes, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 8.69 +/- 12.84, nElo: 10.31 +/- 15.23
+Games: 2000, Wins: 788, Losses: 738, Draws: 474, Points: 1025.0 (51.25 %)
+Ptnml(0-2): [119, 183, 373, 179, 146], WL/DD Ratio: 5.66

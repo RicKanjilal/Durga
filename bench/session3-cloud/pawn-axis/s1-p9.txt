@@ -1,0 +1,4 @@
+Results of p9-a vs c1-b (5000 nodes, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 5.91 +/- 18.07, nElo: 7.05 +/- 21.53
+Games: 1000, Wins: 402, Losses: 385, Draws: 213, Points: 508.5 (50.85 %)
+Ptnml(0-2): [63, 84, 196, 87, 70], WL/DD Ratio: 8.33

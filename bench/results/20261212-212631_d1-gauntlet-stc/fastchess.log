@@ -1,0 +1,890 @@
+Indexing opening suite...
+Started game 1 of 400 (d1 vs stash-30)
+Started game 3 of 400 (d1 vs stash-33)
+Started game 2 of 400 (stash-30 vs d1)
+Finished game 1 (d1 vs stash-30): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 4 of 400 (stash-33 vs d1)
+Warning; Bestmove does not match beginning of last PV - move d4e5 from stash-33
+Finished game 3 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 5 of 400 (d1 vs stash-36)
+Finished game 2 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 6 of 400 (stash-36 vs d1)
+Finished game 4 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 7 of 400 (d1 vs weiss-2.0)
+Finished game 5 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 8 of 400 (weiss-2.0 vs d1)
+Finished game 6 (stash-36 vs d1): 0-1 {Black wins by adjudication}
+Started game 9 of 400 (d1 vs stash-30)
+Finished game 7 (d1 vs weiss-2.0): 1/2-1/2 {Draw by adjudication}
+Started game 10 of 400 (stash-30 vs d1)
+Finished game 8 (weiss-2.0 vs d1): 0-1 {Black wins by adjudication}
+Started game 11 of 400 (d1 vs stash-33)
+Finished game 11 (d1 vs stash-33): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 12 of 400 (stash-33 vs d1)
+Finished game 9 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 13 of 400 (d1 vs stash-36)
+Finished game 10 (stash-30 vs d1): 1-0 {White wins by adjudication}
+Started game 14 of 400 (stash-36 vs d1)
+Finished game 13 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 15 of 400 (d1 vs weiss-2.0)
+Finished game 14 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 16 of 400 (weiss-2.0 vs d1)
+Finished game 12 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 17 of 400 (d1 vs stash-30)
+Finished game 16 (weiss-2.0 vs d1): 0-1 {Black wins by adjudication}
+Started game 18 of 400 (stash-30 vs d1)
+Finished game 15 (d1 vs weiss-2.0): 1/2-1/2 {Draw by adjudication}
+Started game 19 of 400 (d1 vs stash-33)
+Finished game 17 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 20 of 400 (stash-33 vs d1)
+Finished game 19 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 21 of 400 (d1 vs stash-36)
+Finished game 18 (stash-30 vs d1): 1-0 {White mates}
+Started game 22 of 400 (stash-36 vs d1)
+Finished game 22 (stash-36 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 23 of 400 (d1 vs weiss-2.0)
+Finished game 20 (stash-33 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 24 of 400 (weiss-2.0 vs d1)
+Finished game 23 (d1 vs weiss-2.0): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 25 of 400 (d1 vs stash-30)
+Finished game 21 (d1 vs stash-36): 1/2-1/2 {Draw by insufficient mating material}
+Started game 26 of 400 (stash-30 vs d1)
+Finished game 25 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 27 of 400 (d1 vs stash-33)
+Finished game 24 (weiss-2.0 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 28 of 400 (stash-33 vs d1)
+Finished game 26 (stash-30 vs d1): 1-0 {White wins by adjudication}
+Started game 29 of 400 (d1 vs stash-36)
+Finished game 27 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 30 of 400 (stash-36 vs d1)
+Finished game 28 (stash-33 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 31 of 400 (d1 vs weiss-2.0)
+Finished game 29 (d1 vs stash-36): 1-0 {White wins by adjudication}
+Started game 32 of 400 (weiss-2.0 vs d1)
+Finished game 30 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 33 of 400 (d1 vs stash-30)
+Finished game 32 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+Started game 34 of 400 (stash-30 vs d1)
+Finished game 33 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 35 of 400 (d1 vs stash-33)
+Finished game 31 (d1 vs weiss-2.0): 1/2-1/2 {Draw by adjudication}
+Started game 36 of 400 (stash-33 vs d1)
+Finished game 34 (stash-30 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 37 of 400 (d1 vs stash-36)
+Finished game 36 (stash-33 vs d1): 0-1 {Black wins by adjudication}
+Started game 38 of 400 (stash-36 vs d1)
+Finished game 37 (d1 vs stash-36): 1/2-1/2 {Draw by adjudication}
+Started game 39 of 400 (d1 vs weiss-2.0)
+Finished game 35 (d1 vs stash-33): 1/2-1/2 {Draw by fifty moves rule}
+Started game 40 of 400 (weiss-2.0 vs d1)
+Finished game 38 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 41 of 400 (d1 vs stash-30)
+Finished game 39 (d1 vs weiss-2.0): 1-0 {White wins by adjudication}
+Started game 42 of 400 (stash-30 vs d1)
+Finished game 41 (d1 vs stash-30): 0-1 {Black wins by adjudication}
+Started game 43 of 400 (d1 vs stash-33)
+Finished game 40 (weiss-2.0 vs d1): 1/2-1/2 {Draw by fifty moves rule}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 stash-36                      107.54     143.67     184.26     215.34         10      65.0%      60.0%      [0, 0, 3, 1, 1]
+   2 stash-33                       34.86     161.82      50.15     215.34         10      55.0%       0.0%      [0, 2, 0, 3, 0]
+   3 d1                             -0.00      68.99      -0.00     107.67         40      50.0%      35.0%      [1, 5, 7, 7, 0]
+   4 stash-30                      -70.44      79.21    -200.59     215.34         10      40.0%      60.0%      [0, 2, 3, 0, 0]
+   5 weiss-2.0                     -70.44     133.94    -122.84     215.34         10      40.0%      20.0%      [0, 3, 1, 1, 0]
+--------------------------------------------------
+Started game 44 of 400 (stash-33 vs d1)
+Finished game 42 (stash-30 vs d1): 1/2-1/2 {Draw by stalemate}
+Started game 45 of 400 (d1 vs stash-36)
+Finished game 43 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 46 of 400 (stash-36 vs d1)
+Finished game 44 (stash-33 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 47 of 400 (d1 vs weiss-2.0)
+Finished game 46 (stash-36 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 48 of 400 (weiss-2.0 vs d1)
+Finished game 48 (weiss-2.0 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 49 of 400 (d1 vs stash-30)
+Finished game 45 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 50 of 400 (stash-30 vs d1)
+Finished game 47 (d1 vs weiss-2.0): 1/2-1/2 {Draw by adjudication}
+Started game 51 of 400 (d1 vs stash-33)
+Finished game 49 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 52 of 400 (stash-33 vs d1)
+Finished game 50 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 53 of 400 (d1 vs stash-36)
+Finished game 53 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 54 of 400 (stash-36 vs d1)
+Finished game 51 (d1 vs stash-33): 1/2-1/2 {Draw by fifty moves rule}
+Started game 55 of 400 (d1 vs weiss-2.0)
+Finished game 52 (stash-33 vs d1): 1/2-1/2 {Draw by fifty moves rule}
+Started game 56 of 400 (weiss-2.0 vs d1)
+Finished game 54 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 57 of 400 (d1 vs stash-30)
+Finished game 56 (weiss-2.0 vs d1): 0-1 {Black wins by adjudication}
+Started game 58 of 400 (stash-30 vs d1)
+Finished game 55 (d1 vs weiss-2.0): 1/2-1/2 {Draw by insufficient mating material}
+Started game 59 of 400 (d1 vs stash-33)
+Finished game 57 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 60 of 400 (stash-33 vs d1)
+Finished game 58 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 61 of 400 (d1 vs stash-36)
+Finished game 59 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 62 of 400 (stash-36 vs d1)
+Finished game 60 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 63 of 400 (d1 vs weiss-2.0)
+Finished game 61 (d1 vs stash-36): 1/2-1/2 {Draw by adjudication}
+Started game 64 of 400 (weiss-2.0 vs d1)
+Finished game 62 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 65 of 400 (d1 vs stash-30)
+Finished game 63 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 66 of 400 (stash-30 vs d1)
+Finished game 64 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+Started game 67 of 400 (d1 vs stash-33)
+Finished game 65 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 68 of 400 (stash-33 vs d1)
+Finished game 66 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 69 of 400 (d1 vs stash-36)
+Finished game 67 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 70 of 400 (stash-36 vs d1)
+Finished game 68 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 71 of 400 (d1 vs weiss-2.0)
+Finished game 70 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 72 of 400 (weiss-2.0 vs d1)
+Finished game 69 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 73 of 400 (d1 vs stash-30)
+Finished game 73 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 74 of 400 (stash-30 vs d1)
+Finished game 71 (d1 vs weiss-2.0): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 75 of 400 (d1 vs stash-33)
+Finished game 72 (weiss-2.0 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 76 of 400 (stash-33 vs d1)
+Finished game 76 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 77 of 400 (d1 vs stash-36)
+Finished game 74 (stash-30 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 78 of 400 (stash-36 vs d1)
+Finished game 75 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 79 of 400 (d1 vs weiss-2.0)
+Finished game 78 (stash-36 vs d1): 0-1 {Black wins by adjudication}
+Started game 80 of 400 (weiss-2.0 vs d1)
+Finished game 79 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 81 of 400 (d1 vs stash-30)
+Finished game 77 (d1 vs stash-36): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 82 of 400 (stash-30 vs d1)
+Finished game 81 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 83 of 400 (d1 vs stash-33)
+Warning; Bestmove does not match beginning of last PV - move g2g4 from stash-30
+Finished game 80 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 stash-36                      147.19     135.12     200.59     152.27         20      70.0%      30.0%      [0, 1, 3, 3, 3]
+   2 stash-33                       88.74     136.27     109.87     152.27         20      62.5%      10.0%      [0, 3, 1, 4, 2]
+   3 weiss-2.0                      17.39     128.15      21.63     152.27         20      52.5%      30.0%      [0, 4, 3, 1, 2]
+   4 d1                            -26.11      66.63     -30.32      76.13         80      46.2%      25.0%    [7, 9, 10, 11, 3]
+   5 stash-30                     -147.19     135.12    -200.59     152.27         20      30.0%      30.0%      [3, 3, 3, 1, 0]
+--------------------------------------------------
+Started game 84 of 400 (stash-33 vs d1)
+Finished game 82 (stash-30 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 85 of 400 (d1 vs stash-36)
+Finished game 84 (stash-33 vs d1): 0-1 {Black wins by adjudication}
+Started game 86 of 400 (stash-36 vs d1)
+Finished game 85 (d1 vs stash-36): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 87 of 400 (d1 vs weiss-2.0)
+Finished game 83 (d1 vs stash-33): 1/2-1/2 {Draw by adjudication}
+Started game 88 of 400 (weiss-2.0 vs d1)
+Finished game 87 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 89 of 400 (d1 vs stash-30)
+Finished game 86 (stash-36 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 90 of 400 (stash-30 vs d1)
+Finished game 88 (weiss-2.0 vs d1): 1/2-1/2 {Draw by fifty moves rule}
+Started game 91 of 400 (d1 vs stash-33)
+Finished game 89 (d1 vs stash-30): 0-1 {Black wins by adjudication}
+Started game 92 of 400 (stash-33 vs d1)
+Finished game 91 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 93 of 400 (d1 vs stash-36)
+Finished game 92 (stash-33 vs d1): 0-1 {Black wins by adjudication}
+Started game 94 of 400 (stash-36 vs d1)
+Finished game 90 (stash-30 vs d1): 1-0 {White wins by adjudication}
+Started game 95 of 400 (d1 vs weiss-2.0)
+Finished game 93 (d1 vs stash-36): 1-0 {White wins by adjudication}
+Started game 96 of 400 (weiss-2.0 vs d1)
+Finished game 94 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 97 of 400 (d1 vs stash-30)
+Finished game 95 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 98 of 400 (stash-30 vs d1)
+Finished game 96 (weiss-2.0 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 99 of 400 (d1 vs stash-33)
+Finished game 97 (d1 vs stash-30): 0-1 {Black wins by adjudication}
+Started game 100 of 400 (stash-33 vs d1)
+Finished game 98 (stash-30 vs d1): 1-0 {White wins by adjudication}
+Started game 101 of 400 (d1 vs stash-36)
+Finished game 100 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 102 of 400 (stash-36 vs d1)
+Finished game 99 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 103 of 400 (d1 vs weiss-2.0)
+Finished game 101 (d1 vs stash-36): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 104 of 400 (weiss-2.0 vs d1)
+Finished game 102 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 105 of 400 (d1 vs stash-30)
+Finished game 103 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 106 of 400 (stash-30 vs d1)
+Finished game 105 (d1 vs stash-30): 0-1 {Black wins by adjudication}
+Started game 107 of 400 (d1 vs stash-33)
+Finished game 104 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+Started game 108 of 400 (stash-33 vs d1)
+Finished game 108 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 109 of 400 (d1 vs stash-36)
+Finished game 107 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 110 of 400 (stash-36 vs d1)
+Finished game 106 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 111 of 400 (d1 vs weiss-2.0)
+Finished game 109 (d1 vs stash-36): 1/2-1/2 {Draw by adjudication}
+Started game 112 of 400 (weiss-2.0 vs d1)
+Finished game 110 (stash-36 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 113 of 400 (d1 vs stash-30)
+Finished game 111 (d1 vs weiss-2.0): 1-0 {White wins by adjudication}
+Started game 114 of 400 (stash-30 vs d1)
+Finished game 112 (weiss-2.0 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 115 of 400 (d1 vs stash-33)
+Finished game 113 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 116 of 400 (stash-33 vs d1)
+Finished game 115 (d1 vs stash-33): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 117 of 400 (d1 vs stash-36)
+Finished game 114 (stash-30 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 118 of 400 (stash-36 vs d1)
+Finished game 117 (d1 vs stash-36): 1/2-1/2 {Draw by adjudication}
+Started game 119 of 400 (d1 vs weiss-2.0)
+Finished game 116 (stash-33 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 120 of 400 (weiss-2.0 vs d1)
+Finished game 118 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 121 of 400 (d1 vs stash-30)
+Finished game 119 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 122 of 400 (stash-30 vs d1)
+Finished game 120 (weiss-2.0 vs d1): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 stash-36                      120.41      88.46     188.42     124.33         30      66.7%      40.0%      [0, 1, 6, 5, 3]
+   2 weiss-2.0                      46.60     103.69      58.31     124.33         30      56.7%      26.7%      [0, 5, 4, 3, 3]
+   3 stash-33                       -0.00     110.00       0.00     124.33         30      50.0%      13.3%      [1, 6, 2, 4, 2]
+   4 d1                            -23.20      52.94     -27.53      62.16        120      46.7%      26.7%  [10, 13, 16, 17, 4]
+   5 stash-30                      -70.44     119.98     -78.34     124.33         30      40.0%      26.7%      [3, 5, 4, 1, 2]
+--------------------------------------------------
+Started game 123 of 400 (d1 vs stash-33)
+Finished game 122 (stash-30 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 124 of 400 (stash-33 vs d1)
+Finished game 121 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 125 of 400 (d1 vs stash-36)
+Finished game 123 (d1 vs stash-33): 1/2-1/2 {Draw by insufficient mating material}
+Started game 126 of 400 (stash-36 vs d1)
+Finished game 124 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 127 of 400 (d1 vs weiss-2.0)
+Finished game 125 (d1 vs stash-36): 1/2-1/2 {Draw by insufficient mating material}
+Started game 128 of 400 (weiss-2.0 vs d1)
+Finished game 126 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 129 of 400 (d1 vs stash-30)
+Finished game 127 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 130 of 400 (stash-30 vs d1)
+Finished game 128 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+Started game 131 of 400 (d1 vs stash-33)
+Finished game 129 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 132 of 400 (stash-33 vs d1)
+Finished game 130 (stash-30 vs d1): 1-0 {White wins by adjudication}
+Started game 133 of 400 (d1 vs stash-36)
+Finished game 131 (d1 vs stash-33): 1/2-1/2 {Draw by adjudication}
+Started game 134 of 400 (stash-36 vs d1)
+Finished game 132 (stash-33 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 135 of 400 (d1 vs weiss-2.0)
+Finished game 134 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 136 of 400 (weiss-2.0 vs d1)
+Finished game 133 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 137 of 400 (d1 vs stash-30)
+Finished game 136 (weiss-2.0 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 138 of 400 (stash-30 vs d1)
+Finished game 135 (d1 vs weiss-2.0): 1/2-1/2 {Draw by insufficient mating material}
+Started game 139 of 400 (d1 vs stash-33)
+Finished game 138 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 140 of 400 (stash-33 vs d1)
+Finished game 137 (d1 vs stash-30): 1/2-1/2 {Draw by insufficient mating material}
+Started game 141 of 400 (d1 vs stash-36)
+Finished game 139 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 142 of 400 (stash-36 vs d1)
+Finished game 140 (stash-33 vs d1): 0-1 {Black wins by adjudication}
+Started game 143 of 400 (d1 vs weiss-2.0)
+Finished game 141 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 144 of 400 (weiss-2.0 vs d1)
+Finished game 142 (stash-36 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 145 of 400 (d1 vs stash-30)
+Finished game 143 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 146 of 400 (stash-30 vs d1)
+Finished game 146 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 147 of 400 (d1 vs stash-33)
+Warning; Bestmove does not match beginning of last PV - move c6d6 from stash-30
+Finished game 145 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 148 of 400 (stash-33 vs d1)
+Finished game 144 (weiss-2.0 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 149 of 400 (d1 vs stash-36)
+Finished game 148 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 150 of 400 (stash-36 vs d1)
+Finished game 147 (d1 vs stash-33): 1/2-1/2 {Draw by adjudication}
+Started game 151 of 400 (d1 vs weiss-2.0)
+Finished game 150 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 152 of 400 (weiss-2.0 vs d1)
+Finished game 149 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 153 of 400 (d1 vs stash-30)
+Finished game 151 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 154 of 400 (stash-30 vs d1)
+Finished game 152 (weiss-2.0 vs d1): 0-1 {Black wins by adjudication}
+Started game 155 of 400 (d1 vs stash-33)
+Warning; Bestmove does not match beginning of last PV - move a1c1 from stash-30
+Finished game 154 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 156 of 400 (stash-33 vs d1)
+Finished game 153 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 157 of 400 (d1 vs stash-36)
+Finished game 155 (d1 vs stash-33): 1/2-1/2 {Draw by insufficient mating material}
+Started game 158 of 400 (stash-36 vs d1)
+Finished game 156 (stash-33 vs d1): 0-1 {Black wins by adjudication}
+Started game 159 of 400 (d1 vs weiss-2.0)
+Finished game 157 (d1 vs stash-36): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 160 of 400 (weiss-2.0 vs d1)
+Finished game 158 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 161 of 400 (d1 vs stash-30)
+Finished game 159 (d1 vs weiss-2.0): 1-0 {White wins by adjudication}
+Started game 162 of 400 (stash-30 vs d1)
+Finished game 160 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 stash-36                      157.66      81.51     244.83     107.67         40      71.2%      30.0%      [0, 1, 6, 8, 5]
+   2 weiss-2.0                      61.43      85.22      80.98     107.67         40      58.8%      35.0%      [0, 5, 7, 4, 4]
+   3 stash-33                       -8.69      83.16     -11.47     107.67         40      48.8%      30.0%      [1, 7, 6, 4, 2]
+   4 d1                            -23.92      45.41     -28.62      53.83        160      46.6%      30.0%  [13, 17, 24, 20, 6]
+   5 stash-30                     -107.54     104.25    -122.84     107.67         40      35.0%      25.0%      [5, 7, 5, 1, 2]
+--------------------------------------------------
+Started game 163 of 400 (d1 vs stash-33)
+Finished game 161 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 164 of 400 (stash-33 vs d1)
+Finished game 162 (stash-30 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 165 of 400 (d1 vs stash-36)
+Finished game 163 (d1 vs stash-33): 1/2-1/2 {Draw by adjudication}
+Started game 166 of 400 (stash-36 vs d1)
+Finished game 164 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 167 of 400 (d1 vs weiss-2.0)
+Finished game 166 (stash-36 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 168 of 400 (weiss-2.0 vs d1)
+Finished game 168 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+Started game 169 of 400 (d1 vs stash-30)
+Finished game 165 (d1 vs stash-36): 1/2-1/2 {Draw by fifty moves rule}
+Started game 170 of 400 (stash-30 vs d1)
+Finished game 167 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 171 of 400 (d1 vs stash-33)
+Finished game 169 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 172 of 400 (stash-33 vs d1)
+Warning; Bestmove does not match beginning of last PV - move c6d7 from stash-33
+Finished game 171 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 173 of 400 (d1 vs stash-36)
+Finished game 170 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 174 of 400 (stash-36 vs d1)
+Finished game 173 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 175 of 400 (d1 vs weiss-2.0)
+Finished game 172 (stash-33 vs d1): 1/2-1/2 {Draw by fifty moves rule}
+Started game 176 of 400 (weiss-2.0 vs d1)
+Finished game 175 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 177 of 400 (d1 vs stash-30)
+Finished game 174 (stash-36 vs d1): 0-1 {Black wins by adjudication}
+Started game 178 of 400 (stash-30 vs d1)
+Finished game 177 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 179 of 400 (d1 vs stash-33)
+Finished game 176 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+Started game 180 of 400 (stash-33 vs d1)
+Finished game 178 (stash-30 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 181 of 400 (d1 vs stash-36)
+Finished game 181 (d1 vs stash-36): 1-0 {White wins by adjudication}
+Started game 182 of 400 (stash-36 vs d1)
+Finished game 179 (d1 vs stash-33): 1/2-1/2 {Draw by insufficient mating material}
+Started game 183 of 400 (d1 vs weiss-2.0)
+Finished game 180 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 184 of 400 (weiss-2.0 vs d1)
+Finished game 182 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 185 of 400 (d1 vs stash-30)
+Finished game 183 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 186 of 400 (stash-30 vs d1)
+Finished game 184 (weiss-2.0 vs d1): 0-1 {Black wins by adjudication}
+Started game 187 of 400 (d1 vs stash-33)
+Finished game 185 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 188 of 400 (stash-33 vs d1)
+Finished game 188 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 189 of 400 (d1 vs stash-36)
+Finished game 186 (stash-30 vs d1): 1-0 {White wins by adjudication}
+Started game 190 of 400 (stash-36 vs d1)
+Finished game 187 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 191 of 400 (d1 vs weiss-2.0)
+Finished game 189 (d1 vs stash-36): 1-0 {White wins by adjudication}
+Started game 192 of 400 (weiss-2.0 vs d1)
+Finished game 190 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 193 of 400 (d1 vs stash-30)
+Finished game 191 (d1 vs weiss-2.0): 1/2-1/2 {Draw by insufficient mating material}
+Started game 194 of 400 (stash-30 vs d1)
+Finished game 192 (weiss-2.0 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 195 of 400 (d1 vs stash-33)
+Finished game 193 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 196 of 400 (stash-33 vs d1)
+Finished game 194 (stash-30 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 197 of 400 (d1 vs stash-36)
+Finished game 195 (d1 vs stash-33): 1/2-1/2 {Draw by adjudication}
+Started game 198 of 400 (stash-36 vs d1)
+Finished game 197 (d1 vs stash-36): 1/2-1/2 {Draw by adjudication}
+Started game 199 of 400 (d1 vs weiss-2.0)
+Finished game 196 (stash-33 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 200 of 400 (weiss-2.0 vs d1)
+Finished game 198 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 201 of 400 (d1 vs stash-30)
+Finished game 199 (d1 vs weiss-2.0): 1/2-1/2 {Draw by adjudication}
+Started game 202 of 400 (stash-30 vs d1)
+Finished game 201 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 203 of 400 (d1 vs stash-33)
+Finished game 200 (weiss-2.0 vs d1): 1/2-1/2 {Draw by fifty moves rule}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 stash-36                      130.94      65.66     214.25      96.30         50      68.0%      40.0%     [0, 1, 10, 9, 5]
+   2 weiss-2.0                      77.71      77.39     101.85      96.30         50      61.0%      40.0%     [0, 5, 10, 4, 6]
+   3 stash-33                       -6.95      68.96      -9.83      96.30         50      49.0%      36.0%      [1, 8, 9, 5, 2]
+   4 d1                            -19.13      39.07     -23.72      48.15        200      47.2%      35.0%  [15, 19, 35, 24, 7]
+   5 stash-30                     -123.02      88.90    -148.97      96.30         50      33.0%      24.0%     [6, 10, 6, 1, 2]
+--------------------------------------------------
+Started game 204 of 400 (stash-33 vs d1)
+Finished game 202 (stash-30 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 205 of 400 (d1 vs stash-36)
+Finished game 203 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 206 of 400 (stash-36 vs d1)
+Finished game 205 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 207 of 400 (d1 vs weiss-2.0)
+Finished game 204 (stash-33 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 208 of 400 (weiss-2.0 vs d1)
+Finished game 206 (stash-36 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 209 of 400 (d1 vs stash-30)
+Finished game 208 (weiss-2.0 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 210 of 400 (stash-30 vs d1)
+Finished game 207 (d1 vs weiss-2.0): 1/2-1/2 {Draw by insufficient mating material}
+Started game 211 of 400 (d1 vs stash-33)
+Finished game 209 (d1 vs stash-30): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 212 of 400 (stash-33 vs d1)
+Finished game 212 (stash-33 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 213 of 400 (d1 vs stash-36)
+Finished game 211 (d1 vs stash-33): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 214 of 400 (stash-36 vs d1)
+Finished game 210 (stash-30 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 215 of 400 (d1 vs weiss-2.0)
+Finished game 213 (d1 vs stash-36): 1/2-1/2 {Draw by insufficient mating material}
+Started game 216 of 400 (weiss-2.0 vs d1)
+Finished game 214 (stash-36 vs d1): 1/2-1/2 {Draw by fifty moves rule}
+Started game 217 of 400 (d1 vs stash-30)
+Finished game 216 (weiss-2.0 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 218 of 400 (stash-30 vs d1)
+Finished game 215 (d1 vs weiss-2.0): 1/2-1/2 {Draw by insufficient mating material}
+Started game 219 of 400 (d1 vs stash-33)
+Finished game 217 (d1 vs stash-30): 0-1 {Black wins by adjudication}
+Started game 220 of 400 (stash-33 vs d1)
+Finished game 220 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 221 of 400 (d1 vs stash-36)
+Finished game 218 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 222 of 400 (stash-36 vs d1)
+Finished game 219 (d1 vs stash-33): 1/2-1/2 {Draw by stalemate}
+Started game 223 of 400 (d1 vs weiss-2.0)
+Finished game 221 (d1 vs stash-36): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 224 of 400 (weiss-2.0 vs d1)
+Finished game 222 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 225 of 400 (d1 vs stash-30)
+Finished game 223 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 226 of 400 (stash-30 vs d1)
+Finished game 225 (d1 vs stash-30): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 227 of 400 (d1 vs stash-33)
+Finished game 224 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+Started game 228 of 400 (stash-33 vs d1)
+Finished game 226 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 229 of 400 (d1 vs stash-36)
+Finished game 227 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 230 of 400 (stash-36 vs d1)
+Finished game 228 (stash-33 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 231 of 400 (d1 vs weiss-2.0)
+Finished game 229 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 232 of 400 (weiss-2.0 vs d1)
+Finished game 230 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 233 of 400 (d1 vs stash-30)
+Finished game 232 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+Started game 234 of 400 (stash-30 vs d1)
+Finished game 231 (d1 vs weiss-2.0): 1/2-1/2 {Draw by insufficient mating material}
+Started game 235 of 400 (d1 vs stash-33)
+Finished game 234 (stash-30 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 236 of 400 (stash-33 vs d1)
+Finished game 233 (d1 vs stash-30): 1/2-1/2 {Draw by adjudication}
+Started game 237 of 400 (d1 vs stash-36)
+Finished game 237 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 238 of 400 (stash-36 vs d1)
+Finished game 235 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 239 of 400 (d1 vs weiss-2.0)
+Finished game 236 (stash-33 vs d1): 1/2-1/2 {Draw by fifty moves rule}
+Started game 240 of 400 (weiss-2.0 vs d1)
+Finished game 239 (d1 vs weiss-2.0): 1-0 {White wins by adjudication}
+Started game 241 of 400 (d1 vs stash-30)
+Finished game 238 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 242 of 400 (stash-30 vs d1)
+Finished game 240 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 stash-36                      147.19      62.61     236.04      87.91         60      70.0%      36.7%    [0, 1, 11, 11, 7]
+   2 weiss-2.0                      82.59      68.34     111.94      87.91         60      61.7%      43.3%     [0, 5, 13, 5, 7]
+   3 stash-33                       17.39      61.60      25.12      87.91         60      52.5%      33.3%     [1, 8, 10, 9, 2]
+   4 d1                            -31.94      34.93     -40.56      43.96        240      45.4%      35.8%  [18, 26, 43, 26, 7]
+   5 stash-30                     -113.94      73.85    -148.43      87.91         60      34.2%      30.0%     [6, 12, 9, 1, 2]
+--------------------------------------------------
+Started game 243 of 400 (d1 vs stash-33)
+Finished game 241 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 244 of 400 (stash-33 vs d1)
+Finished game 242 (stash-30 vs d1): 1-0 {White wins by adjudication}
+Started game 245 of 400 (d1 vs stash-36)
+Finished game 243 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 246 of 400 (stash-36 vs d1)
+Finished game 244 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 247 of 400 (d1 vs weiss-2.0)
+Finished game 245 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 248 of 400 (weiss-2.0 vs d1)
+Finished game 248 (weiss-2.0 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 249 of 400 (d1 vs stash-30)
+Finished game 247 (d1 vs weiss-2.0): 1-0 {White wins by adjudication}
+Started game 250 of 400 (stash-30 vs d1)
+Finished game 246 (stash-36 vs d1): 0-1 {Black wins by adjudication}
+Started game 251 of 400 (d1 vs stash-33)
+Finished game 250 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 252 of 400 (stash-33 vs d1)
+Finished game 251 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 253 of 400 (d1 vs stash-36)
+Finished game 249 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 254 of 400 (stash-36 vs d1)
+Finished game 252 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 255 of 400 (d1 vs weiss-2.0)
+Finished game 254 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 256 of 400 (weiss-2.0 vs d1)
+Finished game 255 (d1 vs weiss-2.0): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 257 of 400 (d1 vs stash-30)
+Finished game 253 (d1 vs stash-36): 1-0 {White wins by adjudication}
+Started game 258 of 400 (stash-30 vs d1)
+Finished game 258 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 259 of 400 (d1 vs stash-33)
+Finished game 256 (weiss-2.0 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 260 of 400 (stash-33 vs d1)
+Finished game 257 (d1 vs stash-30): 1/2-1/2 {Draw by adjudication}
+Started game 261 of 400 (d1 vs stash-36)
+Finished game 259 (d1 vs stash-33): 1/2-1/2 {Draw by insufficient mating material}
+Started game 262 of 400 (stash-36 vs d1)
+Finished game 261 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 263 of 400 (d1 vs weiss-2.0)
+Finished game 260 (stash-33 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 264 of 400 (weiss-2.0 vs d1)
+Finished game 263 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 265 of 400 (d1 vs stash-30)
+Finished game 262 (stash-36 vs d1): 1/2-1/2 {Draw by fifty moves rule}
+Started game 266 of 400 (stash-30 vs d1)
+Finished game 265 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 267 of 400 (d1 vs stash-33)
+Finished game 264 (weiss-2.0 vs d1): 1/2-1/2 {Draw by fifty moves rule}
+Started game 268 of 400 (stash-33 vs d1)
+Finished game 266 (stash-30 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 269 of 400 (d1 vs stash-36)
+Finished game 268 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 270 of 400 (stash-36 vs d1)
+Finished game 267 (d1 vs stash-33): 1/2-1/2 {Draw by adjudication}
+Started game 271 of 400 (d1 vs weiss-2.0)
+Finished game 269 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 272 of 400 (weiss-2.0 vs d1)
+Finished game 270 (stash-36 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 273 of 400 (d1 vs stash-30)
+Finished game 272 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+Started game 274 of 400 (stash-30 vs d1)
+Finished game 273 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 275 of 400 (d1 vs stash-33)
+Finished game 271 (d1 vs weiss-2.0): 1/2-1/2 {Draw by fifty moves rule}
+Started game 276 of 400 (stash-33 vs d1)
+Finished game 275 (d1 vs stash-33): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 277 of 400 (d1 vs stash-36)
+Finished game 276 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 278 of 400 (stash-36 vs d1)
+Finished game 274 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 279 of 400 (d1 vs weiss-2.0)
+Finished game 278 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 280 of 400 (weiss-2.0 vs d1)
+Finished game 277 (d1 vs stash-36): 1-0 {White wins by adjudication}
+Started game 281 of 400 (d1 vs stash-30)
+Finished game 279 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 282 of 400 (stash-30 vs d1)
+Finished game 280 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 stash-36                      135.53      54.37     226.68      81.39         70      68.6%      40.0%    [0, 1, 14, 13, 7]
+   2 weiss-2.0                      86.10      63.48     116.46      81.39         70      62.1%      40.0%     [0, 6, 14, 7, 8]
+   3 stash-33                       29.85      55.00      44.77      81.39         70      54.3%      34.3%    [1, 8, 12, 12, 2]
+   4 d1                            -29.85      32.03     -38.23      40.70        280      45.7%      35.7%  [19, 33, 50, 29, 9]
+   5 stash-30                     -129.80      69.20    -170.34      81.39         70      32.1%      28.6%    [8, 14, 10, 1, 2]
+--------------------------------------------------
+Started game 283 of 400 (d1 vs stash-33)
+Finished game 281 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 284 of 400 (stash-33 vs d1)
+Finished game 282 (stash-30 vs d1): 1/2-1/2 {Draw by fifty moves rule}
+Started game 285 of 400 (d1 vs stash-36)
+Finished game 283 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 286 of 400 (stash-36 vs d1)
+Finished game 284 (stash-33 vs d1): 0-1 {Black wins by adjudication}
+Started game 287 of 400 (d1 vs weiss-2.0)
+Finished game 285 (d1 vs stash-36): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 288 of 400 (weiss-2.0 vs d1)
+Finished game 286 (stash-36 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 289 of 400 (d1 vs stash-30)
+Finished game 288 (weiss-2.0 vs d1): 0-1 {Black wins by adjudication}
+Started game 290 of 400 (stash-30 vs d1)
+Finished game 289 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 291 of 400 (d1 vs stash-33)
+Finished game 287 (d1 vs weiss-2.0): 1/2-1/2 {Draw by fifty moves rule}
+Started game 292 of 400 (stash-33 vs d1)
+Finished game 292 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 293 of 400 (d1 vs stash-36)
+Finished game 290 (stash-30 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 294 of 400 (stash-36 vs d1)
+Finished game 291 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 295 of 400 (d1 vs weiss-2.0)
+Finished game 293 (d1 vs stash-36): 1-0 {White wins by adjudication}
+Started game 296 of 400 (weiss-2.0 vs d1)
+Finished game 294 (stash-36 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 297 of 400 (d1 vs stash-30)
+Finished game 295 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 298 of 400 (stash-30 vs d1)
+Finished game 296 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+Started game 299 of 400 (d1 vs stash-33)
+Finished game 298 (stash-30 vs d1): 1-0 {White wins by adjudication}
+Started game 300 of 400 (stash-33 vs d1)
+Finished game 297 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 301 of 400 (d1 vs stash-36)
+Finished game 299 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 302 of 400 (stash-36 vs d1)
+Finished game 301 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 303 of 400 (d1 vs weiss-2.0)
+Finished game 300 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 304 of 400 (weiss-2.0 vs d1)
+Finished game 303 (d1 vs weiss-2.0): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 305 of 400 (d1 vs stash-30)
+Finished game 302 (stash-36 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 306 of 400 (stash-30 vs d1)
+Finished game 304 (weiss-2.0 vs d1): 0-1 {Black wins by adjudication}
+Started game 307 of 400 (d1 vs stash-33)
+Finished game 305 (d1 vs stash-30): 1/2-1/2 {Draw by adjudication}
+Started game 308 of 400 (stash-33 vs d1)
+Warning; Bestmove does not match beginning of last PV - move g5g4 from stash-30
+Finished game 306 (stash-30 vs d1): 1-0 {White wins by adjudication}
+Started game 309 of 400 (d1 vs stash-36)
+Finished game 308 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 310 of 400 (stash-36 vs d1)
+Finished game 307 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 311 of 400 (d1 vs weiss-2.0)
+Finished game 309 (d1 vs stash-36): 1/2-1/2 {Draw by adjudication}
+Started game 312 of 400 (weiss-2.0 vs d1)
+Finished game 310 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 313 of 400 (d1 vs stash-30)
+Finished game 313 (d1 vs stash-30): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 314 of 400 (stash-30 vs d1)
+Finished game 312 (weiss-2.0 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 315 of 400 (d1 vs stash-33)
+Finished game 311 (d1 vs weiss-2.0): 1-0 {White wins by adjudication}
+Started game 316 of 400 (stash-33 vs d1)
+Finished game 314 (stash-30 vs d1): 1/2-1/2 {Draw by stalemate}
+Started game 317 of 400 (d1 vs stash-36)
+Finished game 315 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 318 of 400 (stash-36 vs d1)
+Finished game 316 (stash-33 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 319 of 400 (d1 vs weiss-2.0)
+Finished game 318 (stash-36 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 320 of 400 (weiss-2.0 vs d1)
+Finished game 317 (d1 vs stash-36): 1/2-1/2 {Draw by fifty moves rule}
+Started game 321 of 400 (d1 vs stash-30)
+Finished game 319 (d1 vs weiss-2.0): 1/2-1/2 {Draw by insufficient mating material}
+Started game 322 of 400 (stash-30 vs d1)
+Finished game 321 (d1 vs stash-30): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 323 of 400 (d1 vs stash-33)
+Finished game 322 (stash-30 vs d1): 1-0 {White wins by adjudication}
+Started game 324 of 400 (stash-33 vs d1)
+Finished game 320 (weiss-2.0 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 stash-36                      122.04      50.17     202.69      76.13         80      66.9%      40.0%    [0, 2, 16, 15, 7]
+   2 weiss-2.0                      70.44      60.55      92.04      76.13         80      60.0%      37.5%     [0, 9, 15, 7, 9]
+   3 stash-33                       13.03      50.62      19.76      76.13         80      51.9%      35.0%   [1, 11, 14, 12, 2]
+   4 d1                            -22.69      29.21     -29.63      37.95        322      46.7%      35.4%  [20, 37, 57, 38, 9]
+   5 stash-30                     -109.40      61.37    -145.01      75.20         82      34.8%      29.3%    [8, 16, 12, 3, 2]
+--------------------------------------------------
+Started game 325 of 400 (d1 vs stash-36)
+Finished game 323 (d1 vs stash-33): 1/2-1/2 {Draw by adjudication}
+Started game 326 of 400 (stash-36 vs d1)
+Finished game 325 (d1 vs stash-36): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 327 of 400 (d1 vs weiss-2.0)
+Finished game 324 (stash-33 vs d1): 0-1 {Black wins by adjudication}
+Started game 328 of 400 (weiss-2.0 vs d1)
+Finished game 326 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 329 of 400 (d1 vs stash-30)
+Finished game 328 (weiss-2.0 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 330 of 400 (stash-30 vs d1)
+Finished game 327 (d1 vs weiss-2.0): 1/2-1/2 {Draw by insufficient mating material}
+Started game 331 of 400 (d1 vs stash-33)
+Finished game 329 (d1 vs stash-30): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 332 of 400 (stash-33 vs d1)
+Finished game 330 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 333 of 400 (d1 vs stash-36)
+Finished game 332 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 334 of 400 (stash-36 vs d1)
+Finished game 331 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 335 of 400 (d1 vs weiss-2.0)
+Finished game 333 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 336 of 400 (weiss-2.0 vs d1)
+Finished game 334 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 337 of 400 (d1 vs stash-30)
+Finished game 335 (d1 vs weiss-2.0): 1/2-1/2 {Draw by adjudication}
+Started game 338 of 400 (stash-30 vs d1)
+Finished game 336 (weiss-2.0 vs d1): 0-1 {Black wins by adjudication}
+Started game 339 of 400 (d1 vs stash-33)
+Finished game 337 (d1 vs stash-30): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 340 of 400 (stash-33 vs d1)
+Finished game 338 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 341 of 400 (d1 vs stash-36)
+Finished game 339 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 342 of 400 (stash-36 vs d1)
+Finished game 341 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 343 of 400 (d1 vs weiss-2.0)
+Finished game 340 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 344 of 400 (weiss-2.0 vs d1)
+Finished game 342 (stash-36 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 345 of 400 (d1 vs stash-30)
+Finished game 345 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 346 of 400 (stash-30 vs d1)
+Finished game 344 (weiss-2.0 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 347 of 400 (d1 vs stash-33)
+Finished game 343 (d1 vs weiss-2.0): 1-0 {White wins by adjudication}
+Started game 348 of 400 (stash-33 vs d1)
+Finished game 348 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 349 of 400 (d1 vs stash-36)
+Finished game 346 (stash-30 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 350 of 400 (stash-36 vs d1)
+Finished game 347 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 351 of 400 (d1 vs weiss-2.0)
+Finished game 349 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 352 of 400 (weiss-2.0 vs d1)
+Finished game 350 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 353 of 400 (d1 vs stash-30)
+Finished game 351 (d1 vs weiss-2.0): 1-0 {White wins by adjudication}
+Started game 354 of 400 (stash-30 vs d1)
+Finished game 352 (weiss-2.0 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 355 of 400 (d1 vs stash-33)
+Finished game 354 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 356 of 400 (stash-33 vs d1)
+Finished game 353 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 357 of 400 (d1 vs stash-36)
+Finished game 355 (d1 vs stash-33): 0-1 {Black wins by adjudication}
+Started game 358 of 400 (stash-36 vs d1)
+Finished game 357 (d1 vs stash-36): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 359 of 400 (d1 vs weiss-2.0)
+Finished game 356 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 360 of 400 (weiss-2.0 vs d1)
+Finished game 358 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 361 of 400 (d1 vs stash-30)
+Finished game 359 (d1 vs weiss-2.0): 0-1 {Black wins by adjudication}
+Started game 362 of 400 (stash-30 vs d1)
+Finished game 361 (d1 vs stash-30): 1-0 {White mates}
+Started game 363 of 400 (d1 vs stash-33)
+Finished game 360 (weiss-2.0 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 stash-36                      138.09      49.05     226.17      71.78         90      68.9%      35.6%    [0, 2, 16, 18, 9]
+   2 weiss-2.0                      54.49      56.24      71.35      71.78         90      57.8%      35.6%    [0, 12, 16, 8, 9]
+   3 stash-33                       15.45      51.60      21.68      71.78         90      52.2%      31.1%   [1, 14, 14, 12, 4]
+   4 d1                            -21.26      28.31     -27.08      35.89        360      46.9%      32.2% [24, 41, 58, 47, 10]
+   5 stash-30                     -120.41      58.46    -161.99      71.78         90      33.3%      26.7%    [9, 19, 12, 3, 2]
+--------------------------------------------------
+Started game 364 of 400 (stash-33 vs d1)
+Finished game 362 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 365 of 400 (d1 vs stash-36)
+Finished game 363 (d1 vs stash-33): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 366 of 400 (stash-36 vs d1)
+Finished game 364 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 367 of 400 (d1 vs weiss-2.0)
+Finished game 365 (d1 vs stash-36): 1/2-1/2 {Draw by adjudication}
+Started game 368 of 400 (weiss-2.0 vs d1)
+Finished game 366 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 369 of 400 (d1 vs stash-30)
+Finished game 367 (d1 vs weiss-2.0): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 370 of 400 (stash-30 vs d1)
+Finished game 369 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 371 of 400 (d1 vs stash-33)
+Finished game 368 (weiss-2.0 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 372 of 400 (stash-33 vs d1)
+Finished game 370 (stash-30 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 373 of 400 (d1 vs stash-36)
+Finished game 371 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 374 of 400 (stash-36 vs d1)
+Finished game 373 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 375 of 400 (d1 vs weiss-2.0)
+Finished game 372 (stash-33 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 376 of 400 (weiss-2.0 vs d1)
+Finished game 374 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 377 of 400 (d1 vs stash-30)
+Finished game 376 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+Started game 378 of 400 (stash-30 vs d1)
+Finished game 377 (d1 vs stash-30): 1/2-1/2 {Draw by fifty moves rule}
+Started game 379 of 400 (d1 vs stash-33)
+Finished game 375 (d1 vs weiss-2.0): 1/2-1/2 {Draw by fifty moves rule}
+Started game 380 of 400 (stash-33 vs d1)
+Finished game 379 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 381 of 400 (d1 vs stash-36)
+Finished game 378 (stash-30 vs d1): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 382 of 400 (stash-36 vs d1)
+Finished game 380 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 383 of 400 (d1 vs weiss-2.0)
+Finished game 382 (stash-36 vs d1): 1/2-1/2 {Draw by insufficient mating material}
+Started game 384 of 400 (weiss-2.0 vs d1)
+Finished game 381 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 385 of 400 (d1 vs stash-30)
+Finished game 383 (d1 vs weiss-2.0): 1-0 {White wins by adjudication}
+Started game 386 of 400 (stash-30 vs d1)
+Finished game 384 (weiss-2.0 vs d1): 0-1 {Black wins by adjudication}
+Started game 387 of 400 (d1 vs stash-33)
+Finished game 385 (d1 vs stash-30): 0-1 {Black wins by adjudication}
+Started game 388 of 400 (stash-33 vs d1)
+Finished game 387 (d1 vs stash-33): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 389 of 400 (d1 vs stash-36)
+Finished game 386 (stash-30 vs d1): 0-1 {Black wins by adjudication}
+Started game 390 of 400 (stash-36 vs d1)
+Finished game 388 (stash-33 vs d1): 0-1 {Black wins by adjudication}
+Started game 391 of 400 (d1 vs weiss-2.0)
+Finished game 389 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 392 of 400 (weiss-2.0 vs d1)
+Finished game 390 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Started game 393 of 400 (d1 vs stash-30)
+Finished game 392 (weiss-2.0 vs d1): 1/2-1/2 {Draw by adjudication}
+Started game 394 of 400 (stash-30 vs d1)
+Finished game 391 (d1 vs weiss-2.0): 1/2-1/2 {Draw by fifty moves rule}
+Started game 395 of 400 (d1 vs stash-33)
+Finished game 393 (d1 vs stash-30): 1-0 {White wins by adjudication}
+Started game 396 of 400 (stash-33 vs d1)
+Finished game 394 (stash-30 vs d1): 1-0 {White wins by adjudication}
+Started game 397 of 400 (d1 vs stash-36)
+Finished game 395 (d1 vs stash-33): 1-0 {White wins by adjudication}
+Started game 398 of 400 (stash-36 vs d1)
+Finished game 396 (stash-33 vs d1): 1-0 {White wins by adjudication}
+Started game 399 of 400 (d1 vs weiss-2.0)
+Finished game 397 (d1 vs stash-36): 0-1 {Black wins by adjudication}
+Started game 400 of 400 (weiss-2.0 vs d1)
+Finished game 399 (d1 vs weiss-2.0): 1/2-1/2 {Draw by adjudication}
+Finished game 398 (stash-36 vs d1): 1-0 {White wins by adjudication}
+Finished game 400 (weiss-2.0 vs d1): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Rank Name                             Elo        +/-       nElo        +/-      Games      Score       Draw           Ptnml(0-2)
+   1 stash-36                      155.54      49.22     247.65      68.10        100      71.0%      32.0%   [0, 2, 16, 20, 12]
+   2 weiss-2.0                      48.96      53.37      63.82      68.10        100      57.0%      36.0%   [1, 12, 18, 10, 9]
+   3 stash-33                       10.43      47.92      14.92      68.10        100      51.5%      32.0%   [1, 16, 16, 13, 4]
+   4 d1                            -22.62      27.01     -28.65      34.05        400      46.8%      32.5% [27, 46, 65, 50, 12]
+   5 stash-30                     -119.11      54.19    -163.42      68.10        100      33.5%      30.0%   [10, 20, 15, 3, 2]
+--------------------------------------------------
+Finished match
+Total Time: 00:26:12 (hours:minutes:seconds)
+

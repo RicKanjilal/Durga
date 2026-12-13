@@ -40,6 +40,23 @@ Each record is 32 bytes. Measured in the cloud container on 2026-12-12: about 5 
 2000 nodes, about 95 recorded positions per game. That is roughly 1.5 million positions per core-hour, so three
 laptop cores give about 100 million positions per day.
 
+Better data (added in session 3). Three options make the data closer to "sensible positions with the right
+answer", which is what a network learns best from:
+
+```sh
+# games that start from real opening positions instead of random moves
+BOOK=third_party/books/UHO_Lichess_4852_v1.epd engine/nnue/datagen.sh 3600 5000 3 gen3
+
+# search every stored position again, deeper, and write the better score (resumable, one core per file)
+engine/build/durga datagen out engine/nnue/data/gen3-deep.bin relabel engine/nnue/data/gen3-1765560001.bin nodes 30000
+```
+
+With `setoption name SyzygyPath value <folder>` sent before `datagen`, a game ends with the exact tablebase
+result as soon as it reaches a tablebase position. Measured in the cloud container: relabelling at 30 000
+nodes runs at about 44 positions per second per core. For the hand-crafted evaluation the deeper scores did
+not help (`docs/SESSION3_CLOUD.md` §4); for a network they are the standard recipe. More nodes per move in the
+first place (5000 instead of 2000) is the cheaper way to the same end.
+
 Rough targets: 50 to 100 million positions for the first network (hidden 128), 300 million and more for
 hidden 256, a billion for hidden 512. Networks are small on purpose: a small network that is fast in search
 is the right match for this amount of data.

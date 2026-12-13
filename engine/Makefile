@@ -57,7 +57,17 @@ tune: $(SRCS) $(HEADERS) tools/tune.cpp
 	@mkdir -p build
 	$(CXX) $(CXXSTD) $(WARN) $(INC) -O3 -DNDEBUG -march=$(ARCH) -pthread -o build/tune $(filter-out src/uci.cpp,$(SRCS)) tools/tune.cpp
 
+# Tuning build: search parameters become UCI options (for bench/spsa.py) -> build/durga-tune
+tune-build: $(SRCS) $(HEADERS)
+	@mkdir -p build
+	$(CXX) $(CXXSTD) $(WARN) $(INC) $(RELEASE) -DDURGA_TUNE $(DEFS) -pthread -o build/durga-tune $(SRCS)
+
+# Pair-table fitter (reads `durga datagen` files, writes a pair-table file)
+pairfit: $(SRCS) $(HEADERS) tools/pairfit.cpp
+	@mkdir -p build
+	$(CXX) $(CXXSTD) $(WARN) $(INC) -O3 -DNDEBUG -march=$(ARCH) -pthread -o build/pairfit $(filter-out src/uci.cpp,$(SRCS)) tools/pairfit.cpp
+
 clean:
 	rm -rf build
 
-.PHONY: all debug tsan test bench clean nnue-train tune
+.PHONY: all debug tsan test bench clean nnue-train tune pairfit tune-build

@@ -8,11 +8,13 @@
 #include "movegen.h"
 #include "position.h"
 #include "search.h"
+#include "tb.h"
 #include "tt.h"
 #include <chrono>
 #include <cstdio>
 #include <cstring>
 #include <deque>
+#include <fstream>
 #include <iostream>
 #include <vector>
 
@@ -70,7 +72,111 @@ Record make_record(const Position& pos, int score_stm, int ply) {
 
 } // namespace
 
+// FEN of a record: the side to move is White, castling rights and the move
+// counters are not stored.
+std::string record_fen(const Record& r) {
+    char board[64];
+    std::memset(board, 0, sizeof(board));
+    U64 b = r.occ;
+    int n = 0;
+    while (b) {
+        int s = __builtin_ctzll(b);
+        b &= b - 1;
+        int code = (r.pieces[n / 2] >> (4 * (n & 1))) & 15;
+        ++n;
+        char c = "pnbrqk"[code & 7];
+        board[s] = (code & 8) ? c : char(c - 32);
+    }
+    std::string fen;
+    for (int rank = 7; rank >= 0; --rank) {
+        int empty = 0;
+        for (int file = 0; file < 8; ++file) {
+            char c = board[rank * 8 + file];
+            if (!c) { ++empty; continue; }
+            if (empty) { fen += char('0' + empty); empty = 0; }
+            fen += c;
+        }
+        if (empty) fen += char('0' + empty);
+        if (rank) fen += '/';
+    }
+    return fen + " w - - 0 1";
+}
+
+// Relabel: the same positions with a deeper verdict. The evaluation is taught
+// what a long search concludes, so that it "knows" it at a glance.
+int64_t relabel(const Options& opt) {
+    FILE* in = std::fopen(opt.relabel_in.c_str(), "rb");
+    FILE* out = in ? std::fopen(opt.out.c_str(), "ab") : nullptr;
+    if (!in || !out) {
+        std::cerr << "datagen relabel: cannot open " << (in ? opt.out : opt.relabel_in) << "\n";
+        if (in) std::fclose(in);
+        return 0;
+    }
+    auto saved_callback = Search::info_callback;
+    Search::info_callback = nullptr;
+    Search::set_threads(1);
+    Search::multi_pv = 1;
+    TT::resize_mb(16);
+    const auto t0 = std::chrono::steady_clock::now();
+    auto seconds = [&] { return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(); };
+    int64_t done = 0, skipped = 0, nodes = 0;
+    double last_report = 0;
+    Record r;
+    // Skip what an earlier, interrupted run already wrote (the output is appended to).
+    std::fseek(out, 0, SEEK_END);
+    const long have = std::ftell(out) / long(sizeof(Record));
+    if (have > 0) std::fseek(in, have * long(sizeof(Record)), SEEK_SET);
+    while (std::fread(&r, sizeof(r), 1, in) == 1) {
+        if (opt.max_seconds > 0 && seconds() >= opt.max_seconds) break;
+        if (opt.max_games > 0 && done >= opt.max_games) break;
+        Search::RootPosition root;
+        root.fen = record_fen(r);
+        Search::Limits lim;
+        lim.soft_nodes = opt.soft_nodes;
+        lim.nodes = opt.soft_nodes * 8;
+        if (opt.rearm) { if (!opt.rearm()) break; }
+        else Search::stop_flag.store(false);
+        TT::clear();
+        Search::clear();
+        Search::Result res = Search::go(root, lim);
+        nodes += res.nodes;
+        if (res.best == MOVE_NONE || is_mate_score(res.score)) ++skipped;   // keep the old label
+        else r.score = int16_t(std::max(-32000, std::min(32000, res.score)));
+        std::fwrite(&r, sizeof(Record), 1, out);
+        ++done;
+        if (seconds() - last_report >= 30) {
+            last_report = seconds();
+            std::fflush(out);
+            std::cout << "relabel: " << done << " positions, " << int64_t(done / last_report) << " pos/s, "
+                      << int64_t(nodes / last_report) << " nps" << std::endl;
+        }
+    }
+    std::fclose(in);
+    std::fclose(out);
+    std::cout << "relabel done: " << done << " positions (" << skipped << " kept their old score, "
+              << have << " were already in the output) in " << int64_t(seconds()) << " s" << std::endl;
+    Search::info_callback = saved_callback;
+    return done;
+}
+
 int64_t run(const Options& opt) {
+    if (!opt.relabel_in.empty()) return relabel(opt);
+    // Opening book: one FEN per line (EPD). Games then start from sensible
+    // positions instead of from random moves.
+    std::vector<std::string> book;
+    if (!opt.book.empty()) {
+        std::ifstream bf(opt.book);
+        std::string line;
+        while (std::getline(bf, line)) {
+            const size_t semi = line.find(';');
+            if (semi != std::string::npos) line = line.substr(0, semi);
+            if (line.size() > 10) book.push_back(line);
+        }
+        if (book.empty()) {
+            std::cerr << "datagen: no positions in book " << opt.book << "\n";
+            return 0;
+        }
+    }
     FILE* out = std::fopen(opt.out.c_str(), "ab");
     if (!out) {
         std::cerr << "datagen: cannot open " << opt.out << " for writing\n";
@@ -89,7 +195,7 @@ int64_t run(const Options& opt) {
         return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
     };
 
-    int64_t games = 0, written = 0, searched_nodes = 0;
+    int64_t games = 0, written = 0, searched_nodes = 0, tb_adjudicated = 0;
     int64_t results[3] = {0, 0, 0};          // white losses / draws / white wins
     double last_report = 0;
 
@@ -99,15 +205,17 @@ int64_t run(const Options& opt) {
 
     while ((opt.max_games == 0 || games < opt.max_games)
            && (opt.max_seconds == 0 || seconds() < opt.max_seconds)) {
-        // ---- opening: a few uniformly random legal moves from the start position
+        // ---- opening: a book position (if a book is given), then a few
+        // uniformly random legal moves
         Position pos;
         std::deque<StateInfo> states;
         states.emplace_back();
-        pos.set(START_FEN, &states.back());
         Search::RootPosition root;
-        root.fen = START_FEN;
+        root.fen = book.empty() ? std::string(START_FEN) : book[size_t(rng.next() % U64(book.size()))];
+        if (!pos.set(root.fen, &states.back())) continue;
 
-        const int random_plies = opt.random_plies + int(games & 1);
+        const int base_plies = (!book.empty() && !opt.random_plies_set) ? 2 : opt.random_plies;
+        const int random_plies = base_plies + int(games & 1);
         bool ok = true;
         for (int i = 0; i < random_plies && ok; ++i) {
             MoveList legal;
@@ -142,6 +250,18 @@ int64_t run(const Options& opt) {
             }
             // Draw by rule (root distance 0: only a true threefold counts as a repetition).
             if (pos.is_draw(0) || ply >= 400) { result_white = 1; break; }
+
+            // Tablebases (when SyzygyPath is set): the result is known exactly.
+            // The position is recorded with that result and the game ends.
+            if (TB::largest() && BB::popcount(pos.pieces()) <= TB::largest()) {
+                const int wdl = TB::probe_wdl(pos);
+                if (wdl != TB::WDL_FAIL) {
+                    const int stm_result = wdl == TB::WDL_WIN ? 2 : wdl == TB::WDL_LOSS ? 0 : 1;
+                    result_white = pos.side_to_move() == WHITE ? stm_result : 2 - stm_result;
+                    ++tb_adjudicated;
+                    break;
+                }
+            }
 
             Search::Limits lim;
             lim.soft_nodes = opt.soft_nodes;
@@ -205,7 +325,8 @@ int64_t run(const Options& opt) {
     double s = seconds();
     std::cout << "datagen done: " << games << " games, " << written << " positions in "
               << int64_t(s) << " s (" << int64_t(s > 0 ? written / s : 0) << " pos/s), W/D/L "
-              << results[2] << "/" << results[1] << "/" << results[0] << std::endl;
+              << results[2] << "/" << results[1] << "/" << results[0]
+              << (tb_adjudicated ? ", " + std::to_string(tb_adjudicated) + " games ended by tablebase" : std::string()) << std::endl;
 
     Search::info_callback = saved_callback;
     return written;

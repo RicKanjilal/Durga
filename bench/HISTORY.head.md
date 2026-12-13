@@ -13,6 +13,6 @@ Permanent record of every recorded engine match on the project machine
 * Failed and inconclusive experiments stay in the ledger. Rows are never deleted; a run later found to be
   flawed is marked INVALID with the reason in its `result.json`.
 * **Rows whose note starts with "Cloud container" were not played on the project machine.** They come from a
-  4-vCPU cloud container (session 2, 2026-12-12, `docs/SESSION2_CLOUD.md`); their dates are that machine's clock
+  4-vCPU cloud container (sessions 2 and 3, 2026-12-12, `docs/SESSION2_CLOUD.md`, `docs/SESSION3_CLOUD.md`); their dates are that machine's clock
   (UTC). Elo differences inside such a row are valid for its conditions; depth and nps are not comparable with
   the laptop rows.

@@ -210,6 +210,7 @@ void cmd_uci() {
        << "option name SyzygyPath type string default <empty>\n"
        << "option name SyzygyProbeDepth type spin default 1 min 1 max 100\n"
        << "option name EvalFile type string default " << (NNUE::load_embedded_available ? "<embedded>" : "<none>") << "\n"
+       << Search::tune_options()
        << "uciok";
     say(os.str());
 }
@@ -284,6 +285,8 @@ void cmd_setoption(std::istringstream& iss) {
         say("info string evaluation: " + NNUE::description());
         TT::clear();              // stored static evals belong to the old evaluation
         Search::clear();
+    } else if (Search::tune_set(name, to_int(-1000000, 1000000, 0))) {
+        // a search parameter of the tuning build
     } else {
         say("info string unknown option '" + name + "'");
     }
@@ -487,7 +490,8 @@ void cmd_verify(int depth) {
         + std::to_string(vs.errors) + " errors");
 }
 
-// datagen out <file> [nodes N] [seconds S] [games G] [seed X] [randomplies P]
+// datagen out <file> [nodes N] [seconds S] [games G] [seed X] [randomplies P] [book <file.epd>]
+// datagen out <file> relabel <in.bin> nodes N [seconds S] [games <positions>]   (deeper scores for existing records)
 bool parse_datagen(std::istringstream& iss, Datagen::Options& opt) {
     std::string token;
     while (iss >> token) {
@@ -496,10 +500,13 @@ bool parse_datagen(std::istringstream& iss, Datagen::Options& opt) {
         else if (token == "seconds")     iss >> opt.max_seconds;
         else if (token == "games")       iss >> opt.max_games;
         else if (token == "seed")        iss >> opt.seed;
-        else if (token == "randomplies") iss >> opt.random_plies;
+        else if (token == "randomplies") { iss >> opt.random_plies; opt.random_plies_set = true; }
+        else if (token == "book")        iss >> opt.book;
+        else if (token == "relabel")     iss >> opt.relabel_in;
     }
-    if (opt.out.empty() || (opt.max_seconds <= 0 && opt.max_games <= 0)) {
-        say("info string usage: datagen out <file> [nodes N] [seconds S] [games G] [seed X] [randomplies P]");
+    if (opt.out.empty() || (opt.relabel_in.empty() && opt.max_seconds <= 0 && opt.max_games <= 0)) {
+        say("info string usage: datagen out <file> [nodes N] [seconds S] [games G] [seed X] [randomplies P] [book <file.epd>]");
+        say("info string        datagen out <file> relabel <in.bin> nodes N [seconds S] [games <positions>]");
         return false;
     }
     return true;

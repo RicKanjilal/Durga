@@ -1,0 +1,91 @@
+{
+ "label": "d1-vs-c1",
+ "date": "2026-12-12 21:04",
+ "dir": "bench/results/20261212-210421_d1-vs-c1",
+ "note": "Cloud container (4 vCPU), not the project laptop. D1 = C1 + five correction tables + search bundle 2 + SPSA run s2 (29 search constants and 20 evaluation group scales tuned over 16000 self-play games at 20000 nodes per move), vs C1. One test for the whole bundle.",
+ "limit": "3+0.03",
+ "threads": 1,
+ "hash": 16,
+ "concurrency": 3,
+ "rounds_requested": 400,
+ "book": "UHO_Lichess_4852_v1.epd",
+ "book_sha": "7a7f6470615a69c6",
+ "seed": 20261212,
+ "adjudication": true,
+ "sprt": [
+  0.0,
+  10.0
+ ],
+ "hero": {
+  "name": "d1",
+  "id": "Durga 0.1",
+  "sha": "4ebd756d1014",
+  "cmd": "bench/bin/durga-d1"
+ },
+ "opponents": {
+  "c1": {
+   "id": "Durga 0.1",
+   "sha": "edf7f60ac7f0",
+   "cmd": "bench/bin/durga-c1",
+   "list_rating": null
+  }
+ },
+ "git": {
+  "head": "39de678",
+  "engine_dirty": false
+ },
+ "host": {
+  "cores": 4,
+  "mem_gb": 15.7,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "fastchess": "fastchess alpha 1.8.3 20261206-319f46b",
+  "loadavg_start": [
+   "1.55",
+   "3.22",
+   "3.73"
+  ],
+  "loadavg_end": [
+   "3.27",
+   "3.15",
+   "3.31"
+  ]
+ },
+ "command": "third_party/fastchess/fastchess -engine cmd=/home/user/w/durga/bench/bin/durga-d1 name=d1 dir=/home/user/w/durga/bench/bin option.Hash=16 option.Threads=1 -engine cmd=/home/user/w/durga/bench/bin/durga-c1 name=c1 dir=/home/user/w/durga/bench/bin option.Hash=16 option.Threads=1 -each proto=uci tc=3+0.03 -rounds 400 -games 2 -concurrency 3 -openings file=/home/user/w/durga/third_party/books/UHO_Lichess_4852_v1.epd format=epd order=random -srand 20261212 -recover -ratinginterval 20 -report penta=true -pgnout file=/home/user/w/durga/bench/results/20261212-210421_d1-vs-c1/games.pgn nodes=true nps=true -draw movenumber=40 movecount=8 score=10 -resign movecount=3 score=600 twosided=true -sprt elo0=0.0 elo1=10.0 alpha=0.05 beta=0.05",
+ "wall_seconds": 1230,
+ "fastchess_exit": 0,
+ "sprt_result": "H1 accepted (LLR 2.96 \u2265 2.94) [0, 10]",
+ "results": {
+  "per_opponent": {
+   "c1": {
+    "games": 429,
+    "wins": 148,
+    "draws": 210,
+    "losses": 71,
+    "ci_model": "trinomial",
+    "score": 0.58974,
+    "elo": 63.0,
+    "elo_lo": 39.8,
+    "elo_hi": 86.9,
+    "los": 1.0,
+    "penta": null
+   }
+  },
+  "abnormal_terminations": {},
+  "engine_stats": {
+   "c1": {
+    "moves": 28581,
+    "avg_depth": 18.74,
+    "avg_move_s": 0.0635,
+    "median_nps": 2421897
+   },
+   "d1": {
+    "moves": 28535,
+    "avg_depth": 17.27,
+    "avg_move_s": 0.0629,
+    "median_nps": 2236300
+   }
+  },
+  "games_parsed": 429
+ },
+ "valid": true
+}

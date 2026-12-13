@@ -64,6 +64,10 @@ extern int multi_pv;          // number of PV lines to report
 extern int move_overhead_ms;  // safety margin subtracted from clock budgets
 extern int tb_probe_depth;    // minimum depth for a tablebase probe at the largest table size
 
+// Tuning build (-DDURGA_TUNE) only; empty / false otherwise.
+std::string tune_options();
+bool tune_set(const std::string& lower_name, int value);
+
 void init();
 void clear();              // reset history / countermoves on every thread
 void set_threads(int n);   // resize the Lazy SMP thread pool

@@ -22,6 +22,7 @@
 #include "bitboard.h"
 #include "movepick.h"
 #include "tb.h"
+#include <cctype>
 #include <cmath>
 #include <cstring>
 #include <algorithm>
@@ -42,13 +43,87 @@ int tb_probe_depth = 1;
 namespace {
 
 // ------------------------- Tunables -------------------------
-constexpr int ASPIRATION_DELTA = 18;
+// TUNE(name, default, min, max): a compile-time constant in a normal build.
+// With -DDURGA_TUNE (make tune-build) it is a variable exposed as a UCI spin
+// option, so that bench/spsa.py can tune it by self-play.
+#ifdef DURGA_TUNE
+struct TuneEntry { const char* name; int* value; int def, lo, hi; };
+std::vector<TuneEntry>& tune_registry() { static std::vector<TuneEntry> r; return r; }
+struct TuneReg { TuneReg(const char* n, int* v, int lo, int hi) { tune_registry().push_back({n, v, *v, lo, hi}); } };
+#define TUNE(name, def, lo, hi) int name = def; TuneReg tune_reg_##name(#name, &name, lo, hi);
+#else
+#define TUNE(name, def, lo, hi) constexpr int name = def;
+#endif
+
+TUNE(ASPIRATION_DELTA, 17, 6, 40)
+TUNE(RFP_MARGIN, 83, 40, 150)
+TUNE(RAZOR_MARGIN, 309, 150, 500)
+TUNE(FUTILITY_MARGIN, 85, 50, 200)
+TUNE(NMP_BASE, 213, 128, 320)          // null-move reduction = (NMP_BASE + depth * NMP_DEPTH) / 64 + eval term
+TUNE(NMP_DEPTH, 18, 8, 32)
+TUNE(NMP_EVAL_DIV, 204, 100, 400)
+TUNE(PROBCUT_MARGIN, 200, 100, 350)
+TUNE(PROBCUT_IMPROVING, 56, 0, 120)
+TUNE(SE_BETA, 31, 8, 64)               // singular bound = tt score - depth * SE_BETA / 16
+TUNE(SE_DOUBLE, 25, 4, 60)             // margin below the singular bound for a double extension
+TUNE(HIST_PRUNE, 3515, 1500, 8000)     // history pruning threshold per depth
+TUNE(SEE_CAPTURE, 41, 10, 80)          // SEE pruning thresholds per depth
+TUNE(SEE_QUIET, 57, 20, 120)
+TUNE(LMR_HIST_DIV, 11407, 5000, 24000)
+TUNE(LMR_BASE, 30, -50, 150)           // late-move reduction = LMR_BASE/100 + ln(depth) ln(moves) / (LMR_DIV/100)
+TUNE(LMR_DIV, 222, 150, 350)
+// Adjustments to the late-move reduction, in 1/1024 of a ply.
+TUNE(LMR_NON_PV, 1154, 0, 2048)
+TUNE(LMR_CUT_NODE, 961, 0, 2048)
+TUNE(LMR_CAPTURE, 1001, 0, 2048)        // less for captures
+TUNE(LMR_NOT_IMPROVING, 925, 0, 2048)
+TUNE(LMR_CHECK, 949, 0, 2048)          // less for checking moves
+TUNE(LMR_TT_CAPTURE, 1113, 0, 2048)     // more for quiets when the TT move is a capture
+TUNE(LMR_CORR, 13, 0, 48)               // less per centipawn of correction: the evaluation is unreliable here
+TUNE(LMR_DEEPER, 39, 0, 120)            // re-search one ply deeper when the reduced search beat the best by this much
+TUNE(LMR_SHALLOWER, 8, 0, 40)           // and one ply shallower when it beat it by less than this
+// Correction-history weights, in 1/128: how much of each table's learned
+// error is added to the static evaluation.
+TUNE(CORR_W_PAWN, 122, 0, 256)
+TUNE(CORR_W_NONPAWN, 94, 0, 256)
+TUNE(CORR_W_MINOR, 66, 0, 256)
+TUNE(CORR_W_MAJOR, 49, 0, 256)
+TUNE(CORR_W_CONT, 69, 0, 256)
+#ifdef DURGA_TUNE
+// Tuning build only: scales (percent) on groups of evaluation weights, so that
+// bench/spsa.py can tune the evaluation by playing games. The values it finds
+// are written into eval_params.inc by `bench/spsa.py --apply`.
+TUNE(EV_KNIGHT, 100, 80, 120) TUNE(EV_BISHOP, 100, 80, 120) TUNE(EV_ROOK, 100, 80, 120) TUNE(EV_QUEEN, 100, 80, 120)
+TUNE(EV_PSQT_MG, 100, 50, 150) TUNE(EV_PSQT_EG, 100, 50, 150)
+TUNE(EV_MOBILITY_MG, 100, 50, 150) TUNE(EV_MOBILITY_EG, 100, 50, 150)
+TUNE(EV_PAWNS_MG, 100, 50, 150) TUNE(EV_PAWNS_EG, 100, 50, 150)
+TUNE(EV_PASSED_MG, 100, 50, 150) TUNE(EV_PASSED_EG, 100, 50, 150)
+TUNE(EV_PIECES_MG, 100, 50, 150) TUNE(EV_PIECES_EG, 100, 50, 150)
+TUNE(EV_KINGPAWNS_MG, 100, 50, 150) TUNE(EV_KINGPAWNS_EG, 100, 50, 150)
+TUNE(EV_THREATS_MG, 100, 50, 150) TUNE(EV_THREATS_EG, 100, 50, 150)
+TUNE(EV_SAFETY, 100, 50, 150)
+TUNE(EV_TEMPO, 100, 0, 300)
+void apply_eval_scales() {
+    using namespace Eval;
+    tune_scale(MATERIAL + 1, 1, EV_KNIGHT, EV_KNIGHT);
+    tune_scale(MATERIAL + 2, 1, EV_BISHOP, EV_BISHOP);
+    tune_scale(MATERIAL + 3, 1, EV_ROOK, EV_ROOK);
+    tune_scale(MATERIAL + 4, 1, EV_QUEEN, EV_QUEEN);
+    tune_scale(PSQT, PSQT_END - PSQT + 1, EV_PSQT_MG, EV_PSQT_EG);
+    tune_scale(MOB_KNIGHT, MOB_QUEEN_END - MOB_KNIGHT + 1, EV_MOBILITY_MG, EV_MOBILITY_EG);
+    tune_scale(PAWN_ISOLATED, PAWN_CONNECTED_END - PAWN_ISOLATED + 1, EV_PAWNS_MG, EV_PAWNS_EG);
+    tune_scale(PASSED_RANK, PASSED_ROOK_BEHIND_END - PASSED_RANK + 1, EV_PASSED_MG, EV_PASSED_EG);
+    tune_scale(BISHOP_PAIR, 1, EV_PIECES_MG, EV_PIECES_EG);
+    tune_scale(KNIGHT_OUTPOST, ROOK_SEVENTH_END - KNIGHT_OUTPOST + 1, EV_PIECES_MG, EV_PIECES_EG);
+    tune_scale(SHELTER, STORM_END - SHELTER + 1, EV_KINGPAWNS_MG, EV_KINGPAWNS_EG);
+    tune_scale(THREAT_BY_PAWN, PAWN_PUSH_THREAT_END - THREAT_BY_PAWN + 1, EV_THREATS_MG, EV_THREATS_EG);
+    tune_scale(SAFETY_ATTACKER, NPARAMS - SAFETY_ATTACKER, EV_SAFETY, EV_SAFETY);
+    tune_scale(TEMPO, 1, EV_TEMPO, EV_TEMPO);
+}
+#endif
 constexpr int RFP_MAX_DEPTH    = 8;
-constexpr int RFP_MARGIN       = 80;
 constexpr int RAZOR_MAX_DEPTH  = 3;
-constexpr int RAZOR_MARGIN     = 300;
 constexpr int FUTILITY_MAX_DEPTH = 7;
-constexpr int FUTILITY_MARGIN  = 100;
 constexpr int LMR_MIN_DEPTH    = 3;
 constexpr int LMR_MIN_MOVES    = 3;
 constexpr int NULL_MIN_DEPTH   = 2;
@@ -56,11 +131,11 @@ constexpr int IIR_MIN_DEPTH    = 4;
 constexpr int CHECK_EXT        = 1;
 constexpr int SE_MIN_DEPTH     = 7;     // singular extension search from this depth
 constexpr int PROBCUT_MIN_DEPTH = 5;
-constexpr int PROBCUT_MARGIN   = 200;
 constexpr int VALUE_TB_WIN     = 30000;  // tablebase win; below the mate range, above any evaluation
 constexpr int CORR_SIZE        = 16384;
 constexpr int CORR_GRAIN       = 256;
-constexpr int CORR_MAX         = 64 * CORR_GRAIN;   // at most 64 cp of correction
+constexpr int CORR_MAX         = 64 * CORR_GRAIN;   // at most 64 cp of correction per table
+constexpr int CORR_CONT_SIZE   = 1 << 20;           // [piece, to] of the last move x [piece, to] of the one before
 
 // Move-ordering bonuses
 constexpr int MO_TT          = 1 << 28;
@@ -121,6 +196,12 @@ struct Thread {
     // Correction history: how far the search result has recently been from
     // the static evaluation, for positions with this pawn structure.
     int16_t   corr[2][CORR_SIZE];
+    // The same, for the non-pawn pieces of each colour, for the minor pieces
+    // and the major pieces (each with both kings), and for the last two moves.
+    int16_t   corr_np[2][2][CORR_SIZE];
+    int16_t   corr_minor[2][CORR_SIZE];
+    int16_t   corr_major[2][CORR_SIZE];
+    int16_t   corr_cont[CORR_CONT_SIZE];
     Stack stack[MAX_PLY + 10];
 
     // Written by the owning thread only; read by the main thread for the
@@ -143,6 +224,10 @@ struct Thread {
     void clear_tables() {
         hist.clear();
         std::memset(corr, 0, sizeof(corr));
+        std::memset(corr_np, 0, sizeof(corr_np));
+        std::memset(corr_minor, 0, sizeof(corr_minor));
+        std::memset(corr_major, 0, sizeof(corr_major));
+        std::memset(corr_cont, 0, sizeof(corr_cont));
     }
 };
 
@@ -221,18 +306,68 @@ int quiet_history(const Thread& th, const Position& pos, const Stack* ss, Move m
          + (*(ss - 1)->cont)[pc][to] + (*(ss - 2)->cont)[pc][to] + (*(ss - 4)->cont)[pc][to];
 }
 
-// Static evaluation adjusted by the correction history.
-int corrected_eval(const Thread& th, const Position& pos, int raw) {
-    int c = th.corr[pos.side_to_move()][pos.pawn_zobrist() & (CORR_SIZE - 1)];
-    return std::max(-VALUE_MATE_IN_MAX + 1, std::min(VALUE_MATE_IN_MAX - 1, raw + c / CORR_GRAIN));
+// Correction history. Each table remembers, for one aspect of the position
+// (pawn structure, each side's pieces, minor pieces, major pieces, the last
+// two moves), how far the search result has recently been from the static
+// evaluation; the static evaluation is adjusted by a weighted sum of them.
+struct CorrKeys {
+    unsigned pawn, np[2], minor, major;
+    int cont;                           // -1: no two real moves before this node
+};
+
+inline unsigned corr_hash(U64 h) {
+    h ^= h >> 32;
+    h *= 0x9E3779B97F4A7C15ULL;
+    return unsigned(h >> 50);           // 14 bits = CORR_SIZE
 }
 
-void update_correction(Thread& th, const Position& pos, int depth, int diff) {
-    int16_t& e = th.corr[pos.side_to_move()][pos.pawn_zobrist() & (CORR_SIZE - 1)];
-    int scaled = std::max(-CORR_MAX, std::min(CORR_MAX, diff * CORR_GRAIN));
-    int w = std::min(16, depth + 1);
-    int nv = (e * (256 - w) + scaled * w) / 256;
-    e = int16_t(std::max(-CORR_MAX, std::min(CORR_MAX, nv)));
+CorrKeys corr_keys(const Position& pos, const Stack* ss) {
+    constexpr U64 C1 = 0xD6E8FEB86659FD93ULL, C2 = 0xA5CB9243E1F1A7B5ULL, C3 = 0x94D049BB133111EBULL,
+                  C4 = 0xBF58476D1CE4E5B9ULL, C5 = 0xC2B2AE3D27D4EB4FULL, C6 = 0x165667B19E3779F9ULL;
+    CorrKeys k;
+    k.pawn = unsigned(pos.pawn_zobrist() & (CORR_SIZE - 1));
+    for (Color c : {WHITE, BLACK})
+        k.np[c] = corr_hash(pos.pieces(c, KNIGHT) * C1 + pos.pieces(c, BISHOP) * C2 + pos.pieces(c, ROOK) * C3
+                          + pos.pieces(c, QUEEN) * C4 + pos.pieces(c, KING) * C5);
+    k.minor = corr_hash(pos.pieces(WHITE, KNIGHT) * C1 + pos.pieces(BLACK, KNIGHT) * C2 + pos.pieces(WHITE, BISHOP) * C3
+                      + pos.pieces(BLACK, BISHOP) * C4 + pos.pieces(WHITE, KING) * C5 + pos.pieces(BLACK, KING) * C6);
+    k.major = corr_hash(pos.pieces(WHITE, ROOK) * C1 + pos.pieces(BLACK, ROOK) * C2 + pos.pieces(WHITE, QUEEN) * C3
+                      + pos.pieces(BLACK, QUEEN) * C4 + pos.pieces(WHITE, KING) * C5 + pos.pieces(BLACK, KING) * C6);
+    k.cont = -1;
+    if ((ss - 1)->moved_piece != NO_PIECE && (ss - 2)->moved_piece != NO_PIECE
+        && (ss - 1)->move != MOVE_NONE && (ss - 2)->move != MOVE_NONE)
+        k.cont = ((int((ss - 1)->moved_piece) * 64 + to_sq((ss - 1)->move)) << 10)
+               | (int((ss - 2)->moved_piece) * 64 + to_sq((ss - 2)->move));
+    return k;
+}
+
+// Static evaluation adjusted by the correction history.
+int corrected_eval(const Thread& th, const Position& pos, const Stack* ss, int raw) {
+    const Color us = pos.side_to_move();
+    const CorrKeys k = corr_keys(pos, ss);
+    int c = CORR_W_PAWN * th.corr[us][k.pawn]
+          + CORR_W_NONPAWN * (th.corr_np[us][WHITE][k.np[WHITE]] + th.corr_np[us][BLACK][k.np[BLACK]])
+          + CORR_W_MINOR * th.corr_minor[us][k.minor]
+          + CORR_W_MAJOR * th.corr_major[us][k.major];
+    if (k.cont >= 0) c += CORR_W_CONT * th.corr_cont[k.cont];
+    return std::max(-VALUE_MATE_IN_MAX + 1, std::min(VALUE_MATE_IN_MAX - 1, raw + c / (128 * CORR_GRAIN)));
+}
+
+void update_correction(Thread& th, const Position& pos, const Stack* ss, int depth, int diff) {
+    const Color us = pos.side_to_move();
+    const CorrKeys k = corr_keys(pos, ss);
+    const int scaled = std::max(-CORR_MAX, std::min(CORR_MAX, diff * CORR_GRAIN));
+    const int w = std::min(16, depth + 1);
+    auto learn = [&](int16_t& e) {
+        int nv = (e * (256 - w) + scaled * w) / 256;
+        e = int16_t(std::max(-CORR_MAX, std::min(CORR_MAX, nv)));
+    };
+    learn(th.corr[us][k.pawn]);
+    learn(th.corr_np[us][WHITE][k.np[WHITE]]);
+    learn(th.corr_np[us][BLACK][k.np[BLACK]]);
+    learn(th.corr_minor[us][k.minor]);
+    learn(th.corr_major[us][k.major]);
+    if (k.cont >= 0) learn(th.corr_cont[k.cont]);
 }
 
 // ---------- Quiescence -------------------------------------
@@ -264,7 +399,7 @@ int qsearch(Position& pos, int alpha, int beta, int ply, Stack* ss, Thread& th) 
         best_value = -VALUE_INF;
     } else {
         raw_eval = (hit && tt.static_eval != VALUE_NONE) ? tt.static_eval : Eval::evaluate(pos);
-        stand_pat = corrected_eval(th, pos, raw_eval);
+        stand_pat = corrected_eval(th, pos, ss, raw_eval);
         // A searched score that bounds the position from the useful side is
         // a better estimate than the static one.
         if (hit && !is_mate_score(tt_score)
@@ -292,6 +427,9 @@ int qsearch(Position& pos, int alpha, int beta, int ply, Stack* ss, Thread& th) 
             if (!pos.see_ge(m, 0)) continue;
         }
 
+        // The child reads the move that led to it (correction history).
+        ss->move = m;
+        ss->moved_piece = pos.piece_at(from_sq(m));
         StateInfo st;
         pos.make_move(m, st);
         int v = -qsearch(pos, -beta, -alpha, ply + 1, ss + 1, th);
@@ -360,7 +498,16 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
     // survive the draw rule in this line.
     if (!PV && !excluded && hit && tt_depth >= depth && pos.halfmove_clock() < 90) {
         if (tt_bound == TT_EXACT) return tt_score;
-        if (tt_bound == TT_LOWER && tt_score >= beta) return tt_score;
+        if (tt_bound == TT_LOWER && tt_score >= beta) {
+            // The stored move refuted this position before: tell the move
+            // ordering, which would otherwise never see this cutoff.
+            if (tt.move != MOVE_NONE && pos.is_pseudo_legal(tt.move) && !pos.is_capture_or_promo(tt.move)) {
+                const int bonus = stat_bonus(depth);
+                History::update(th.hist.butterfly[pos.side_to_move()][from_sq(tt.move)][to_sq(tt.move)], bonus);
+                update_continuation(ss, pos.piece_at(from_sq(tt.move)), to_sq(tt.move), bonus);
+            }
+            return tt_score;
+        }
         if (tt_bound == TT_UPPER && tt_score <= alpha) return tt_score;
     }
 
@@ -389,10 +536,12 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
     if (in_check) raw_eval = static_eval = VALUE_NONE;
     else {
         raw_eval = (hit && tt.static_eval != VALUE_NONE) ? tt.static_eval : Eval::evaluate(pos);
-        static_eval = corrected_eval(th, pos, raw_eval);
+        static_eval = corrected_eval(th, pos, ss, raw_eval);
     }
     ss->static_eval = static_eval;
     (ss + 1)->dext = ss->dext;
+    // How much the correction history disagrees with the evaluation here.
+    const int corr_abs = in_check ? 0 : std::abs(static_eval - raw_eval);
 
     // `eval` is the static evaluation corrected by the TT score when that
     // score is a bound in the useful direction: a searched value is a better
@@ -425,7 +574,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
             && pos.non_pawn_material(pos.side_to_move()) > 0
             && (ss - 1)->move != MOVE_NULL
             && !is_mate_score(beta)) {
-            int R = 3 + depth / 4 + std::min(3, (eval - beta) / 200);
+            int R = (NMP_BASE + depth * NMP_DEPTH) / 64 + std::min(3, (eval - beta) / NMP_EVAL_DIV);
             int nd = std::max(1, depth - R);
             StateInfo st;
             // The null move is this node's move: the child must see it at
@@ -445,7 +594,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
 
         // ProbCut: a capture that still beats beta by a margin in a reduced
         // search will almost always beat beta at full depth.
-        const int pc_beta = beta + PROBCUT_MARGIN - 50 * improving;
+        const int pc_beta = beta + PROBCUT_MARGIN - PROBCUT_IMPROVING * improving;
         if (depth >= PROBCUT_MIN_DEPTH && !is_mate_score(beta)
             && !(hit && tt_depth >= depth - 3 && tt_score < pc_beta)) {
             MovePicker pc(pos, th.hist, tt_move);
@@ -523,7 +672,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         if (!root && depth >= SE_MIN_DEPTH && m == tt_move && !excluded
             && hit && tt_depth >= depth - 3 && tt_bound != TT_UPPER
             && !is_mate_score(tt_score) && ply < 2 * th.root_depth) {
-            int s_beta = tt_score - 2 * depth;
+            int s_beta = tt_score - depth * SE_BETA / 16;
             int s_depth = (depth - 1) / 2;
             ss->excluded = m;
             int sv = search<false>(pos, s_beta - 1, s_beta, s_depth, ply, ss, cut_node, th);
@@ -538,7 +687,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
             if (sv < s_beta) {
                 extension = 1;
                 // Far from every alternative: extend twice (bounded per line).
-                if (!PV && sv < s_beta - 24 && ss->dext < 6) extension = 2;
+                if (!PV && sv < s_beta - SE_DOUBLE && ss->dext < 6) extension = 2;
             } else if (s_beta >= beta) {
                 // Multi-cut: even without the TT move something reaches a bound
                 // that is already above beta, so this node fails high.
@@ -569,11 +718,11 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
 
         // Quiets with a very bad history at low depth.
         if (may_prune && !PV && !in_check && is_quiet && depth <= 4 && !gives_check
-            && hist_score < -3500 * depth)
+            && hist_score < -HIST_PRUNE * depth)
             continue;
 
         if (may_prune && !root && depth <= 8) {
-            int see_threshold = is_cap ? (-30 * depth) : (-60 * depth);
+            int see_threshold = is_cap ? (-SEE_CAPTURE * depth) : (-SEE_QUIET * depth);
             if (!pos.see_ge(m, see_threshold)) continue;
         }
 
@@ -590,20 +739,30 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         } else {
             int r = 0;
             if (depth >= LMR_MIN_DEPTH && legal_moves >= LMR_MIN_MOVES && !in_check) {
-                r = LMR[std::min(depth, 63)][std::min(legal_moves, 63)];
-                if (!PV) ++r;
-                if (cut_node) ++r;
-                if (is_cap) r -= 1;
-                if (!improving) ++r;
-                if (gives_check) r -= 1;
-                if (tt_capture && is_quiet) ++r;
-                r -= hist_score / 12000;
+                int rr = LMR[std::min(depth, 63)][std::min(legal_moves, 63)];
+                if (!PV) rr += LMR_NON_PV;
+                if (cut_node) rr += LMR_CUT_NODE;
+                if (is_cap) rr -= LMR_CAPTURE;
+                if (!improving) rr += LMR_NOT_IMPROVING;
+                if (gives_check) rr -= LMR_CHECK;
+                if (tt_capture && is_quiet) rr += LMR_TT_CAPTURE;
+                rr -= hist_score * 1024 / LMR_HIST_DIV;
+                rr -= corr_abs * LMR_CORR;
+                r = rr / 1024;
                 if (r < 0) r = 0;
                 if (r > new_depth - 1) r = new_depth - 1;
             }
-            v = -search<false>(pos, -alpha - 1, -alpha, new_depth - r, ply + 1, ss + 1, true, th);
+            const int new_depth_reduced = new_depth - r;
+            v = -search<false>(pos, -alpha - 1, -alpha, new_depth_reduced, ply + 1, ss + 1, true, th);
             if (v > alpha && r > 0) {
-                v = -search<false>(pos, -alpha - 1, -alpha, new_depth, ply + 1, ss + 1, !cut_node, th);
+                // The reduced search beat alpha. How clearly it did so says how
+                // deep the verification should go.
+                if (best_value > -VALUE_MATE_IN_MAX) {
+                    if (v > best_value + LMR_DEEPER + 2 * new_depth) ++new_depth;
+                    else if (v < best_value + LMR_SHALLOWER) --new_depth;
+                }
+                if (new_depth > new_depth_reduced)
+                    v = -search<false>(pos, -alpha - 1, -alpha, new_depth, ply + 1, ss + 1, !cut_node, th);
             }
             if (PV && v > alpha && (root || v < beta)) {
                 v = -search<PV>(pos, -beta, -alpha, new_depth, ply + 1, ss + 1, false, th);
@@ -710,7 +869,7 @@ int search(Position& pos, int alpha, int beta, int depth, int ply,
         && (best_move == MOVE_NONE || !pos.is_capture_or_promo(best_move))
         && !(bound == TT_LOWER && best_value <= static_eval)
         && !(bound == TT_UPPER && best_value >= static_eval))
-        update_correction(th, pos, depth, best_value - static_eval);
+        update_correction(th, pos, ss, depth, best_value - static_eval);
 
     return best_value;
 }
@@ -886,8 +1045,8 @@ void init() {
     for (int d = 0; d < 64; ++d) {
         for (int n = 0; n < 64; ++n) {
             if (d < 1 || n < 1) { LMR[d][n] = 0; continue; }
-            double r = 0.75 + std::log(d) * std::log(n) / 2.25;
-            LMR[d][n] = int(r);
+            double r = LMR_BASE / 100.0 + std::log(d) * std::log(n) / (LMR_DIV / 100.0);
+            LMR[d][n] = int(r * 1024);      // in 1/1024 of a ply
         }
     }
     for (int d = 0; d < 16; ++d) {
@@ -895,6 +1054,34 @@ void init() {
         LMP_TABLE[1][d] = 4 + d * d;
     }
     if (g_threads.empty()) set_threads(1);
+}
+
+// Tuning build only: the tunable parameters as UCI options.
+std::string tune_options() {
+    std::string out;
+#ifdef DURGA_TUNE
+    for (const TuneEntry& e : tune_registry())
+        out += "option name " + std::string(e.name) + " type spin default " + std::to_string(e.def)
+             + " min " + std::to_string(e.lo) + " max " + std::to_string(e.hi) + "\n";
+#endif
+    return out;
+}
+
+bool tune_set(const std::string& lower_name, int value) {
+#ifdef DURGA_TUNE
+    for (const TuneEntry& e : tune_registry()) {
+        std::string n = e.name;
+        for (char& c : n) c = char(std::tolower(static_cast<unsigned char>(c)));
+        if (n != lower_name) continue;
+        *e.value = std::max(e.lo, std::min(e.hi, value));
+        init();                       // the reduction table depends on two of them
+        apply_eval_scales();
+        return true;
+    }
+#else
+    (void)lower_name; (void)value;
+#endif
+    return false;
 }
 
 void clear() {

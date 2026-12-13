@@ -13,6 +13,7 @@
 #include "nnue.h"
 #include <algorithm>
 #include <cstring>
+#include <vector>
 
 namespace Eval {
 
@@ -23,6 +24,15 @@ const int MATERIAL_EG[7] = {0, 94, 281, 297, 512, 936, 0};
 ScorePair P[NPARAMS] = {
 #include "eval_params.inc"
 };
+
+#ifdef DURGA_TUNE
+// Changes whenever a weight is rescaled, so that cached pawn scores computed
+// with the old weights are not reused.
+static U64 g_pawn_salt = 0;
+#define DURGA_PAWN_SALT g_pawn_salt
+#else
+#define DURGA_PAWN_SALT 0ULL
+#endif
 
 const TermInfo TERMS[] = {
 #define X(name, n) { #name, name, n },
@@ -337,7 +347,7 @@ struct Evaluator {
         if (TR) {
             score += eval_pawns(passed);
         } else {
-            const U64 key = pos.pawn_zobrist();
+            const U64 key = pos.pawn_zobrist() ^ DURGA_PAWN_SALT;
             PawnEntry& e = pawn_cache[key & (PAWN_CACHE_SIZE - 1)];
             if (!e.valid || e.key != key) {
                 e.score = eval_pawns(e.passed);
@@ -371,6 +381,15 @@ struct Evaluator {
 };
 
 } // namespace
+
+#ifdef DURGA_TUNE
+void tune_scale(int first, int count, int mg_pct, int eg_pct) {
+    static const std::vector<ScorePair> original(P, P + NPARAMS);   // first call: P is still as compiled
+    for (int i = first; i < first + count && i < NPARAMS; ++i)
+        P[i] = ScorePair(original[i].mg * mg_pct / 100, original[i].eg * eg_pct / 100);
+    g_pawn_salt += 0x9E3779B97F4A7C15ULL;
+}
+#endif
 
 void init() {
     for (int f = 0; f < 8; ++f) FILE_BB[f] = BB::FILE_A << f;

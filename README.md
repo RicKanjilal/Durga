@@ -6,6 +6,9 @@ and **Durga Studio**, a chess analysis application that drives it (or any UCI en
 > **Status: in development.** No version is tagged yet and no strength figure is claimed.
 > Session 2 (2026-12-12, cloud container): tuned hand-crafted evaluation, search additions, Syzygy probing and a
 > Raspberry-Pi-ready NNUE trainer. What was measured and what was not: [`docs/SESSION2_CLOUD.md`](docs/SESSION2_CLOUD.md).
+> Session 3 (same day, cloud container): radical evaluation ideas tested and mostly rejected, five correction
+> tables, a second search bundle, and search and evaluation numbers tuned by self-play; the resulting build D1
+> beat C1 148-210-71 (+63 [+40, +87], 429 games, 3+0.03): [`docs/SESSION3_CLOUD.md`](docs/SESSION3_CLOUD.md).
 > What has actually been measured is in [`bench/HISTORY.md`](bench/HISTORY.md); where the engine stands against the
 > 3500 objective is in [`docs/STRENGTH_ROADMAP.md`](docs/STRENGTH_ROADMAP.md).
 
@@ -42,7 +45,9 @@ Useful commands inside the engine besides standard UCI: `bench` (deterministic n
 Syzygy tablebases: download the 3-4-5 piece WDL and DTZ files (about 1 GB) into one directory and send
 `setoption name SyzygyPath value /path/to/syzygy`. The engine answers with the largest table size it found.
 
-Other build targets: `make -C engine tune` (evaluation tuner, `engine/tools/tune.cpp`) and
+Other build targets: `make -C engine tune` (evaluation tuner, `engine/tools/tune.cpp`),
+`make -C engine tune-build` (every search constant and 20 evaluation scales as UCI options, for the self-play
+tuner `bench/spsa.py`) and
 `make -C engine nnue-train` (network trainer; runs on a Raspberry Pi 5, see [`docs/PI_TRAINING.md`](docs/PI_TRAINING.md)).
 The exact protocol behaviour both products rely on is specified in [`docs/UCI_CONTRACT.md`](docs/UCI_CONTRACT.md).
 

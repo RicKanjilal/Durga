@@ -1,0 +1,106 @@
+{
+ "label": "laptop-check",
+ "date": "2026-12-12 20:35",
+ "dir": "bench/results/20261212-203536_laptop-check",
+ "note": "",
+ "limit": "4+0.04",
+ "threads": 1,
+ "hash": 16,
+ "concurrency": 3,
+ "rounds_requested": 50,
+ "book": "8moves_v3.pgn",
+ "book_sha": "5835239f88cc2c75",
+ "seed": 20261212,
+ "adjudication": true,
+ "sprt": null,
+ "hero": {
+  "name": "durga",
+  "id": "Durga 0.1",
+  "sha": "dde176109515",
+  "cmd": "engine/build/durga"
+ },
+ "opponents": {
+  "stash-30": {
+   "id": "Stash v30.0",
+   "sha": "40ca5f3873c0",
+   "cmd": "third_party/engines/stash-30.0/stash",
+   "list_rating": {
+    "value": 3153,
+    "plus": 16,
+    "minus": 16,
+    "games": 953,
+    "list": "CCRL Blitz 1CPU",
+    "entry": "Stash 30.0 64-bit",
+    "date": "2026-12-05",
+    "read": "2026-12-12",
+    "url": "https://computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?print=Rating+list+%28text%29&class=Single-CPU+engines",
+    "snapshot": "tests/rook/ccrl/ccrl404_1cpu_20261212.html",
+    "verified_by": "Rook"
+   }
+  }
+ },
+ "git": {
+  "head": "1be5404",
+  "engine_dirty": false
+ },
+ "host": {
+  "cores": 8,
+  "mem_gb": 7.4,
+  "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "fastchess": "fastchess alpha 1.8.3 20261206-319f46b",
+  "loadavg_start": [
+   "1.09",
+   "1.12",
+   "0.75"
+  ],
+  "loadavg_end": [
+   "3.26",
+   "2.96",
+   "1.78"
+  ]
+ },
+ "command": "third_party/fastchess/fastchess -engine cmd=/home/ric/wemmbu/data/projects/Durga/repo/engine/build/durga name=durga dir=/home/ric/wemmbu/data/projects/Durga/repo/engine/build option.Hash=16 option.Threads=1 -engine cmd=/home/ric/wemmbu/data/projects/Durga/repo/third_party/engines/stash-30.0/stash name=stash-30 dir=/home/ric/wemmbu/data/projects/Durga/repo/third_party/engines/stash-30.0 option.Hash=16 option.Threads=1 -each proto=uci tc=4+0.04 -rounds 50 -games 2 -concurrency 3 -openings file=/home/ric/wemmbu/data/projects/Durga/repo/third_party/books/8moves_v3.pgn format=pgn order=random -srand 20261212 -recover -ratinginterval 20 -report penta=true -pgnout file=/home/ric/wemmbu/data/projects/Durga/repo/bench/results/20261212-203536_laptop-check/games.pgn nodes=true nps=true -draw movenumber=40 movecount=8 score=10 -resign movecount=3 score=600 twosided=true",
+ "wall_seconds": 409,
+ "fastchess_exit": 0,
+ "sprt_result": null,
+ "results": {
+  "per_opponent": {
+   "stash-30": {
+    "games": 100,
+    "wins": 37,
+    "draws": 41,
+    "losses": 22,
+    "ci_model": "pentanomial",
+    "score": 0.575,
+    "elo": 52.5,
+    "elo_lo": -0.9,
+    "elo_hi": 108.5,
+    "los": 0.9731,
+    "penta": [
+     3,
+     9,
+     15,
+     16,
+     7
+    ]
+   }
+  },
+  "abnormal_terminations": {},
+  "engine_stats": {
+   "durga": {
+    "moves": 6637,
+    "avg_depth": 18.21,
+    "avg_move_s": 0.084,
+    "median_nps": 1678245
+   },
+   "stash-30": {
+    "moves": 6648,
+    "avg_depth": 14.92,
+    "avg_move_s": 0.0933,
+    "median_nps": 2359000
+   }
+  },
+  "games_parsed": 100
+ },
+ "valid": true
+}

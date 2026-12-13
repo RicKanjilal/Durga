@@ -1,0 +1,348 @@
+diff --git a/engine/src/eval.cpp b/engine/src/eval.cpp
+index d910cc4..3ac29ed 100644
+--- a/engine/src/eval.cpp
++++ b/engine/src/eval.cpp
+@@ -23,6 +23,9 @@ const int MATERIAL_EG[7] = {0, 94, 281, 297, 512, 936, 0};
+ ScorePair P[NPARAMS] = {
+ #include "eval_params.inc"
+ };
++ScorePair PX[NPARAMS] = {
++#include "eval_params_x.inc"
++};
+ 
+ const TermInfo TERMS[] = {
+ #define X(name, n) { #name, name, n },
+@@ -51,7 +54,7 @@ inline Square msb(U64 b) { return Square(63 - __builtin_clzll(b)); }
+ struct PawnEntry {
+     U64       key;
+     U64       passed;
+-    ScorePair score;
++    ScorePair score, xscore;
+     bool      valid;
+ };
+ constexpr int PAWN_CACHE_SIZE = 1 << 14;
+@@ -62,6 +65,7 @@ struct Evaluator {
+     const Position& pos;
+     Trace* tr;
+     ScorePair score{0, 0};
++    ScorePair xscore{0, 0};             // the same terms weighted by PX (pawn-count axis)
+ 
+     U64 occ;
+     U64 pawns[2];
+@@ -80,13 +84,20 @@ struct Evaluator {
+     inline void add(int idx, int n) {
+         score.mg += P[idx].mg * n;
+         score.eg += P[idx].eg * n;
+-        if (TR) tr->coef[idx] = int16_t(tr->coef[idx] + n);
++        xscore.mg += PX[idx].mg * n;
++        xscore.eg += PX[idx].eg * n;
++        if (TR) {
++            tr->coef[idx] = int16_t(tr->coef[idx] + n);
++            if (n >= 0) tr->side_coef[WHITE][idx] = int16_t(tr->side_coef[WHITE][idx] + n);
++            else        tr->side_coef[BLACK][idx] = int16_t(tr->side_coef[BLACK][idx] - n);
++        }
+     }
+ 
+     // ---- pawns (cached) ----
+-    ScorePair eval_pawns(U64& passed) {
+-        ScorePair saved = score;
++    ScorePair eval_pawns(U64& passed, ScorePair& xresult) {
++        ScorePair saved = score, xsaved = xscore;
+         score = ScorePair{0, 0};
++        xscore = ScorePair{0, 0};
+         passed = 0;
+         for (Color us = WHITE; us <= BLACK; us = Color(us + 1)) {
+             const Color them = ~us;
+@@ -115,7 +126,9 @@ struct Evaluator {
+             }
+         }
+         ScorePair result = score;
++        xresult = xscore;
+         score = saved;
++        xscore = xsaved;
+         return result;
+     }
+ 
+@@ -335,16 +348,19 @@ struct Evaluator {
+         // Pawn structure, from the cache when possible.
+         U64 passed;
+         if (TR) {
+-            score += eval_pawns(passed);
++            ScorePair x;
++            score += eval_pawns(passed, x);
++            xscore += x;
+         } else {
+             const U64 key = pos.pawn_zobrist();
+             PawnEntry& e = pawn_cache[key & (PAWN_CACHE_SIZE - 1)];
+             if (!e.valid || e.key != key) {
+-                e.score = eval_pawns(e.passed);
++                e.score = eval_pawns(e.passed, e.xscore);
+                 e.key = key;
+                 e.valid = true;
+             }
+             score += e.score;
++            xscore += e.xscore;
+             passed = e.passed;
+         }
+ 
+@@ -363,9 +379,14 @@ struct Evaluator {
+             phase += BB::popcount(pos.pieces(pt)) * PHASE_W[pt];
+         if (phase > 24) phase = 24;
+ 
++        // Pawn-count axis: add the second weight set in proportion to the pawns on the board.
++        const int np = std::min(16, BB::popcount(pawns[WHITE] | pawns[BLACK]));
++        score.mg += xscore.mg * np / 16;
++        score.eg += xscore.eg * np / 16;
++
+         const int scale = scale_factor();
+         const int v = (score.mg * phase + score.eg * (24 - phase) * scale / 128) / 24;
+-        if (TR) { tr->phase = phase; tr->scale = scale; tr->eval = v; }
++        if (TR) { tr->phase = phase; tr->scale = scale; tr->eval = v; tr->pawns = np; }
+         return pos.side_to_move() == WHITE ? v : -v;
+     }
+ };
+diff --git a/engine/src/eval.h b/engine/src/eval.h
+index 0930fd9..aa55777 100644
+--- a/engine/src/eval.h
++++ b/engine/src/eval.h
+@@ -53,6 +53,9 @@ constexpr int NLINEAR = SAFETY_ATTACKER;        // parameters before this enter
+ constexpr int NSAFETY = NPARAMS - NLINEAR;
+ 
+ extern ScorePair P[NPARAMS];
++// Pawn-count axis: the weight of every linear term is P[i] + PX[i] * (pawns on the board) / 16.
++// With the game phase this makes the evaluation a bilinear interpolation over (piece material, pawns).
++extern ScorePair PX[NPARAMS];
+ 
+ struct TermInfo { const char* name; int first; int count; };
+ extern const TermInfo TERMS[];
+@@ -63,10 +66,12 @@ extern const int NTERMS;
+ //   score = (mg x phase + eg x (24 - phase) x scale / 128) / 24   (White's view)
+ struct Trace {
+     int16_t coef[NLINEAR];
++    int16_t side_coef[2][NLINEAR];  // the same split by the side the term belongs to (experiments)
+     int16_t safety[2][NSAFETY];     // [king colour][feature]; all zero when the term is off
+     int     phase;
+     int     scale;
+     int     eval;                   // White's view
++    int pawns;                   // pawns on the board, capped at 16 (gate of the pawn-count axis)
+ };
+ 
+ void init();
+diff --git a/engine/tools/tune.cpp b/engine/tools/tune.cpp
+index b1e494e..a2c4ac8 100644
+--- a/engine/tools/tune.cpp
++++ b/engine/tools/tune.cpp
+@@ -13,6 +13,12 @@
+ // noisy bit per game, the search score is a low-noise estimate per position. K is fitted first, on the recorded search scores, so the
+ // new weights stay on the engine's existing centipawn scale.
+ //
++// Pawn-count axis. Every linear term has two weights: its effective value is
++// P[i] + PX[i] * pawns / 16 (pawns on the board, capped at 16). Both sets are
++// fitted together; the second is written next to the first as <out>_x.inc.
++// It was the one axis of a "team of evaluations" experiment (tools/tune_x.cpp)
++// that mattered: about 4 % lower loss on games outside the training set.
++//
+ // Only Durga's own games are used. Standard library only.
+ 
+ #include "../src/bitboard.h"
+@@ -40,12 +46,15 @@ struct Entry {
+     float    score;                 // recorded search score
+     uint8_t  phase, scale;
+     bool     has_safety[2];
++    float    gate;                  // pawns / 16: weight of the pawn-count axis
+ };
+ struct Coef { uint16_t idx; int16_t n; };
+ 
+ std::vector<Entry> entries;
+ std::vector<Coef>  coefs;
+-double theta[NPARAMS][2];           // [param][mg, eg]
++double theta[2][NPARAMS][2];        // [0 = base, 1 = pawn-count axis][param][mg, eg]
++double l2x = 1e-10;                 // weight decay of the axis weights
++int    x_terms = NLINEAR;           // TUNE_XTERMS: only the first n parameters have an axis weight (5 = material only)
+ int    n_threads = 1;
+ double l2 = 2e-9;                   // weight decay: keeps weights with little evidence near zero
+ double K = 1.0;
+@@ -87,17 +96,22 @@ struct Parts { double mg, eg, saf_mg[2], saf_eg[2]; };
+ 
+ double eval_entry(const Entry& e, Parts& p) {
+     double mg = 0, eg = 0;
+-    for (uint32_t i = e.first; i < e.first + e.count; ++i) {
+-        mg += theta[coefs[i].idx][0] * coefs[i].n;
+-        eg += theta[coefs[i].idx][1] * coefs[i].n;
++    for (int a = 0; a < 2; ++a) {
++        double m = 0, g = 0;
++        for (uint32_t i = e.first; i < e.first + e.count; ++i) {
++            m += theta[a][coefs[i].idx][0] * coefs[i].n;
++            g += theta[a][coefs[i].idx][1] * coefs[i].n;
++        }
++        mg += (a ? e.gate : 1.0) * m;
++        eg += (a ? e.gate : 1.0) * g;
+     }
+     for (int c = 0; c < 2; ++c) {
+         p.saf_mg[c] = p.saf_eg[c] = 0;
+         if (!e.has_safety[c]) continue;
+         double m = 0, g = 0;
+         for (int i = 0; i < NSAFETY; ++i) {
+-            m += theta[NLINEAR + i][0] * e.safety[c][i];
+-            g += theta[NLINEAR + i][1] * e.safety[c][i];
++            m += theta[0][NLINEAR + i][0] * e.safety[c][i];
++            g += theta[0][NLINEAR + i][1] * e.safety[c][i];
+         }
+         p.saf_mg[c] = m; p.saf_eg[c] = g;
+         const double sign = c == 0 ? 1 : -1;
+@@ -128,7 +142,7 @@ double total_loss(size_t from, size_t to) {
+ 
+ void gradient(size_t from, size_t to, std::vector<double>& grad) {
+     const int T = n_threads;
+-    std::vector<std::vector<double>> g(T, std::vector<double>(NPARAMS * 2, 0.0));
++    std::vector<std::vector<double>> g(T, std::vector<double>(NPARAMS * 4, 0.0));
+     std::vector<std::thread> pool;
+     for (int t = 0; t < T; ++t)
+         pool.emplace_back([&, t] {
+@@ -140,9 +154,13 @@ void gradient(size_t from, size_t to, std::vector<double>& grad) {
+                 const double dE = 2.0 * (s - e.result) * s * (1.0 - s) * K * LN10_400;
+                 const double dmg = dE * e.phase / 24.0;
+                 const double deg = dE * (24 - e.phase) * e.scale / 128.0 / 24.0;
++                const double xmg = dmg * e.gate, xeg = deg * e.gate;
++                double* gx = gt.data() + NPARAMS * 2;
+                 for (uint32_t j = e.first; j < e.first + e.count; ++j) {
+                     gt[coefs[j].idx * 2]     += dmg * coefs[j].n;
+                     gt[coefs[j].idx * 2 + 1] += deg * coefs[j].n;
++                    gx[coefs[j].idx * 2]     += xmg * coefs[j].n;
++                    gx[coefs[j].idx * 2 + 1] += xeg * coefs[j].n;
+                 }
+                 for (int c = 0; c < 2; ++c) {
+                     if (!e.has_safety[c]) continue;
+@@ -159,13 +177,15 @@ void gradient(size_t from, size_t to, std::vector<double>& grad) {
+     for (auto& th : pool) th.join();
+     std::fill(grad.begin(), grad.end(), 0.0);
+     for (int t = 0; t < T; ++t)
+-        for (int i = 0; i < NPARAMS * 2; ++i) grad[i] += g[t][i];
++        for (int i = 0; i < NPARAMS * 4; ++i) grad[i] += g[t][i];
+     const double inv = 1.0 / double(to - from);
+     for (double& x : grad) x *= inv;
+     // Weight decay on everything except the material values: the tables then
+     // hold deviations from the piece value, and an entry with little
+     // evidence stays near zero instead of fitting noise.
+-    for (int i = (MATERIAL_END + 1) * 2; i < NLINEAR * 2; ++i) grad[i] += 2.0 * l2 * theta[i / 2][i % 2];
++    for (int i = (MATERIAL_END + 1) * 2; i < NLINEAR * 2; ++i) grad[i] += 2.0 * l2 * theta[0][i / 2][i % 2];
++    for (int i = 0; i < NLINEAR * 2; ++i) grad[NPARAMS * 2 + i] += 2.0 * l2x * theta[1][i / 2][i % 2];
++    for (int i = x_terms * 2; i < NPARAMS * 2; ++i) grad[NPARAMS * 2 + i] = 0.0;
+ }
+ 
+ // Move the average of each piece-square table into the piece's material value.
+@@ -175,10 +195,10 @@ void normalise() {
+         for (int ph = 0; ph < 2; ++ph) {
+             const int lo = pt == 0 ? 8 : 0, hi = pt == 0 ? 56 : 64;
+             double mean = 0;
+-            for (int s = lo; s < hi; ++s) mean += theta[PSQT + pt * 64 + s][ph];
++            for (int s = lo; s < hi; ++s) mean += theta[0][PSQT + pt * 64 + s][ph];
+             mean = std::round(mean / (hi - lo));
+-            for (int s = lo; s < hi; ++s) theta[PSQT + pt * 64 + s][ph] -= mean;
+-            theta[MATERIAL + pt][ph] += mean;
++            for (int s = lo; s < hi; ++s) theta[0][PSQT + pt * 64 + s][ph] -= mean;
++            theta[0][MATERIAL + pt][ph] += mean;
+         }
+     // Same for the mobility tables (weighted towards the common counts by using the middle half).
+     static const int MOB_FIRST[4] = {MOB_KNIGHT, MOB_BISHOP, MOB_ROOK, MOB_QUEEN};
+@@ -187,25 +207,26 @@ void normalise() {
+         for (int ph = 0; ph < 2; ++ph) {
+             const int lo = MOB_COUNT[i] / 4, hi = MOB_COUNT[i] - MOB_COUNT[i] / 4;
+             double mean = 0;
+-            for (int k = lo; k < hi; ++k) mean += theta[MOB_FIRST[i] + k][ph];
++            for (int k = lo; k < hi; ++k) mean += theta[0][MOB_FIRST[i] + k][ph];
+             mean = std::round(mean / (hi - lo));
+-            for (int k = 0; k < MOB_COUNT[i]; ++k) theta[MOB_FIRST[i] + k][ph] -= mean;
+-            theta[MATERIAL + 1 + i][ph] += mean;
++            for (int k = 0; k < MOB_COUNT[i]; ++k) theta[0][MOB_FIRST[i] + k][ph] -= mean;
++            theta[0][MATERIAL + 1 + i][ph] += mean;
+         }
+ }
+ 
+-void write_params(const char* path, size_t positions, double loss) {
++void write_params(const char* path, int set, size_t positions, double loss) {
+     FILE* f = std::fopen(path, "w");
+     if (!f) { std::perror(path); return; }
+-    std::fprintf(f, "// eval_params.inc - generated by engine/tools/tune.cpp. Do not edit by hand.\n"
++    std::fprintf(f, "// %s - generated by engine/tools/tune.cpp. Do not edit by hand.\n"
+                     "// Fitted on %zu positions from Durga's own self-play; K = %.4f, validation loss %.6f.\n",
++                 set == 0 ? "eval_params.inc (base weights)" : "eval_params_x.inc (pawn-count axis: effective weight = base + this * pawns / 16)",
+                  positions, K, loss);
+     for (int t = 0; t < NTERMS; ++t) {
+         std::fprintf(f, "// %s [%d]\n", TERMS[t].name, TERMS[t].count);
+         for (int i = 0; i < TERMS[t].count; ++i) {
+             const int idx = TERMS[t].first + i;
+             if (i % 8 == 0) std::fprintf(f, "    ");
+-            std::fprintf(f, "S(%d,%d),%s", int(std::lround(theta[idx][0])), int(std::lround(theta[idx][1])),
++            std::fprintf(f, "S(%d,%d),%s", int(std::lround(theta[set][idx][0])), int(std::lround(theta[set][idx][1])),
+                          (i % 8 == 7 || i == TERMS[t].count - 1) ? "\n" : " ");
+         }
+     }
+@@ -227,6 +248,8 @@ int main(int argc, char** argv) {
+     n_threads = std::max(1u, std::thread::hardware_concurrency());
+     if (const char* t = std::getenv("TUNE_THREADS")) n_threads = std::max(1, std::atoi(t));
+     if (const char* t = std::getenv("TUNE_L2")) l2 = std::atof(t);
++    if (const char* t = std::getenv("TUNE_L2X")) l2x = std::atof(t);
++    if (const char* t = std::getenv("TUNE_XTERMS")) x_terms = std::max(0, std::min(int(NLINEAR), std::atoi(t)));
+     const char* out_path = argv[1];
+     const int epochs = std::atoi(argv[2]);
+     const double lambda = std::max(0.0, std::min(1.0, std::atof(argv[3])));
+@@ -255,6 +278,7 @@ int main(int argc, char** argv) {
+                     e.safety[c][i] = int8_t(std::max(-127, std::min(127, int(tr.safety[c][i]))));
+                     if (tr.safety[c][i]) e.has_safety[c] = true;
+                 }
++            e.gate = tr.pawns / 16.0f;
+             e.phase = uint8_t(tr.phase);
+             e.scale = uint8_t(tr.scale);
+             e.result = r.result / 2.0f;
+@@ -283,7 +307,10 @@ int main(int argc, char** argv) {
+         std::printf("validation: %zu positions from %s\n", n_val, vf);
+     }
+ 
+-    for (int i = 0; i < NPARAMS; ++i) { theta[i][0] = P[i].mg; theta[i][1] = P[i].eg; }
++    for (int i = 0; i < NPARAMS; ++i) {
++        theta[0][i][0] = P[i].mg;  theta[0][i][1] = P[i].eg;
++        theta[1][i][0] = i < x_terms ? PX[i].mg : 0; theta[1][i][1] = i < x_terms ? PX[i].eg : 0;
++    }
+ 
+     // ---- K from the recorded search scores (golden-section search)
+     {
+@@ -309,7 +336,8 @@ int main(int argc, char** argv) {
+ 
+     // ---- Adam
+     const size_t BATCH = 16384;
+-    std::vector<double> grad(NPARAMS * 2), m(NPARAMS * 2, 0.0), v(NPARAMS * 2, 0.0);
++    std::vector<double> grad(NPARAMS * 4), m(NPARAMS * 4, 0.0), v(NPARAMS * 4, 0.0);
++    double* flat = &theta[0][0][0];
+     const double b1 = 0.9, b2 = 0.999, eps = 1e-8;
+     double lr = 1.0;
+     const double decay = std::exp(std::log(0.02) / std::max(1, epochs));    // 1.0 -> 0.02 over the run
+@@ -319,11 +347,11 @@ int main(int argc, char** argv) {
+             const size_t to = std::min(n_train, from + BATCH);
+             gradient(from, to, grad);
+             ++step;
+-            for (int i = 0; i < NPARAMS * 2; ++i) {
++            for (int i = 0; i < NPARAMS * 4; ++i) {
+                 m[i] = b1 * m[i] + (1 - b1) * grad[i];
+                 v[i] = b2 * v[i] + (1 - b2) * grad[i] * grad[i];
+                 const double mh = m[i] / (1 - std::pow(b1, step)), vh = v[i] / (1 - std::pow(b2, step));
+-                theta[i / 2][i % 2] -= lr * mh / (std::sqrt(vh) + eps);
++                flat[i] -= lr * mh / (std::sqrt(vh) + eps);
+             }
+         }
+         if (ep % 50 == 0 || ep == epochs)
+@@ -334,7 +362,12 @@ int main(int argc, char** argv) {
+     }
+ 
+     normalise();
+-    write_params(out_path, entries.size(), total_loss(n_train, entries.size()));
+-    std::printf("wrote %s\n", out_path);
++    const double final_loss = total_loss(n_train, entries.size());
++    std::string xpath = out_path;
++    const size_t dot = xpath.rfind(".inc");
++    xpath = (dot == std::string::npos ? xpath : xpath.substr(0, dot)) + "_x.inc";
++    write_params(out_path, 0, entries.size(), final_loss);
++    write_params(xpath.c_str(), 1, entries.size(), final_loss);
++    std::printf("wrote %s and %s\n", out_path, xpath.c_str());
+     return 0;
+ }

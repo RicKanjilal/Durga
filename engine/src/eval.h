@@ -70,6 +70,11 @@ struct Trace {
 };
 
 void init();
+#ifdef DURGA_TUNE
+// Tuning build only (bench/spsa.py): set the weights of terms
+// [first, first + count) to mg_pct / eg_pct percent of their compiled-in values.
+void tune_scale(int first, int count, int mg_pct, int eg_pct);
+#endif
 // Static evaluation from the side to move's point of view: the network
 // if one is loaded (NNUE::available()), else the hand-crafted evaluation.
 Score evaluate(const Position& pos);

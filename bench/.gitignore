@@ -1,2 +1,4 @@
 bin/*
 !bin/SNAPSHOTS.txt
+screen/
+spsa/config.json

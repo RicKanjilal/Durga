@@ -4,6 +4,34 @@
 `durga-v0.1` tag. This file records what each build contains and what has been shown about it. Strength
 figures come from `bench/HISTORY.md` only.
 
+## Unreleased — session 3 (2026-12-12 evening, cloud container, owner's assistant; not reviewed by the team)
+
+Full account, including every idea that failed: `docs/SESSION3_CLOUD.md`.
+
+| Build | Commit | Contents | Measured |
+|---|---|---|---|
+| D1 | `39de678` | C1 + five correction-history tables (pawns, each side's pieces, minor pieces, major pieces, last two moves) + search bundle 2 (reductions in 1/1024 ply, less reduction where the evaluation was corrected, deeper/shallower re-search, history bonus on TT cutoffs) + 31 search constants and 20 evaluation group scales tuned by SPSA over 16 000 self-play games | `d1-vs-c1`: SPRT [0, 10] H1, 148-210-71 over 429 games at 3+0.03, +63 [+40, +87]. Tracking gauntlet `d1-gauntlet-stc`, 400 games at 4+0.04: Stash 30 51-31-18, Stash 33 24-49-27, Stash 36 11-36-53, Weiss 2.0 19-48-33 (tracking only, no estimate may be quoted); 32 to 35 Elo better than C1 against the three opponents both met |
+
+* `bench` signature of D1: 836707 (`engine/tests/bench_signature.txt`).
+* No new UCI option in the normal build. `make -C engine tune-build` builds `durga-tune`, which exposes the
+  tunable numbers as options for `bench/spsa.py`.
+* `durga datagen`: `book <file.epd>`, tablebase adjudication when `SyzygyPath` is set, `relabel <in.bin>`.
+* New tools: `bench/spsa.py` (SPSA tuner, `--apply` writes the result into the source), `bench/screen.sh`
+  (fixed-node screening, not evidence), `engine/tools/pairfit.cpp`.
+* Engine test suite on D1: 45 of 45 pass; UCI conformance 66 of 66 required and 10 of 10 recommended (run by the assistant, not by Rook).
+
+**Tested and not adopted** (all recorded): pair tables (0.1 % better prediction); an evaluation whose weights
+depend on the pawn count (3.8 % better prediction, `pawn-axis-eval` 204-359-237, −14 [−31, +2]); evaluation
+fitted on 15 times deeper search labels (−13 ±9 in screening).
+
+**Known issues.**
+
+* Everything in this section was measured in a cloud container at 3+0.03 or 4+0.04, or by fixed-node
+  screening. Nothing was rerun on the laptop or at 8+0.08; no gate of the roadmap is claimed.
+* The three parts of D1 were accepted by one match, not one test each.
+* The tuning ran at a fixed 20 000 nodes per move, not at a time control.
+* TSan and the perft differential were not rerun (move generation is unchanged).
+
 ## Unreleased — session 2 (2026-12-12, cloud container, owner's assistant; not reviewed by the team)
 
 Full account, including what was not done: `docs/SESSION2_CLOUD.md`.

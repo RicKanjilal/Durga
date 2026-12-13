@@ -1,0 +1,4 @@
+Results of dl-b0-a vs dl-a0-b (5000 nodes, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: -13.03 +/- 13.06, nElo: -15.22 +/- 15.23
+Games: 2000, Wins: 755, Losses: 830, Draws: 415, Points: 962.5 (48.12 %)
+Ptnml(0-2): [157, 173, 387, 154, 129], WL/DD Ratio: 7.80

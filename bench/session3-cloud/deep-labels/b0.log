@@ -1,0 +1,6 @@
+loaded 200000 positions (0 skipped, 0 trace mismatches), 7128739 coefficients
+K = 0.8212 (loss of the recorded search scores 0.068139), lambda = 0.00
+start: train 0.005901  validation 0.005661
+epoch  50  lr 0.041  train 0.005460  validation 0.005362
+epoch  60  lr 0.021  train 0.005460  validation 0.005363
+wrote b0.inc

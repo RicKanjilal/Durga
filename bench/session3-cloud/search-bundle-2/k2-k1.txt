@@ -1,0 +1,4 @@
+Results of k2-a vs k1-b (20000 nodes, 1t, 16MB, UHO_Lichess_4852_v1.epd):
+Elo: 13.03 +/- 14.58, nElo: 17.60 +/- 19.66
+Games: 1200, Wins: 444, Losses: 399, Draws: 357, Points: 622.5 (51.88 %)
+Ptnml(0-2): [47, 108, 257, 129, 59], WL/DD Ratio: 3.28
